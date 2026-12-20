@@ -1,0 +1,16 @@
+{
+  "id": "anc_pi_0017",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "parser",
+    "csv",
+    "records",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix readSheet(text, profile) in local theatre import.mjs, without changing its profile definitions, describe(profile), or writeSheet(rows,profile). node cli.mjs reads {text,profile} and returns an array of rows of strings, using the existing comma/semicolon/tab mapping. Parse well-formed double-quoted cells: delimiters and line breaks inside a quote belong to the same cell; doubled quotes are one quote. Normalize CRLF to LF. Preserve empty cells and interior empty rows ([\"\"]); the final line terminator does not create an extra row and an empty document has no rows. Do not fetch a parser or change any exports."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0035",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "export",
+    "raster-proof"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Read a rectangular, nonempty matrix of decimal samples 0..15, one space-separated row per line; skip surrounding blank lines. Export ASCII PGM (P2, width height, 15, one row per line). normal preserves orientation; cw rotates 90° clockwise even for non-square sources. Ragged grids, invalid samples and unknown orientation yield an empty body. Show the exported lines as text, not an image. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #lines, #orientation, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /export/proof; JSON {lines:string, orientation:string} → image/x-portable-graymap; UTF-8, LF."
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>История палитры</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>История палитры</h1>
+    <p>Редактор оттенков умеет отменять и возвращать изменения.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="История палитры">
+<div class="controls"><label>Оттенок <input type="color" id="color" value="#224466"></label>
+<button id="apply">Применить</button><button id="undo">Отменить</button><button id="redo">Вернуть</button></div>
+<output id="current"></output>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

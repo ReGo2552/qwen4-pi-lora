@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0012",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "shutdown",
+    "flush",
+    "ordering"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Our review recorder loses the last entries when stopped. Fix New(limit), (*Recorder).Append(string) bool and Close() []string. Every append that returned true must appear exactly once in Close's result, in append order for each writer. Close may run concurrently, must block until the worker has drained accepted events, and must return an independent slice on every call. Reject appends after closing; accept a zero buffer."
+}

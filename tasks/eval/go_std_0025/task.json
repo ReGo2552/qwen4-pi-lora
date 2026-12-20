@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0025",
+  "category": "go",
+  "tags": [
+    "image",
+    "image/color",
+    "coordinates"
+  ],
+  "difficulty": "easy",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Sprite atlases pass subimages with nonzero (sometimes negative) origins to AlphaBounds(image.Image, uint8) image.Rectangle. Return the smallest half-open rectangle in the image's ORIGINAL coordinate space containing every pixel whose 8-bit alpha is nonzero and at least the supplied threshold. The zero rectangle means no qualifying pixel; at threshold 0 fully transparent pixels still do not count. Do not mutate the image. Keep the existing PNG command-line reader working."
+}

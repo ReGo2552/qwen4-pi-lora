@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0034",
+  "category": "go",
+  "tags": [
+    "encoding/json",
+    "json-pointer",
+    "parser"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Repair LocateValue(io.Reader,io.Writer) error, the configuration viewer. Read one JSON envelope with keys doc (any JSON value) and pointer (a JSON string). An empty pointer means the whole document. Otherwise require a leading '/'; split tokens at slash, then decode ~1 => slash and ~0 => tilde in ONE left-to-right pass. Any other tilde escape is invalid. Object keys are matched literally (including empty or numeric keys). For arrays, allow only nonnegative decimal indices, no leading zero except 0, and require bounds. On success encode the value as compact JSON plus LF, preserving large integers. Invalid syntax, missing key, missing doc/pointer, out-of-bounds or traversing a scalar must return an error."
+}

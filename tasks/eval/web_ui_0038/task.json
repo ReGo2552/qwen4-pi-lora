@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0038",
+  "category": "web",
+  "tags": [
+    "ranking",
+    "stable-sort",
+    "table-update"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "In #scores tbody tr, sort participants by descending numeric score. Equal scores share a competition rank (1, 1, 3) and stay in registration order. #entrant selects by existing ID and #points plus #save updates a score, including zero; recompute every displayed rank after an edit, not just the edited row. Keep row columns rank, name, score; reject an empty score without changing the table. Interface selectors: #entrant, #points, #save, #scores. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

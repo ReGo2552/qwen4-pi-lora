@@ -1,0 +1,194 @@
+[
+  {
+    "desk": "desk",
+    "kind": "open",
+    "minute": 60,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "studio",
+    "kind": "open",
+    "minute": 67,
+    "staff": "shift-1"
+  },
+  {
+    "desk": "catalog",
+    "kind": "open",
+    "minute": 74,
+    "staff": "shift-2"
+  },
+  {
+    "desk": "archive",
+    "kind": "open",
+    "minute": 81,
+    "staff": "shift-3"
+  },
+  {
+    "desk": "restoration",
+    "kind": "open",
+    "minute": 88,
+    "staff": "shift-4"
+  },
+  {
+    "desk": "guides",
+    "kind": "open",
+    "minute": 95,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "office",
+    "kind": "open",
+    "minute": 102,
+    "staff": "shift-1"
+  },
+  {
+    "desk": "inventory",
+    "kind": "open",
+    "minute": 109,
+    "staff": "shift-2"
+  },
+  {
+    "desk": "desk",
+    "kind": "close",
+    "minute": 116,
+    "staff": "shift-3"
+  },
+  {
+    "desk": "studio",
+    "kind": "close",
+    "minute": 123,
+    "staff": "shift-4"
+  },
+  {
+    "desk": "catalog",
+    "kind": "close",
+    "minute": 130,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "archive",
+    "kind": "close",
+    "minute": 137,
+    "staff": "shift-1"
+  },
+  {
+    "desk": "restoration",
+    "kind": "close",
+    "minute": 144,
+    "staff": "shift-2"
+  },
+  {
+    "desk": "guides",
+    "kind": "close",
+    "minute": 151,
+    "staff": "shift-3"
+  },
+  {
+    "desk": "office",
+    "kind": "close",
+    "minute": 158,
+    "staff": "shift-4"
+  },
+  {
+    "desk": "inventory",
+    "kind": "close",
+    "minute": 165,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "desk",
+    "kind": "open",
+    "minute": 172,
+    "staff": "shift-1"
+  },
+  {
+    "desk": "studio",
+    "kind": "open",
+    "minute": 179,
+    "staff": "shift-2"
+  },
+  {
+    "desk": "catalog",
+    "kind": "open",
+    "minute": 186,
+    "staff": "shift-3"
+  },
+  {
+    "desk": "archive",
+    "kind": "open",
+    "minute": 193,
+    "staff": "shift-4"
+  },
+  {
+    "desk": "restoration",
+    "kind": "open",
+    "minute": 200,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "guides",
+    "kind": "open",
+    "minute": 207,
+    "staff": "shift-1"
+  },
+  {
+    "desk": "office",
+    "kind": "open",
+    "minute": 214,
+    "staff": "shift-2"
+  },
+  {
+    "desk": "inventory",
+    "kind": "open",
+    "minute": 221,
+    "staff": "shift-3"
+  },
+  {
+    "desk": "desk",
+    "kind": "close",
+    "minute": 228,
+    "staff": "shift-4"
+  },
+  {
+    "desk": "studio",
+    "kind": "close",
+    "minute": 235,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "catalog",
+    "kind": "close",
+    "minute": 242,
+    "staff": "shift-1"
+  },
+  {
+    "desk": "archive",
+    "kind": "close",
+    "minute": 249,
+    "staff": "shift-2"
+  },
+  {
+    "desk": "restoration",
+    "kind": "close",
+    "minute": 256,
+    "staff": "shift-3"
+  },
+  {
+    "desk": "guides",
+    "kind": "close",
+    "minute": 263,
+    "staff": "shift-4"
+  },
+  {
+    "desk": "office",
+    "kind": "close",
+    "minute": 270,
+    "staff": "shift-0"
+  },
+  {
+    "desk": "inventory",
+    "kind": "close",
+    "minute": 277,
+    "staff": "shift-1"
+  }
+]

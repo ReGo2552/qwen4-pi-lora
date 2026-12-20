@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0003",
+  "category": "go",
+  "tags": [
+    "text",
+    "streaming",
+    "ics"
+  ],
+  "difficulty": "easy",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix folded event titles in ExportTitles(io.Reader, io.Writer) error. Input is a small iCalendar subset with BEGIN:VEVENT/END:VEVENT, SUMMARY: and unrelated properties. First unfold each physical line beginning with one space or tab by removing exactly that first byte and appending the remainder to the preceding logical line. A continuation without a preceding line is an error. Accept LF or CRLF and an unterminated last physical line. Within each event output its last SUMMARY (including an empty value), one per line; events without SUMMARY and properties outside events contribute nothing. No escape interpretation is required."
+}

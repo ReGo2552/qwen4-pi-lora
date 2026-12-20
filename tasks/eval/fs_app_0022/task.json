@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0022",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "board",
+    "stamp-wallet"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Start at zero stamps and rewards. earn N adds N positive integer stamps and converts every complete group of five into a reward immediately (including several at once). redeem N removes exactly N rewards only if available, without changing stamps. Show stamps=N, rewards=N. Invalid counts and unsupported commands do not change balances. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #action, #count, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /api/wallet; JSON {action:string, count:string} → {\"wallet\":[string, …]}; GET /api/wallet → {\"wallet\":[string, …]}; bad JSON → 400; restore the current snapshot on page reload.."
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Стол заявок</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Стол заявок</h1>
+    <p>Фильтр обращений читателей</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Стол заявок">
+<div class="controls"><label>Запрос <input id="query" type="search"></label>
+<label>Статус <select id="state"><option value="">Все</option><option value="open">Открытые</option><option value="closed">Закрытые</option></select></label></div>
+<output id="count"></output><ul id="rows"></ul>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

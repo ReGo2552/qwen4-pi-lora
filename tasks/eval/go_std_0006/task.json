@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0006",
+  "category": "go",
+  "tags": [
+    "json",
+    "precision",
+    "parser"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix ExportIDs(io.Reader,io.Writer) error in the specimen importer. Read exactly one JSON array of records, each with a required lowercase 'id'. An id is either a JSON nonnegative integer literal in plain digits (no exponent, fraction or sign; arbitrary length) or a nonempty digit-only string. Preserve every digit, including leading zeroes in strings. Ignore extra object fields. Emit one id per line in original order. Reject missing/null ids, invalid values and trailing JSON documents; tolerate surrounding whitespace. Avoid float conversion."
+}

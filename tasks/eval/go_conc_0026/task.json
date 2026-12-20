@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0026",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "io-ownership",
+    "serialization",
+    "partial-write"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Кассовая лента получает записи от нескольких терминалов. Исправь New(w io.Writer), (*Tape).Record(lines []string) error и Written() uint64. Для каждой группы запиши все строки (после каждой '\\n') одним непрерывным блоком относительно других Record; w не обязан сам быть потокобезопасным. Продолжай короткую запись без ошибки, при (0,nil) верни io.ErrShortWrite, при ошибке верни её без повторной попытки. Written считает только полностью записанные группы, включая пустую."
+}

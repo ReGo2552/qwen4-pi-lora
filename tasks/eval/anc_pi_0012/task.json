@@ -1,0 +1,16 @@
+{
+  "id": "anc_pi_0012",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "references",
+    "multifile",
+    "cycle",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В панели тем составная ссылка link.label не раскрывается. Исправь lookupColor(name,overrides={}) в resolver.mjs: overrides заменяют одноимённые записи системной таблицы, запись {hex} завершает поиск, {alias} ссылается на следующий ключ в объединённой таблице. Число переходов заранее не ограничено. Для неизвестной цели или цикла возвращай null, не зависай. node cli.mjs читает {names,overrides?} и печатает массив цветов или null для каждого имени по порядку. Системные цвета system.mjs не правь."
+}

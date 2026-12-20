@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Studio reservations</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Studio reservations</h1>
+    <p>One room's short bookings must fit between existing sessions.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Studio reservations">
+<form id="reserve"><div class="controls"><label>Start <input type="time" id="from"></label>
+<label>End <input type="time" id="until"></label><button id="book" type="submit">Add booking</button></div></form>
+<output id="message"></output><h2>Today</h2><ol id="slots"></ol>
+    </section>
+  </main>
+  <footer>
+    <small>Offline edition</small>
+  </footer>
+</body>
+</html>

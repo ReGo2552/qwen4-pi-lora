@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Голосование киноклуба</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script>
+</head><body>
+<main><header><p class="eyebrow">ballot tally</p><h1>Голосование киноклуба</h1></header>
+<form id="controls">
+<label for="action">action<input type="text" id="action" name="action"></label>
+<label for="member">member<input type="text" id="member" name="member"></label>
+<label for="pick">pick<input type="text" id="pick" name="pick"></label>
+<button type="submit" id="run">Показать</button></form>
+<section class="output" aria-label="Результат"><h2>Результат</h2><p id="status" role="status" aria-live="polite"></p><ul id="results"></ul></section>
+</main></body></html>

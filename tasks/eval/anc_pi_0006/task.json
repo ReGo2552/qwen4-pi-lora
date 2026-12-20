@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0006",
+  "category": "anchor",
+  "tags": [
+    "shell",
+    "jq",
+    "state-machine",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В журнале дежурств повторный open не должен перезапускать уже открытый интервал. Исправь фильтр shifts.jq, который вызывается через bash shifts.sh: stdin — JSON-массив {desk,kind,minute}; упорядочь по desk и minute (внутри одного поста время уникально), суммируй только закрытые интервалы. Одинокие close, повторный open и открытый хвост не добавляют минут. Вывод — массив {desk,minutes}, по названию поста. Не меняй пример прошлой недели."
+}

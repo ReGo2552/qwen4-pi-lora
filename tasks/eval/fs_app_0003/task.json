@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0003",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "query",
+    "room-finder"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix the studio availability search. Inputs are minutes after opening. Existing bookings and queries use half-open [start,end); touching endpoints are allowed. Noninteger or reversed/empty intervals return no rooms. Show free rooms in the declared catalog order. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #start, #end, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: GET /api/free; query → JSON {\"rooms\":[string, …]}."
+}

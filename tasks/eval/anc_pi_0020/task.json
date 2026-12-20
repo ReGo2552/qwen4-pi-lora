@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0020",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "graph",
+    "atomic-reporting",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix plan(targets,graph=workflow) in planner.mjs. node cli.mjs takes {targets,graph?}, where graph maps IDs to {needs:[ids...]}; an omitted graph means the built-in production workflow. A successful response is {steps,error:null}. Traverse targets in input order and their dependencies in listed order, append each task after its prerequisites, and execute each ID only once across all targets, including shared non-leaf dependencies. Return {steps:[],error:\"unknown:ID\"} at the first missing node, or {steps:[],error:\"cycle:ID\"} when a node already on the current DFS path is revisited. Do not retain partial results on failure or modify the workflow registry."
+}

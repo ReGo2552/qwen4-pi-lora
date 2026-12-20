@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0029",
+  "category": "web",
+  "tags": [
+    "tree",
+    "state",
+    "recursion"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix #tree so closing a branch hides all its descendants but remembers which nested branches were previously expanded. Reopening must restore those descendants in depth-first catalog order; the second root's state must not change. Visible nodes are li[data-id], each expandable branch has a button[data-toggle] with aria-expanded reflecting its state. Keep leaf nodes button-free. Interface selectors: #tree. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0040",
+  "category": "web",
+  "tags": [
+    "dynamic-forms",
+    "row-identity",
+    "export"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Repair the two-column glossary editor. #pairs has one li per draft, each containing input[data-col=term], input[data-col=meaning] and button[data-remove]. #add appends a blank pair, preserving any unsaved text in other fields. Removing one pair keeps other rows and text in order. Never leave zero rows: removing the last creates a fresh blank pair. #export copies only complete, trimmed pairs to #result (one line per pair, term, a tab, then meaning); it must not clear draft fields. Interface selectors: #pairs, #add, #export, #result. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

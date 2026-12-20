@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0032",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "export",
+    "contact-print"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Convert each nonempty group|display-name row into two CSV fields (split on the first pipe, trim field ends, skip incomplete rows) after the literal header group,name. Keep order. Use Go CSV quoting with doubled embedded quotes and preserve commas, Unicode and literal extra pipes inside the name. The browser preview is one physical line per row, not parsed columns. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #lines, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /export/contacts; JSON {lines:string} → text/csv; UTF-8, LF."
+}

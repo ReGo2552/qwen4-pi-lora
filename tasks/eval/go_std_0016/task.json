@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0016",
+  "category": "go",
+  "tags": [
+    "encoding/xml",
+    "namespaces",
+    "streaming"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Repair WriteWorks(io.Reader, io.Writer) error, the museum’s XML-to-TSV indexer. Select element work only in namespace urn:gallery (prefixes can change); read the unqualified id attribute and the first direct title child in the same namespace. Ignore extension namespaces and nested work entries inside a selected work. Trim surrounding title whitespace; skip entries missing a nonempty id or title. Emit id<TAB>title plus LF in document order. Propagate malformed XML and I/O errors."
+}

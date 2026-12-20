@@ -1,0 +1,43 @@
+{
+  "name": "Summer set",
+  "credit": "Local studio",
+  "tracks": [
+    {
+      "id": "music",
+      "name": "House mix",
+      "muted": false,
+      "solo": false,
+      "gain": 1,
+      "tags": [
+        "evening"
+      ],
+      "cues": [
+        {
+          "id": "a",
+          "label": "Entrance",
+          "at": 40,
+          "length": 0,
+          "enabled": true,
+          "notes": ""
+        },
+        {
+          "id": "b",
+          "label": "Blackout",
+          "at": 800,
+          "length": 0,
+          "enabled": true,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "name": "Stage",
+      "muted": false,
+      "solo": false,
+      "gain": 1,
+      "tags": [],
+      "cues": []
+    }
+  ]
+}

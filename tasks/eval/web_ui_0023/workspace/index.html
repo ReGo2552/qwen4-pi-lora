@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Оглавление выставки</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Оглавление выставки</h1>
+    <p>На маленьком экране оглавление открывается кнопкой.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Оглавление выставки">
+<button id="toggle" aria-controls="nav" aria-expanded="false">Разделы</button>
+<div id="layout"><nav id="nav" aria-label="Разделы"><button data-entry="hall">Зал</button><button data-entry="garden">Сад</button><button data-entry="deck">Терраса</button></nav>
+<article id="article"><h2 id="heading">Зал</h2><p>Описание выбранной части маршрута.</p></article></div>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

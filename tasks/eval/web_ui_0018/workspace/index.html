@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Набор колонок</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Набор колонок</h1>
+    <p>Родительский флажок управляет видимыми графами журнала.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Набор колонок">
+<label><input id="all" type="checkbox"> Все колонки</label>
+<fieldset id="fields"><legend>Показывать</legend>
+<label><input type="checkbox" value="Автор" checked>Автор</label>
+<label><input type="checkbox" value="Год">Год</label>
+<label><input type="checkbox" value="Тема">Тема</label>
+<label><input type="checkbox" value="Серия">Серия</label></fieldset>
+<output id="preview"></output>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

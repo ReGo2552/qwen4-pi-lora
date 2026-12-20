@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0036",
+  "category": "web",
+  "tags": [
+    "hash-navigation",
+    "history",
+    "deep-link"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Make section navigation history-aware. #section button[data-page] changes the hash to #index, #sketches or #glossary. A direct load, browser Back/Forward, and an external hash change must show the matching #headline and mark exactly that button aria-current=page. An unknown or empty hash displays Index without adding another history entry; leave unknown URLs alone. Re-selecting the active section must not append a duplicate entry. Interface selectors: #section, #headline, #copy. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

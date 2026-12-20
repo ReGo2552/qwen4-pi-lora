@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0014",
+  "category": "go",
+  "tags": [
+    "net/http",
+    "forms",
+    "batching"
+  ],
+  "difficulty": "easy",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В форме POST /labels (NewHandler() http.Handler) пакет адресных ярлыков должен брать значения id исключительно из тела application/x-www-form-urlencoded. Порядок значений сохраняется, пустые после TrimSpace пропускаются, точные дубликаты после обрезки оставляются только один раз. Успех: 200, по ID на строку. Если тело не содержит ни одного ID или форма не разбирается: 400 с текстом «no labels\\n». Query URL не должна добавлять или подменять строки. Сохранить публичный маршрут."
+}

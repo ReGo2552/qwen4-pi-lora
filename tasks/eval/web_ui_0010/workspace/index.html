@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Список докладчиков</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Список докладчиков</h1>
+    <p>Секретарь вставляет произвольный блок имён перед печатью.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Список докладчиков">
+<label>Докладчики<textarea id="raw" rows="6" placeholder="Имя на каждой строке"></textarea></label>
+<h2>Программа</h2><ol id="names"></ol><output id="stats"></output>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

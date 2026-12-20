@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0017",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "barrier",
+    "context",
+    "phases"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Репетиции идут раундами: New(size), (*Barrier).Arrive(ctx,name) error, Round() uint64, Waiting() int. Раунд (нумерация с 0) заканчивается после size разных имён; все пришедшие в этом раунде просыпаются. Дублированное имя получает ErrDuplicate, не занимает место. Отмена ожидающего освобождает его место только в том же раунде; уже отменённый ctx не регистрируется. Барьер должен переиспользоваться; size меньше 1 трактуется как 1."
+}

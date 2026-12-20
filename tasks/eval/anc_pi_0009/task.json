@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0009",
+  "category": "anchor",
+  "tags": [
+    "jq",
+    "event-log",
+    "selection",
+    "edit_existing"
+  ],
+  "difficulty": "easy",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "newsroom использует bash editions.sh как фильтр JSON. Для каждого story нужна запись с наибольшим номером revision СРЕДИ неотозванных, даже если самая свежая редакция была withdrawn. У story без таких строк результата нет. Вход — массив {story,revision,headline,state}, revision целое уникальное внутри story, порядок произвольный. Вывод — отсортированный по story массив объектов {story,revision,headline}. Архивный пример edition-log.json не редактируй."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0013",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "optimistic-lock",
+    "revisions",
+    "transactions"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В редакторе плакатов два окна редактируют одну карточку. Исправь New(title,body), (*Page).Read() Draft и Commit(base uint64,title,body string) (Draft,bool). Версия стартует с 1. Успех атомарно заменяет оба поля и увеличивает номер на один. При устаревшей версии верни неизменённое актуальное состояние и false. Из двух параллельных правок одной базовой версии выигрывает ровно одна."
+}

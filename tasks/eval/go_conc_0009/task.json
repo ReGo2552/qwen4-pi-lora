@@ -1,0 +1,14 @@
+{
+  "id": "go_conc_0009",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "backpressure",
+    "cancellation"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Build a cancelable streaming text normalizer for a caption console. Pump(ctx,src,dst) trims whitespace, skips blank lines, and writes nonblank results to caller-owned dst in order. Return the number of completed sends. On source close return (count,nil); on cancellation return (count,ctx.Err()) even if a send is waiting and dst has no reader. Do not close caller channels. Normalize must continue to be usable independently."
+}

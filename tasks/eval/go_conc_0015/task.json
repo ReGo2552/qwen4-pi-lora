@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0015",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "leases",
+    "generation",
+    "stale-release"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Assign editing rooms with New(), (*Office).Claim(room,owner) Token, Release(Token) bool and Owner(room) (string,bool). A new claim supersedes the previous holder even if the owner's name is identical. A delayed Release from an older claim must not evict the replacement. Tokens are room-scoped and one-shot; the zero value never releases a room. Preserve the public Token fields and safe concurrent use."
+}

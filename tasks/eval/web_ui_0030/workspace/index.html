@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Board minutes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Board minutes</h1>
+    <p>A draft can survive reload without changing the last approved minutes.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Board minutes">
+<label>Working text<textarea id="draft" rows="4"></textarea></label>
+<div class="controls"><button id="publish">Publish</button><button id="discard">Discard draft</button></div>
+<h2>Approved</h2><p id="published"></p>
+    </section>
+  </main>
+  <footer>
+    <small>Offline edition</small>
+  </footer>
+</body>
+</html>

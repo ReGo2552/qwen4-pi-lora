@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Время репетиции</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Время репетиции</h1>
+    <p>Режиссёр выбирает длительность сцен и пауз.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Время репетиции">
+<label>Начало <input type="time" id="start" value="23:40"></label>
+<table id="show"><thead><tr><th>Эпизод</th><th>Мин.</th><th>Начало</th></tr></thead><tbody></tbody></table>
+<p>Завершение: <output id="finish"></output></p>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

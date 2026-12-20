@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0007",
+  "category": "anchor",
+  "tags": [
+    "git",
+    "shell",
+    "two-revisions",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix bash changed.sh REPO BASE TIP, a read-only release-report tool. Output a JSON list of the immediate modules/<name>/ directories with files that differ between the two specified commits, sorted lexicographically and deduplicated. For moves between two modules list both touched modules. Ignore top-level files, local edits, later commits and untracked files. Preserve spaces in module names. Do not checkout/reset/stage or modify the repository. The test only uses a disposable repo."
+}

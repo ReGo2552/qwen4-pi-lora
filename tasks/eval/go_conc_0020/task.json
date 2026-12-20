@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0020",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "worker-pool",
+    "first-error",
+    "joined-shutdown"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Мастерская параллельно проверяет плитки. Исправь Check(ctx,ids,workers,check func(context.Context,int)error) error: при workers>1 обрабатывай готовые плитки параллельно, не превышая workers, останови выдачу новых плиток при первой ошибке, отмени дочерний контекст и дождись уже запущенных обработчиков. Верни исходную ошибку, а не context.Canceled от соседнего обработчика; внешняя отмена должна возвращать ctx.Err(). workers<1 означает 1; пустая серия без ошибки."
+}

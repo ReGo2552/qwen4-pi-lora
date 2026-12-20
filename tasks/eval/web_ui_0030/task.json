@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0030",
+  "category": "web",
+  "tags": [
+    "localstorage",
+    "draft",
+    "publish"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Give #draft and #published independent lifecycles in localStorage. Typing in #draft must survive reload but never update published minutes; #publish trims a nonempty draft and promotes it to the published value, leaving both durable. #discard restores the last published value in the editor even after reload. Empty drafts may be saved as drafts but publishing whitespace must not overwrite an existing approved value. Use the existing storage keys rather than requiring a service. Interface selectors: #draft, #publish, #discard, #published. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

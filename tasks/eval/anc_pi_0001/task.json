@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0001",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "registry",
+    "boundary",
+    "edit_existing"
+  ],
+  "difficulty": "easy",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В Studio patch book сломался показ номера из печатного каталога. Исправь lookup(program, numbering) в patches.mjs и сохрани интерфейс CLI: node cli.mjs читает JSON {\"program\": число, \"numbering\":\"display\" либо \"wire\"} из stdin. В display допустимы целые 1..128, в wire 0..127; оба режима возвращают исходную запись {program, family, name} с НУЛЕВЫМ номером. За пределами диапазона и для дробей верни null. Каталог инструментов не меняй."
+}

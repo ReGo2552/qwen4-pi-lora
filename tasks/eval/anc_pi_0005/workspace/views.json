@@ -1,0 +1,35 @@
+{
+  "print": {
+    "name": "print",
+    "palette": {
+      "paper": "#a20b10",
+      "text": "#9e5276",
+      "caption": "#5a14a5"
+    },
+    "flags": {
+      "guides": false
+    }
+  },
+  "stage": {
+    "name": "stage",
+    "palette": {
+      "backdrop": "#6bddc8",
+      "heading": "#0e65a0",
+      "label": "#8c8953"
+    },
+    "flags": {
+      "snap": false
+    }
+  },
+  "inspect": {
+    "name": "inspect",
+    "palette": {
+      "axis": "#18bd8f",
+      "tick": "#ff8338",
+      "line": "#0aad06"
+    },
+    "flags": {
+      "preview": true
+    }
+  }
+}

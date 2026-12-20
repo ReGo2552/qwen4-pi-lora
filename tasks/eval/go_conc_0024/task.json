@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0024",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "lazy-init",
+    "retry",
+    "shared-attempt"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix New(open func() (string,error)) and (*Index).Get() (string,error). Concurrent users share the current open attempt. Publish a successful value forever (including an empty string). An unsuccessful attempt returns its own value/error to its waiters but must permit a later fresh attempt; never cache failures. Run the callback outside the index mutex. Avoid spin loops."
+}

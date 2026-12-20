@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0028",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "sharding",
+    "load-balance",
+    "remainder"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Сканер рулонов делит диапазон между параллельными аудиторами, но некоторые концовки пропадают. Исправь Ranges(total,workers) []Span и Count(values []int,workers int,pick func(int)bool) int. Span.Lo включительно, Hi не включительно. При total>0 должно получаться min(total,max(1,workers)) непустых смежных диапазонов с 0 до total; размеры отличаются не более чем на один, более длинные идут первыми. Каждый элемент проверяется ровно один раз; пустой/отрицательный total даёт пустой результат."
+}

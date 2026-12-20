@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0029",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "stream",
+    "arrival-replay"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В архиве посадки есть глобальные числовые ID с пропусками. Передавай только записи с ID строго больше after; пустой after означает 0. Неизвестный маршрут даёт пустую ленту, «*» означает все маршруты. При возобновлении непустой заголовок Last-Event-ID имеет приоритет над query after. Каждое событие arrival должно включать исходный id: N и JSON-строку «N:остановка». Используй EventSource, закрой на done. Сохраните встроенную статику, запуск на ADDR и Routes() http.Handler. Интерфейс: введите параметры в #after, #route и отправьте форму кнопкой #run. Покажите одну строку результата в каждом #results li, заменяя предыдущий результат; после ответа #status содержит число строк. Контракт HTTP: GET /events/arrivals; query → text/event-stream; event: arrival (data: JSON string); event: done (data: {})."
+}

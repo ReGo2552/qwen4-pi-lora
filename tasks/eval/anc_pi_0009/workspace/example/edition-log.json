@@ -1,0 +1,272 @@
+[
+  {
+    "story": "issue-00",
+    "revision": 1,
+    "headline": "Night edition 1",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-01",
+    "revision": 1,
+    "headline": "Night edition 2",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-02",
+    "revision": 1,
+    "headline": "Night edition 3",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-03",
+    "revision": 1,
+    "headline": "Night edition 4",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-04",
+    "revision": 1,
+    "headline": "Night edition 5",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-05",
+    "revision": 1,
+    "headline": "Night edition 6",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-06",
+    "revision": 1,
+    "headline": "Night edition 7",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-07",
+    "revision": 1,
+    "headline": "Night edition 8",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-08",
+    "revision": 1,
+    "headline": "Night edition 9",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-09",
+    "revision": 1,
+    "headline": "Night edition 10",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-10",
+    "revision": 1,
+    "headline": "Night edition 11",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-11",
+    "revision": 1,
+    "headline": "Night edition 12",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-12",
+    "revision": 1,
+    "headline": "Night edition 13",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-13",
+    "revision": 1,
+    "headline": "Night edition 14",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-14",
+    "revision": 1,
+    "headline": "Night edition 15",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-00",
+    "revision": 2,
+    "headline": "Morning read 1",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-01",
+    "revision": 2,
+    "headline": "Morning read 2",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-02",
+    "revision": 2,
+    "headline": "Morning read 3",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-03",
+    "revision": 2,
+    "headline": "Morning read 4",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-04",
+    "revision": 2,
+    "headline": "Morning read 5",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-05",
+    "revision": 2,
+    "headline": "Morning read 6",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-06",
+    "revision": 2,
+    "headline": "Morning read 7",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-07",
+    "revision": 2,
+    "headline": "Morning read 8",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-08",
+    "revision": 2,
+    "headline": "Morning read 9",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-09",
+    "revision": 2,
+    "headline": "Morning read 10",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-10",
+    "revision": 2,
+    "headline": "Morning read 11",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-11",
+    "revision": 2,
+    "headline": "Morning read 12",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-12",
+    "revision": 2,
+    "headline": "Morning read 13",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-13",
+    "revision": 2,
+    "headline": "Morning read 14",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-14",
+    "revision": 2,
+    "headline": "Morning read 15",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-00",
+    "revision": 3,
+    "headline": "Week in pictures 1",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-01",
+    "revision": 3,
+    "headline": "Week in pictures 2",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-02",
+    "revision": 3,
+    "headline": "Week in pictures 3",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-03",
+    "revision": 3,
+    "headline": "Week in pictures 4",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-04",
+    "revision": 3,
+    "headline": "Week in pictures 5",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-05",
+    "revision": 3,
+    "headline": "Week in pictures 6",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-06",
+    "revision": 3,
+    "headline": "Week in pictures 7",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-07",
+    "revision": 3,
+    "headline": "Week in pictures 8",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-08",
+    "revision": 3,
+    "headline": "Week in pictures 9",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-09",
+    "revision": 3,
+    "headline": "Week in pictures 10",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-10",
+    "revision": 3,
+    "headline": "Week in pictures 11",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-11",
+    "revision": 3,
+    "headline": "Week in pictures 12",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-12",
+    "revision": 3,
+    "headline": "Week in pictures 13",
+    "state": "withdrawn"
+  },
+  {
+    "story": "issue-13",
+    "revision": 3,
+    "headline": "Week in pictures 14",
+    "state": "accepted"
+  },
+  {
+    "story": "issue-14",
+    "revision": 3,
+    "headline": "Week in pictures 15",
+    "state": "accepted"
+  }
+]

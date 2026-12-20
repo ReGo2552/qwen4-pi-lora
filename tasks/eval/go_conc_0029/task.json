@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0029",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "ownership",
+    "reusable-buffer",
+    "io-pipeline"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Фоновый обработчик миниатюр выдаёт срез, указывающий на буфер предыдущего клиента. Исправь New(size), (*Stager).Store(name,data), Pull(name) ([]byte,bool), Drop(name) bool и Names(). Данные обрезаются до первых size байтов (минимум 1), фиксируются при Store и остаются неизменными при переиспользовании рабочего буфера. Pull отдаёт свою независимую копию, Names отсортирован. Параллельная обработка разных миниатюр поддерживается."
+}

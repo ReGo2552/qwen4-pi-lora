@@ -1,0 +1,19 @@
+/* Offline web client: keep the toolbar and the output readable at phone width. */
+:root { color-scheme: light; --ink:#192331; --accent:#17586d; --paper:#f6faf9; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 system-ui,sans-serif; }
+main { width:min(52rem,100%); margin:0 auto; padding:1.2rem; }
+header { border-bottom:2px solid var(--accent); margin-bottom:1.4rem; }
+h1 { margin:.2rem 0 .7rem; font-size:clamp(1.5rem,5vw,2.4rem); }
+.eyebrow { color:var(--accent); text-transform:uppercase; font-size:.8rem; letter-spacing:.12em; }
+form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap:1rem; align-items:end; }
+label { display:grid; gap:.3rem; min-width:0; font-weight:600; }
+input,textarea,select,button { font:inherit; border:1px solid #6c8490; border-radius:.4rem; padding:.55rem; min-width:0; }
+textarea { min-height:5.5rem; resize:vertical; }
+button { cursor:pointer; background:var(--accent); color:white; }
+.output { margin-top:1.4rem; background:white; padding:1rem; border:1px solid #adbec3; border-radius:.5rem; }
+ul { padding-left:1.25rem; }
+li,pre { overflow-wrap:anywhere; }
+pre { white-space:pre-wrap; }
+#status { min-height:1.4em; color:#345467; }
+:focus-visible { outline:3px solid #39778d; outline-offset:3px; }

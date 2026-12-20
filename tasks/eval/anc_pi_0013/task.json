@@ -1,0 +1,16 @@
+{
+  "id": "anc_pi_0013",
+  "category": "anchor",
+  "tags": [
+    "jq",
+    "shell",
+    "left-join",
+    "ordering",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В экспорте авторства пропадает слот, если человека нет в справочнике. Исправь bash credits.sh: в stdin поступает JSON {pieces:[{slug,credits:[{who,role}]}],people?:[{id,display}]}. Для каждого материала верни {slug,byline:[{name,role}]} в исходном порядке. Имя ищется по id; если его нет, нужен name:null, но роль и позиция остаются. Не схлопывай повторяющиеся слоты. Переданный people заменяет стандартный справочник даже когда он пуст. Каталог редакции оставь неизменным."
+}

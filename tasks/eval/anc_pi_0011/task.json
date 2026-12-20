@@ -1,0 +1,16 @@
+{
+  "id": "anc_pi_0011",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "multifile",
+    "audio",
+    "timeline",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В плеере на границе глав всё ещё виден старый заголовок; у меток с одной или двумя цифрами дробной части бывают разные масштабы. Почини chapterAt(cues,positions) и проверь toMillis(stamp). node cli.mjs принимает из stdin {cues?,positions} и возвращает массив id или null. Формат всех меток HH:MM:SS.f с 1–3 цифрами долей секунды. Для каждой позиции выбери последнюю главу со start <= позиции; до первой — null. Входные главы могут быть не отсортированы; одинаковых стартов нет. Без cues используй поставляемый library.mjs, явный [] — пустой каталог. Сам каталог не меняй."
+}

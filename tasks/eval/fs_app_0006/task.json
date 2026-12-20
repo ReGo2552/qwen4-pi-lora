@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0006",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "query",
+    "gallery-hours"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Show galleries open on the ISO date. Explicit per-gallery date overrides take precedence over the weekday timetable, including explicit closures. Monday-Friday: East and Studio; Saturday/Sunday: Studio and Vault. On 2027-01-02: East is open and Studio is closed. Malformed dates produce an empty list. Preserve the order East, Studio, Vault. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #date, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: GET /api/galleries; query → JSON {\"open\":[string, …]}."
+}

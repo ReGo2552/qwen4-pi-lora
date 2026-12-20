@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0009",
+  "category": "go",
+  "tags": [
+    "graph",
+    "ordering",
+    "cli"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix PlanMilestones(io.Reader,io.Writer) error for the project scheduler. Each nonblank input line is a unique single-token task name followed by ':' and zero or more space-separated prerequisite names. Lines can be in any order; repeated prerequisites on a line count once. Reject unknown prerequisites, duplicate declarations, cycles, and malformed names (nonempty, no whitespace or ':'). Return a topological ordering, one name per line, always choosing the lexicographically smallest currently available name. Emit no partial schedule on error."
+}

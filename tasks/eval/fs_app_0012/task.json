@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0012",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "post",
+    "time-intersection"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Each field lists sorted, internally disjoint half-open integer ranges a-b separated by commas. Return pairwise intersections in order as a-b. Keep genuinely positive intersections, never a point where the two windows merely touch. Empty lists have no windows. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #left, #right, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /api/overlap; JSON {left:string, right:string} → {\"windows\":[string, …]}; malformed JSON → 400."
+}

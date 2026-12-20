@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0012",
+  "category": "go",
+  "tags": [
+    "net/http",
+    "conditional-get",
+    "headers"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "У NewHandler() http.Handler табло GET/HEAD /bulletin не распознаёт список If-None-Match. Текущий ETag и текст оставь из исходника. Для GET и HEAD применяй слабое сравнение тегов: W/ перед текущим тегом, одиночный *, совпадение среди перечисленных через запятую (с пробелами) или в любой из нескольких строк заголовка дают 304 без тела с ETag. Без совпадения: 200 с ETag; тело только у GET. Иные URL не должны обрабатываться этим маршрутом."
+}
