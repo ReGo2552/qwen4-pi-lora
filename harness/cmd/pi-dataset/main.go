@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"flag"
@@ -57,6 +59,8 @@ func cmdReplay(args []string) error {
 	checkFailStart := fs.Bool("check-fail-start", true, "verify starter workspace fails verify.sh before replaying plan.json")
 	taskID := fs.String("id", "", "optional single task ID filter")
 	limit := fs.Int("limit", 0, "optional max number of tasks")
+	skipFrom := fs.String("skip-from", "", "comma-separated JSONL paths/globs of already-replayed task_ids to skip")
+	resume := fs.Bool("resume", false, "skip task_ids already in -out and append new results instead of overwriting")
 	_ = fs.Parse(args)
 
 	piContract, err := contract.LoadContract(*contractPath)
@@ -69,9 +73,30 @@ func cmdReplay(args []string) error {
 		return fmt.Errorf("task validation failed with %d error(s); first: %v", len(errs), errs[0])
 	}
 
+	skipIDs := make(map[string]bool)
+	if strings.TrimSpace(*skipFrom) != "" {
+		for _, p := range expandCommaGlobs(*skipFrom) {
+			if err := loadTaskIDsFromJSONL(p, skipIDs); err != nil {
+				return fmt.Errorf("load -skip-from %s: %w", p, err)
+			}
+		}
+	}
+	if *resume {
+		if _, err := os.Stat(*outPath); err == nil {
+			if err := loadTaskIDsFromJSONL(*outPath, skipIDs); err != nil {
+				return fmt.Errorf("load -resume %s: %w", *outPath, err)
+			}
+		}
+	}
+
 	var filtered []*task.Spec
+	skippedCount := 0
 	for _, s := range specs {
 		if *taskID != "" && s.ID != *taskID {
+			continue
+		}
+		if skipIDs[s.ID] {
+			skippedCount++
 			continue
 		}
 		if _, err := os.Stat(filepath.Join(s.Dir, "plan.json")); err != nil {
@@ -79,17 +104,29 @@ func cmdReplay(args []string) error {
 		}
 		filtered = append(filtered, s)
 	}
+	if skippedCount > 0 {
+		fmt.Printf("Skipping %d already-replayed task(s)\n", skippedCount)
+	}
 	if *limit > 0 && len(filtered) > *limit {
 		filtered = filtered[:*limit]
 	}
 	if len(filtered) == 0 {
+		if skippedCount > 0 {
+			fmt.Printf("All matching tasks already replayed (skipped=%d).\n", skippedCount)
+			return nil
+		}
 		return fmt.Errorf("no tasks with plan.json found under %s", *tasksDir)
 	}
 
 	if err := os.MkdirAll(filepath.Dir(*outPath), 0o755); err != nil {
 		return err
 	}
-	outFile, err := os.Create(*outPath)
+	var outFile *os.File
+	if *resume {
+		outFile, err = os.OpenFile(*outPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	} else {
+		outFile, err = os.Create(*outPath)
+	}
 	if err != nil {
 		return err
 	}
@@ -240,4 +277,44 @@ func cmdCurate(args []string) error {
 	fmt.Printf("Est tokens:    p50=%d p95=%d buckets=%v\n", stats.P50EstTokens, stats.P95EstTokens, stats.TokenBuckets)
 	fmt.Printf("Saved -> %s (stats -> %s)\n", *outPath, sp)
 	return nil
+}
+
+func expandCommaGlobs(flagVal string) []string {
+	var out []string
+	for _, pat := range strings.Split(flagVal, ",") {
+		pat = strings.TrimSpace(pat)
+		if pat == "" {
+			continue
+		}
+		matches, err := filepath.Glob(pat)
+		if err != nil || len(matches) == 0 {
+			out = append(out, pat)
+		} else {
+			out = append(out, matches...)
+		}
+	}
+	return out
+}
+
+func loadTaskIDsFromJSONL(path string, dst map[string]bool) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024)
+	for sc.Scan() {
+		line := bytes.TrimSpace(bytes.TrimPrefix(sc.Bytes(), []byte{0xEF, 0xBB, 0xBF}))
+		if len(line) == 0 {
+			continue
+		}
+		var rec struct {
+			TaskID string `json:"task_id"`
+		}
+		if err := json.Unmarshal(line, &rec); err == nil && rec.TaskID != "" {
+			dst[rec.TaskID] = true
+		}
+	}
+	return sc.Err()
 }
