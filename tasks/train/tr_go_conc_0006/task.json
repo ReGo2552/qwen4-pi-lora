@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0006",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "partitioned-windwindow",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A wind tunnel sums positive and negative lift samples. Report the largest total over any contiguous subwindow, including the empty window with total zero. A winning window may start and finish in different partitions. Fix the reduction in windwindow.go without changing Scan or the on-worker observer. Results must be independent of partition size and completion order. Keep the public tests and run them with the race detector."
+}

@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; git --version",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture.mjs",
+            "offset": 5,
+            "limit": 10
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mainline-features.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "query.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mainline-features.mjs",
+            "edits": [
+              {
+                "oldText": "['log','--reverse'",
+                "newText": "['log','--first-parent','--reverse'"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check mainline-features.mjs && node --check inspect.mjs && node public.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated the read-only report in `mainline-features.mjs`.\nRan `node --check` and `node public.test.mjs`.\nThe disposable Git fixture passed."
+    }
+  ]
+}

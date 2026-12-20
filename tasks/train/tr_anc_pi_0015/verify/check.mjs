@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+function cli(args,input) {
+  const r=spawnSync(process.execPath,['cli.mjs',...args],{input:JSON.stringify(input),encoding:'utf8',timeout:35000});
+  assert.ifError(r.error);
+  assert.equal(r.status,0,r.stderr);
+  return JSON.parse(r.stdout);
+}
+const { run, help } = await import(new URL('file:'+process.cwd()+'/marquee-rows.mjs'));
+const fixtures=[[{"letters":"ABCD","rails":5},["A","B","C","D",""]],[{"letters":"AAB🎈E","rails":2},["ABE","A🎈"]],[{"letters":"BC🎈🎈B🎈🎈BCCDABADDCB","rails":3},["BBCBC","C🎈🎈BCAADB","🎈🎈DD"]],[{"letters":"EEC","rails":4},["E","E","C",""]],[{"letters":"BBAAACBDACDCDC🎈C","rails":5},["BA","BDCC","ABD🎈","ACCC","AD"]],[{"letters":"D","rails":6},["D","","","","",""]],[{"letters":"D🎈AAA🎈AEBBCABC","rails":7},["DB","🎈AC","AC","AB","AB","🎈E","A"]]];
+for(const [v,answer] of fixtures) assert.deepEqual(run(v),answer);
+const batch = [{"name":"press.tint","input":{"before":[0,9,0,9],"after":[0,1,0,4]}},{"name":"paper.mm","input":{"size":[254,127],"dpi":100}},{"name":"paper.inset","input":{"size":[12,7],"margins":[2,1,3,4]}},{"name":"tile.band","input":{"widths":[2,5,1],"distance":2}},{"name":"plot.snap","input":{"point":[12,9],"origin":[2,1],"spacing":4}},{"name":"plot.extent","input":{"points":[[1,8],[-1,4],[5,7]]}},{"name":"press.ink","input":{"layers":[["red",2],["teal",7],["red",2]]}},{"name":"paper.stacks","input":{"stocks":["rag","rag","linen","rag"]}},{"name":"marquee-rows","input":{"letters":"ABCD","rails":3}}];
+assert.deepEqual(cli(["--batch"],batch),[[{"index":1,"from":9,"to":1},{"index":3,"from":9,"to":4}],[1000,500],[7,2],1,[14,9],[-1,4,5,8],[["teal",7],["red",4]],[{"stock":"rag","count":2},{"stock":"linen","count":1},{"stock":"rag","count":1}],["A","BD","C"]]);
+assert.deepEqual(help('marquee-rows').fields,["letters","rails"]);

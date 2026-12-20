@@ -1,0 +1,78 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/window-light.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/window-light.js",
+            "edits": [
+              {
+                "oldText": "\n\tif(stops.has(b*4+a))continue;\n",
+                "newText": "     if(stops.has(b*4+a))break;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/window-light.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/window-light.js",
+            "edits": [
+              {
+                "oldText": "     if(stops.has(b*4+a))continue;",
+                "newText": "     if(stops.has(b*4+a))break;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check window-light.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `window-light.js` for Window light.\nKept the browser panel and sample reset intact.\nBoth scripts pass `node --check`; `node smoke.cjs` passes."
+    }
+  ]
+}

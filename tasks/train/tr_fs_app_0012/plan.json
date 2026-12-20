@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/hanger_level.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = hangerLevel }\nfunc hangerLevel(source string) string {\n\ttorque := 0\n\tfor _, line := range linesOf(source) {\n\t\tp := numbers(line)\n\t\tif len(p) == 2 && len(strings.Fields(line)) == 2 && p[1] > 0 {\n\t\t\ttorque += p[0] * p[1]\n\t\t}\n\t}\n\tif torque < 0 {\n\t\treturn fmt.Sprintf(\"left %d\", -torque)\n\t}\n\tif torque > 0 {\n\t\treturn fmt.Sprintf(\"right %d\", torque)\n\t}\n\treturn \"balanced\"\n}\n\nfunc numbers(text string) []int {\n\tvals := []int{}\n\tfor _, s := range strings.Fields(text) {\n\t\tn, err := strconv.Atoi(s)\n\t\tif err == nil {\n\t\t\tvals = append(vals, n)\n\t\t}\n\t}\n\treturn vals\n}\n\nfunc linesOf(text string) []string {\n\ttext = strings.TrimSpace(text)\n\tif text == \"\" {\n\t\treturn nil\n\t}\n\treturn strings.Split(strings.ReplaceAll(text, \"\\r\\n\", \"\\n\"), \"\\n\")\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"hanger-level-source\");\nconst output = document.getElementById(\"hanger-level-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const params = new URLSearchParams({source: text});\n  const response = await fetch(\"/api/hanger-level\" + \"?\" + params);\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.result;\n}\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: hanger_level.go обрабатывает данные для «Бумажный мобиль».\nui/desk.js показывает последний ответ /api/hanger-level.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

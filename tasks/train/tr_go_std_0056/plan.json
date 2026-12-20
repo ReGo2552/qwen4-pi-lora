@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "png_contact.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "png_contact_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "png_contact.go",
+            "edits": [
+              {
+                "oldText": "\t} else if cfg.Width <= cfg.Height {\n",
+                "newText": "\t} else if cfg.Width < cfg.Height {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated PosterShape in png_contact.go.\nRecognize equal dimensions as a square before classifying portraits.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

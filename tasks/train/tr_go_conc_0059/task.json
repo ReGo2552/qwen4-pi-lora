@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0059",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "async-ownership",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A stencil editor schedules asynchronous rasterization. Submit must freeze the bytes before it returns; the editor is free to reuse its scratch slice immediately. Processing starts when gate opens and yields the sum of those captured bytes, including zero for an empty parcel. Preserve the API and check for races and blocked goroutines."
+}

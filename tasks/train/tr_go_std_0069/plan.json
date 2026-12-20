@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "capture_labels.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "capture_labels_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "capture_labels.go",
+            "edits": [
+              {
+                "oldText": "\tm := rx.FindStringIndex(rule.Text)\n",
+                "newText": "\tm := rx.FindStringSubmatchIndex(rule.Text)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated CaptureLabel in capture_labels.go.\nSupply submatch indices, not just the whole-match span, to ExpandString.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

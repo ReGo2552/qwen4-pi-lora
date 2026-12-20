@@ -1,0 +1,95 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/film_notch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/film_notch.go",
+            "edits": [
+              {
+                "oldText": "\t\t} else if size == long {\n\t\t\tcount = 1\n",
+                "newText": "\t\t} else if size == long {\n\t\t\tcount++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const ticket = revision++;",
+                "newText": "const ticket = ++revision;"
+              },
+              {
+                "oldText": "document.querySelector(\"#pins\").replaceChildren(item);",
+                "newText": "document.querySelector(\"#pins\").append(item);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Film leader notches in film_notch.go.\nui/desk.js displays the latest response from /api/film-notch.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

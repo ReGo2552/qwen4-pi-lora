@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0063",
+  "category": "fullstack",
+  "tags": [
+    "shadow-sample",
+    "browser_integration",
+    "http",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Shadow preview request. GET /api/plates returns {\"plates\":[{\"id\":\"fern\",\"label\":\"Fern\"},{\"id\":\"moss\",\"label\":\"Moss\"}]}. GET /api/plates/<id>?quality=rough|fine returns {\"id\":\"...\",\"quality\":\"...\",\"caption\":\"Label / quality\"}; unknown ids return 404. The #rack uses two proof-plate custom elements with open shadow roots. Each shadow root has its own #quality selector (rough initially) and #show button. Changing a selector does not request a preview. Clicking #show dispatches the bubbling, composed proof-preview event from inside its shadow root; the single rack listener fetches the selected plate and quality and displays caption in #sample-text. Keep each selector unchanged when showing a preview. Keep the existing API and markup. Use only the Go standard library and plain JavaScript."
+}

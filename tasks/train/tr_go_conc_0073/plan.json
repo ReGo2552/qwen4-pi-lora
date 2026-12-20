@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/auditionpanic_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/auditionpanic.go",
+            "content": "package auditionpanic\n\nimport (\n\t\"sync\"\n)\n\nfunc init() { measureSounds = measureConcurrent }\n\nfunc measureConcurrent(checks []Check) []Reading {\n\tres := make([]Reading, len(checks))\n\tvar group sync.WaitGroup\n\tfor i, c := range checks {\n\t\tgroup.Add(1)\n\t\tgo func(j int, f Check) {\n\t\t\tdefer group.Done()\n\t\t\tdefer func() {\n\t\t\t\tif recover() != nil {\n\t\t\t\t\tres[j] = Reading{Failed: true}\n\t\t\t\t}\n\t\t\t}()\n\t\t\tif f == nil {\n\t\t\t\tres[j] = Reading{Failed: true}\n\t\t\t\treturn\n\t\t\t}\n\t\t\tres[j] = Reading{Level: f()}\n\t\t}(i, c)\n\t}\n\tgroup.Wait()\n\treturn res\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Changed `auditionpanic.go`.\nEach sound check records either its own value or its own failure, without terminating peers.\nChecks passed: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

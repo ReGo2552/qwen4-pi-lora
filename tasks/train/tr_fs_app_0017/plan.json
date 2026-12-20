@@ -1,0 +1,117 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sightline_rank.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sightline_rank.go",
+            "edits": [
+              {
+                "oldText": "    \tfor len(next) > 0 && a[next[len(next)-1]] <= a[i] {\n",
+                "newText": "\t\tfor len(next) > 0 && a[next[len(next)-1]] < a[i] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sightline_rank.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sightline_rank.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor len(next) > 0 && a[next[len(next)-1]] <= a[i] {\n",
+                "newText": "\t\tfor len(next) > 0 && a[next[len(next)-1]] < a[i] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const ticket = revision + 1;",
+                "newText": "const ticket = ++revision;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Parade sight lines in sightline_rank.go.\nui/desk.js displays the latest response from /api/sightline-rank.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

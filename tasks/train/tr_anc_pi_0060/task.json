@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0060",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file",
+    "new-module"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Inspect a local make-style rule: ignore the target to the first unescaped colon. Return {normal,orderOnly} with prerequisite names in order. A standalone unescaped pipe switches to order-only prerequisites; a backslash escapes the next character (even a space, hash or pipe); a backslash-newline continues as one separating space. An unescaped # ends the rule. Only one rule is provided. Write the field scanner separately. Keep `bash inspect.sh` working both on stdin and on multiple file arguments, including names with spaces. Put the decoded field rule in make-order-only-fields.mjs."
+}

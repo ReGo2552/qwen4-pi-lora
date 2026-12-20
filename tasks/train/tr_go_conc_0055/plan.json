@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stampwinner.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stampwinner_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stampwinner.go",
+            "edits": [
+              {
+                "oldText": "\treturn won || s.value == n\n",
+                "newText": "\treturn won\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `stampwinner.go`.\nПраво победителя связано с выполнением sync.Once, а не с равенством значения.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

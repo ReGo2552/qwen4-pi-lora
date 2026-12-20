@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tailguard.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/acceptance_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tailguard.go",
+            "edits": [
+              {
+                "oldText": "\tedge := max(0, len(rows)-n-1)\n",
+                "newText": "\tedge := max(0, len(rows)-n)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Changed `tailguard.go`.\nArchiving cuts immediately before the final n markers.\nChecks passed: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

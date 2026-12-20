@@ -1,0 +1,65 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/BRIEF.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/peg-shuffle.js",
+            "content": "'use strict';\n\n// Standalone model, shared by the browser and the local sample check.\nfunction calculate(source, setting) {\n  const m=/^([A-D])([1-4])$/.exec(setting);if(!m)return 'invalid';\n  const x=m[1].charCodeAt(0)-65,y=+m[2]-1,on=new Set(source),dest=[];\n  if(!on.has(y*4+x))return 'none';\n  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){\n   let a=x+2*dx,b=y+2*dy;\n   if(a<0||a>3||b<0||b>3)continue;\n   if(on.has((y+dy)*4+x+dx)&&!on.has(b*4+a))dest.push(b*4+a);\n  }\n  return dest.sort((a,b)=>a-b).map(i=>String.fromCharCode(65+i%4)+(1+(i>>2))).join(' ')||'none';\n}\n\nif (typeof module !== 'undefined') module.exports = { calculate };\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script>window.calculate = () => \"not connected\";</script>",
+                "newText": "<script defer src=\"peg-shuffle.js\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check peg-shuffle.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `peg-shuffle.js` для «Peg shuffle».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

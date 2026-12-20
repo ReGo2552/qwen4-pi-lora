@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0069",
+  "category": "web",
+  "tags": [
+    "journal",
+    "model-lift",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A toy lift starts at floor 1, doors closed. Open and close set the door state. Move accepts one absolute floor 1..5, but only with closed doors; a rejected move is never queued for later. Ring increments the bell counter only at the ground floor with open doors. Display floor/door (open or shut)/rings. Preserve the controls and sample reset; fix the existing local project."
+}

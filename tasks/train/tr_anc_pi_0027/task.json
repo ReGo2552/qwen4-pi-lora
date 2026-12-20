@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0027",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "jq-filter",
+    "bash",
+    "local-records"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Build an indexed palette from the pixel rows in the input array. Ignore null (transparent); retain each distinct colour string in its first row-major appearance, including the empty string. Return {palette,indices}, encoding transparent pixels as null, not as the index of the first colour. Rows may have different lengths. Keep `bash palette-first.sh` as the entry point; --lines must handle consecutive JSON values independently."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0054",
+  "category": "go",
+  "tags": [
+    "line_directive",
+    "go-adjusted-position",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Компилятор подписей читает файл At с директивами Go //line. Для первого идентификатора с именем Key верни логическую строку и столбец из go/token (формат line:col; столбец 0 допустим). Не учитывай строки и комментарии с таким же текстом; неверный исходник или отсутствие идентификатора — ошибка. Исправь line_directive.go, сохранив интерфейс командной строки. Публичная функция: MappedPosition."
+}

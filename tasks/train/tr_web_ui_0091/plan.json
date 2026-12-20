@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/glass-cap.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/glass-cap.js",
+            "edits": [
+              {
+                "oldText": "  const r=Number(source),h=Number(setting);if(!source||!setting||r<=0||h<0||h>=2*r)return 'invalid';",
+                "newText": "  const r=Number(source),h=Number(setting);if(!source||!setting||r<=0||h<0||h>2*r)return 'invalid';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check glass-cap.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `glass-cap.js` для «Glass cap measure».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

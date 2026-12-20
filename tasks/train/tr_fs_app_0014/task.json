@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0014",
+  "category": "fullstack",
+  "tags": [
+    "frame-press",
+    "browser_integration",
+    "http",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Палитра печатной пробы». GET /frames/linen и GET /frames/vellum возвращают самостоятельные локальные HTML-образцы с заголовком #sheet (Лён и Калька соответственно), кнопкой #attach и статусом #received. На основной странице #paper выбирает образец для iframe#proof, #palette — rose или tea. До подключения в кадре статус waiting. Кнопка в кадре посылает родителю sample-ready с ticket текущей загрузки. Только после ready от текущего contentWindow родитель посылает sample-paint; в кадре статус меняется на выбранную палитру, фон — rose #e8c6bb либо tea #ced9b8. Меняй палитру в подключённом кадре сразу. При смене образца сохраняй выбор, но жди ready нового кадра. Общий Go-сервер и протокол с ticket уже подготовлены, дополнительных зависимостей не нужно. Сохрани текущее устройство проекта и адреса API. Используй только Go stdlib и обычный JS; проверь синтаксис JS и Go под -race."
+}

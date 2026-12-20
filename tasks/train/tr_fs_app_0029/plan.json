@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/gauge_edition.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/gauge_edition.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tif string(val) != \"null\" {\n\t\t\t\t\tnext[k] = val\n\t\t\t\t}\n",
+                "newText": "\t\t\t\tnext[k] = val\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "if(mode.value===\"value\" && Number(gauge.value)) item.gauge=Number(gauge.value);",
+                "newText": "if(mode.value===\"value\") item.gauge=Number(gauge.value);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: gauge_edition.go и ui/desk.js реализуют контракт «Паспорт оттиска».\nСохранение и повторное чтение различают отсутствующий gauge, явный null и число 0.\nПроверены node --check, go vet и тест Go с -race."
+    }
+  ]
+}

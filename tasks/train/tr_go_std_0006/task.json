@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0006",
+  "category": "go",
+  "tags": [
+    "plank_cuts",
+    "kerf-accounting",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A joinery planner receives “stock kerf | pieces”, all whole millimetres. Stock is positive; kerf is nonnegative. At least one positive piece must fit. One kerf is consumed between adjacent pieces, not before the first or after the last. Output remaining stock or return an error when the cut list cannot fit. Values are bounded to 0..1000000. Repair plank_cuts.go without changing the existing CLI. Keep Offcut and the public tests."
+}

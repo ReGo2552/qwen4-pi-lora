@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0040",
+  "category": "fullstack",
+  "tags": [
+    "worker-line-breaks",
+    "browser_integration",
+    "http",
+    "new_feature"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Build the missing modules for Paper proof line-break scan. GET /api/proof-copy?edition=desk returns the exact UTF-8 bytes for \"Cut\\r\\nFold\\nTrim\"; edition=binder returns \"North\\rEast\\r\\nEnd\\n\". Use text/plain; charset=utf-8 and HTTP 404 for an unknown edition. The form #scan selects #edition and scans the fetched response off the main thread: send its ArrayBuffer to a dedicated /scan-worker.js with the buffer in the transfer list. Report CRLF as one pair, remaining LF and CR separately, and whether a nonempty file ends without a separator. Write decimal counts to #crlf, #lf and #cr, and yes or no to #unterminated. Changing the edition and submitting again replaces all four counts. No external scripts. Add worker_line_breaks.go (register mount in init), ui/desk.js, and ui/scan-worker.js to the existing shell. Use only the Go standard library and plain JavaScript."
+}

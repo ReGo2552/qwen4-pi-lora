@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "braille_cells.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "braille_cells_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "braille_cells.go",
+            "edits": [
+              {
+                "oldText": "                bit := 1 << uint(dot-'0')\n",
+                "newText": "\t\t\t\tbit := 1 << uint(dot-'1')\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "braille_cells.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "braille_cells.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tbit := 1 << uint(dot-'0')\n",
+                "newText": "\t\t\t\tbit := 1 << uint(dot-'1')\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "EmbossCells: braille_cells.go обновлён.\nСобрать маску точек с нулевого бита.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

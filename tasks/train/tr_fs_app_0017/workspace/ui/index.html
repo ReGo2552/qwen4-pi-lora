@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193342">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/screen.css">
+  <title>Parade sight lines</title>
+  <script defer src="/desk.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Offline workbench</p>
+      <h1>Parade sight lines</h1>
+    </header>
+    <form id="work">
+      <label for="sightline-rank-source">Source</label>
+      <textarea id="sightline-rank-source" name="paper" rows="5" spellcheck="false"></textarea>
+      <div class="actions">
+        <button type="submit">Run</button>
+        <button type="reset">Clear</button>
+      </div>
+    </form>
+    <section aria-labelledby="out-heading">
+      <h2 id="out-heading">Result</h2>
+      <pre id="sightline-rank-result" aria-live="polite"></pre>
+    </section>
+    <p id="status" role="status">Ready</p>
+  </main>
+</body>
+</html>

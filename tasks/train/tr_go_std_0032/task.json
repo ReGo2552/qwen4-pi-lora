@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0032",
+  "category": "go",
+  "tags": [
+    "media_profile",
+    "http-media-type",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Конвертер палитры принимает тело POST только с типом application/vnd.paint+json. Параметры Content-Type (включая параметр в кавычках) не меняют тип; синтаксически ошибочный или чужой тип даёт 415. Для поддерживаемого типа верни 202 и тело без изменений; другой метод получает 405. Исправь media_profile.go, сохранив интерфейс командной строки. Публичная функция: PaintMedia."
+}

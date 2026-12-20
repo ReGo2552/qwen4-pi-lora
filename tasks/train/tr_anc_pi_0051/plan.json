@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; git --version",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture.mjs",
+            "offset": 5,
+            "limit": 10
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ignore-preview.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "query.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ignore-preview.mjs",
+            "edits": [
+              {
+                "oldText": "['check-ignore','-q' /* previous */",
+                "newText": "['check-ignore','--no-index','-q'"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ignore-preview.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ignore-preview.mjs",
+            "edits": [
+              {
+                "oldText": "['check-ignore','-q'",
+                "newText": "['check-ignore','--no-index','-q'"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ignore-preview.mjs && node --check inspect.mjs && node public.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил запрос отчёта в `ignore-preview.mjs`.\nЗапустил `node --check` и `node public.test.mjs`.\nПроверка на одноразовом репозитории прошла."
+    }
+  ]
+}

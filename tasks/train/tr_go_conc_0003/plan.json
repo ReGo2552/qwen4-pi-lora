@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/coolfall.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/coolfall.go",
+            "edits": [
+              {
+                "oldText": "\treturn Summary{a.Count + b.Count, min(a.Low, b.Low), max(a.High, b.High), max(a.Loss, b.Loss, b.High-a.Low)}\n",
+                "newText": "\treturn Summary{a.Count + b.Count, min(a.Low, b.Low), max(a.High, b.High), max(a.Loss, b.Loss, a.High-b.Low)}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Changed `coolfall.go`.\nThe join measures the drop from the earlier peak to the later minimum.\nChecks passed: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

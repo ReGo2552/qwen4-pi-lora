@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/svg_plane.go",
+            "content": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n\t\"sync\"\n)\n\ntype point struct {\n\tX int `json:\"x\"`\n\tY int `json:\"y\"`\n}\n\nfunc init() {\n\tmount = func(m *http.ServeMux) {\n\t\tvar mu sync.Mutex\n\t\tvar last *point\n\t\tm.HandleFunc(\"/api/point\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tmu.Lock()\n\t\t\tdefer mu.Unlock()\n\t\t\tswitch r.Method {\n\t\t\tcase \"GET\":\n\t\t\tcase \"POST\":\n\t\t\t\tvar p point\n\t\t\t\tif json.NewDecoder(r.Body).Decode(&p) != nil || p.X < 32 || p.X >= 112 || p.Y < 16 || p.Y >= 56 {\n\t\t\t\t\thttp.Error(w, \"outside plot\", 400)\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tlast = &p\n\t\t\tdefault:\n\t\t\t\thttp.Error(w, \"method\", 405)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\t\tjson.NewEncoder(w).Encode(last)\n\t\t})\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const board=document.querySelector(\"#board\"), marker=document.querySelector(\"#marker\"), label=document.querySelector(\"#picked\");\nfunction show(p){\n  if(p===null){label.value=\"\";marker.setAttribute(\"visibility\",\"hidden\");return;}\n  marker.setAttribute(\"cx\",p.x+.5);marker.setAttribute(\"cy\",p.y+.5);\n  marker.setAttribute(\"visibility\",\"visible\");label.value=p.x+\",\"+p.y;\n}\nboard.addEventListener(\"click\",async ev=>{\n  const bounds=board.getBoundingClientRect(), frame=board.viewBox.baseVal;\n  const p={x:Math.floor(frame.x+(ev.clientX-bounds.left)*frame.width/bounds.width),y:Math.floor(frame.y+(ev.clientY-bounds.top)*frame.height/bounds.height)};\n  const r=await fetch(\"/api/point\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify(p)});\n  if(r.ok)show(await r.json());\n});\nfetch(\"/api/point\").then(r=>r.json()).then(show);\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: svg_plane.go и ui/desk.js реализуют контракт «Указатель полей макета».\nКлик переводится из экранных пикселей в координаты viewBox, а сохранённая точка восстанавливается после перезагрузки.\nПроверены node --check, go vet и тест Go с -race."
+    }
+  ]
+}

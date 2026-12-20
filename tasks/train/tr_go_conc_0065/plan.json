@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cassetteend_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/cassetteend.go",
+            "content": "package cassetteend\n\nimport (\n\t\"context\"\n\t\"io\"\n\t\"sync\"\n)\n\nfunc init() { readCassette = readInterruptibly }\n\nfunc readInterruptibly(ctx context.Context, r Cassette) ([]byte, error) {\n\tvar once sync.Once\n\tcloseIt := func() { once.Do(func() { _ = r.Close() }) }\n\tdefer closeIt()\n\tif ctx.Err() != nil {\n\t\treturn nil, ctx.Err()\n\t}\n\tstop := context.AfterFunc(ctx, closeIt)\n\tdefer stop()\n\tb, e := io.ReadAll(r)\n\tif ctx.Err() != nil {\n\t\treturn b, ctx.Err()\n\t}\n\treturn b, e\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `cassetteend.go`.\nОтмена прерывает чтение закрытием кассеты; закрытие выполняется ровно один раз.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

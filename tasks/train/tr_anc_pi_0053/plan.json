@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; git --version",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture.mjs",
+            "offset": 5,
+            "limit": 10
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "note-sheets.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "query.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "note-sheets.mjs",
+            "edits": [
+              {
+                "oldText": "['notes','show',rev]",
+                "newText": "['notes','--ref='+input.scope,'show',rev]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check note-sheets.mjs && node --check inspect.mjs && node public.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated the read-only report in `note-sheets.mjs`.\nRan `node --check` and `node public.test.mjs`.\nThe disposable Git fixture passed."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0069",
+  "category": "go",
+  "tags": [
+    "capture_labels",
+    "regexp-captures",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A label rule is a JSON object with Pattern, Template, and Text strings. Compile the Go regular expression, find the first match, and expand its captures using regexp.ExpandString semantics (including named groups, braced indices and literal $$). Return an error on no match or an invalid pattern. Do not replace every occurrence or append unrelated input. Repair capture_labels.go without changing the existing CLI. Keep CaptureLabel and the public tests."
+}

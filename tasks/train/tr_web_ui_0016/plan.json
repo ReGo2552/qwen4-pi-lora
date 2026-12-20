@@ -1,0 +1,65 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/BRIEF.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/seam-allowance.js",
+            "content": "'use strict';\n\n// Standalone model, shared by the browser and the local sample check.\nfunction calculate(source, setting) {\n  const wh=/^(\\d+)\\s*x\\s*(\\d+)$/.exec(source.trim()), a=setting.split(',').map(s=>s.trim());\n  if(!wh||a.length!==4||a.some(s=>!/^[-+]?\\d+$/.test(s)))return 'invalid';\n  const [w,h]=wh.slice(1).map(Number),[l,t,r,b]=a.map(Number);\n  const width=w+l+r,height=h+t+b;\n  return Math.min(w,h,width,height)>0?width+'x'+height:'invalid';\n}\n\nif (typeof module !== 'undefined') module.exports = { calculate };\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script>window.calculate = () => \"not connected\";</script>",
+                "newText": "<script defer src=\"seam-allowance.js\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check seam-allowance.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `seam-allowance.js` for Seam ledger.\nKept the browser panel and sample reset intact.\nBoth scripts pass `node --check`; `node smoke.cjs` passes."
+    }
+  ]
+}

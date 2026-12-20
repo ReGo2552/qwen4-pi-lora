@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0009",
+  "category": "go",
+  "tags": [
+    "blend_steps",
+    "interpolation",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A paint mixer receives an inclusive grayscale ramp: start, end and number of samples separated by spaces. Values are integers 0..255, sample count 2..256. Interpolate the exact weighted value at each index, round half upward, and emit decimal values separated by commas. Descending ramps use the same rounding rule. Repair blend_steps.go without changing the existing CLI. Keep PaintRamp and the public tests."
+}

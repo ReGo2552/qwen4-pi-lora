@@ -1,0 +1,65 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/BRIEF.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/flipcard-proof.js",
+            "content": "'use strict';\n\n// Standalone model, shared by the browser and the local sample check.\nfunction calculate(source, setting) {\n  let side=0;const copy=['',''],draft=['',''];\n  for(const [op,v] of source){\n   if(op==='type')draft[side]=v;\n   if(op==='flip')side=1-side;\n   if(op==='save')copy[side]=draft[side];\n   if(op==='revert')draft[side]=copy[side];\n  }\n  return (side?'back:':'front:')+(draft[side]||'-')+' ['+(draft[side]===copy[side]?'clean':'dirty')+'] / front='+(copy[0]||'-')+' / back='+(copy[1]||'-');\n}\n\nif (typeof module !== 'undefined') module.exports = { calculate };\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script>window.calculate = () => \"not connected\";</script>",
+                "newText": "<script defer src=\"flipcard-proof.js\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check flipcard-proof.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `flipcard-proof.js` для «Two-sided label».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/trialpulse_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/trialpulse.go",
+            "content": "package trialpulse\n\nimport (\n\t\"context\"\n)\n\nfunc init() { tryCoating = tryPulses }\n\nfunc tryPulses(ctx context.Context, pulse <-chan struct{}, limit int, apply func(int) error) error {\n\tif limit <= 0 {\n\t\treturn ErrNoAttempt\n\t}\n\tvar last error\n\tfor j := 1; j <= limit; j++ {\n\t\tif ctx.Err() != nil {\n\t\t\treturn ctx.Err()\n\t\t}\n\t\tif j > 1 {\n\t\t\tselect {\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn ctx.Err()\n\t\t\tcase _, ok := <-pulse:\n\t\t\t\tif !ok {\n\t\t\t\t\treturn last\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tlast = apply(j)\n\t\tif last == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn last\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `trialpulse.go`.\nИмпульсы разрешают только повторные попытки, а последняя ошибка сохраняется при закрытии источника.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

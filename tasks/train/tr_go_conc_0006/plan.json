@@ -1,0 +1,78 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/windwindow.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/windwindow.go",
+            "edits": [
+              {
+                "oldText": "    return Summary{a.Sum + b.Sum, max(a.Head, a.Sum+b.Head), max(b.Tail, b.Sum+a.Tail), max(a.Maximum, b.Maximum, a.Head+b.Tail)}\n",
+                "newText": "\treturn Summary{a.Sum + b.Sum, max(a.Head, a.Sum+b.Head), max(b.Tail, b.Sum+a.Tail), max(a.Maximum, b.Maximum, a.Tail+b.Head)}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/windwindow.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/windwindow.go",
+            "edits": [
+              {
+                "oldText": "\treturn Summary{a.Sum + b.Sum, max(a.Head, a.Sum+b.Head), max(b.Tail, b.Sum+a.Tail), max(a.Maximum, b.Maximum, a.Head+b.Tail)}\n",
+                "newText": "\treturn Summary{a.Sum + b.Sum, max(a.Head, a.Sum+b.Head), max(b.Tail, b.Sum+a.Tail), max(a.Maximum, b.Maximum, a.Tail+b.Head)}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Changed `windwindow.go`.\nThe candidate crossing a split combines the left suffix with the right prefix.\nChecks passed: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

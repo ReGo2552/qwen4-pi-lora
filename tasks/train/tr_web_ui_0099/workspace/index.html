@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Vernier notebook</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="vernier-notebook.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Vernier notebook</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Read scale</h2>
+        <form>
+          <label>Floor millimetres<input id="dial-a" aria-label="Floor millimetres" type="number" step="any" value="3"></label>
+        <label>Coincident division<input id="dial-b" aria-label="Coincident division" type="number" step="any" value="2"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Read scale</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Cursor coordinate</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Vernier notebook: <code>3.10 mm</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

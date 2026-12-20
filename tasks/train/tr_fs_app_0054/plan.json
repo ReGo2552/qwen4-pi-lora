@@ -1,0 +1,121 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/chord_shape.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/chord_shape.go",
+            "edits": [
+              {
+                "oldText": "    \t\t\tbins[d-1] = 1\n",
+                "newText": "\t\t\t\tbins[d-1]++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/chord_shape.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/chord_shape.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tbins[d-1] = 1\n",
+                "newText": "\t\t\t\tbins[d-1]++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const value = await ask(input.value.slice(0, 1));",
+                "newText": "const value = await ask(input.value);"
+              },
+              {
+                "oldText": "Array.from(event.type).length",
+                "newText": "Array.from(event.detail).length"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: chord_shape.go обрабатывает данные для «Интервальный портрет».\nui/desk.js показывает последний ответ /api/chord-shape.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

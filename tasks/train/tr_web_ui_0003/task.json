@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0003",
+  "category": "web",
+  "tags": [
+    "sheet",
+    "cue-acrostic",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A broadside printer collects one letter per nonblank line. Read the one-based column from the second control in Unicode code points, without trimming the line itself. A short line contributes an underscore. Spaces at the selected column remain visible as a middle dot; reject nonpositive or noninteger columns with an em dash. Preserve the controls and sample reset; fix the existing local project."
+}

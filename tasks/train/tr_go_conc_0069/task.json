@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0069",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "reentrant-teardown",
+    "race-detector",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A set dresser registers cleanup functions. Close must atomically seal registration, call the old cleanups once in reverse registration order and run callbacks outside the lock. A cleanup may try Register or Close again; late Register returns false and does not run its function. Add the missing implementation in wrapfixtures.go. Keep the contract and run the offline race-enabled tests. Stage already seals and detaches its callbacks. Supply the teardown order through drainStage; the old release order was FIFO."
+}

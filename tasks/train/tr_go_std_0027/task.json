@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0027",
+  "category": "go",
+  "tags": [
+    "stencil_links",
+    "http-link",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "В локальном каталоге макетов GET /sheet добавляет Link: </base.css>; rel=preload; as=style и дополнительно одну строку Link: </marks.svg>; rel=preload; as=image только при marks=1. Порядок важен, не заменяй первую подсказку. Тело sheet. Неизвестный путь возвращает 404 без подсказок. Исправь stencil_links.go, сохранив интерфейс командной строки. Публичная функция: StencilHints."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_web_ui_0079",
+  "category": "web",
+  "tags": [
+    "accessibility",
+    "draft-retention",
+    "attribute-semantics",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair the alternative-text inspector. Informative images use the draft, trimmed at the ends but not inside. A blank informative draft removes the alt attribute entirely and displays Missing. Decorative mode must instead set a present, empty alt attribute, disable editing, and display Decorative. Switching back must restore the exact untrimmed draft; nonempty informative text displays Described. Keep the Restore sample action and the local illustration working."
+}

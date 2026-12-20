@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/empty_proof.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/empty_proof.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tw.WriteHeader(http.StatusOK)\n",
+                "newText": "\t\t\t\tw.WriteHeader(http.StatusNoContent)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "if(r.status===204){await r.json();result.textContent=\"\";state.value=\"blank\";return;}",
+                "newText": "if(r.status===204){result.textContent=\"\";state.value=\"blank\";return;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: empty_proof.go и ui/desk.js реализуют контракт «Пустое табло показа».\nПустой ответ 204 очищает результат без разбора JSON, а следующая непустая заявка снова отображается.\nПроверены node --check, go vet и тест Go с -race."
+    }
+  ]
+}

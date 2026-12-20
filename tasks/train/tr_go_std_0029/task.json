@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0029",
+  "category": "go",
+  "tags": [
+    "proof_redirect",
+    "http-location",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "The proofing UI submits the raw title as the POST body. Redirect without a response body using 303 and Location /proof?title= followed by form-style query escaping; spaces become +, literal plus and ampersand remain data. A blank title after trimming gets 422; other methods get 405. Repair proof_redirect.go without changing the existing CLI. Keep ProofRedirect and the public tests."
+}

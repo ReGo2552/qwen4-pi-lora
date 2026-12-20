@@ -1,0 +1,80 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "offset_grid.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "offset_grid_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "offset_grid.go",
+            "edits": [
+              {
+                "oldText": "\t\tout = append(out, d.Truncate(step).String())\n",
+                "newText": "\t\tout = append(out, ((d + step/2).Truncate(step)).String())\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "offset_grid.go",
+            "edits": [
+              {
+                "oldText": "\t\tout = append(out, ((d + step/2).Truncate(step)).String())\n",
+                "newText": "\t\tout = append(out, d.Round(step).String())\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated SnapOffsets in offset_grid.go.\nApply symmetric nearest-grid rounding for both signs.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

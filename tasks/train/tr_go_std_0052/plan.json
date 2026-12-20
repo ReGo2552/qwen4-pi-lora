@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture_mode.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture_mode_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fixture_mode.go",
+            "edits": [
+              {
+                "oldText": "\t\tif st.Mode().IsRegular() && v&0010 != 0 {\n",
+                "newText": "\t\tif st.Mode().IsRegular() && v&0100 != 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ExecutablePapers: fixture_mode.go обновлён.\nПроверить именно бит исполнения владельца в записи реестра.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

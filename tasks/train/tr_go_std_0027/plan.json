@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "stencil_links.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "stencil_links_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "stencil_links.go",
+            "edits": [
+              {
+                "oldText": "\t\tw.Header().Set(\"Link\", \"</marks.svg>; rel=preload; as=image\")\n",
+                "newText": "\t\tw.Header().Add(\"Link\", \"</marks.svg>; rel=preload; as=image\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "StencilHints: stencil_links.go обновлён.\nДобавить вторую ссылку отдельным значением, сохранив первую.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mutecue_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/mutecue.go",
+            "content": "package mutecue\n\nimport (\n\t\"context\"\n)\n\nfunc init() { routeBooth = routeCueMode }\n\nfunc routeCueMode(ctx context.Context, in <-chan Cue, out chan<- int) error {\n\tmuted := false\n\tfor {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn ctx.Err()\n\t\tcase c, ok := <-in:\n\t\t\tif !ok {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\tswitch c.Kind {\n\t\t\tcase Mute:\n\t\t\t\tmuted = true\n\t\t\tcase Live:\n\t\t\t\tmuted = true\n\t\t\tcase Sample:\n\t\t\t\tif muted {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tselect {\n\t\t\t\tcase out <- c.Level:\n\t\t\t\tcase <-ctx.Done():\n\t\t\t\t\treturn ctx.Err()\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/mutecue.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcase Live:\n\t\t\t\tmuted = true\n",
+                "newText": "\t\t\tcase Live:\n\t\t\t\tmuted = false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Changed `mutecue.go`.\nThe booth now resumes after Live and keeps mute commands out of the sample stream.\nChecks passed: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

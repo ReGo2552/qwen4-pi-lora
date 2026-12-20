@@ -1,0 +1,80 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gob_console.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gob_console_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "gob_console.go",
+            "edits": [
+              {
+                "oldText": "\tfor {\n",
+                "newText": "\tfor {\n\t\td.N = 0\n\t\td.Lit = false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "gob_console.go",
+            "edits": [
+              {
+                "oldText": "\tvar d Dial\n\tfor {\n\t\td.N = 0\n\t\td.Lit = false\n",
+                "newText": "\tfor {\n\t\tvar d Dial\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ConsoleGob: gob_console.go обновлён.\nДекодировать каждую независимую запись в новую нулевую структуру.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

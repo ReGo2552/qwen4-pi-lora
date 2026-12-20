@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "float_telemetry.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "float_telemetry_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "float_telemetry.go",
+            "edits": [
+              {
+                "oldText": "\t\tif v < min {\n",
+                "newText": "\t\tif n == 0 || v < min {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated FiniteMin in float_telemetry.go.\nInitialize the minimum from the first finite sample, not from zero.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0010",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "plate",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The repair bench prints lens markings from an inventory card. wideMM and longMM are integer focal endpoints; wideTenths and longTenths are maximum aperture numbers in integer tenths at those endpoints. Collapse each pair independently when the endpoints are equal. Use an en dash between unequal endpoints, put mm only once, then a space and f/, omit trailing .0, and append \" IS\" only for stabilized=true. Example: 24–70mm f/2.8 is a zoom with constant maximum aperture. Keep the CLI stdin mode, the --batch importer and the named export run compatible."
+}

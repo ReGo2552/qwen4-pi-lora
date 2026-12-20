@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0013",
+  "category": "go",
+  "tags": [
+    "graded_lens",
+    "decimal-scale",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A lens gauge measures quarter diopters. Accept signed decimals from -100 to 100, with at least one integer digit and either no decimal point or one or two digits after it. Return an exact number of quarter-diopter ticks; values off-grid are errors, never rounded. Repair graded_lens.go without changing the existing CLI. Keep LensTicks and the public tests."
+}

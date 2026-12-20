@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/maze_chalk.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = mazeChalk }\nfunc mazeChalk(source string) string {\n\tp := [2]int{}\n\tpath := [][2]int{p}\n\tfor _, c := range source {\n\t\tswitch c {\n\t\tcase 'N':\n\t\t\tp[1]++\n\t\tcase 'E':\n\t\t\tp[0]++\n\t\tcase 'S':\n\t\t\tp[1]--\n\t\tcase 'W':\n\t\t\tp[0]--\n\t\tdefault:\n\t\t\tcontinue\n\t\t}\n\t\tmatch := -1\n\t\tfor i, x := range path {\n\t\t\tif x == p {\n\t\t\t\tmatch = i\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tif match >= 0 {\n\t\t\tpath = path[:match+1]\n\t\t} else {\n\t\t\tpath = append(path, p)\n\t\t}\n\t}\n\tout := []string{}\n\tfor _, p := range path {\n\t\tout = append(out, fmt.Sprintf(\"%d,%d\", p[0], p[1]))\n\t}\n\treturn strings.Join(out, \" \")\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"maze-chalk-source\");\nconst output = document.getElementById(\"maze-chalk-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const response = await fetch(\"/api/maze-chalk\", {\n    method: \"POST\",\n    headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({source: text})\n  });\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.caption;\n}\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Chalkboard walk eraser in maze_chalk.go.\nui/desk.js displays the latest response from /api/maze-chalk.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

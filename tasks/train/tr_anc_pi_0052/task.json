@@ -1,0 +1,16 @@
+{
+  "id": "tr_anc_pi_0052",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "git-read-only",
+    "offline-fixture",
+    "multi-file",
+    "cli",
+    "new-module"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Локальная утилита сравнивает два коммита left и right по графу истории, а не по содержимому файлов. Верни {leftOnly,rightOnly,relation}: relation = same, left-ahead, right-ahead либо diverged. Количества — только коммиты, достижимые ровно из одной из сторон. Учитывай все пути через слияния, общий предок не входит. Вынеси перевод двух счётчиков в название отношения отдельно. Команда node inspect.mjs REPO получает JSON через stdin. Отчёт только читает репозиторий; тесты запускай лишь на одноразовых локальных копиях. Вынеси разбор значения в отдельный branch-distance-value.mjs."
+}

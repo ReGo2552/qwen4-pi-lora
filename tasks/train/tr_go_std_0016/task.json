@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0016",
+  "category": "go",
+  "tags": [
+    "ppm_poster",
+    "portable-pixmap",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "The poster preview reads a plain P3 PPM image. ASCII whitespace separates tokens; a # comment continues to the end of its line. Dimensions are 1..64, maxval 1..65535. Require exactly three legal samples per pixel and return the first pixel attaining the highest R+G+B, as zero-based x,y. Repair ppm_poster.go without changing the existing CLI. Keep BrightSample and the public tests."
+}

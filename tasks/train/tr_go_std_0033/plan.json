@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "map_scale.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "map_scale_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "map_scale.go",
+            "edits": [
+              {
+                "oldText": "\twhere := r.URL.Path + \"?scale=\" + scale\n",
+                "newText": "\twhere := \"/map.\" + ext + \"?scale=\" + scale\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated SheetLocation in map_scale.go.\nEmit a canonical representation URI for the suffixless route.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

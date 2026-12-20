@@ -1,0 +1,107 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "strip-matching.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "strip-matching.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "strip-matching.jq",
+            "edits": [
+              {
+                "oldText": "def canonical: sort;",
+                "newText": "def canonical: . as $f | reverse as $r | if $f >= $r then $f else $r end;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "strip-matching.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "strip-matching.jq",
+            "edits": [
+              {
+                "oldText": "def canonical: . as $f | reverse as $r | if $f >= $r then $f else $r end;",
+                "newText": "def canonical: . as $f | reverse as $r | if $f <= $r then $f else $r end;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n strip-matching.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил преобразование в `strip-matching.jq`.\nЧтение stdin и файлов в `strip-matching.sh` осталось прежним.\n`bash examples.sh` прошёл."
+    }
+  ]
+}

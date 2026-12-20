@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Foil roll</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="foil-roll.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Foil roll</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Measure roll</h2>
+        <form>
+          <label>Outer diameter (mm)<input id="dial-a" aria-label="Outer diameter (mm)" type="number" step="any" value="20"></label>
+        <label>Foil gauge (mm)<input id="dial-b" aria-label="Foil gauge (mm)" type="number" step="any" value="0.1"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Measure roll</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Unrolled length</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Foil roll: <code>0.000 m</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

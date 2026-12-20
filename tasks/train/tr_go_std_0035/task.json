@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0035",
+  "category": "go",
+  "tags": [
+    "download_label",
+    "http-disposition",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Сервис черновиков отдаёт GET /draft?name=... в виде скачиваемого файла. Возьми ровно один непустой параметр name, иначе статус 400; поддержаны Unicode и пробелы. Сгенерируй Content-Disposition через mime.FormatMediaType с типом attachment и параметром filename, сохранив имя, тело draft. Для иного пути 404. Добавь недостающий конвертер в download_label.go: точка регистрации уже есть в приложении. Публичная функция: DraftDownload."
+}

@@ -1,0 +1,78 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dryspan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dryspan.go",
+            "edits": [
+              {
+                "oldText": "\tout := Summary{N: a.N + b.N, Head: a.Head, Tail: b.Tail, Best: max(a.Best, b.Best)}\n",
+                "newText": "\tout := Summary{N: a.N + b.N, Head: a.Head, Tail: b.Tail, Best: max(a.Best, b.Best, a.Tail)}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dryspan.go",
+            "edits": [
+              {
+                "oldText": "\tout := Summary{N: a.N + b.N, Head: a.Head, Tail: b.Tail, Best: max(a.Best, b.Best, a.Tail)}\n",
+                "newText": "\tout := Summary{N: a.N + b.N, Head: a.Head, Tail: b.Tail, Best: max(a.Best, b.Best, a.Tail+b.Head)}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `dryspan.go`.\nСвёртка учитывает сухой хвост слева и начало следующей полосы.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

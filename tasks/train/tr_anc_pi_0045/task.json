@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0045",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Разбери черновик кисти: первая строка SIZE width height, затем MARK x y, WIPE x y и SHIFT dx dy. Сохраняй только точки внутри холста; SHIFT переносит все одновременно и выбрасывает ушедшие за край. Возврат точек обратным сдвигом невозможен. Верни итоговые ряды строк из # и . сверху вниз. Сохрани запуск через `bash inspect.sh` как со stdin, так и с несколькими файлами, в том числе с пробелами в именах."
+}

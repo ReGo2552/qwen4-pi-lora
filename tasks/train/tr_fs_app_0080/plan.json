@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/orchard_paper.go",
+            "content": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = orchardPaper }\nfunc orchardPaper(source string) string {\n\trows := linesOf(source)\n\tif len(rows) == 0 {\n\t\treturn \"invalid\"\n\t}\n\tw := len(rows[0])\n\tfor _, s := range rows {\n\t\tif len(s) != w || strings.Trim(s, \"0123456789#\") != \"\" {\n\t\t\treturn \"invalid\"\n\t\t}\n\t}\n\td := make([]int, w)\n\tfor i := range d {\n\t\td[i] = -1\n\t}\n\tfor y, s := range rows {\n\t\tfor x, c := range s {\n\t\t\tif c == '#' {\n\t\t\t\td[x] = -1\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfrom := d[x]\n\t\t\tif x > 0 {\n\t\t\t\tfrom = max(from, d[x-1])\n\t\t\t}\n\t\t\tif x == 0 && y == 0 {\n\t\t\t\tfrom = 0\n\t\t\t}\n\t\t\tif from >= 0 {\n\t\t\t\td[x] = from + int(c-'0')\n\t\t\t} else {\n\t\t\t\td[x] = -1\n\t\t\t}\n\t\t}\n\t}\n\tif d[w-1] < 0 {\n\t\treturn \"none\"\n\t}\n\treturn strconv.Itoa(d[w-1])\n}\n\nfunc linesOf(text string) []string {\n\ttext = strings.TrimSpace(text)\n\tif text == \"\" {\n\t\treturn nil\n\t}\n\treturn strings.Split(strings.ReplaceAll(text, \"\\r\\n\", \"\\n\"), \"\\n\")\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"orchard-paper-source\");\nconst output = document.getElementById(\"orchard-paper-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const response = await fetch(\"/api/orchard-paper\", {\n    method: \"POST\",\n    headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({sample: text})\n  });\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.preview;\n}\n\ndocument.querySelector(\"#sample-button\").addEventListener(\"click\", () => {\n  input.value = \"12\\n34\";\n  input.focus();\n});\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Orchard path on paper in orchard_paper.go.\nui/desk.js displays the latest response from /api/orchard-paper.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

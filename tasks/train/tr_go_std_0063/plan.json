@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "iso_week_labels.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "iso_week_labels_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "iso_week_labels.go",
+            "edits": [
+              {
+                "oldText": "\t\t_, week := day.ISOWeek()\n\t\tyear := day.Year()\n",
+                "newText": "\t\tyear, week := day.ISOWeek()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated WeekLabels in iso_week_labels.go.\nPair the ISO week with the ISO year returned by the same calculation.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

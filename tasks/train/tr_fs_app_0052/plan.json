@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/cube_display.go",
+            "content": "package main\n\nimport (\n\t\"strings\"\n)\n\nfunc init() { runQuery = cubeDisplay }\nfunc cubeDisplay(source string) string {\n\tt, b, n, s, w, e := byte('T'), byte('B'), byte('N'), byte('S'), byte('W'), byte('E')\n\tvar out strings.Builder\n\tfor _, c := range source {\n\t\tswitch c {\n\t\tcase 'N':\n\t\t\tt, n, b, s = s, t, n, b\n\t\tcase 'S':\n\t\t\tt, s, b, n = n, t, s, b\n\t\tcase 'E':\n\t\t\tt, e, b, w = w, t, e, b\n\t\tcase 'W':\n\t\t\tt, w, b, e = e, t, w, b\n\t\tdefault:\n\t\t\tcontinue\n\t\t}\n\t\tout.WriteByte(t)\n\t}\n\treturn out.String()\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"cube-display-source\");\nconst output = document.getElementById(\"cube-display-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const params = new URLSearchParams({source: text});\n  const response = await fetch(\"/api/cube-display\" + \"?\" + params);\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.preview;\n}\n\nconst lineSwitch = document.querySelector(\"#line-mode\");\nfunction paintLines() {\n  const list = document.querySelector(\"#line-view\");\n  list.replaceChildren();\n  if (!lineSwitch.checked) return;\n  for (const text of output.textContent.split(\"\\n\")) {\n    const row = document.createElement(\"li\");\n    row.textContent = text;\n    list.append(row);\n  }\n}\nlineSwitch.addEventListener(\"change\", paintLines);\ndocument.addEventListener(\"calculated\", paintLines);\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: cube_display.go обрабатывает данные для «Перекат кубика».\nui/desk.js показывает последний ответ /api/cube-display.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

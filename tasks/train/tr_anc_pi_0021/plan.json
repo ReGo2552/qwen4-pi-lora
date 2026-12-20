@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' cut-outline.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cut-outline.mjs",
+            "offset": 4,
+            "limit": 13
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cut-outline.mjs",
+            "edits": [
+              {
+                "oldText": "if (r>0 && cells[r-1][c]) length--;",
+                "newText": "if (r>0 && cells[r][c-1]) length-=2;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node sample.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cut-outline.mjs",
+            "offset": 4,
+            "limit": 12
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cut-outline.mjs",
+            "edits": [
+              {
+                "oldText": "if (r>0 && cells[r][c-1]) length-=2;",
+                "newText": "if (r>0 && cells[r-1][c]) length-=2;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check cut-outline.mjs && node --check cli.mjs && node sample.test.mjs && node cli.mjs --sample cut-outline",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил команду `cut-outline` в `cut-outline.mjs`.\nИнтерфейс остальных команд не менялся.\nСинтаксис и `node sample.test.mjs` проверены."
+    }
+  ]
+}

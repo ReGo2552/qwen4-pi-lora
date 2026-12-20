@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; head -n 8 -- 'sample document.txt'",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.sh"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review.mjs",
+            "offset": 22,
+            "limit": 22
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "atom-notebook.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "atom-notebook.mjs",
+            "edits": [
+              {
+                "oldText": "if (token.length) result.push(token);",
+                "newText": "result.push(token);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n inspect.sh && node --check atom-notebook.mjs && node public.test.mjs && bash inspect.sh -- 'sample document.txt'",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated the `atom-notebook` parser in `atom-notebook.mjs`.\n`node public.test.mjs` passed.\n`inspect.sh` processed the sample file."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/screen.css">
+<title>Paper proof line-break scan</title><script defer src="/desk.js"></script>
+</head><body><main>
+<header><p class="eyebrow">Local workbench</p><h1>Paper proof line-break scan</h1></header>
+<form id="scan">
+<label>Proof edition<select id="edition"><option value="desk">Desk</option><option value="binder">Binder</option></select></label>
+<button type="submit">Scan proof</button></form>
+<section><h2>Line endings</h2><dl>
+<dt>CRLF</dt><dd><output id="crlf"></output></dd>
+<dt>LF</dt><dd><output id="lf"></output></dd>
+<dt>CR</dt><dd><output id="cr"></output></dd>
+<dt>Last line without a separator</dt><dd><output id="unterminated"></output></dd>
+</dl></section>
+</main></body></html>

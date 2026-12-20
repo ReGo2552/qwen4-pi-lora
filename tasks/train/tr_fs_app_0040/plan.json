@@ -1,0 +1,82 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/worker_line_breaks.go",
+            "content": "package main\n\nimport (\n\t\"io\"\n\t\"net/http\"\n)\n\nfunc init() {\n\tmount = func(m *http.ServeMux) {\n\t\tsamples := map[string]string{\"desk\": \"Cut\\r\\nFold\\nTrim\", \"binder\": \"North\\rEast\\r\\nEnd\\n\"}\n\t\tm.HandleFunc(\"GET /api/proof-copy\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tsample, ok := samples[r.URL.Query().Get(\"edition\")]\n\t\t\tif !ok {\n\t\t\t\thttp.NotFound(w, r)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tw.Header().Set(\"Content-Type\", \"text/plain; charset=utf-8\")\n\t\t\tio.WriteString(w, sample)\n\t\t})\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#scan\"), edition = document.querySelector(\"#edition\");\nconst worker = new Worker(\"/scan-worker.js\");\nlet generation = 0;\nform.addEventListener(\"submit\",async event=>{\n  event.preventDefault();\n  const ticket = ++generation;\n  const response = await fetch(\"/api/proof-copy?\"+new URLSearchParams({edition:edition.value}));\n  if (!response.ok || ticket !== generation) return;\n  const sample = await response.arrayBuffer();\n  if (ticket === generation) worker.postMessage({ticket,sample},[sample]);\n});\nworker.addEventListener(\"message\",event=>{\n  const stats = event.data;\n  if (stats.ticket !== generation) return;\n  for (const key of [\"crlf\",\"lf\",\"cr\"]) document.getElementById(key).value = String(stats[key]);\n  document.querySelector(\"#unterminated\").value = stats.unterminated ? \"yes\" : \"no\";\n});\n"
+          }
+        },
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/scan-worker.js",
+            "content": "self.addEventListener(\"message\",event=>{\n  const {ticket,sample} = event.data;\n  const bytes = new Uint8Array(sample);\n  let crlf=0, lf=0, cr=0;\n  for (let i=0; i<bytes.length; i++) {\n    if (bytes[i]===13) {\n      if (bytes[i+1]===10) { crlf++; i++; }\n      else cr++;\n    } else if (bytes[i]===10) {\n      lf++;\n    }\n  }\n  const last = bytes[bytes.length-1];\n  const unterminated = bytes.length>0 && last!==10 && last!==13;\n  self.postMessage({ticket,crlf,lf,cr,unterminated});\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && node --check ui/scan-worker.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Added worker_line_breaks.go, ui/desk.js, and ui/scan-worker.js.\nThe worker receives the original bytes and distinguishes CRLF, LF, CR, and an unterminated final line.\nChecked both scripts with node --check and ran go vet and go test -race."
+    }
+  ]
+}

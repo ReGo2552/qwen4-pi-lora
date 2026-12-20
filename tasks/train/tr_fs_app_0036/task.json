@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0036",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "new_feature",
+    "bubble-clusters",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Пузырьки в плёнке». В прямоугольном растре символ o обозначает пузырёк, точка — фон. Определи число отдельных пузырей: клетки соединены только сторонами, не углами. Для пустого или некорректного растра верни invalid. Печатай одно целое.\n\nGET /api/bubble-clusters. Query parameter source; finite text/event-stream: event line with JSON {view:string} per output line, then complete. Форма #work, поле #bubble-clusters-source, результат #bubble-clusters-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"o.\\n.o\" → \"2\". Сохрани оболочку; добавь bubble_clusters.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS. В #measure дополнительно показывай число Unicode-символов последнего полного ответа, включая переносы."
+}

@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "multipart_order.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "multipart_order_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "multipart_order.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tp, e = w.CreateFormFile(f.Name, f.Name)\n",
+                "newText": "\t\t\tp, e = w.CreateFormFile(f.Name, f.Filename)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ProofParts: multipart_order.go обновлён.\nПередать в файловую часть исходное имя файла, не имя поля.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

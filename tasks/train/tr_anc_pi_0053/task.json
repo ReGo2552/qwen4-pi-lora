@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0053",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "git-read-only",
+    "offline-fixture",
+    "multi-file",
+    "cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Read the Git notes attached in the named notes ref scope for each requested revision. Return note text with only the final line terminator removed, or null when no note exists. Preserve embedded blank lines and request order. Do not fall back to the default notes ref or create notes. All requested revisions are valid existing commits. The public CLI is node inspect.mjs REPO with one JSON object on stdin. The report must be read-only; run tests only in disposable local fixtures."
+}

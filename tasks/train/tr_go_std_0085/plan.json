@@ -1,0 +1,85 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ar_members_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "ar_members.go",
+            "content": "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/base64\"\n\t\"fmt\"\n\t\"io\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc wireARMembers(raw string) ([]byte, error) { return base64.StdEncoding.DecodeString(raw) }\nfunc applyARMembersStream(src io.Reader, dst io.Writer) error {\n\n\tvar sig [8]byte\n\tif _, e := io.ReadFull(src, sig[:]); e != nil {\n\t\treturn e\n\t}\n\tif string(sig[:]) != \"!<arch>\\n\" {\n\t\treturn fmt.Errorf(\"invalid ar signature\")\n\t}\n\tvar names []string\n\tfor {\n\t\tvar h [60]byte\n\t\t_, e := io.ReadFull(src, h[:])\n\t\tif e == io.EOF {\n\t\t\tbreak\n\t\t}\n\t\tif e != nil {\n\t\t\treturn e\n\t\t}\n\t\tif h[58] != 96 || h[59] != '\\n' {\n\t\t\treturn fmt.Errorf(\"invalid header terminator\")\n\t\t}\n\t\traw := strings.TrimSpace(string(h[:16]))\n\t\tif !strings.HasSuffix(raw, \"/\") || strings.HasPrefix(raw, \"/\") || strings.HasPrefix(raw, \"#1/\") {\n\t\t\treturn fmt.Errorf(\"unsupported name\")\n\t\t}\n\t\tname := strings.TrimSuffix(raw, \"/\")\n\t\tif strings.Contains(name, \"/\") {\n\t\t\treturn fmt.Errorf(\"not a short name\")\n\t\t}\n\t\tsize, e := strconv.ParseInt(strings.TrimSpace(string(h[48:58])), 10, 64)\n\t\tif e != nil || size < 0 {\n\t\t\treturn fmt.Errorf(\"invalid size\")\n\t\t}\n\t\tif _, e = io.CopyN(io.Discard, src, size); e != nil {\n\t\t\treturn e\n\t\t}\n\t\tif size%2 == 0 {\n\t\t\tvar pad [1]byte\n\t\t\tif _, e = io.ReadFull(src, pad[:]); e != nil {\n\t\t\t\treturn e\n\t\t\t}\n\t\t\tif pad[0] != '\\n' {\n\t\t\t\treturn fmt.Errorf(\"invalid padding\")\n\t\t\t}\n\t\t}\n\t\tnames = append(names, name)\n\t}\n\t_, e := io.WriteString(dst, strings.Join(names, \",\"))\n\treturn e\n}\nfunc init() { streamARMembers = applyARMembersStream; convertARMembers = ARMembersRecord }\n\nfunc ARMembersRecord(input string) (string, error) {\n\n\traw, err := wireARMembers(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertARMembers(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ar_members.go",
+            "edits": [
+              {
+                "oldText": "\t\tif size%2 == 0 {\n",
+                "newText": "\t\tif size%2 == 1 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ARMembers: ar_members.go обновлён.\nПрочитать ровно один байт заполнения после тела нечётной длины.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

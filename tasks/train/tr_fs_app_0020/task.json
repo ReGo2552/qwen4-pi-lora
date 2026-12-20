@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0020",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "new_feature",
+    "maze-chalk",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Implement the missing feature in Chalkboard walk eraser. Start at 0,0 on square paper. Read N,E,S,W characters; ignore all others. On reaching a previously drawn vertex, erase every later vertex from the drawing and continue at that vertex. Print the remaining vertices in order as x,y separated by spaces. N increases y, E increases x.\n\nPOST /api/maze-chalk. JSON request {source:string}; JSON response {caption:string}. Submit #work with #maze-chalk-source; replace #maze-chalk-result with the entire new server result on every run. Example: \"NESW\" → \"0,0\". Keep the shell; add maze_chalk.go (register runQuery) and ui/desk.js. Stay dependency-free; check Go under the race detector and validate the JS syntax."
+}

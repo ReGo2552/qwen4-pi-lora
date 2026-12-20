@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0067",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "edit_existing",
+    "film-notch",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Film leader notches. The first number is how many frames an uncut leader contains (positive). Subsequent numbers are notch positions strictly between endpoints. Repeated and out-of-range notches are ignored. Report the length of the longest unnotched piece and how many pieces have that length, as length:count. Invalid size returns invalid.\n\nGET /api/film-notch. Query parameter entry; JSON response {rendered:string}. Submit #work with #film-notch-source; replace #film-notch-result with the entire new server result on every run. Example: \"12 4 8 4\" → \"4:3\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Each click on #clip appends a copy of the current output to #pins as a new li; keep earlier pins, including repeated ones."
+}

@@ -1,0 +1,62 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/capture.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sink.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/capture_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sink.go",
+            "edits": [
+              {
+                "oldText": "import \"io\"\n",
+                "newText": "import (\n\t\"errors\"\n\t\"io\"\n)\n"
+              },
+              {
+                "oldText": "\tif _, err := s.viewer.Write(data); err != nil {\n",
+                "newText": "\tif _, err := s.viewer.Write(data); err != nil {\n\t\tif errors.Is(err, io.ErrClosedPipe) {\n\t\t\ts.viewer = nil\n\t\t\treturn committed, nil\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `sink.go`.\nДосрочный выход окна отключает только его ответвление; объём архива и исходная ошибка захвата сохраняются.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

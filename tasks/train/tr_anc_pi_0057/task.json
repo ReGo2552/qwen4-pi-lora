@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0057",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Tokenize the local outline language, keeping parentheses as individual tokens. Spaces and newlines separate bare atoms; a semicolon starts a line comment only outside a double-quoted string. Quoted tokens drop their surrounding quotes, may contain semicolons and spaces, and accept a backslash escape of the next character literally. Empty quoted tokens are significant. Input uses balanced quotes. Keep `bash inspect.sh` working both on stdin and on multiple file arguments, including names with spaces."
+}

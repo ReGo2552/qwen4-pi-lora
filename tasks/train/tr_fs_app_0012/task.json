@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0012",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "new_feature",
+    "hanger-level",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Бумажный мобиль». Вход — строки «координата масса», целая координата относительно подвеса (отрицательная слева), масса — положительное целое. Для корректных строк суммируй произведения. Выведи left N или right N с модулем ненулевого момента, а при нуле balanced. Игнорируй некорректные строки.\n\nGET /api/hanger-level. Query parameter source; JSON response {result:string}. Форма #work, поле #hanger-level-source, результат #hanger-level-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"-3 2\\n2 3\" → \"balanced\". Сохрани оболочку; добавь hanger_level.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' snake-draw.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "snake-draw.mjs",
+            "offset": 44,
+            "limit": 6
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "snake-draw.mjs",
+            "offset": 1,
+            "limit": 4
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "snake-draw-rule.mjs",
+            "content": "export function revise(round, seat, count) {\n  return round % 2 === 0 ? seat : count - 1 - seat;\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "snake-draw.mjs",
+            "edits": [
+              {
+                "oldText": "return teams[seat];",
+                "newText": "return teams[revise(r, seat, teams.length)];"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "snake-draw.mjs",
+            "edits": [
+              {
+                "oldText": "// Extension point for the format-specific rule.",
+                "newText": "import { revise } from './snake-draw-rule.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check snake-draw.mjs && node --check cli.mjs && node --check snake-draw-rule.mjs && node sample.test.mjs && node cli.mjs --sample snake-draw",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил команду `snake-draw` в `snake-draw.mjs`.\nИнтерфейс остальных команд не менялся.\nСинтаксис и `node sample.test.mjs` проверены."
+    }
+  ]
+}

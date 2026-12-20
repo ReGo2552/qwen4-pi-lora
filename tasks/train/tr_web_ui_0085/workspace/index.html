@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Line screen interferometer</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="screen-beat.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Line screen interferometer</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Superpose</h2>
+        <form>
+          <label>Screen A lines/in<input id="dial-a" aria-label="Screen A lines/in" type="number" step="any" value="90"></label>
+        <label>Screen B lines/in<input id="dial-b" aria-label="Screen B lines/in" type="number" step="any" value="70"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Superpose</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Band spacing</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Line screen interferometer: <code>1.270 mm</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

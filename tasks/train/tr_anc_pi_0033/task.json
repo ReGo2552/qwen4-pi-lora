@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0033",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "jq-filter",
+    "bash",
+    "local-records"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "A display in the ink studio highlights the longest strictly increasing run of consecutive numeric readings. Return {start,length} using zero-based indices, choosing the earliest start on a tie. Equal values break a rise. Empty input returns {start:null,length:0}. Keep `bash ink-shelf.sh` as the entry point; --lines must handle consecutive JSON values independently."
+}

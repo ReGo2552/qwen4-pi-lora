@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/offset-registration.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/offset-registration.js",
+            "edits": [
+              {
+                "oldText": "  for(const i of source){const x=i%4+dx,y=(i>>2)+dy;if(x>=-4&&x<8&&y>=0&&y<4&&on.has(4*y+x))both++;}",
+                "newText": "  for(const i of source){const x=i%4+dx,y=(i>>2)+dy;if(x>=0&&x<4&&y>=0&&y<4&&on.has(4*y+x))both++;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check offset-registration.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `offset-registration.js` для «Double impression».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

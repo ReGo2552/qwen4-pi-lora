@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0096",
+  "category": "web",
+  "tags": [
+    "dial",
+    "audio-blocks",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "An audio clip has N whole samples and a block length B. Return the number of COMPLETE blocks, leftover actual samples and zero padding needed for a partial last block, as complete:tail:padding. Exact multiples need no padding whatsoever; empty clips produce 0:0:0. N≥0, B≥1 and both safe integers; reject blanks. Build the missing browser module from scratch; the interface contract is in BRIEF.md. The −1 and +1 buttons step only the first dial by one and refresh the reading without moving the second dial."
+}

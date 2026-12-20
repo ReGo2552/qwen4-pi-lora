@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0033",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "atomic-tilematch",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Fit removes exactly two glazing tiles whose widths sum to n. Select the pair whose later tile arrived first, breaking ties by the earlier ticket. With no exact pair the bench must remain unchanged. Tickets start at one. Return the selected tickets in original arrival order without reordering leftovers. An invalid argument n<=0 selects nothing. Concurrent consumers must see atomic claims."
+}

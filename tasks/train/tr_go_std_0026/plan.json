@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "queue_eta.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "queue_eta_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "queue_eta.go",
+            "edits": [
+              {
+                "oldText": "\t\tw.Header().Set(\"Retry-After\", strconv.FormatInt(ready, 10))\n",
+                "newText": "\t\tw.Header().Set(\"Retry-After\", strconv.FormatInt(ready-now, 10))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated CoolingReply in queue_eta.go.\nCompute Retry-After as a delay, not an absolute timestamp.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

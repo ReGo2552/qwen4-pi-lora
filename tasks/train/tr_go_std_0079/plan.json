@@ -1,0 +1,80 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "weighted_pivot.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "weighted_pivot_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "weighted_pivot.go",
+            "edits": [
+              {
+                "oldText": "\tlimit := total/2 + 1\n",
+                "newText": "\tlimit := total / 2\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "weighted_pivot.go",
+            "edits": [
+              {
+                "oldText": "\tlimit := total / 2\n",
+                "newText": "\tlimit := (total + 1) / 2\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated WeightedPivot in weighted_pivot.go.\nUse the lower crossing rank for even totals and the center rank for odd totals.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

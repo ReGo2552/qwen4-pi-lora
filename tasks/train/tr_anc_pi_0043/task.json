@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0043",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "A hand-edited playlist accepts a duration from #EXTINF:<seconds>,<label> only for the next nonempty non-comment path. Other comment lines do not consume it; the next path without a pending duration gets null. A new EXTINF replaces the previous pending value. Preserve duplicate paths and internal spaces. Return [{path,seconds}] in file order; seconds is a signed integer. Keep `bash inspect.sh` working both on stdin and on multiple file arguments, including names with spaces."
+}

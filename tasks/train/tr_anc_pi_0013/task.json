@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0013",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "tables",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The hex-map stencil rotates cube coordinates. Input cube is [x,y,z] with x+y+z=0. One clockwise notch sends [x,y,z] to [-z,-x,-y]. Support signed turn counts, return a three-element array, and leave the input alone. Six notches must be an identity even far from the origin. Keep the CLI stdin mode, the --batch importer and the named export run compatible."
+}

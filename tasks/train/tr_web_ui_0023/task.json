@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0023",
+  "category": "web",
+  "tags": [
+    "sheet",
+    "caption-phases",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Two cyclic ribbons of printable symbols start aligned. For the finite ribbons entered, report the smallest positive tick when both return to their starting *indices*, regardless of repeated letters. Count Unicode code points, not UTF-16 units. Empty ribbons give “—”; output the period followed by “ ticks”. Preserve the controls and sample reset; fix the existing local project."
+}

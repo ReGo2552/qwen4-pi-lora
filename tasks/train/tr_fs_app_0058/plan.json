@@ -1,0 +1,95 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mosaic_strips.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/mosaic_strips.go",
+            "edits": [
+              {
+                "oldText": "\t\tif i >= 2 && s[i-1] == '.' {\n",
+                "newText": "\t\tif i >= 2 && s[i-1] == '.' && s[i-2] == '.' {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const ticket = revision++;",
+                "newText": "const ticket = ++revision;"
+              },
+              {
+                "oldText": "if (lineSwitch.checked) return;",
+                "newText": "if (!lineSwitch.checked) return;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: mosaic_strips.go обрабатывает данные для «Паркет в один ряд».\nui/desk.js показывает последний ответ /api/mosaic-strips.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

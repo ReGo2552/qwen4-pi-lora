@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0003",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "bell-change",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Change-ringing strip. Start with the bell names on the first line (individual Unicode characters). Each following whitespace-separated number is a one-based left position of an adjacent pair to swap; ignore positions without a right neighbor. Return the final order, preserving repeated names.\n\nPOST /api/bell-change. JSON request {entry:string}; JSON response {preview:string}. Submit #work with #bell-change-source; replace #bell-change-result with the entire new server result on every run. Example: \"ABCD\\n1 2\" → \"BCAD\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax."
+}

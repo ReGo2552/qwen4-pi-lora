@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0029",
+  "category": "web",
+  "tags": [
+    "board",
+    "domino-printer",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Dark cells are punched out of a four-by-four sheet. Count the distinct ways to cover every remaining square with 1×2 stamps: “any” allows either orientation and “across” permits horizontal stamps only. Stamps cannot wrap between rows. A completely punched sheet admits one empty covering; reject other modes as “invalid”. Preserve the controls and sample reset; fix the existing local project."
+}

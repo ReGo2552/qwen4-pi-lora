@@ -1,0 +1,70 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "font-exclusions.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "font-exclusions.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "font-exclusions.jq",
+            "edits": [
+              {
+                "oldText": "sort_by(.i,.specific)",
+                "newText": "sort_by(.specific,.i)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n font-exclusions.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил преобразование в `font-exclusions.jq`.\nЧтение stdin и файлов в `font-exclusions.sh` осталось прежним.\n`bash examples.sh` прошёл."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Responsive proof cards</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="responsive-proof.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Proof room: interactive inspection</p>
+      <h1>Responsive proof cards</h1>
+    </header>
+    <div class="layout">
+      <section class="panel">
+        <h2>Proof selector</h2>
+        <label>Illustration <select id="plate"><option value="reed">Reed</option><option value="arch">Arch</option></select></label>
+        <button id="sample" type="button">Return to Reed</button>
+        <p>Below 600 CSS pixels the picture element should pick the portrait proof.</p>
+      </section>
+      <figure class="panel" style="margin:0">
+        <picture><source id="mobile" media="(max-width: 599px)"><img id="proof" alt="Reed" style="display:block;max-width:100%;height:auto"></picture>
+        <figcaption id="caption" aria-live="polite">Reed</figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

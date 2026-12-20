@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/scene_book.go",
+            "content": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = sceneBook }\nfunc sceneBook(source string) string {\n\ta := numbers(source)\n\tif len(a) < 2 || a[0] < 1 || len(a) != len(strings.Fields(source)) {\n\t\treturn \"invalid\"\n\t}\n\tk := a[0]\n\tlow, high := 0, 0\n\tfor _, x := range a[1:] {\n\t\tif x < 1 {\n\t\t\treturn \"invalid\"\n\t\t}\n\t\tlow = max(low, x)\n\t\thigh += x\n\t}\n\tfor low < high {\n\t\tmid := (low + high) / 2\n\t\tgroups, used := 1, 0\n\t\tfor _, x := range a[1:] {\n\t\t\tif used+x > mid {\n\t\t\t\tgroups++\n\t\t\t\tused = 0\n\t\t\t}\n\t\t\tused += x\n\t\t}\n\t\tif groups <= k {\n\t\t\thigh = mid\n\t\t} else {\n\t\t\tlow = mid + 1\n\t\t}\n\t}\n\treturn strconv.Itoa(low)\n}\n\nfunc numbers(text string) []int {\n\tvals := []int{}\n\tfor _, s := range strings.Fields(text) {\n\t\tn, err := strconv.Atoi(s)\n\t\tif err == nil {\n\t\t\tvals = append(vals, n)\n\t\t}\n\t}\n\treturn vals\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"scene-book-source\");\nconst output = document.getElementById(\"scene-book-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const response = await fetch(\"/api/scene-book\", {\n    method: \"POST\",\n    headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({source: text})\n  });\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.result;\n}\n\ndocument.querySelector(\"#sample-button\").addEventListener(\"click\", () => {\n  input.value = \"2 7 2 5 10 8\";\n  input.focus();\n});\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: scene_book.go обрабатывает данные для «Книга репетиций».\nui/desk.js показывает последний ответ /api/scene-book.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

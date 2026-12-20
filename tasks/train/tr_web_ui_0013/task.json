@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0013",
+  "category": "web",
+  "tags": [
+    "sheet",
+    "rolling-stamp",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A stamp roller repeats the Unicode glyphs in the top field. The bottom field is start,length (zero-based signed start; length 0..48 inclusive). Return that many impressions, wrapping in both directions. Zero impressions show “blank”; no motif or malformed settings show an em dash. Preserve the controls and sample reset; fix the existing local project."
+}

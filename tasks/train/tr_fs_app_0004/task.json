@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0004",
+  "category": "fullstack",
+  "tags": [
+    "press-sheets",
+    "browser_integration",
+    "http",
+    "new_feature"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь отсутствующий модуль «Экран каталога и листы печати». GET /api/print-preview?edition=A возвращает JSON {\"pages\":[{\"ref\":\"G3\",\"kind\":\"gloss\"},{\"ref\":\"M1\",\"kind\":\"matte\"},{\"ref\":\"G1\",\"kind\":\"gloss\"}]} именно в порядке тиража. Для B страницы M4 matte затем G2 gloss. #edition выбирает A/B. На экране #filter (all/matte/gloss) фильтрует #screen li по kind, текст каждого li — ref. Полный #paper li всегда содержит все ref текущего тиража. Только при печати показывай #paper вместо #screen и #tools; и @media print, и события beforeprint/afterprint должны работать. Возвращаясь с печати, сохраняй выбранный фильтр и издание. CSS для экранного и печатного состояния подготовлен; меняй обе выдачи согласованно. Серверную часть добавь как press_sheets.go (init назначает mount), браузерную как ui/desk.js; HTML-оболочка уже есть. Нужны работающий Go net/http и обычный JS без внешних зависимостей; проверь синтаксис и Go под -race."
+}

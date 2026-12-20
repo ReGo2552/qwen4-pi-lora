@@ -1,0 +1,121 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/duet_pulses.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/duet_pulses.go",
+            "edits": [
+              {
+                "oldText": "    \tif a[i]+k <= b[j] {\n",
+                "newText": "\t\tif a[i]+k < b[j] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/duet_pulses.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/duet_pulses.go",
+            "edits": [
+              {
+                "oldText": "\t\tif a[i]+k <= b[j] {\n",
+                "newText": "\t\tif a[i]+k < b[j] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const value = await ask(input.defaultValue);",
+                "newText": "const value = await ask(input.value);"
+              },
+              {
+                "oldText": "document.querySelector(\"#pins\").replaceChildren(item);",
+                "newText": "document.querySelector(\"#pins\").append(item);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Duet pulse alignment in duet_pulses.go.\nui/desk.js displays the latest response from /api/duet-pulses.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

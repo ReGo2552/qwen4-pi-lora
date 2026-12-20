@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sheet_creases.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sheet_creases_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sheet_creases.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tx = x - c\n",
+                "newText": "\t\t\tx = 2*c - x\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "FoldPoint: sheet_creases.go обновлён.\nОтразить правую часть относительно координаты каждого сгиба.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

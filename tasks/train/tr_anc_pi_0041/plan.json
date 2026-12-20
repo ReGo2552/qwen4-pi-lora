@@ -1,0 +1,121 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; head -n 8 -- 'sample document.txt'",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.sh"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review.mjs",
+            "offset": 22,
+            "limit": 22
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pen-moves.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pen-moves.mjs",
+            "edits": [
+              {
+                "oldText": "if (match[1]==='PD') { x=u; y=v; }",
+                "newText": "x=u; // retain the previous y coordinate"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node public.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pen-moves.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pen-moves.mjs",
+            "edits": [
+              {
+                "oldText": "x=u; // retain the previous y coordinate",
+                "newText": "x=u; y=v;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n inspect.sh && node --check pen-moves.mjs && node public.test.mjs && bash inspect.sh -- 'sample document.txt'",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил разбор формата в `pen-moves.mjs`.\n`node public.test.mjs` прошёл.\n`inspect.sh` обработал пример из файла."
+    }
+  ]
+}

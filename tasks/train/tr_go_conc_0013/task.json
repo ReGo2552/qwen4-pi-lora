@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0013",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "partitioned-weftphase",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A loom measures the signed alternating pull of a complete weft. The first sample is positive, the second is subtracted, and so on. The alternation must not restart at a worker boundary. Return zero for the empty weft. Fix the reduction in weftphase.go without changing Scan or the on-worker observer. Results must be independent of partition size and completion order. Keep the public tests and run them with the race detector."
+}

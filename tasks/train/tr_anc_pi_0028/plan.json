@@ -1,0 +1,93 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ligature-run.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ligature-run.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "lib/ligatures.jq",
+            "content": "def pick_longest: reduce .[] as $s (null; if .==null or ($s.from|length)>(.from|length) then $s else . end);\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ligature-run.jq",
+            "edits": [
+              {
+                "oldText": "| first)",
+                "newText": "| pick_longest)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ligature-run.jq",
+            "edits": [
+              {
+                "oldText": "include \"legacy\";",
+                "newText": "include \"ligatures\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n ligature-run.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил преобразование в `ligature-run.jq`.\nЧтение stdin и файлов в `ligature-run.sh` осталось прежним.\n`bash examples.sh` прошёл."
+    }
+  ]
+}

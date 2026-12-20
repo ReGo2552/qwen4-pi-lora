@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_todos.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_todos_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "go_todos.go",
+            "edits": [
+              {
+                "oldText": "            if needle.MatchString(c.Text) && len(group.List) == 1 {\n",
+                "newText": "\t\t\tif needle.MatchString(c.Text) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_todos.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "go_todos.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif needle.MatchString(c.Text) && len(group.List) == 1 {\n",
+                "newText": "\t\t\tif needle.MatchString(c.Text) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "CommentMarks: go_todos.go обновлён.\nСчитать каждый комментарий отдельно внутри общей группы.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

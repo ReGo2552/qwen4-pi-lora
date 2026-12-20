@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0013",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "spool-pitch",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Spool pitch meter. The first positive integer is a revolution in encoder ticks. The remaining nonnegative readings are positions strictly below that revolution. Accumulate forward travel: a decrease crosses one zero; equal readings add zero. Invalid readings or a nonpositive revolution return invalid. Without two readings travel is 0.\n\nPOST /api/spool-pitch. JSON request {trace:string}; JSON response {caption:string}. Submit #work with #spool-pitch-source; replace #spool-pitch-result with the entire new server result on every run. Example: \"8 7 0 0 2\" → \"3\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax."
+}

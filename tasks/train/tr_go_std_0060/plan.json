@@ -1,0 +1,68 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "route_spelling_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "route_spelling.go",
+            "content": "package main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/url\"\n\t\"strings\"\n)\n\nfunc wireSpelledPath(raw string) ([]byte, error) { return []byte(raw), nil }\nfunc applySpelledPathStream(src io.Reader, dst io.Writer) error {\n\n\tb, e := io.ReadAll(src)\n\tif e != nil {\n\t\treturn e\n\t}\n\tu, e := url.Parse(strings.TrimSpace(string(b)))\n\tif e != nil {\n\t\treturn e\n\t}\n\tif u.Scheme != \"\" || u.Host != \"\" || !strings.HasPrefix(u.Path, \"/\") {\n\t\treturn fmt.Errorf(\"expected local path\")\n\t}\n\t_, e = io.WriteString(dst, u.EscapedPath())\n\treturn e\n}\nfunc init() { streamSpelledPath = applySpelledPathStream; convertSpelledPath = SpelledPathRecord }\n\nfunc SpelledPathRecord(input string) (string, error) {\n\n\traw, err := wireSpelledPath(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertSpelledPath(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "SpelledPath: route_spelling.go обновлён.\nВозвратить EscapedPath, а не декодированный путь.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0030",
+  "category": "go",
+  "tags": [
+    "sample_options",
+    "http-routing",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "HTTP-симулятор маршрутов знает /mix (GET, POST, OPTIONS) и /ink (GET, OPTIONS). На OPTIONS известного пути ответь 204 и Allow в таком порядке через запятую с пробелом. Для неподдержанного метода верни 405 и такой же Allow; для любого метода неизвестного пути 404 без Allow. У обычных допустимых методов тело равно имени пути без /. Добавь недостающий конвертер в sample_options.go: точка регистрации уже есть в приложении. Публичная функция: RouteOptions."
+}

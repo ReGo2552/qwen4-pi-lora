@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0023",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "rack",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The loop recorder reports where a binary gate rises. pulses is one complete repeating loop: index 0 follows the last sample, not silence. Return the zero-based indices where the current sample is 1 and the preceding sample is 0, in ascending order. Empty, constant-high and constant-low loops have no rising edges. Keep the CLI stdin mode, the --batch importer and the named export run compatible."
+}

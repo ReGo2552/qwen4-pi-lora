@@ -1,0 +1,93 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ribbon-prefix.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ribbon-prefix.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "lib/ribbon.jq",
+            "content": "def common_start($b): . as $a | ([range(0;([($a|length),($b|length)]|min))|select($a[.]!=$b[.])] | .[0] // ([($a|length),($b|length)]|min)) as $end | $a[:$end];\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ribbon-prefix.jq",
+            "edits": [
+              {
+                "oldText": "map(select(. as $s | $strip|index($s)!=null))",
+                "newText": "common_start($strip)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ribbon-prefix.jq",
+            "edits": [
+              {
+                "oldText": "include \"legacy\";",
+                "newText": "include \"ribbon\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n ribbon-prefix.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил преобразование в `ribbon-prefix.jq`.\nЧтение stdin и файлов в `ribbon-prefix.sh` осталось прежним.\n`bash examples.sh` прошёл."
+    }
+  ]
+}

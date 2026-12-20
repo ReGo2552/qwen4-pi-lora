@@ -1,0 +1,15 @@
+{
+  "id": "tr_web_ui_0059",
+  "category": "web",
+  "tags": [
+    "picture-source",
+    "intrinsic-image",
+    "responsive-selection",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "The proof selector has two local illustrations, Reed and Arch. Below 600 CSS pixels choose the portrait variant (intrinsic size 120×180); at 600 or above choose the landscape fallback (240×120). Do not stretch one file into two supposed variants. Changing Illustration must replace the actually decoded resource, alt text and caption for that artwork, including on mobile. Return to Reed restores the default in the current viewport. Keep it entirely offline."
+}

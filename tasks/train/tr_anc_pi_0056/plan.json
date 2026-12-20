@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; head -n 8 -- 'sample document.txt'",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.sh"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review.mjs",
+            "offset": 22,
+            "limit": 22
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "glyph-bitmap.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "glyph-bitmap.mjs",
+            "edits": [
+              {
+                "oldText": "rows.push([...line].map(x=>Number.parseInt(x,16).toString(2)).join('').slice(0,width).replace(/0/g,'.').replace(/1/g,'#')); // prototype",
+                "newText": "rows.push(decode(line,width));"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "glyph-bitmap.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "glyph-bitmap-fields.mjs",
+            "content": "export function decode(hex,width) {\n  return [...hex].map(n=>Number.parseInt(n,16).toString(2).padStart(4,'0')).join('')\n    .slice(0,width).replace(/0/g,'.').replace(/1/g,'#');\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "glyph-bitmap.mjs",
+            "edits": [
+              {
+                "oldText": "rows.push([...line].map(x=>Number.parseInt(x,16).toString(2)).join('').slice(0,width).replace(/0/g,'.').replace(/1/g,'#'));",
+                "newText": "rows.push(decode(line,width));"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "glyph-bitmap.mjs",
+            "edits": [
+              {
+                "oldText": "// Optional field decoder.",
+                "newText": "import { decode } from './glyph-bitmap-fields.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n inspect.sh && node --check glyph-bitmap.mjs && node public.test.mjs && bash inspect.sh -- 'sample document.txt'",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил разбор формата в `glyph-bitmap.mjs`.\n`node public.test.mjs` прошёл.\n`inspect.sh` обработал пример из файла."
+    }
+  ]
+}

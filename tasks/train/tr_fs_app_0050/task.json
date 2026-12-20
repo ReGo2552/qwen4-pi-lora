@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0050",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "colored-socks",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Sock drawer guarantee. The first integer is a target K>=1 matching pairs of any colors. The rest are available sock counts per color (nonnegative integers). Socks are drawn blind without replacement. Return the smallest number of draws that guarantees K pairs, or none when the whole drawer has too few. A pair always contains two socks of one color.\n\nPOST /api/colored-socks. JSON request {input:string}; JSON response {view:string}. Submit #work with #colored-socks-source; replace #colored-socks-result with the entire new server result on every run. Example: \"3 2 2 2\" → \"6\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Clicking #sample-button replaces the current input with the published example and focuses the field, leaving the result alone."
+}

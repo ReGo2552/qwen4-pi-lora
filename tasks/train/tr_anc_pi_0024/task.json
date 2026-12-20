@@ -1,0 +1,17 @@
+{
+  "id": "tr_anc_pi_0024",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "tables",
+    "batch-cli",
+    "new-module",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Судья игры с цветными фишками дважды засчитывает совпадения. solution и guess — равнодлинные массивы меток с возможными повторами. Сначала посчитай placed там, где совпали и позиция, и цвет; из остальных фишек посчитай near по общим цветам без повторного использования фишки. Верни {placed,near}. Сохрани запуск через stdin, импорт --batch и именованный экспорт run. Вынеси новое правило в peg-judge-rule.mjs."
+}

@@ -1,0 +1,107 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; git --version",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture.mjs",
+            "offset": 5,
+            "limit": 10
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "branch-distance.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "query.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "branch-distance-value.mjs",
+            "content": "export function decode(left,right) {\n  if (left && right) return 'diverged';\n  if (left) return 'left-ahead';\n  if (right) return 'right-ahead';\n  return 'same';\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "branch-distance.mjs",
+            "edits": [
+              {
+                "oldText": "const relation=leftOnly ? 'left-ahead' : rightOnly ? 'right-ahead' : 'same';",
+                "newText": "const relation=decode(leftOnly,rightOnly);"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "branch-distance.mjs",
+            "edits": [
+              {
+                "oldText": "// Value adapter hook.",
+                "newText": "import {decode} from './branch-distance-value.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check branch-distance.mjs && node --check inspect.mjs && node public.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил запрос отчёта в `branch-distance.mjs`.\nЗапустил `node --check` и `node public.test.mjs`.\nПроверка на одноразовом репозитории прошла."
+    }
+  ]
+}

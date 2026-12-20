@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Tween sample</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="curve-sampler.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Tween sample</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Sample tween</h2>
+        <form>
+          <label>Timeline %<input id="dial-a" aria-label="Timeline %" type="number" step="any" value="0"></label>
+        <label>Control ordinate %<input id="dial-b" aria-label="Control ordinate %" type="number" step="any" value="50"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Sample tween</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Position</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Tween sample: <code>0.0%</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

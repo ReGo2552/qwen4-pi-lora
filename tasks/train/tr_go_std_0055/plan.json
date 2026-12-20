@@ -1,0 +1,85 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "file_tail_rows_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "file_tail_rows.go",
+            "content": "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io/fs\"\n\t\"strconv\"\n\t\"testing/fstest\"\n)\n\ntype boardFiles struct {\n\tFiles map[string]string\n\tAt    string\n\tKey   string\n}\n\nfunc InspectTailRows(disk fs.FS, at, key string) (string, error) {\n\n\tn, e := strconv.Atoi(key)\n\tif e != nil || n < 1 || n > 1000 {\n\t\treturn \"\", fmt.Errorf(\"invalid tail count\")\n\t}\n\tdata, e := fs.ReadFile(disk, at)\n\tif e != nil {\n\t\treturn \"\", e\n\t}\n\tif len(data) == 0 {\n\t\treturn \"\", nil\n\t}\n\tlines := bytes.SplitAfter(data, []byte{'\\n'})\n\tif len(lines) == 0 {\n\t\tlines = lines[:len(lines)-1]\n\t}\n\tif len(lines) > n {\n\t\tlines = lines[len(lines)-n:]\n\t}\n\treturn string(bytes.Join(lines, nil)), nil\n}\nfunc init() { convertTailRows = TailRowsRecord }\n\nfunc TailRowsRecord(input string) (string, error) {\n\n\tvar test boardFiles\n\tif err := json.Unmarshal([]byte(input), &test); err != nil {\n\t\treturn \"\", err\n\t}\n\tdisk := fstest.MapFS{}\n\tfor name, value := range test.Files {\n\t\tif !fs.ValidPath(name) || name == \".\" {\n\t\t\treturn \"\", fmt.Errorf(\"invalid file name %q\", name)\n\t\t}\n\t\tdisk[name] = &fstest.MapFile{Data: []byte(value)}\n\t}\n\treturn InspectTailRows(disk, test.At, test.Key)\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "file_tail_rows.go",
+            "edits": [
+              {
+                "oldText": "\tif len(lines) == 0 {\n",
+                "newText": "\tif len(lines[len(lines)-1]) == 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "TailRows: file_tail_rows.go обновлён.\nНе принимать пустой суффикс после LF за дополнительную строку.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

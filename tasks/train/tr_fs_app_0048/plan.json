@@ -1,0 +1,81 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/notes/working.txt"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/margin_patch.go",
+            "content": "package main\n\nimport (\n\t_ \"embed\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"sync\"\n)\n\n//go:embed notes/working.txt\nvar noteText string\n\nfunc init() {\n\tmount = func(m *http.ServeMux) {\n\t\trevision := 0\n\t\tvar lock sync.Mutex\n\t\tm.HandleFunc(\"GET /api/working-note\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tw.Header().Set(\"Content-Type\", \"text/plain; charset=utf-8\")\n\t\t\tio.WriteString(w, noteText)\n\t\t})\n\t\tsend := func(w http.ResponseWriter) {\n\t\t\tnote := \"ожидает сверки\"\n\t\t\tif revision != 0 {\n\t\t\t\tnote = fmt.Sprintf(\"проверка %d\", revision)\n\t\t\t}\n\t\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\t\tjson.NewEncoder(w).Encode(map[string]any{\"revision\": revision, \"note\": note})\n\t\t}\n\t\tm.HandleFunc(\"GET /api/margin\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tlock.Lock()\n\t\t\tdefer lock.Unlock()\n\t\t\tsend(w)\n\t\t})\n\t\tm.HandleFunc(\"POST /api/margin/advance\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tlock.Lock()\n\t\t\tdefer lock.Unlock()\n\t\t\trevision++\n\t\t\tsend(w)\n\t\t})\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const draft = document.querySelector(\"#draft\");\nconst margin = document.querySelector(\"#margin-data\"), advance = document.querySelector(\"#advance\");\nfunction show({revision,note}) { margin.textContent=revision+\": \"+note; }\n\ndraft.readOnly=true;\nfetch(\"/api/working-note\")\n  .then(r=>r.text())\n  .then(raw=>{ draft.value=raw; draft.readOnly=false; });\nfetch(\"/api/margin\").then(r=>r.json()).then(show);\nadvance.addEventListener(\"click\",async()=>{\n  advance.disabled=true;\n  try {\n    const r=await fetch(\"/api/margin/advance\",{method:\"POST\"});\n    if (r.ok) show(await r.json());\n  } finally { advance.disabled=false; }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил margin_patch.go и ui/desk.js.\nJSON-ответ обновляет только соседнюю карточку, не меняя текст, выделение и прокрутку черновика.\nПроверил синтаксис JS, go vet и тест Go под -race."
+    }
+  ]
+}

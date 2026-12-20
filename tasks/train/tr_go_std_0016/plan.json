@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ppm_poster.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ppm_poster_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ppm_poster.go",
+            "edits": [
+              {
+                "oldText": "\t\tif s >= score {\n",
+                "newText": "\t\tif s > score {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated BrightSample in ppm_poster.go.\nKeep the earliest pixel when two brightness sums are equal.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

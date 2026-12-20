@@ -1,0 +1,68 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "off_mesh_edges_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "off_mesh_edges.go",
+            "content": "package main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"io\"\n\t\"math\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc wireMeshTopology(raw string) ([]byte, error) { return []byte(raw), nil }\nfunc applyMeshTopologyStream(src io.Reader, dst io.Writer) error {\n\n\tb, e := io.ReadAll(src)\n\tif e != nil {\n\t\treturn e\n\t}\n\traw := strings.TrimSpace(string(b))\n\tlines := strings.Split(raw, \"\\n\")\n\tif len(lines) < 2 || strings.TrimSpace(lines[0]) != \"OFF\" {\n\t\treturn fmt.Errorf(\"invalid mesh header\")\n\t}\n\thead := strings.Fields(lines[1])\n\tif len(head) != 3 || head[2] != \"0\" {\n\t\treturn fmt.Errorf(\"bad counts\")\n\t}\n\tv, e := strconv.Atoi(head[0])\n\tf, t := strconv.Atoi(head[1])\n\tif e != nil || t != nil || v < 0 || v > 10000 || f < 0 || f > 10000 || len(lines) != 2+v+f {\n\t\treturn fmt.Errorf(\"inconsistent row count\")\n\t}\n\tfor _, line := range lines[2 : 2+v] {\n\t\txyz := strings.Fields(line)\n\t\tif len(xyz) != 3 {\n\t\t\treturn fmt.Errorf(\"need XYZ\")\n\t\t}\n\t\tfor _, x := range xyz {\n\t\t\tz, e := strconv.ParseFloat(x, 64)\n\t\t\tif e != nil || math.IsNaN(z) || math.IsInf(z, 0) {\n\t\t\t\treturn fmt.Errorf(\"bad vertex\")\n\t\t\t}\n\t\t}\n\t}\n\tedges := map[[2]int]bool{}\n\tfor _, line := range lines[2+v:] {\n\t\ts := strings.Fields(line)\n\t\tif len(s) < 4 {\n\t\t\treturn fmt.Errorf(\"short face\")\n\t\t}\n\t\tk, e := strconv.Atoi(s[0])\n\t\tif e != nil || k != len(s)-1 {\n\t\t\treturn fmt.Errorf(\"wrong face width\")\n\t\t}\n\t\tids := make([]int, k)\n\t\tseen := map[int]bool{}\n\t\tfor j, x := range s[1:] {\n\t\t\ta, e := strconv.Atoi(x)\n\t\t\tif e != nil || a < 0 || a >= v || seen[a] {\n\t\t\t\treturn fmt.Errorf(\"invalid face index\")\n\t\t\t}\n\t\t\tids[j] = a\n\t\t\tseen[a] = true\n\t\t}\n\t\tfor j, a := range ids {\n\t\t\tc := ids[(j+1)%k]\n\t\t\tif a > c {\n\t\t\t\ta, c = c, a\n\t\t\t}\n\t\t\tedges[[2]int{a, c}] = true\n\t\t}\n\t}\n\t_, e = fmt.Fprintf(dst, \"edges=%d chi=%d\", len(edges), v-len(edges)+f)\n\treturn e\n}\nfunc init() { streamMeshTopology = applyMeshTopologyStream; convertMeshTopology = MeshTopologyRecord }\n\nfunc MeshTopologyRecord(input string) (string, error) {\n\n\traw, err := wireMeshTopology(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertMeshTopology(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "MeshTopology: off_mesh_edges.go обновлён.\nНормализовать неориентированное ребро до пары с меньшим индексом впереди.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

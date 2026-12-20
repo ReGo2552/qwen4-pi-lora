@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0047",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "git-read-only",
+    "offline-fixture",
+    "multi-file",
+    "cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Summarize features that actually landed on the first-parent line between base (exclusive) and tip (inclusive). Return just the text after the exact subject prefix \"feat: \", oldest first. Do not list features that exist only in the second parent of a merge. Do not inspect the current checkout or use its branch name. The public CLI is node inspect.mjs REPO with one JSON object on stdin. The report must be read-only; run tests only in disposable local fixtures."
+}

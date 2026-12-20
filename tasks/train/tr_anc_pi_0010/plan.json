@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' lens-barrel.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lens-barrel.mjs",
+            "offset": 32,
+            "limit": 8
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lens-barrel.mjs",
+            "edits": [
+              {
+                "oldText": "const f = wideMM === longMM ? first : first+'–'+second;",
+                "newText": "const f = wideTenths === longTenths ? first : first+'–'+second;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check lens-barrel.mjs && node --check cli.mjs && node sample.test.mjs && node cli.mjs --sample lens-barrel",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `lens-barrel.mjs` for `lens-barrel`.\nThe other workbench commands retain their existing contract.\nSyntax checks and `node sample.test.mjs` passed."
+    }
+  ]
+}

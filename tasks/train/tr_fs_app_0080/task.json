@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0080",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "new_feature",
+    "orchard-paper",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Implement the missing feature in Orchard path on paper. In a nonempty rectangular grid of digits 0..9 and #, start at the upper-left and finish at the lower-right. Move right or down only; # is impassable. Return the greatest total digit value collected including both endpoints, or none when there is no path. A malformed grid returns invalid.\n\nPOST /api/orchard-paper. JSON request {sample:string}; JSON response {preview:string}. Submit #work with #orchard-paper-source; replace #orchard-paper-result with the entire new server result on every run. Example: \"12\\n34\" → \"8\". Keep the shell; add orchard_paper.go (register runQuery) and ui/desk.js. Stay dependency-free; check Go under the race detector and validate the JS syntax. Clicking #sample-button replaces the current input with the published example and focuses the field, leaving the result alone."
+}

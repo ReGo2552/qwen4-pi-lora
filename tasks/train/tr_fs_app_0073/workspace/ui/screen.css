@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #173442; }
+body { margin: 0; background: #edf2ef; }
+main { width: min(96%, 56rem); margin: 2rem auto; padding: 1.3rem; background: white; }
+h1, h2, p { margin-block: .4rem; overflow-wrap: anywhere; }
+.eyebrow { color: #326759; letter-spacing: .05em; }
+form, section { display: grid; gap: .6rem; padding-block: .8rem; }
+textarea, pre { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #79938c; }
+pre { margin: 0; min-height: 2.4rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+button { min-height: 2.5rem; padding-inline: 1rem; }
+@media (min-width: 58rem) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  header, #status { grid-column: 1 / -1; }
+}

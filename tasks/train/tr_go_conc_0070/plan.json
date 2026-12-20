@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bucketshutter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/bucketshutter.go",
+            "content": "package bucketshutter\n\nimport (\n\t\"context\"\n)\n\nfunc init() { collectDrops = collectShutter }\n\nfunc collectShutter(ctx context.Context, drops <-chan int, shutter <-chan struct{}, out Log) error {\n\tsum, n := 0, 0\n\temit := func() error {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn ctx.Err()\n\t\tcase out <- sum:\n\t\t\tsum = 0\n\t\t\tn = 0\n\t\t\treturn nil\n\t\t}\n\t}\n\tfor {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn ctx.Err()\n\t\tcase _, ok := <-shutter:\n\t\t\tif !ok {\n\t\t\t\tshutter = nil\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif e := emit(); e != nil {\n\t\t\t\treturn e\n\t\t\t}\n\t\tcase v, ok := <-drops:\n\t\t\tif !ok {\n\t\t\t\tif n != 0 {\n\t\t\t\t\treturn emit()\n\t\t\t\t}\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\tsum += v\n\t\t\tn++\n\t\t}\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `bucketshutter.go`.\nАвтоматическая последняя запись зависит от числа накопленных порций, а не от ненулевой суммы.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

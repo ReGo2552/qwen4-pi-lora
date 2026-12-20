@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0043",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "cut-list",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Shelf offcut optimizer. Input K followed by positive lengths. A supplier sells one board of length K, and each listed offcut can be selected once. Without kerf, maximize the sum not exceeding K; report unused length. The same length can appear on multiple distinct pieces. Invalid nonpositive lengths or negative capacity return invalid.\n\nPOST /api/cut-list. JSON request {entry:string}; JSON response {view:string}. Submit #work with #cut-list-source; replace #cut-list-result with the entire new server result on every run. Example: \"10 4 5\" → \"1\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Each click on #clip appends a copy of the current output to #pins as a new li; keep earlier pins, including repeated ones."
+}

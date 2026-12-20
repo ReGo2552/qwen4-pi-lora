@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flat_json_keys.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flat_json_keys_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "flat_json_keys.go",
+            "edits": [
+              {
+                "oldText": "\t\tif seen[k] && len(k) == 0 {\n",
+                "newText": "\t\tif seen[k] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated PlotKeys in flat_json_keys.go.\nReject repeated decoded names while discarding nested values as complete units.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

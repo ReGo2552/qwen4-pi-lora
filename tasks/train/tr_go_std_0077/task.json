@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0077",
+  "category": "go",
+  "tags": [
+    "multipart_order",
+    "mime-multipart-writer",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Сборщик офлайн-формы принимает JSON-массив {Name,Filename,Text}. Если Filename непусто, создай файловую часть, иначе обычное поле. Одинаковые Name могут повторяться; порядок важен. Собери настоящую форму через mime/multipart, прочитай её и выведи JSON-массив троек [имя,файл,текст] в том же порядке. Имя части не может быть пустым. Исправь multipart_order.go, сохранив интерфейс командной строки. Публичная функция: ProofParts."
+}

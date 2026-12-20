@@ -1,0 +1,78 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/perforation-copy.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/perforation-copy.js",
+            "edits": [
+              {
+                "oldText": "\n\treturn Array.from(source,(c,i)=>c===setting[i]?'.':c==='x'?'-':'+').join('') || 'blank';\n",
+                "newText": "  return Array.from(source,(c,i)=>c===setting[i]?'.':c==='x'?'+':'-').join('') || 'blank';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/perforation-copy.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/perforation-copy.js",
+            "edits": [
+              {
+                "oldText": "  return Array.from(source,(c,i)=>c===setting[i]?'.':c==='x'?'-':'+').join('') || 'blank';",
+                "newText": "  return Array.from(source,(c,i)=>c===setting[i]?'.':c==='x'?'+':'-').join('') || 'blank';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check perforation-copy.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `perforation-copy.js` for Punch copy desk.\nKept the browser panel and sample reset intact.\nBoth scripts pass `node --check`; `node smoke.cjs` passes."
+    }
+  ]
+}

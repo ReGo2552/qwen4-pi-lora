@@ -1,0 +1,17 @@
+{
+  "id": "tr_anc_pi_0020",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "rack",
+    "batch-cli",
+    "new-module",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The prop-room mixer should crossfade two arrays of equal length containing integer channel levels 0..255. index is an integer from 0 to steps (steps >=1). Return each interpolated channel rounded to nearest, ties upward; do not round channels separately before summing. The two endpoint arrays must not change. Keep the CLI stdin mode, the --batch importer and the named export run compatible. Put the correction in a new helper lamp-fade-rule.mjs."
+}

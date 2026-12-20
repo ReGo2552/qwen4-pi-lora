@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0046",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "phone-keypad",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Клавиши буквенного указателя». Одна строка из латинских букв (регистр не важен), пробелов и прочих символов. На классической клавиатуре 2=ABC,3=DEF,4=GHI,5=JKL,6=MNO,7=PQRS,8=TUV,9=WXYZ. Для каждой буквы напечатай цифру столько раз, какой её номер внутри группы; пробел даёт 0, прочее пропускай. Разделитель между вводами — вертикальная черта.\n\nGET /api/phone-keypad. Query parameter reading; finite text/event-stream: event line with JSON {rendered:string} per output line, then complete. Форма #work, поле #phone-keypad-source, результат #phone-keypad-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"cab\" → \"222|2|22\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Флажок #line-mode включает отдельный список #line-view: по одному li на строку результата, включая пустую; в выключенном состоянии список пуст."
+}

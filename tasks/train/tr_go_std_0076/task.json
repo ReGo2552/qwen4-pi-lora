@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0076",
+  "category": "go",
+  "tags": [
+    "zip_sheet_store",
+    "zip-file-header",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "The poster bundler writes a ZIP of ordered JSON records {Name,Text,Stored}. Keep input order and text bytes. Stored entries must use zip.Store even for large input; the others use zip.Deflate. The command previews the resulting real archive as name:method:uncompressed-size per line (method is store or deflate). Names must be unique nonempty fs.ValidPath files. Repair zip_sheet_store.go without changing the existing CLI. Keep BundleMethods and the public tests."
+}

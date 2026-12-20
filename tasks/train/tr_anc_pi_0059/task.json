@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0059",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Каждая строка геометрического отчёта: writingMode direction BS BE IS IE. Последние четыре числа — block-start, block-end, inline-start, inline-end. Верни массив физических полей для каждой строки в порядке [top,right,bottom,left]. horizontal-tb: block идёт сверху вниз; vertical-rl и vertical-lr: блоки справа налево и слева направо; inline в вертикальном режиме для ltr идёт сверху вниз, для rtl наоборот. Сохрани запуск через `bash inspect.sh` как со stdin, так и с несколькими файлами, в том числе с пробелами в именах."
+}

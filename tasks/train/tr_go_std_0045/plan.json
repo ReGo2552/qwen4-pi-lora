@@ -1,0 +1,68 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dot_proof_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "dot_proof.go",
+            "content": "package main\n\nimport (\n\t\"bufio\"\n\t\"bytes\"\n\t\"io\"\n\t\"net/textproto\"\n)\n\nfunc wireProofBlock(raw string) ([]byte, error) { return []byte(raw), nil }\nfunc applyProofBlockStream(src io.Reader, dst io.Writer) error {\n\n\tr := textproto.NewReader(bufio.NewReader(src))\n\tdata, e := io.ReadAll(r.DotReader())\n\tif e != nil {\n\t\treturn e\n\t}\n\t_, e = dst.Write(data)\n\treturn e\n}\nfunc init() { streamProofBlock = applyProofBlockStream; convertProofBlock = ProofBlockRecord }\n\nfunc ProofBlockRecord(input string) (string, error) {\n\n\traw, err := wireProofBlock(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertProofBlock(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ProofBlock: dot_proof.go обновлён.\nОграничить чтение одним блоком до его одиночного терминатора.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0058",
+  "category": "go",
+  "tags": [
+    "preview_endpoint",
+    "net-split-host-port",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "В списке локальных подключений каждая непустая строка имеет формат host:port для библиотеки net.SplitHostPort. IPv6-литералы заключены в квадратные скобки и могут содержать зону; DNS-имя разрешать не нужно. Порт 1..65535. Выведи на строку «host | decimal-port» без скобок и ведущих нулей порта. Строка без явного порта — ошибка. Исправь preview_endpoint.go, сохранив интерфейс командной строки. Публичная функция: EndpointCards."
+}

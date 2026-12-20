@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/stone_skips.go",
+            "content": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = stoneSkips }\nfunc stoneSkips(source string) string {\n\ta := numbers(source)\n\tif len(a) == 0 {\n\t\treturn \"none\"\n\t}\n\tif len(a) == 1 {\n\t\treturn \"0\"\n\t}\n\tedge, reach, steps := 0, 0, 0\n\tfor i := 0; i < len(a)-1; i++ {\n\t\tif i > reach {\n\t\t\treturn \"none\"\n\t\t}\n\t\treach = max(reach, i+a[i])\n\t\tif i == edge {\n\t\t\tif reach == edge {\n\t\t\t\treturn \"none\"\n\t\t\t}\n\t\t\tsteps++\n\t\t\tedge = reach\n\t\t\tif edge >= len(a)-1 {\n\t\t\t\treturn strconv.Itoa(steps)\n\t\t\t}\n\t\t}\n\t}\n\treturn \"none\"\n}\n\nfunc numbers(text string) []int {\n\tvals := []int{}\n\tfor _, s := range strings.Fields(text) {\n\t\tn, err := strconv.Atoi(s)\n\t\tif err == nil {\n\t\t\tvals = append(vals, n)\n\t\t}\n\t}\n\treturn vals\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"stone-skips-source\");\nconst output = document.getElementById(\"stone-skips-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const response = await fetch(\"/api/stone-skips\", {\n    method: \"POST\",\n    headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({sample: text})\n  });\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.view;\n}\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: stone_skips.go обрабатывает данные для «Прыжки по камням».\nui/desk.js показывает последний ответ /api/stone-skips.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

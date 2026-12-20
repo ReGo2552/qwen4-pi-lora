@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0066",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "actor-transcript",
+    "race-detector",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A rehearsal booth receives ordered control and sample messages on one channel. It starts unmuted. Mute and Live change the mode immediately; only audible Sample messages go out. Channel close finishes successfully and cancellation must release a blocked speaker. Do not close caller-owned channels. Add the missing implementation in mutecue.go. Keep the contract and run the offline race-enabled tests. The existing sample-only adapter ignores controls. Register the new ordered cue handler in routeBooth."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0063",
+  "category": "go",
+  "tags": [
+    "iso_week_labels",
+    "iso-week-year",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A diary importer accepts one ISO civil date per nonempty line in YYYY-MM-DD. Output the ISO week-year and zero-padded week as YYYY-Www on each line. Near New Year the ISO week-year may differ from the calendar year. Use the standard calendar and reject invalid dates rather than normalizing them. Repair iso_week_labels.go without changing the existing CLI. Keep WeekLabels and the public tests."
+}

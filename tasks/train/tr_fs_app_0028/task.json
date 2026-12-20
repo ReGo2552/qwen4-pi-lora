@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0028",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "new_feature",
+    "dropped-glyph",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Потерянная литера». В первой непустой строке находится оригинал надписи, во второй — отпечаток, который на один символ Unicode короче. Найди самую левую позицию с 1, удаление которой даёт отпечаток без иных изменений. Если невозможно — none. Допускается пустой отпечаток для оригинала из одной литеры.\n\nPOST /api/dropped-glyph. JSON request {source:string}; JSON response {summary:string}. Форма #work, поле #dropped-glyph-source, результат #dropped-glyph-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"абба\\nаба\" → \"2\". Сохрани оболочку; добавь dropped_glyph.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Флажок #line-mode включает отдельный список #line-view: по одному li на строку результата, включая пустую; в выключенном состоянии список пуст."
+}

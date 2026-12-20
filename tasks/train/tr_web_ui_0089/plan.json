@@ -1,0 +1,96 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ruler-number.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ruler-number.js",
+            "edits": [
+              {
+                "oldText": "const cents=sign * whole*100+fraction;",
+                "newText": "const cents=(whole===0?1:sign) * (whole*100+fraction);"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/panel.js",
+            "edits": [
+              {
+                "oldText": "  draft.value=formatHundredths(saved,loc.value);\n  refresh();\n});\ndraft.addEventListener",
+                "newText": "  refresh();\n});\ndraft.addEventListener"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ruler-number.js",
+            "edits": [
+              {
+                "oldText": "const cents=(whole===0?1:sign) * (whole*100+fraction);",
+                "newText": "const cents=sign * (whole*100+fraction);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ruler-number.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed signed hundredths in ruler-number.js.\nThe notation switch in panel.js now keeps unfinished pencil input.\nBoth scripts pass node --check and the public decimal examples pass."
+    }
+  ]
+}

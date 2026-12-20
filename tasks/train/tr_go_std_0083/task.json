@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0083",
+  "category": "go",
+  "tags": [
+    "testjson_summary",
+    "go-test-json",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "An offline CI console reads the newline-delimited objects emitted by go test -json. Count terminal pass, fail and skip events only for named top-level tests (exclude package-only events and subtests whose Test contains /). Ignore run/output/pause events and empty lines. Print pass=N fail=N skip=N. Malformed JSON is an error, even after valid lines. Repair testjson_summary.go without changing the existing CLI. Keep TestOutcomes and the public tests."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0036",
+  "category": "web",
+  "tags": [
+    "board",
+    "matching-hooks",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Each selected tile offers a possible row–column pairing on a display rig. Return the maximum number of pairings that use no rail (row or column) twice. A lower-field digit 1..4 disables that column; “all” keeps every column. Invalid settings show “invalid”. Do not select the first pairing greedily when reassignment fits more pieces. Build the missing browser module from scratch; the interface contract is in BRIEF.md."
+}

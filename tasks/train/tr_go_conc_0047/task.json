@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0047",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "per-item-close",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Поток вкладок атласа выдаёт ReadCloser, который принадлежит обработчику. Run передаёт поток consume и закрывает каждую принятую вкладку перед чтением следующей, даже при ошибке consume. Ошибка обработки приоритетнее ошибки Close. Сохрани API и проверь отсутствие гонок и зависших горутин."
+}

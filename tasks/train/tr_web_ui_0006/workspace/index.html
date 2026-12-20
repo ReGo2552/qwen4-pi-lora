@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Punch copy desk</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="perforation-copy.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Paper workshop</p>
+      <h1>Punch copy desk</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Make correction strip</h2>
+        <form>
+          <label>Master strip<textarea id="source" name="source" spellcheck="false">x.x</textarea></label>
+        <label>Copy strip<input id="setting" name="setting" value="x.x"></label>
+        <div class="controls"><button type="submit">Make correction strip</button><button type="reset">Sample</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Punch corrections</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Punch copy desk: <code>...</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

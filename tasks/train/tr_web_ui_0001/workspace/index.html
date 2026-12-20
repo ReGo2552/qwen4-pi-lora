@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Transposed sorts</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="proof-swap.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Paper workshop</p>
+      <h1>Transposed sorts</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Compare type</h2>
+        <form>
+          <label>Galley<textarea id="source" name="source" spellcheck="false">mat</textarea></label>
+        <label>Corrected copy<input id="setting" name="setting" value="mta"></label>
+        <div class="controls"><button type="submit">Compare type</button><button type="reset">Sample</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Proof mark</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Transposed sorts: <code>2↔3</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

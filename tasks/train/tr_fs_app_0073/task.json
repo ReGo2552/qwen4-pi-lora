@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0073",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "duet-pulses",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Duet pulse alignment. Line one contains a nonnegative tolerance in ticks. Lines two and three are nondecreasing sequences of integer beat times for two musicians. Pair each beat at most once while preserving order. Maximize the number of pairs whose times differ by at most tolerance; duplicates are distinct beats. Output the maximum, or invalid for malformed or decreasing inputs. Either sequence may be empty.\n\nPOST /api/duet-pulses. JSON request {paper:string}; JSON response {preview:string}. Submit #work with #duet-pulses-source; replace #duet-pulses-result with the entire new server result on every run. Example: \"1\\n1 2 5\\n2 3 6\" → \"3\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Each click on #clip appends a copy of the current output to #pins as a new li; keep earlier pins, including repeated ones."
+}

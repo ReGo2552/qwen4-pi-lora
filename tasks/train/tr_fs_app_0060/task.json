@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0060",
+  "category": "fullstack",
+  "tags": [
+    "local-proof-image",
+    "browser_integration",
+    "http",
+    "new_feature"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Implement the missing feature in Blob preview card. The form chooses lake or plum. GET /api/card.svg?tone=lake|plum must return a valid image/svg+xml document of intrinsic width 24 and height 14. Its rect fills the card, lake in #29888b and plum in #7d4561. On #render fetch the image, turn its reply into a Blob URL and show it in img#proof. A second render must keep the new image usable and release the preceding Blob URL once its replacement has successfully loaded. Do not revoke the current image immediately or leak earlier ones. No external files or image libraries. Add local_proof_image.go (register mount in init) and ui/desk.js to the existing shell. Use offline Go net/http and plain JavaScript. Check JavaScript syntax and race-enabled Go tests."
+}

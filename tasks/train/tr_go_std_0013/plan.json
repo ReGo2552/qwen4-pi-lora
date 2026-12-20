@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "graded_lens.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "graded_lens_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "graded_lens.go",
+            "edits": [
+              {
+                "oldText": "    if q%25 != 0 && v*100+q > 10000 {\n",
+                "newText": "\tif q%25 != 0 || v*100+q > 10000 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "graded_lens.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "graded_lens.go",
+            "edits": [
+              {
+                "oldText": "\tif q%25 != 0 && v*100+q > 10000 {\n",
+                "newText": "\tif q%25 != 0 || v*100+q > 10000 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated LensTicks in graded_lens.go.\nCheck both the increment and the measurement range.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

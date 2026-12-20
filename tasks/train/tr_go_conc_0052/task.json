@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0052",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "shared-cursor",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Плоттер читает несколько односимвольных трафаретов через общий io.ReadSeeker. ReadAt переводит каретку к позиции и читает байт. Пара seek/read должна быть одной критической секцией для всех клиентов; ошибку Seek или ReadFull возвращай как есть. Сохрани API и проверь отсутствие гонок и зависших горутин."
+}

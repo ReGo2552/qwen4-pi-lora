@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Ping-pong cels</title>
+  <link rel="stylesheet" href="paper.css">
+  <script>window.calculate = () => "not connected";</script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Ping-pong cels</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Scrub strip</h2>
+        <form>
+          <label>Cel count<input id="dial-a" aria-label="Cel count" type="number" step="any" value="3"></label>
+        <label>Tick<input id="dial-b" aria-label="Tick" type="number" step="any" value="0"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Scrub strip</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Current to next</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Ping-pong cels: <code>1 → 2</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

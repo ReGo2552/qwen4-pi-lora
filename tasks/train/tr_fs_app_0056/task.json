@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0056",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "new_feature",
+    "stereo-meter",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Баланс стереопары». Каждая строка — пара целых L R. Для всех корректных строк накопи суммы квадратов каналов. Назови канал с большей суммой left или right, при равенстве center, затем после двоеточия модуль разности сумм. Пустая выборка даёт center:0; пропускай неверные строки. Числа по модулю не больше 1000.\n\nGET /api/stereo-meter. Query parameter sample; finite text/event-stream: event line with JSON {summary:string} per output line, then complete. Форма #work, поле #stereo-meter-source, результат #stereo-meter-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"-3 2\\n0 1\" → \"left:4\". Сохрани оболочку; добавь stereo_meter.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Кнопка #sample-button должна заменить существующий ввод опубликованным примером и вернуть фокус в поле, не меняя результата."
+}

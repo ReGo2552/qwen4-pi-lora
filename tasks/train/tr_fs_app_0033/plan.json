@@ -1,0 +1,121 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/toggle_galton.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/toggle_galton.go",
+            "edits": [
+              {
+                "oldText": "    \t\t} else {\n\t\t\t\trow[x] = 'L'\n",
+                "newText": "\t\t\t} else {\n\t\t\t\trow[x] = 'R'\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/toggle_galton.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/toggle_galton.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t} else {\n\t\t\t\trow[x] = 'L'\n",
+                "newText": "\t\t\t} else {\n\t\t\t\trow[x] = 'R'\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "output.textContent = String(value.length);",
+                "newText": "output.textContent = value;"
+              },
+              {
+                "oldText": "event.altKey && event.key",
+                "newText": "event.ctrlKey && event.key"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Toggle pegboard in toggle_galton.go.\nui/desk.js displays the latest response from /api/toggle-galton.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

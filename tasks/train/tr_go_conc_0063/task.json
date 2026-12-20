@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0063",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "isolated-workers",
+    "race-detector",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A sculpting editor evaluates independent trials in parallel. Each trial receives its own mutable copy of the input shape (a flat vector of integers) and may change it. Return scores in trial order. Do not edit the caller’s shape or serialize the callbacks. Add the missing implementation in claytrials.go. Keep the contract and run the offline race-enabled tests. Score currently uses a sequential preview with one working sample. Register an independent-trials provider in scoreTrials."
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Reed stops</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="reed-alignment.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Paper workshop</p>
+      <h1>Reed stops</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Open stops</h2>
+        <form>
+          <label>Manual keys<textarea id="source" name="source" spellcheck="false">60</textarea></label>
+        <label>Stop offsets<input id="setting" name="setting" value="0 12"></label>
+        <div class="controls"><button type="submit">Open stops</button><button type="reset">Sample</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Sounding MIDI pitches</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Reed stops: <code>60,72</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
