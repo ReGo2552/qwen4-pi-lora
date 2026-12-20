@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ring-keys-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ring-keys.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ring-keys-state.mjs",
+            "content": "export function initial() {\n  return {user:'Lea',owner:{A:'-',B:'-',C:'-',D:'-'}};\n}\n\n// A command produces a new reading; callers may retain the prior one.\nexport function change(previous, intent, raw = '') {\n  const s = structuredClone(previous);\n  const v = String(raw).trim();\n  switch (intent) {\n    case 'user': {\n      s.user=v;\n      break;\n    }\n    case 'out': {\n      if(s.owner[v]==='-')s.owner[v]=s.user;\n      break;\n    }\n    case 'handoff': {\n      if(s.owner[v]===s.user)s.owner[v]=s.user==='Lea'?'Ben':'Lea';\n      break;\n    }\n    case 'return': {\n      if(s.owner[v]===s.user)s.owner[v]='-';\n      break;\n    }\n    default:\n      return previous;\n  }\n  return s;\n}\n\nexport function visible(s) {\n  return {\n    active:s.user,\n    held:Object.keys(s.owner).filter(k=>s.owner[k]===s.user).join('')||'-',\n    cabinet:Object.keys(s.owner).filter(k=>s.owner[k]==='-').join('')||'-'\n  };\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ring-keys-panel.mjs",
+            "content": "import { initial, change, visible } from './ring-keys-state.mjs';\n\nconst root = document.querySelector('#ring-keys');\nconst list = root.querySelector('[data-results]');\nconst start = root.querySelector('[data-start]');\nconst forms = [...root.querySelectorAll('form[data-intent]')];\nlet current = initial();\n\n\nfunction reading() {\n  return visible(current);\n}\n\nfunction paint() {\n  const fragment = document.createDocumentFragment();\n  for (const [label, value] of Object.entries(reading())) {\n    const term = document.createElement('dt');\n    const detail = document.createElement('dd');\n    term.textContent = label;\n    detail.dataset.field = label;\n    detail.textContent = String(value);\n    fragment.append(term, detail);\n  }\n  list.replaceChildren(fragment);\n}\n\nfunction submit(event) {\n  event.preventDefault();\n  const form = event.currentTarget;\n  const control = form.elements.namedItem('value');\n  const intent = form.dataset.intent;\n  const value = control ? control.value : '';\n  \n  const next = change(current, intent, value);\n  if (JSON.stringify(next) === JSON.stringify(current)) return;\n  \n  current = next;\n  paint();\n}\n\nfor (const form of forms) {\n  form.addEventListener('submit', submit);\n}\n\nstart.addEventListener('click', () => {\n  current = initial();\n  \n  paint();\n  forms[0]?.querySelector('button')?.focus();\n});\n\npaint();\n\nconst openButton = root.querySelector('#inspect');\nconst monitor = root.querySelector('#monitor');\nopenButton.addEventListener('click', () => {\n  const snapshot = document.createDocumentFragment();\n  for (const [k,v] of Object.entries(reading())) {\n    const term = document.createElement('dt');\n    const desc = document.createElement('dd');\n    term.textContent = k;\n    desc.textContent = String(v);\n    snapshot.append(term,desc);\n  }\n  monitor.querySelector('dl').replaceChildren(snapshot);\n  monitor.showModal();\n});\nmonitor.querySelector('button').addEventListener('click', () => monitor.close());\nmonitor.addEventListener('close', () => { openButton.focus(); });\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/api.mjs",
+            "edits": [
+              {
+                "oldText": "export function initial() { return {}; }\nexport function change(state) { return state; }\nexport function visible() { return {status: 'unconfigured'}; }",
+                "newText": "export { initial, change, visible } from './ring-keys-state.mjs';"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script type=\"module\">document.querySelectorAll(\"form\").forEach(f => f.addEventListener(\"submit\", e => e.preventDefault()));</script>",
+                "newText": "<script type=\"module\" src=\"ring-keys-panel.mjs\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ring-keys-state.mjs && node --check ring-keys-panel.mjs && node ring-keys-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил модель ring-keys-state.mjs к панели ring-keys-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и ring-keys-smoke.mjs прошли."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_hanoi_snapshot.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hanoi_query.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "snapshot_pegs.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_hanoi_snapshot_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hanoi_snapshot_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hanoi_query.py",
+            "edits": [
+              {
+                "oldText": "ticks = [k if 0<=k<limit else None for k in request['moves']]",
+                "newText": "ticks = [k if 0<=k<=limit else None for k in request['moves']]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "snapshot_pegs.py",
+            "edits": [
+              {
+                "oldText": "cycle = (start,end,spare)",
+                "newText": "cycle = (start,end,spare) if (n-disk)%2==0 else (start,spare,end)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_hanoi_snapshot.py test_hanoi_snapshot_laws.py && bash hanoi_snapshot-example.sh --verify 'two disks'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "hanoi_query.py: Финальный допустимый ход теперь включён в диапазон.\nsnapshot_pegs.py: Направление движения диска зависит от его номера и размера башни.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

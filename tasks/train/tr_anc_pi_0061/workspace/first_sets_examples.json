@@ -1,0 +1,352 @@
+[
+  {
+    "case": "optional prefix",
+    "input": {
+      "rules": [
+        [
+          "A",
+          []
+        ],
+        [
+          "A",
+          [
+            "red"
+          ]
+        ],
+        [
+          "B",
+          [
+            "blue"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "A",
+          "B"
+        ],
+        [],
+        [
+          "A"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        [
+          "blue",
+          "red"
+        ]
+      ],
+      [
+        true,
+        []
+      ],
+      [
+        true,
+        [
+          "red"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "long dependency",
+    "input": {
+      "rules": [
+        [
+          "S",
+          [
+            "A"
+          ]
+        ],
+        [
+          "A",
+          [
+            "B"
+          ]
+        ],
+        [
+          "B",
+          [
+            "x"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "S"
+        ],
+        [
+          "A",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        [
+          "x"
+        ]
+      ],
+      [
+        false,
+        [
+          "x"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "cycle only",
+    "input": {
+      "rules": [
+        [
+          "X",
+          [
+            "X"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "X"
+        ],
+        [
+          "go",
+          "X"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        []
+      ],
+      [
+        false,
+        [
+          "go"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: chain 1 nullable=False first=R0",
+    "input": {
+      "rules": [
+        [
+          "R0",
+          [
+            "leaf"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "R0"
+        ],
+        [
+          "R0",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ],
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: chain 3 nullable=False first=R0",
+    "input": {
+      "rules": [
+        [
+          "R0",
+          [
+            "R1"
+          ]
+        ],
+        [
+          "R1",
+          [
+            "R2"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "leaf"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "R0"
+        ],
+        [
+          "R0",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ],
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: chain 5 nullable=False first=R0",
+    "input": {
+      "rules": [
+        [
+          "R0",
+          [
+            "R1"
+          ]
+        ],
+        [
+          "R1",
+          [
+            "R2"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "R3"
+          ]
+        ],
+        [
+          "R3",
+          [
+            "R4"
+          ]
+        ],
+        [
+          "R4",
+          [
+            "leaf"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "R0"
+        ],
+        [
+          "R0",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ],
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: chain 7 nullable=False first=R0",
+    "input": {
+      "rules": [
+        [
+          "R0",
+          [
+            "R1"
+          ]
+        ],
+        [
+          "R1",
+          [
+            "R2"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "R3"
+          ]
+        ],
+        [
+          "R3",
+          [
+            "R4"
+          ]
+        ],
+        [
+          "R4",
+          [
+            "R5"
+          ]
+        ],
+        [
+          "R5",
+          [
+            "R6"
+          ]
+        ],
+        [
+          "R6",
+          [
+            "leaf"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "R0"
+        ],
+        [
+          "R0",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ],
+      [
+        false,
+        [
+          "leaf"
+        ]
+      ]
+    ]
+  }
+]

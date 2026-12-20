@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flac_seek_anchor_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flac_seek_anchor.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "flac_seek_anchor.go",
+            "edits": [
+              {
+                "oldText": "\t\tprev = sample\n\t\tif sample < target {\n\t\t\tanswer = fmt.Sprintf(\"%d@%d+%d\", sample, offset, frames)\n",
+                "newText": "\t\tprev = sample\n\t\tif sample <= target {\n\t\t\tanswer = fmt.Sprintf(\"%d@%d+%d\", sample, offset, frames)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated flac_seek_anchor.go.\nA target exactly on an indexed sample now selects that seek point, not its predecessor.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

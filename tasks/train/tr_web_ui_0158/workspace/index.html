@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Potter&#x27;s drying bats</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="potter-bats.css">
+    <script type="module" src="potter-bats-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="potter-bats">
+      <header class="mast">
+        <p class="edition">Potter&#x27;s drying bats / Workbench</p>
+        <h1>Potter&#x27;s drying bats</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="potter-bats-operations">
+          <h2 id="potter-bats-operations">Controls</h2>
+          <form data-intent="bat" class="action-card">
+            <fieldset>
+              <legend>Bat</legend>
+              <label for="potter-bats-bat">Bat: choice</label>
+              <select name="value" id="potter-bats-bat"><option value="round">round</option><option value="square">square</option></select>
+              <button type="submit" data-command="bat">Bat</button>
+            </fieldset>
+          </form>
+          <form data-intent="new" class="action-card">
+            <fieldset>
+              <legend>New</legend>
+              <label for="potter-bats-new">New: value</label>
+              <input id="potter-bats-new" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="new">New</button>
+            </fieldset>
+          </form>
+          <form data-intent="day" class="action-card">
+            <fieldset>
+              <legend>Day</legend>
+
+              <button type="submit" data-command="day">Day</button>
+            </fieldset>
+          </form>
+          <form data-intent="lift" class="action-card">
+            <fieldset>
+              <legend>Lift</legend>
+              <label for="potter-bats-lift">Lift: value</label>
+              <input id="potter-bats-lift" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="lift">Lift</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="potter-bats-reading">
+          <h2 id="potter-bats-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+[
+  {
+    "case": "overlapping pairs with duplicate rank",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "words": [
+        "abc",
+        "ab",
+        ""
+      ]
+    },
+    "expected": [
+      [
+        "ab",
+        "c"
+      ],
+      [
+        "ab"
+      ],
+      []
+    ]
+  },
+  {
+    "case": "new token pair",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "a"
+        ],
+        [
+          "aa",
+          "a"
+        ]
+      ],
+      "words": [
+        "aaa",
+        "aaaa"
+      ]
+    },
+    "expected": [
+      [
+        "aaa"
+      ],
+      [
+        "aa",
+        "aa"
+      ]
+    ]
+  },
+  {
+    "case": "no cross-word merge",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "words": [
+        "a",
+        "b"
+      ]
+    },
+    "expected": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ]
+  },
+  {
+    "case": "check: 1 triples repeated-rule=False",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "words": [
+        "abc",
+        "",
+        "c"
+      ]
+    },
+    "expected": [
+      [
+        "ab",
+        "c"
+      ],
+      [],
+      [
+        "c"
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 triples repeated-rule=False",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "words": [
+        "abcabc",
+        "",
+        "c"
+      ]
+    },
+    "expected": [
+      [
+        "ab",
+        "c",
+        "ab",
+        "c"
+      ],
+      [],
+      [
+        "c"
+      ]
+    ]
+  },
+  {
+    "case": "check: 3 triples repeated-rule=False",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "words": [
+        "abcabcabc",
+        "",
+        "c"
+      ]
+    },
+    "expected": [
+      [
+        "ab",
+        "c",
+        "ab",
+        "c",
+        "ab",
+        "c"
+      ],
+      [],
+      [
+        "c"
+      ]
+    ]
+  },
+  {
+    "case": "check: 6 triples repeated-rule=False",
+    "input": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "words": [
+        "abcabcabcabcabcabc",
+        "",
+        "c"
+      ]
+    },
+    "expected": [
+      [
+        "ab",
+        "c",
+        "ab",
+        "c",
+        "ab",
+        "c",
+        "ab",
+        "c",
+        "ab",
+        "c",
+        "ab",
+        "c"
+      ],
+      [],
+      [
+        "c"
+      ]
+    ]
+  }
+]

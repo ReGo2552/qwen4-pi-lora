@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pax_record_cursor.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pax_record_cursor_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pax_record_cursor.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif _, exists := attrs[key]; !exists {\n\t\t\tattrs[key] = val\n\t\t}\n\t\tb = b[end:]\n",
+                "newText": "\t\t}\n\t\tattrs[key] = val\n\t\tb = b[end:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен pax_record_cursor.go.\nПри повторе pax-атрибута применяется последнее значение без потери внутренних переводов строки.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

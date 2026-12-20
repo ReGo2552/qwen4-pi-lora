@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "example_transcript.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "session_rows.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "group_examples.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_example_transcript_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "example_transcript_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "session_rows.py",
+            "edits": [
+              {
+                "oldText": "elif not line.strip():",
+                "newText": "elif line == '':"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "group_examples.py",
+            "edits": [
+              {
+                "oldText": "case[1].append(value)",
+                "newText": "case[1].append('' if value=='<BLANKLINE>' else value)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_example_transcript.py test_example_transcript_laws.py && bash example_transcript-example.sh --verify 'continuation context'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "session_rows.py: Only a physically empty line ends the transcript block.\ngroup_examples.py: The blank-output marker is decoded without consuming following output lines.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

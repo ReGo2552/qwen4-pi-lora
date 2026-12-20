@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0148",
+  "category": "go",
+  "tags": [
+    "strided_view",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь StridedView в strided_view.go. Читалка мини-таблицы получает «offset rows cols rowStride colStride» в элементах, затем LF и список ячеек через пробел. Построй строки представления: адрес (r,c) = offset + r*rowStride + c*colStride. Отрицательные и нулевые шаги разрешены (зеркало и повтор). Проверяй фактические границы каждого адреса; для нулевого числа строк или столбцов вывод пуст даже при offset вне массива. rows/cols 0..100, модули offset и шагов до 1000000. Вывод ячейки через пробел, строки через LF."
+}

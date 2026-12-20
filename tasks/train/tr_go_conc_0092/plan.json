@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/registrar.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/badgeconsensus.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/badgeconsensus_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/registrar.go",
+            "edits": [
+              {
+                "oldText": "\t\tr.mu.Lock()\n\t\tdefer r.mu.Unlock()\n\t\tif r.last[k] == 0 {\n\t\t\treturn false\n\t\t}\n",
+                "newText": "\t\tr.mu.Lock()\n\t\tdefer r.mu.Unlock()\n\t\tif r.last[k] != n {\n\t\t\treturn false\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/badgeconsensus.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tfor w, n := range freq {\n\t\tif n*2 >= len(v) {\n\t\t\treturn w, true\n\t\t}\n",
+                "newText": "\t}\n\tfor w, n := range freq {\n\t\tif n*2 > len(v) {\n\t\t\treturn w, true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены registrar.go, badgeconsensus.go.\nБольшинство определяется по всем занятым отделениям; ничья не печатается.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0124",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "weirvolume",
+    "multiplex-stream",
+    "backpressure",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A mural pump accumulates samples via fill. spill opens a positive-capacity bucket of that size: emit how many full buckets fit and keep the remainder. Do not lose the remainder between different bucket sizes. A positive bucket returns zero if necessary; empty input is still a valid zero measurement. At EOF emit nothing. Each Lane has private state. \"/\" finishes only that lane; reopening starts fresh. EOF finishes remaining lanes newest first. The converter ignores unknown commands. Run counts consumed entries, actual sends and fully finished lanes; context cancellation interrupts either input or output. The caller owns the output channel. Tray.Bucket draws a whole bucket atomically from a list of tanks in order, or leaves all tanks unchanged. Repeating a hose ID cannot make extra water available, even across competing requests."
+}

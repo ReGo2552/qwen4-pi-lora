@@ -1,0 +1,123 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/groove_tape.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_rewind.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/groove-tape.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run TestExample ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/groove_tape.go",
+            "edits": [
+              {
+                "oldText": "\t\thist[cur]++\n\t\tcur += d[i]\n",
+                "newText": "\t\tcur += d[i]\n\t\thist[cur]++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_rewind.go",
+            "edits": [
+              {
+                "oldText": "\t\ttext = f.stack[0]\n",
+                "newText": "\t\ttext = f.stack[n-1]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/groove-tape.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(sum(rows.map(s=>Number(s.split(':')[1]))));\n",
+                "newText": "  return String(sum(rows.map(s=>{const [k,v]=s.split(':').map(Number);return k*v})));\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/groove-tape.mjs && node site/groove-tape.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил groove_tape.go и site/groove-tape.mjs.\nИсправил обработку редакций в service_rewind.go.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

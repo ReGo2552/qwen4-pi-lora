@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0103",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "script-catalog",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Исправь просмотр набора команд из текста pyproject TOML. Только project.scripts и project.gui-scripts — словари названий команд и ссылок вида module:function.path. Верни [тип, имя, модуль, путьФункции] для каждой корректной строки; тип console или gui, сначала console, внутри каждого типа сортируй по точному имени. Один и тот же ключ может встретиться в обоих разделах. Игнорируй прочие группы и не импортируй пользовательские модули. Имена обеих частей ссылки — идентификаторы через точку. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в script_catalog_examples.json, запуск: python3 -B script_catalog.py."
+}

@@ -1,0 +1,98 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ringkiosk_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ringkiosk_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ringkiosk_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ringkiosk_job.go",
+            "edits": [
+              {
+                "oldText": "\tn := (j.Sector%8 + 8) % 8\n\tif j.Mode > 0 {\n\t\treturn []int{n, n + 1}\n\t}\n\treturn []int{n}\n",
+                "newText": "\tn := (j.Sector%8 + 8) % 8\n\tif j.Mode > 0 {\n\t\treturn []int{n, (n + 1) % 8}\n\t}\n\treturn []int{n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ringkiosk_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\tif a.Kiosk == b.Kiosk {\n\t\treturn false\n\t}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\tif a.Kiosk != b.Kiosk {\n\t\treturn false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated ringkiosk_job.go, ringkiosk_admission.go.\nDeep service wraps clockwise and all occupied sectors are checked.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

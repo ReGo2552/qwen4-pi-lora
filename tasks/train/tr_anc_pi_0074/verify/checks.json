@@ -1,0 +1,60 @@
+[
+  {
+    "name": "tight packing invalid",
+    "request": {
+      "slots": [
+        [
+          "a",
+          0,
+          1,
+          7
+        ],
+        [
+          "b",
+          1,
+          2,
+          7
+        ],
+        [
+          "z",
+          0,
+          5,
+          9
+        ]
+      ],
+      "gap": 1
+    },
+    "want": [
+      9,
+      [
+        "z"
+      ]
+    ]
+  },
+  {
+    "name": "no gratuitous zero slot",
+    "request": {
+      "slots": [
+        [
+          "a",
+          1,
+          2,
+          0
+        ],
+        [
+          "b",
+          2,
+          3,
+          1
+        ]
+      ],
+      "gap": 0
+    },
+    "want": [
+      1,
+      [
+        "b"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0123",
+  "category": "fullstack",
+  "tags": [
+    "choir-breaths",
+    "signal",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Choir phrase breath marks. Line one is the breath budget B (1..200). Following positive integer beats form an indivisible sequence. Count the number of ways to place rests between beats so that each nonempty phrase runs for at most B beats. The small archive has at most 25 beats. An empty passage has one rest pattern; an unplayable beat makes zero. Output one decimal row. Watch opens a real EventSource: dispatch the publication under the exact event name choir-breaths, not the generic message/preview event. Render the snapshot on receipt and close this one-shot subscriber. In #insight classify the count as impossible for zero, unique for one, multiple otherwise; use impossible before a result exists. Keep the existing API at /api/choir-breaths, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

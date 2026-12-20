@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ff_page_meter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ff_page_meter.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ff_page_meter.go",
+            "edits": [
+              {
+                "oldText": "\t\tcase '\\t':\n\t\t\tcol = ((col + 7) / 8) * 8\n\t\tcase '\\b':\n",
+                "newText": "\t\tcase '\\t':\n\t\t\tcol = (col/8 + 1) * 8\n\t\tcase '\\b':\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated ff_page_meter.go.\nA tab at an existing stop now advances to the following stop, including at the start of a line.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

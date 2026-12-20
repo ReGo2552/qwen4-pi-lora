@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Quill ink alternator</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="score-quills.css">
+    <script type="module" src="score-quills-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="score-quills">
+      <header class="mast">
+        <p class="edition">Quill ink alternator / Workbench</p>
+        <h1>Quill ink alternator</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="score-quills-operations">
+          <h2 id="score-quills-operations">Controls</h2>
+          <form data-intent="stroke" class="action-card">
+            <fieldset>
+              <legend>Stroke</legend>
+
+              <button type="submit" data-command="stroke">Stroke</button>
+            </fieldset>
+          </form>
+          <form data-intent="fill" class="action-card">
+            <fieldset>
+              <legend>Fill</legend>
+              <label for="score-quills-fill">Fill: choice</label>
+              <select name="value" id="score-quills-fill"><option value="s">s</option><option value="t">t</option></select>
+              <button type="submit" data-command="fill">Fill</button>
+            </fieldset>
+          </form>
+          <form data-intent="pause" class="action-card">
+            <fieldset>
+              <legend>Pause</legend>
+
+              <button type="submit" data-command="pause">Pause</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="score-quills-reading">
+          <h2 id="score-quills-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Park and start a blank copy</button>
+        <button type="button" data-version="two">Exchange copies</button>
+      </aside>
+      <section data-sheet aria-label="Phrase controls"><h2>Phrase controls</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

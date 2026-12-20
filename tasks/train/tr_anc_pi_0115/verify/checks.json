@@ -1,0 +1,63 @@
+[
+  {
+    "name": "corrected unknown",
+    "request": {
+      "changes": [
+        [
+          3,
+          "t",
+          null
+        ],
+        [
+          3,
+          "t",
+          1
+        ],
+        [
+          6,
+          "t",
+          0
+        ]
+      ],
+      "wires": [
+        "t",
+        "?"
+      ],
+      "start": 2,
+      "end": 8
+    },
+    "want": [
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "name": "post-window",
+    "request": {
+      "changes": [
+        [
+          99,
+          "q",
+          1
+        ]
+      ],
+      "wires": [
+        "q"
+      ],
+      "start": 3,
+      "end": 10
+    },
+    "want": [
+      [
+        0,
+        0
+      ]
+    ]
+  }
+]

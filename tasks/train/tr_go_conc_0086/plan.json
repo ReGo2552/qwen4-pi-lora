@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/edition.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shelfisland.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shelfisland_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/edition.go",
+            "edits": [
+              {
+                "oldText": "\tm.mu.LockNow()\n\tdefer m.mu.Unlock()\n\tif expected > m.revision {\n\t\treturn m.revision, false\n\t}\n",
+                "newText": "\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tif expected != m.revision {\n\t\treturn m.revision, false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/edition.go",
+            "edits": [
+              {
+                "oldText": "\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tif expected > m.revision {\n\t\treturn m.revision, false\n\t}\n",
+                "newText": "\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tif expected != m.revision {\n\t\treturn m.revision, false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/shelfisland.go",
+            "edits": [
+              {
+                "oldText": "\t\tn++\n\t}\n\tfor x := k + 1; ; x++ {\n\t\th, found := v[x]\n\t\tif !found || h != w {\n",
+                "newText": "\t\tn++\n\t}\n\tfor x := k + 2; ; x += 2 {\n\t\th, found := v[x]\n\t\tif !found || h != w {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены edition.go, shelfisland.go.\nОстров вычисляется в пределах одной из двух чередующихся полок.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

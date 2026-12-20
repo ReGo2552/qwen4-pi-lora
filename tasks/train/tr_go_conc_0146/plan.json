@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/orchardtransit_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/orchardtransit_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/orchardtransit_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/orchardtransit_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Orchard, Source, Target int }\n\nfunc same(x, y int) bool { return x == y }\n",
+                "newText": "type Job struct{ Orchard, Source, Target int }\n\nfunc same(x, y int) bool { return x > 0 && x == y }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/orchardtransit_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Orchard == b.Orchard && (same(a.Target, b.Source) || same(a.Target, b.Target))\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Orchard == b.Orchard && (same(a.Target, b.Source) || same(b.Target, a.Source) || same(a.Target, b.Target))\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated orchardtransit_job.go, orchardtransit_admission.go.\nRead-only source sharing is allowed; matching a destination introduces an edge.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

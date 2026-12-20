@@ -1,0 +1,123 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/reed_tape.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_ledger.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/reed-tape.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run TestExample ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/reed_tape.go",
+            "edits": [
+              {
+                "oldText": "\t\tcolor := points[xs[i]]\n",
+                "newText": "\t\tcolor := points[xs[i-1]]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_ledger.go",
+            "edits": [
+              {
+                "oldText": "\t\ttext = f.now.Source + text\n",
+                "newText": "\t\ttext = f.now.Source + \"\\n\" + text\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/reed-tape.mjs",
+            "edits": [
+              {
+                "oldText": "  return input.split(\"\\n\", 1)[0];\n",
+                "newText": "  return input;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/reed-tape.mjs && node site/reed-tape.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил reed_tape.go и site/reed-tape.mjs.\nИсправил обработку редакций в service_ledger.go.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

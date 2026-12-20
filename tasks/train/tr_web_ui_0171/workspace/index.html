@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>River model cargo</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="paper-barge.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="exhibit" id="paper-barge">
+      <header class="mast">
+        <p class="edition">River model cargo / Exhibit</p>
+        <h1>River model cargo</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="paper-barge-operations">
+          <h2 id="paper-barge-operations">Controls</h2>
+          <form data-intent="load" class="action-card">
+            <fieldset>
+              <legend>Load</legend>
+              <label for="paper-barge-load">Load: value</label>
+              <input id="paper-barge-load" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="load">Load</button>
+            </fieldset>
+          </form>
+          <form data-intent="undo" class="action-card">
+            <fieldset>
+              <legend>Undo load</legend>
+
+              <button type="submit" data-command="undo">Undo load</button>
+            </fieldset>
+          </form>
+          <form data-intent="clear" class="action-card">
+            <fieldset>
+              <legend>Unload all</legend>
+
+              <button type="submit" data-command="clear">Unload all</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="paper-barge-reading">
+          <h2 id="paper-barge-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

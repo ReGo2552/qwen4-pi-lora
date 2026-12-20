@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0130",
+  "category": "go",
+  "tags": [
+    "ff_page_meter",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair PageWidths in ff_page_meter.go. The line printer reports one width per physical page (columns, not byte counts). Printable Unicode code points advance by one, BS retreats one but not below zero, TAB advances to the next multiple of eight, CR returns to zero without erasing, LF starts a new line. Record the furthest position reached on each page. FF closes a page; an immediately trailing FF must not introduce a phantom page. Empty input reports no pages. Work with arbitrarily fragmented io.Reader input."
+}

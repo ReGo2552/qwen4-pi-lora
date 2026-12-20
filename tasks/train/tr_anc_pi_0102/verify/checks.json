@@ -1,0 +1,30 @@
+[
+  {
+    "name": "suite header and body",
+    "request": {
+      "source": "if True:\n    # skip\n    v = [\n       1]\n"
+    },
+    "want": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "parenthesis blank",
+    "request": {
+      "source": "foo(\n# hi\n)\n"
+    },
+    "want": [
+      [
+        1,
+        3
+      ]
+    ]
+  }
+]

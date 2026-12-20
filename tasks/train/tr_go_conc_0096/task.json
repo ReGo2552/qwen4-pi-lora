@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0096",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "meterstride",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A shuttle clock stores the miss count at each numbered landing. Query k asks for the first two consecutive *known* landings at or above k that have the same count, reporting the lower number. Missing landings do not have a default count. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer. Walkthrough visits landing displays in order and stops when the callback declines. Return only accepted visits, with partial count on cancellation; never wait for later landings after a decline."
+}

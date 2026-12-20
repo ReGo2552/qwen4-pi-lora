@@ -1,0 +1,126 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" letter_costs.py mirror_layout.py mirror_lettering.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "letter_costs.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mirror_layout.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_mirror_lettering_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mirror_lettering_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "letter_costs.py",
+            "edits": [
+              {
+                "oldText": "tableOld[symbol] = costs.get(symbol) or 1",
+                "newText": "table[symbol] = costs.get(symbol,1)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "letter_costs.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "letter_costs.py",
+            "edits": [
+              {
+                "oldText": "table[symbol] = costs.get(symbol) or 1",
+                "newText": "table[symbol] = costs.get(symbol,1)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mirror_layout.py",
+            "edits": [
+              {
+                "oldText": "            candidates.append((cost,left+inner+right))\n        # The first implementation chose the cheaper edge insertion immediately.\n        if prices[left] <= prices[right]:\n            cost,inner = inside(i+1,j)\n            candidates.append((cost+prices[left],left+inner+left))\n        else:\n            cost,inner = inside(i,j-1)\n            candidates.append((cost+prices[right],right+inner+right))\n        return min(candidates,key=lambda x:(len(x[1]),x[0],x[1]))\n\n",
+                "newText": "            candidates.append((cost,left+inner+right))\n        cost,inner = inside(i+1,j)\n        candidates.append((cost+prices[left],left+inner+left))\n        cost,inner = inside(i,j-1)\n        candidates.append((cost+prices[right],right+inner+right))\n        return min(candidates,key=lambda x:(x[0],len(x[1]),x[1]))\n\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_mirror_lettering.py test_mirror_lettering_laws.py && bash mirror_lettering-example.sh --verify 'free letter'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "letter_costs.py: Нулевая стоимость буквы сохраняется.\nmirror_layout.py: Вместо жадного выбора края сравниваются варианты по цене, длине и написанию.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

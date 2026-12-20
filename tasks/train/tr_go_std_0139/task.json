@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0139",
+  "category": "go",
+  "tags": [
+    "lsp_body_framer",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь NextMessage в lsp_body_framer.go. Читай ровно одно локально сохранённое сообщение LSP из общего bufio.Reader: заголовки идут до пустой строки CRLF; единственный Content-Length (регистр не важен) — десятичные байты, от 0 до 65536. Не съедай начало следующего сообщения. Другие корректные заголовки игнорируй, повтор Length или отсутствие, обрыв тела и голый LF — ошибка. Не путай длину UTF-8 в байтах с числом символов."
+}

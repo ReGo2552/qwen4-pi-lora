@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0096",
+  "category": "fullstack",
+  "tags": [
+    "packet-knots",
+    "stable",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Parcel binding tally. A spool has undyed rope length L on line one. Each following line is a nonempty parcel's list of required segment lengths (positive). If the entire parcel fits GENERALLY including one unit of knot allowance between adjacent segments, deduct the full requirement and output bound:remaining. Otherwise deduct nothing and output held:remaining. Repeated publication of byte-identical source is a no-op. Distinct input is a new revision even when it produces the same result. Display the revision returned by the server, including after reload. Keep the existing API at /api/packet-knots, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

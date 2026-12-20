@@ -1,0 +1,95 @@
+[
+  {
+    "case": "right associative tree",
+    "input": {
+      "tokens": [
+        "+",
+        "a",
+        "+",
+        "b",
+        "c"
+      ]
+    },
+    "expected": "a+(b+c)"
+  },
+  {
+    "case": "left subtraction",
+    "input": {
+      "tokens": [
+        "-",
+        "-",
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "expected": "x-y-z"
+  },
+  {
+    "case": "mixed precedence",
+    "input": {
+      "tokens": [
+        "*",
+        "+",
+        "p",
+        "q",
+        "/",
+        "r",
+        "s"
+      ]
+    },
+    "expected": "(p+q)*(r/s)"
+  },
+  {
+    "case": "check: left +/+",
+    "input": {
+      "tokens": [
+        "+",
+        "+",
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    "expected": "one+two+three"
+  },
+  {
+    "case": "check: left -/+",
+    "input": {
+      "tokens": [
+        "-",
+        "+",
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    "expected": "one+two-three"
+  },
+  {
+    "case": "check: left */*",
+    "input": {
+      "tokens": [
+        "*",
+        "*",
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    "expected": "one*two*three"
+  },
+  {
+    "case": "check: left //*",
+    "input": {
+      "tokens": [
+        "/",
+        "*",
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    "expected": "one*two/three"
+  }
+]

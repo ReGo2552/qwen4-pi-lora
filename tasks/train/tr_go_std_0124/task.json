@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0124",
+  "category": "go",
+  "tags": [
+    "shutdown_error_chain",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь Quiesce в shutdown_error_chain.go. Останавливай локальный сервер в определённом порядке: сначала ready(false), затем Shutdown с исходным context. При успешном завершении ничего не закрывай повторно, при ошибке Shutdown обязательно вызови Close. Верни обе причины через errors.Join, чтобы errors.Is видел каждую; отменённый на входе context всё равно должен дойти до Shutdown."
+}

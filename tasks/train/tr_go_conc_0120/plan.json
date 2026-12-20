@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tabmemo.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/notebooktabs.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/notebooktabs_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tabmemo_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tabmemo.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn false\n\t}\n\tdst.tabs = tabs\n\treturn true\n}\n",
+                "newText": "\t\treturn false\n\t}\n\tdst.tabs = append([]int(nil), tabs...)\n\treturn true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/notebooktabs.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor i, x := range s.tabs {\n\t\t\tif x == n {\n\t\t\t\ts.tabs = s.tabs[:i]\n\t\t\t\tbreak\n\t\t\t}\n",
+                "newText": "\t\tfor i, x := range s.tabs {\n\t\t\tif x == n {\n\t\t\t\ts.tabs = append(s.tabs[:i], s.tabs[i+1:]...)\n\t\t\t\tbreak\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены tabmemo.go, notebooktabs.go.\nПовторное касание переносит вкладку в начало следующей распечатки.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

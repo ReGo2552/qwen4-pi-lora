@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/register.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/swap.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/punchlines_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/register.go",
+            "edits": [
+              {
+                "oldText": "\tdefer t.mu.Unlock()\n\tif who.paired {\n\t\treturn \"\", who.ctx.Err()\n\t}\n\tif t.waiting[id] == who {\n",
+                "newText": "\tdefer t.mu.Unlock()\n\tif who.paired {\n\t\treturn who.partner, nil\n\t}\n\tif t.waiting[id] == who {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/swap.go",
+            "edits": [
+              {
+                "oldText": "\t\told.paired = true\n\t\tclose(old.ready)\n\t\ttheirs := mine\n\t\tt.mu.Unlock()\n\t\treturn theirs, nil\n",
+                "newText": "\t\told.paired = true\n\t\tclose(old.ready)\n\t\ttheirs := old.mine\n\t\tt.mu.Unlock()\n\t\treturn theirs, nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated register.go, swap.go.\nA completed pair exchanges both slips; withdrawal preserves already confirmed matches.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

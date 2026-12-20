@@ -1,0 +1,46 @@
+[
+  {
+    "name": "literal trailing space",
+    "request": {
+      "cpp": 2,
+      "palette": [
+        [
+          "x ",
+          "green"
+        ],
+        [
+          " y",
+          "NONE"
+        ]
+      ],
+      "rows": [
+        "x  y",
+        "aa"
+      ],
+      "fallback": "r"
+    },
+    "want": [
+      [
+        "green",
+        null
+      ],
+      [
+        "r"
+      ]
+    ]
+  },
+  {
+    "name": "incomplete",
+    "request": {
+      "cpp": 3,
+      "palette": [],
+      "rows": [
+        "xx"
+      ],
+      "fallback": ""
+    },
+    "want": [
+      null
+    ]
+  }
+]

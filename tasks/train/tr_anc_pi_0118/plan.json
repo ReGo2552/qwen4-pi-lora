@@ -1,0 +1,129 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_proxy_board.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bid_timeline.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "prices_after.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_proxy_board_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "proxy_board_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bid_timeline.py",
+            "edits": [
+              {
+                "oldText": "standing[name] = (limit,standing[name][1] if name in standing else i)",
+                "newText": "standing[name] = (limit,i)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_proxy_board.py test_proxy_board_laws.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "prices_after.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "prices_after.py",
+            "edits": [
+              {
+                "oldText": "price = second+step if second is not None else reserve",
+                "newText": "price = min(maximum,second+step) if second is not None else reserve"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_proxy_board.py test_proxy_board_laws.py && bash proxy_board-example.sh --verify 'first to reach equal limit'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "bid_timeline.py: Равный максимум сравнивается по моменту достижения.\nprices_after.py: В симуляции цена не выходит за предел лидера.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

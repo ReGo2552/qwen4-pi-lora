@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0142",
+  "category": "web",
+  "tags": [
+    "seam-witness",
+    "repair_ui",
+    "notebook"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "At each marker on a repair seam, Burnish writes the current press setting (soft, firm or hard). Pass advances to the next numbered marker 1..5 without wrapping; Back returns one step. The inspector reports the number of completed seams BETWEEN adjacent markers where both marks exist and their settings DIFFER. A blank marker breaks the comparison, never bridging a gap. Re-burnishing overwrites only the current mark. At a control button, F6 moves focus to the next control button and Shift+F6 to the previous, wrapping both ways without applying actions."
+}

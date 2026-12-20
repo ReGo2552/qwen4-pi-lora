@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/carousel.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tilerotation.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tilerotation_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/carousel_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/carousel.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tc.slots = next\n\t_ = used\n}\nfunc (c *Carousel) At(slot int) (int, bool) {\n",
+                "newText": "\t}\n\tc.slots = next\n\tc.occupied = used\n}\nfunc (c *Carousel) At(slot int) (int, bool) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tilerotation.go",
+            "edits": [
+              {
+                "oldText": "\tswitch kind {\n\tcase \"spin\":\n\t\ts.angle = (s.angle + n) % 4\n\tcase \"reset\":\n\t\ts.angle = 0\n",
+                "newText": "\tswitch kind {\n\tcase \"spin\":\n\t\ts.angle = ((s.angle+n)%4 + 4) % 4\n\tcase \"reset\":\n\t\ts.angle = 0\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены carousel.go, tilerotation.go.\nОтрицательные углы нормализуются перед сравнением с последним показом.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

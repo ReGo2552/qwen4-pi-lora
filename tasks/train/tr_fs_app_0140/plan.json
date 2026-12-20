@@ -1,0 +1,96 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sieve_sheets.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_audition.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/sieve-sheets.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sieve_sheets.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tif stock[k] > 0 {\n",
+                "newText": "\t\t\t\tif stock[k] > 0 {\n\t\t\t\t\tstock[k]--\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/sieve-sheets.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(rows.filter(s=>s.includes('-')).length);\n",
+                "newText": "  return String(rows.filter(s=>s==='-').length);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/sieve-sheets.mjs && node site/sieve-sheets.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил sieve_sheets.go и site/sieve-sheets.mjs.\nПанель отображает результат с сервера.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

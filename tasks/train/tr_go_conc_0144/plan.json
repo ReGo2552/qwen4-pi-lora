@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/theatrecube_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/theatrecube_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/theatrecube_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/theatrecube_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Stage, Row, Seat, Sweep int }\n\nfunc covers(x, y Job) bool { return x.Sweep == 1 && y.Sweep == 1 || x.Seat == y.Seat }\n",
+                "newText": "type Job struct{ Stage, Row, Seat, Sweep int }\n\nfunc covers(x, y Job) bool { return x.Sweep == 1 || y.Sweep == 1 || x.Seat == y.Seat }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/theatrecube_admission.go",
+            "edits": [
+              {
+                "oldText": "package theatrecube\n\nfunc Conflict(a, b Job) bool { return a.Stage == b.Stage && covers(a, b) }\n",
+                "newText": "package theatrecube\n\nfunc Conflict(a, b Job) bool { return a.Stage == b.Stage && a.Row == b.Row && covers(a, b) }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены theatrecube_job.go, theatrecube_admission.go.\nПолоса sweep не выходит за пределы ряда своей сцены.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

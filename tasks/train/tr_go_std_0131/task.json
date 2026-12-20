@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0131",
+  "category": "go",
+  "tags": [
+    "quoted_line_budget",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь PreviewQuoted в quoted_line_budget.go. Почтовый предпросмотр принимает тело quoted-printable через io.Reader, декодирует его стандартным mime/quotedprintable и отсчитывает лимит по байтам декодированного тела, а не физическим строкам. На точной границе лимита проверяй EOF: лишний даже один байт означает ошибку без частичного результата. Софт-перенос =CRLF ничего не добавляет, внутритекстовый CRLF сохраняется. Лимит 0..65536."
+}

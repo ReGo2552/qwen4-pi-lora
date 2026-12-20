@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0116",
+  "category": "web",
+  "tags": [
+    "ring-binder",
+    "repair_ui",
+    "workbench"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "A sample binder displays a spread in physical slots 1..8, two slots at a time (1/2, 3/4, 5/6, 7/8). Slot chooses a position. Pencil writes a nonempty mark there. Turn moves the cursor exactly one spread retaining its left/right side, clamping at the first and last spread, not at an individual slot. Blot clears both marks of the current spread. Show em-dashes for missing marks. Undo/Replay must traverse accepted changes, including compound changes, without keeping the abandoned future after a fresh action. Selecting an alternative previews only the fields that would change, with before/after columns. Do not mutate the main panel until Apply; apply precisely the previewed row."
+}

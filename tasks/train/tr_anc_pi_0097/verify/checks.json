@@ -1,0 +1,30 @@
+[
+  {
+    "name": "implicit and explicit",
+    "request": {
+      "config": "[a]\n flag\n flag = false\n",
+      "keys": [
+        "a.flag",
+        "a.flag"
+      ]
+    },
+    "want": [
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "name": "no requested settings",
+    "request": {
+      "config": "",
+      "keys": []
+    },
+    "want": []
+  }
+]

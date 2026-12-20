@@ -1,0 +1,98 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/broadsheetchg.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/broadsheetchg_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn tally, nil\n\t\t\t}\n\t\t\tif item.Kind != \"/\" {\n\t\t\t\ttally.Consumed++\n\t\t\t}\n\t\t\tif item.Kind == \"/\" {\n\t\t\t\tif _, present := book.open[item.Lane]; present {\n",
+                "newText": "\t\t\t\treturn tally, nil\n\t\t\t}\n\t\t\ttally.Consumed++\n\t\t\tif item.Kind == \"/\" {\n\t\t\t\tif _, present := book.open[item.Lane]; present {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/broadsheetchg.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"add\":\n\t\tif n > 0 {\n\t\t\ts.sum = s.price * n\n\t\t\ts.has = true\n\t\t}\n",
+                "newText": "\tcase \"add\":\n\t\tif n > 0 {\n\t\t\ts.sum += s.price * n\n\t\t\ts.has = true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены dispatch.go, broadsheetchg.go.\nЦена сохраняется между квитанциями; старые заказы не пересчитываются.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

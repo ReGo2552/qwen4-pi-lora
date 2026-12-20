@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "merge_tokens.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pair_priority.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tokenize_rows.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_merge_tokens_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "merge_tokens_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pair_priority.py",
+            "edits": [
+              {
+                "oldText": "ranks[tuple(pair)] = i",
+                "newText": "ranks.setdefault(tuple(pair),i)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tokenize_rows.py",
+            "edits": [
+              {
+                "oldText": "choice = max(adjacent,key=ranks.__getitem__)",
+                "newText": "choice = min(adjacent,key=ranks.__getitem__)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_merge_tokens.py test_merge_tokens_laws.py && bash merge_tokens-example.sh --verify 'overlapping pairs with duplicate rank'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "pair_priority.py: Первое появление пары задаёт её постоянный приоритет.\ntokenize_rows.py: На каждом шаге выбирается доступная пара с наименьшим номером.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

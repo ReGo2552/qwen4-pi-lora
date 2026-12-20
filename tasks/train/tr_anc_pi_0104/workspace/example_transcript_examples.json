@@ -1,0 +1,134 @@
+[
+  {
+    "case": "continuation context",
+    "input": {
+      "text": "intro\n>>> for x in a:\n...  print(x)\none\n... echoed\n<BLANKLINE>\n\nprose"
+    },
+    "expected": [
+      [
+        [
+          "for x in a:",
+          " print(x)"
+        ],
+        [
+          "one",
+          "... echoed",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "spaces not blank",
+    "input": {
+      "text": ">>> f()\n  \ndone\n"
+    },
+    "expected": [
+      [
+        [
+          "f()"
+        ],
+        [
+          "  ",
+          "done"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "back to back",
+    "input": {
+      "text": ">>> a()\n>>> b()\n"
+    },
+    "expected": [
+      [
+        [
+          "a()"
+        ],
+        []
+      ],
+      [
+        [
+          "b()"
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "case": "check: second, 1 spaces",
+    "input": {
+      "text": "noise\n>>> first\n... second\n<BLANKLINE>\n \n... output\n\nignored"
+    },
+    "expected": [
+      [
+        [
+          "first",
+          "second"
+        ],
+        [
+          "",
+          " ",
+          "... output"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: second, 2 spaces",
+    "input": {
+      "text": "noise\n>>> first\n... second\n<BLANKLINE>\n  \n... output\n\nignored"
+    },
+    "expected": [
+      [
+        [
+          "first",
+          "second"
+        ],
+        [
+          "",
+          "  ",
+          "... output"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: third, 1 spaces",
+    "input": {
+      "text": "noise\n>>> first\n... third\n<BLANKLINE>\n \n... output\n\nignored"
+    },
+    "expected": [
+      [
+        [
+          "first",
+          "third"
+        ],
+        [
+          "",
+          " ",
+          "... output"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: third, 2 spaces",
+    "input": {
+      "text": "noise\n>>> first\n... third\n<BLANKLINE>\n  \n... output\n\nignored"
+    },
+    "expected": [
+      [
+        [
+          "first",
+          "third"
+        ],
+        [
+          "",
+          "  ",
+          "... output"
+        ]
+      ]
+    ]
+  }
+]

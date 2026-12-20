@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0105",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "animation-clocks",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Почини табло предпросмотра простых CSS-анимаций. Поля names, duration, delay — массивы уже разобранных значений; имена в исходном порядке, значения времени целые миллисекунды с ms или десятичные секунды с s (точно до тысячных). Короткие списки duration/delay циклически повторяются ПО ИНДЕКСУ всех имён, включая none; лишние значения не создают строк. Для имени кроме none верни [имя, длительностьМс, max(0,задержка+длительность)]. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в animation_clocks_examples.json, запуск: python3 -B animation_clocks.py."
+}

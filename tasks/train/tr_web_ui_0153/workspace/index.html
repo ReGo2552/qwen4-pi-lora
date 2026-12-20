@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Flannel sample bundles</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="flannel-bundles.css">
+    <script type="module" src="flannel-bundles-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="flannel-bundles">
+      <header class="mast">
+        <p class="edition">Flannel sample bundles / Ledger</p>
+        <h1>Flannel sample bundles</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="flannel-bundles-operations">
+          <h2 id="flannel-bundles-operations">Controls</h2>
+          <form data-intent="add" class="action-card">
+            <fieldset>
+              <legend>Add</legend>
+              <label for="flannel-bundles-add">Add: value</label>
+              <input id="flannel-bundles-add" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="add">Add</button>
+            </fieldset>
+          </form>
+          <form data-intent="pack" class="action-card">
+            <fieldset>
+              <legend>Pack</legend>
+
+              <button type="submit" data-command="pack">Pack</button>
+            </fieldset>
+          </form>
+          <form data-intent="resize" class="action-card">
+            <fieldset>
+              <legend>Resize</legend>
+              <label for="flannel-bundles-resize">Resize: choice</label>
+              <select name="value" id="flannel-bundles-resize"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+              <button type="submit" data-command="resize">Resize</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="flannel-bundles-reading">
+          <h2 id="flannel-bundles-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

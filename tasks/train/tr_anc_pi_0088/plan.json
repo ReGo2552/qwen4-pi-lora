@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bishop_view.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "unpack_ranks.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bishop_rays.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_bishop_view_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bishop_view_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "unpack_ranks.py",
+            "edits": [
+              {
+                "oldText": "pieces[file,row+1] = char",
+                "newText": "pieces[file,8-row] = char"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bishop_rays.py",
+            "edits": [
+              {
+                "oldText": "            result.append(chr(97+a)+str(b))\n            if piece and piece.isupper()==white: break",
+                "newText": "            result.append(chr(97+a)+str(b))\n            if piece: break"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_bishop_view.py test_bishop_view_laws.py && bash bishop_view-example.sh --verify 'corner sees capture'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "unpack_ranks.py: Правильно сопоставил строки записи и горизонтали поля.\nbishop_rays.py: Лучи доходят до первой доступной фигуры, но не проходят сквозь неё.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

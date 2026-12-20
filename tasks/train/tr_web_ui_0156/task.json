@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0156",
+  "category": "web",
+  "tags": [
+    "cocoa-tray",
+    "repair_ui",
+    "notebook"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "A mould has five cavities indexed 1..5. Fill makes a cavity occupied. A long bar is a maximal run of two or more occupied neighbours. Break removes the ENTIRE long bar containing the selected cavity; clicking a single isolated filled cavity or an empty spot changes nothing. Report the runs in left-to-right inclusive start-end notation. Remember the individual control values with localStorage, not the underlying experiment. Reload restores each control separately but starts a fresh experiment."
+}

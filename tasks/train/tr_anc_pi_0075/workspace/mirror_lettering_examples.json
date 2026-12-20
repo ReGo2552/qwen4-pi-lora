@@ -1,0 +1,145 @@
+[
+  {
+    "case": "free letter",
+    "input": {
+      "text": "ab",
+      "costs": {
+        "b": 0
+      }
+    },
+    "expected": [
+      0,
+      "bab",
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "case": "lexical tie",
+    "input": {
+      "text": "ba",
+      "costs": {}
+    },
+    "expected": [
+      1,
+      "aba",
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "case": "already symmetric",
+    "input": {
+      "text": "level",
+      "costs": {
+        "e": 0
+      }
+    },
+    "expected": [
+      0,
+      "level",
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "blank sign",
+    "input": {
+      "text": "",
+      "costs": {}
+    },
+    "expected": [
+      0,
+      "",
+      []
+    ]
+  },
+  {
+    "case": "check: 2 repeats, costs 0/1",
+    "input": {
+      "text": "abb",
+      "costs": {
+        "a": 0,
+        "b": 1
+      }
+    },
+    "expected": [
+      0,
+      "abba",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 repeats, costs 2/2",
+    "input": {
+      "text": "abb",
+      "costs": {
+        "a": 2,
+        "b": 2
+      }
+    },
+    "expected": [
+      2,
+      "abba",
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "case": "check: 3 repeats, costs 6/2",
+    "input": {
+      "text": "abbb",
+      "costs": {
+        "a": 6,
+        "b": 2
+      }
+    },
+    "expected": [
+      6,
+      "abbba",
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "case": "check: 4 repeats, costs 0/1",
+    "input": {
+      "text": "abbbb",
+      "costs": {
+        "a": 0,
+        "b": 1
+      }
+    },
+    "expected": [
+      0,
+      "abbbba",
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  }
+]

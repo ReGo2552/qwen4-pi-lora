@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Kitchen exercise slips</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="recipe-slips.css">
+    <script type="module" src="recipe-slips-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="exhibit" id="recipe-slips">
+      <header class="mast">
+        <p class="edition">Kitchen exercise slips / Exhibit</p>
+        <h1>Kitchen exercise slips</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="recipe-slips-operations">
+          <h2 id="recipe-slips-operations">Controls</h2>
+          <form data-intent="dish" class="action-card">
+            <fieldset>
+              <legend>Dish</legend>
+              <label for="recipe-slips-dish">Dish: choice</label>
+              <select name="value" id="recipe-slips-dish"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+              <button type="submit" data-command="dish">Dish</button>
+            </fieldset>
+          </form>
+          <form data-intent="pupil" class="action-card">
+            <fieldset>
+              <legend>Pupil</legend>
+              <label for="recipe-slips-pupil">Pupil: choice</label>
+              <select name="value" id="recipe-slips-pupil"><option value="Lea">Lea</option><option value="Paz">Paz</option></select>
+              <button type="submit" data-command="pupil">Pupil</button>
+            </fieldset>
+          </form>
+          <form data-intent="teach" class="action-card">
+            <fieldset>
+              <legend>Teach</legend>
+
+              <button type="submit" data-command="teach">Teach</button>
+            </fieldset>
+          </form>
+          <form data-intent="revise" class="action-card">
+            <fieldset>
+              <legend>Revise</legend>
+
+              <button type="submit" data-command="revise">Revise</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="recipe-slips-reading">
+          <h2 id="recipe-slips-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Mount a reference</button>
+        <button type="button" data-version="two">Recall reference</button>
+      </aside>
+      <section data-sheet aria-label="Pupil cards"><h2>Pupil cards</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

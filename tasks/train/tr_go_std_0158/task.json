@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0158",
+  "category": "go",
+  "tags": [
+    "osc_argument_cursor",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair OscArgumentCursor in osc_argument_cursor.go. Decode one simple Open Sound Control message from hex (no bundle). The path and typetag are NUL-terminated strings padded with zero bytes through the next multiple of four. The path starts with /; the typetag starts with a comma. Support tags i (signed 32-bit big-endian), s (a padded UTF-8 string), T/F (booleans taking zero bytes). Return a JSON array containing the path then the values. Reject invalid padding, invalid UTF-8, unknown tags and extra bytes."
+}

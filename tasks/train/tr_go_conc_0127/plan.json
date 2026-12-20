@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/glazewheel_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/glazewheel_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/glazewheel_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tmu.Lock()\n\t\t\t\tout.Values[i] = v\n\t\t\t\tout.Completed[i] = v != 0\n\t\t\t\tdone++\n\t\t\t\tchanged.Broadcast()\n",
+                "newText": "\t\t\t\tmu.Lock()\n\t\t\t\tout.Values[i] = v\n\t\t\t\tout.Completed[i] = true\n\t\t\t\tdone++\n\t\t\t\tchanged.Broadcast()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/glazewheel_job.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif d > 6 {\n\t\td = d - 6\n\t}\n\treturn d\n",
+                "newText": "\t}\n\tif d > 6 {\n\t\td = 12 - d\n\t}\n\treturn d\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/glazewheel_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Wheel == b.Wheel && (a.Spray != 0 || b.Spray != 0) && distance(a.Slot, b.Slot) < a.Reach+b.Reach\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Wheel == b.Wheel && (a.Spray != 0 || b.Spray != 0) && distance(a.Slot, b.Slot) <= a.Reach+b.Reach\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены team.go, glazewheel_job.go, glazewheel_admission.go.\nЗона распыла учитывает переход через ноль и касание краёв.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

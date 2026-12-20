@@ -1,0 +1,336 @@
+[
+  {
+    "case": "mean not total",
+    "input": {
+      "items": [
+        "c",
+        "a",
+        "b"
+      ],
+      "distances": [
+        [
+          "b",
+          "a",
+          2
+        ],
+        [
+          "a",
+          "c",
+          5
+        ],
+        [
+          "b",
+          "c",
+          4
+        ]
+      ]
+    },
+    "expected": [
+      [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          9,
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "all ties",
+    "input": {
+      "items": [
+        "c",
+        "b",
+        "a"
+      ],
+      "distances": [
+        [
+          "a",
+          "b",
+          3
+        ],
+        [
+          "a",
+          "c",
+          3
+        ],
+        [
+          "b",
+          "c",
+          3
+        ]
+      ]
+    },
+    "expected": [
+      [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "solo",
+    "input": {
+      "items": [
+        "k"
+      ],
+      "distances": []
+    },
+    "expected": []
+  },
+  {
+    "case": "check: pair (0, 1) other distances 4/8",
+    "input": {
+      "items": [
+        "birch",
+        "cedar",
+        "oak"
+      ],
+      "distances": [
+        [
+          "cedar",
+          "birch",
+          1
+        ],
+        [
+          "oak",
+          "birch",
+          4
+        ],
+        [
+          "cedar",
+          "oak",
+          8
+        ]
+      ]
+    },
+    "expected": [
+      [
+        [
+          "birch"
+        ],
+        [
+          "cedar"
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "birch",
+          "cedar"
+        ],
+        [
+          "oak"
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: pair (0, 2) other distances 4/8",
+    "input": {
+      "items": [
+        "birch",
+        "cedar",
+        "oak"
+      ],
+      "distances": [
+        [
+          "oak",
+          "birch",
+          1
+        ],
+        [
+          "cedar",
+          "birch",
+          4
+        ],
+        [
+          "oak",
+          "cedar",
+          8
+        ]
+      ]
+    },
+    "expected": [
+      [
+        [
+          "birch"
+        ],
+        [
+          "oak"
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "birch",
+          "oak"
+        ],
+        [
+          "cedar"
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: pair (0, 2) other distances 3/4",
+    "input": {
+      "items": [
+        "birch",
+        "cedar",
+        "oak"
+      ],
+      "distances": [
+        [
+          "oak",
+          "birch",
+          1
+        ],
+        [
+          "cedar",
+          "birch",
+          3
+        ],
+        [
+          "oak",
+          "cedar",
+          4
+        ]
+      ]
+    },
+    "expected": [
+      [
+        [
+          "birch"
+        ],
+        [
+          "oak"
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "birch",
+          "oak"
+        ],
+        [
+          "cedar"
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: pair (1, 2) other distances 4/8",
+    "input": {
+      "items": [
+        "birch",
+        "cedar",
+        "oak"
+      ],
+      "distances": [
+        [
+          "oak",
+          "cedar",
+          1
+        ],
+        [
+          "birch",
+          "cedar",
+          4
+        ],
+        [
+          "oak",
+          "birch",
+          8
+        ]
+      ]
+    },
+    "expected": [
+      [
+        [
+          "cedar"
+        ],
+        [
+          "oak"
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "birch"
+        ],
+        [
+          "cedar",
+          "oak"
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    ]
+  }
+]

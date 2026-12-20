@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0109",
+  "category": "go",
+  "tags": [
+    "corps_seat_match",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair CorpsSeatMatch in corps_seat_match.go. Assign stage understudies to a cast. PART name declares a role in priority order, CAN person part declares eligibility (duplicate edges are harmless; parts must already exist). Use each person once. Return “part=person” in declared role order, choosing the lexicographically smallest full sequence of people for which all remaining roles can still be filled. Reject duplicate roles, more than 14 roles, unknown roles, or no complete assignment. Ignore blank lines and ; line comments. Keep JSON batch processing: a rejected document must not discard the next record."
+}

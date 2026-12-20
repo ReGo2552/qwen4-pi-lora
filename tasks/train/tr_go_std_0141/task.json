@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0141",
+  "category": "go",
+  "tags": [
+    "block_template_clone",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь RenderVariant в block_template_clone.go. Шаблонизатор экспортирует несколько вариантов одной открытки. RenderVariant принимает уже разобранный *template.Template с определениями «card» и «body». Если overlay не пуст, разбери определения из этой строки в независимом клоне; отрисуй «card» со значением data. Повторный рендер без overlay обязан использовать первоначальный body. Ни ошибка разбора, ни ошибка исполнения не должны выдавать частичного текста."
+}

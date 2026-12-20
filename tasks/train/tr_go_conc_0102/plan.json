@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cones.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/firingband.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/firingband_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cones_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cones.go",
+            "edits": [
+              {
+                "oldText": "\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.online[len(c.online)] = hold\n\tclose(c.changed)\n\tc.changed = make(chan struct{})\n",
+                "newText": "\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.online[probe] = hold\n\tclose(c.changed)\n\tc.changed = make(chan struct{})\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/firingband.go",
+            "edits": [
+              {
+                "oldText": "\t\ts.length = 0\n\tcase \"temp\":\n\t\tif n >= 60 || (n > 50 && s.length > 0) {\n\t\t\ts.length++\n\t\t} else if n < 50 && s.length > 0 {\n",
+                "newText": "\t\ts.length = 0\n\tcase \"temp\":\n\t\tif n >= 60 || (n >= 50 && s.length > 0) {\n\t\t\ts.length++\n\t\t} else if n < 50 && s.length > 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены cones.go, firingband.go.\nГистерезис продлевает только уже открытую температурную полку.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

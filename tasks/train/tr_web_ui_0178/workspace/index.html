@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Folding screen hinges</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="partitions.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="exhibit" id="partitions">
+      <header class="mast">
+        <p class="edition">Folding screen hinges / Exhibit</p>
+        <h1>Folding screen hinges</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="partitions-operations">
+          <h2 id="partitions-operations">Controls</h2>
+          <form data-intent="fold" class="action-card">
+            <fieldset>
+              <legend>Fold</legend>
+              <label for="partitions-fold">Fold: choice</label>
+              <select name="value" id="partitions-fold"><option value="L">L</option><option value="M">M</option><option value="R">R</option></select>
+              <button type="submit" data-command="fold">Fold</button>
+            </fieldset>
+          </form>
+          <form data-intent="unfold" class="action-card">
+            <fieldset>
+              <legend>Unfold</legend>
+              <label for="partitions-unfold">Unfold: choice</label>
+              <select name="value" id="partitions-unfold"><option value="L">L</option><option value="M">M</option><option value="R">R</option></select>
+              <button type="submit" data-command="unfold">Unfold</button>
+            </fieldset>
+          </form>
+          <form data-intent="reverse" class="action-card">
+            <fieldset>
+              <legend>Reverse</legend>
+
+              <button type="submit" data-command="reverse">Reverse</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="partitions-reading">
+          <h2 id="partitions-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

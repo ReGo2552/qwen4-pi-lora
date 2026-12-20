@@ -1,0 +1,120 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/filmcontact_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/filmcontact_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/filmcontact_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\treport := Report{make([]int, len(jobs)), make([]bool, len(jobs))}\n\tdeps := Predecessors(jobs)\n\t// Process images in incoming strip order.\n\tfor j := 1; j < len(jobs); j++ {\n\t\tdeps[j] = []int{j - 1}\n\t}\n\tfinished := make([]chan struct{}, len(jobs))\n\tfor i := range finished {\n",
+                "newText": "\treport := Report{make([]int, len(jobs)), make([]bool, len(jobs))}\n\tdeps := Predecessors(jobs)\n\tfinished := make([]chan struct{}, len(jobs))\n\tfor i := range finished {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/filmcontact_job.go",
+            "edits": [
+              {
+                "oldText": "func bounds(j Job) (int, int) {\n\tif j.A > j.B {\n\t\treturn j.A, j.A\n\t}\n\treturn j.A, j.B\n",
+                "newText": "func bounds(j Job) (int, int) {\n\tif j.A > j.B {\n\t\treturn j.B, j.A\n\t}\n\treturn j.A, j.B\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/filmcontact_admission.go",
+            "edits": [
+              {
+                "oldText": "\tl, r := bounds(a)\n\tx, y := bounds(b)\n\treturn l < r && x < y && l < y && x <= r\n}\n",
+                "newText": "\tl, r := bounds(a)\n\tx, y := bounds(b)\n\treturn l < r && x < y && l < y && x < r\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены team.go, filmcontact_job.go, filmcontact_admission.go.\nЧитатели могут пересекаться; запись блокирует только пересечённый участок своей катушки.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

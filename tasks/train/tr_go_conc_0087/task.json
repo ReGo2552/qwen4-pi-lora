@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0087",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "carparkhole",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A miniature car park stores occupied bays as positive values; absent or nonpositive means empty. A sign at k shows the middle bay of the nearest triple of empty bays *bounded by occupied bays exactly four numbers apart*, starting at or above k. Do not return an arbitrary position in a longer gap. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer."
+}

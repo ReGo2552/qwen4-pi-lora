@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "wkb_point_members_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "wkb_point_members.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "wkb_point_members.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor _, at := range []int{5, 13} {\n\t\t\tv := math.Float64frombits(header.Uint64(data[at:]))\n\t\t\tif math.IsNaN(v) || math.IsInf(v, 0) {\n",
+                "newText": "\t\tfor _, at := range []int{5, 13} {\n\t\t\tv := math.Float64frombits(child.Uint64(data[at:]))\n\t\t\tif math.IsNaN(v) || math.IsInf(v, 0) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен wkb_point_members.go.\nКоординаты каждой точки читаются с её собственным порядком байтов, независимо от заголовка коллекции.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

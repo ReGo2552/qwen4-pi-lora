@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0146",
+  "category": "fullstack",
+  "tags": [
+    "press-springs",
+    "compare",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Spring gauge return hysteresis. First line gives integer low and high thresholds with low < high. Following readings drive an initially low gauge. Switch low→high only at or ABOVE high, and high→low only at or BELOW low. Emit only transitions as one-based readingIndex:high or readingIndex:low; values strictly between retain the previous state. Compare submitted base to the current revision. On conflict return the latest snapshot with applied:false and 200 without writing. Show the winning snapshot but retain the unsent draft for a retry. In #insight show the duration in reading steps of the FIRST completed high phase (low index minus preceding high index). If no high phase has finished, show '-'. Keep the existing API at /api/press-springs, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

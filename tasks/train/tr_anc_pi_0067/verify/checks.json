@@ -1,0 +1,93 @@
+[
+  {
+    "name": "cascade through full studios",
+    "request": {
+      "applications": [
+        [
+          "aa",
+          [
+            "A",
+            "B"
+          ]
+        ],
+        [
+          "bb",
+          [
+            "B",
+            "C"
+          ]
+        ],
+        [
+          "cc",
+          [
+            "A"
+          ]
+        ],
+        [
+          "dd",
+          [
+            "Z"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "A",
+          1,
+          [
+            "cc",
+            "aa"
+          ]
+        ],
+        [
+          "B",
+          1,
+          [
+            "aa",
+            "bb"
+          ]
+        ],
+        [
+          "C",
+          1,
+          [
+            "bb"
+          ]
+        ],
+        [
+          "Z",
+          0,
+          [
+            "dd"
+          ]
+        ]
+      ]
+    },
+    "want": [
+      [
+        "aa",
+        "B"
+      ],
+      [
+        "bb",
+        "C"
+      ],
+      [
+        "cc",
+        "A"
+      ],
+      [
+        "dd",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "empty roster",
+    "request": {
+      "applications": [],
+      "studios": []
+    },
+    "want": []
+  }
+]

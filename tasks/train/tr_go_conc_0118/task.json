@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0118",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "punchlineexchange",
+    "rendezvous",
+    "symmetry",
+    "context-cancel"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "At a local comedy workshop writers trade anonymous punchlines in pairs. Implement Table.Trade(ctx,table,mine): the first arrival at that numbered table waits; the next live arrival swaps slips so EACH gets the other writer’s text, including an empty string. Different tables never pair. A caller canceled before registration must not consume a waiting partner; a canceled unpaired writer must leave without removing someone else’s newer registration. Once a pair has matched, its two successful results stand even if one context cancels before the waiting goroutine resumes. Exercise simultaneous arrivals with the race detector. No network or timers for polling."
+}

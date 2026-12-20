@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0139",
+  "category": "web",
+  "tags": [
+    "print-envelope",
+    "repair_ui",
+    "ledger"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Begin a print envelope with one pending count for each plate: lime=2, rust=1, blue=3. Allocate moves ONE pending sheet for the chosen plate into the unsealed envelope. Seal records the counts of that envelope and clears only its contents; reject an empty envelope. Unpack returns ALL contents of the CURRENT unsealed envelope to pending counts without touching earlier seals. Keep takes a baseline. Toggle shows it read-only; toggle again returns to the live reading. It is not a destructive rollback. Selecting an alternative previews only the fields that would change, with before/after columns. Do not mutate the main panel until Apply; apply precisely the previewed row."
+}

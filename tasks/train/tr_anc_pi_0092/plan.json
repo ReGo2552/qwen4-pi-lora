@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_draws.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "combine_tiles.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "draw_odds.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tile_draws_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_draws_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "combine_tiles.py",
+            "edits": [
+              {
+                "oldText": "bag[label] = number",
+                "newText": "bag[label] += number"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "draw_odds.py",
+            "edits": [
+              {
+                "oldText": "second = bag[b]",
+                "newText": "second = max(0,bag[b]-(a==b))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_tile_draws.py test_tile_draws_laws.py && bash tile_draws-example.sh --verify 'duplicate bins'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "combine_tiles.py: Repeated bin entries are summed.\ndraw_odds.py: A second draw of the same label uses one fewer physical tile.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

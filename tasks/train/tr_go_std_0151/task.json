@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0151",
+  "category": "go",
+  "tags": [
+    "qoi_palette_history",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair QoiPaletteHistory in qoi_palette_history.go. Simulate the RGB, RGBA and INDEX opcodes from a QOI art stream (hex bytes, no header). Current pixel starts 0,0,0,255, while the 64-slot index starts transparent black. FE r g b replaces RGB while preserving previous alpha; FF r g b a replaces everything; bytes 00..3f restore an indexed pixel. After every emitted pixel store it in slot (3r+5g+7b+11a)%64. Return emitted colors as lowercase RRGGBBAA separated by spaces. Reject truncated operands and unsupported opcodes."
+}

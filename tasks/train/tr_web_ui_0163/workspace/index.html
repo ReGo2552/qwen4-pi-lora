@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Fairground ticket tear</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="ticket-folds.css">
+    <script type="module" src="ticket-folds-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="notebook" id="ticket-folds">
+      <header class="mast">
+        <p class="edition">Fairground ticket tear / Notebook</p>
+        <h1>Fairground ticket tear</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="ticket-folds-operations">
+          <h2 id="ticket-folds-operations">Controls</h2>
+          <form data-intent="edge" class="action-card">
+            <fieldset>
+              <legend>Edge</legend>
+              <label for="ticket-folds-edge">Edge: choice</label>
+              <select name="value" id="ticket-folds-edge"><option value="left">left</option><option value="right">right</option></select>
+              <button type="submit" data-command="edge">Edge</button>
+            </fieldset>
+          </form>
+          <form data-intent="tear" class="action-card">
+            <fieldset>
+              <legend>Tear</legend>
+              <label for="ticket-folds-tear">Tear: choice</label>
+              <select name="value" id="ticket-folds-tear"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+              <button type="submit" data-command="tear">Tear</button>
+            </fieldset>
+          </form>
+          <form data-intent="bundle" class="action-card">
+            <fieldset>
+              <legend>Bundle</legend>
+
+              <button type="submit" data-command="bundle">Bundle</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="ticket-folds-reading">
+          <h2 id="ticket-folds-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

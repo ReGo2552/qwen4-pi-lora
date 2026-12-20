@@ -1,0 +1,236 @@
+[
+  {
+    "case": "lex max not coordinate maxima",
+    "input": {
+      "selectors": [
+        [
+          [
+            "is",
+            [
+              [
+                "class",
+                "type"
+              ],
+              [
+                "id"
+              ]
+            ]
+          ],
+          "type"
+        ],
+        [
+          [
+            "where",
+            [
+              [
+                "id"
+              ]
+            ]
+          ],
+          "attr"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "case": "nested",
+    "input": {
+      "selectors": [
+        [
+          [
+            "not",
+            [
+              [
+                [
+                  "is",
+                  [
+                    [
+                      "class"
+                    ],
+                    [
+                      "type",
+                      "type"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "type"
+              ]
+            ]
+          ],
+          "id"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "case": "zero",
+    "input": {
+      "selectors": [
+        [],
+        [
+          "universal"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "case": "check: is with 1 attrs and 1 types",
+    "input": {
+      "selectors": [
+        [
+          "class",
+          [
+            "is",
+            [
+              [
+                "id"
+              ],
+              [
+                "attr",
+                "type"
+              ]
+            ]
+          ],
+          "type"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: is with 2 attrs and 1 types",
+    "input": {
+      "selectors": [
+        [
+          "class",
+          [
+            "is",
+            [
+              [
+                "id"
+              ],
+              [
+                "attr",
+                "attr",
+                "type"
+              ]
+            ]
+          ],
+          "type"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: is with 2 attrs and 3 types",
+    "input": {
+      "selectors": [
+        [
+          "class",
+          [
+            "is",
+            [
+              [
+                "id"
+              ],
+              [
+                "attr",
+                "attr",
+                "type",
+                "type",
+                "type"
+              ]
+            ]
+          ],
+          "type"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: not with 4 attrs and 1 types",
+    "input": {
+      "selectors": [
+        [
+          "class",
+          [
+            "not",
+            [
+              [
+                "id"
+              ],
+              [
+                "attr",
+                "attr",
+                "attr",
+                "attr",
+                "type"
+              ]
+            ]
+          ],
+          "type"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+]

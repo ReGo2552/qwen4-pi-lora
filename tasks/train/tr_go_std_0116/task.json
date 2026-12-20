@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0116",
+  "category": "go",
+  "tags": [
+    "dbase_live_rows",
+    "stdlib",
+    "multifile",
+    "recovery"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair DbaseLiveRows in dbase_live_rows.go. Convert a small dBASE III table to a display projection. Input: requested field names separated by commas, then a newline then a base64 .dbf. Header type 03, count LE32 at 4, header and record sizes LE16 at 8 and 10; 32-byte field descriptors start at 32 until one 0D. Name occupies bytes 0..10 up to NUL, type C or N at 11, nonzero width at 16. Rows start with 20 (live) or 2A (deleted); skip deleted rows including invalid numeric contents. For C remove right spaces only; for N trim spaces and canonicalize signed decimal integers (blank stays empty). Output projected strings as a JSON matrix, preserving column order, including repeated requested names. Optional final 1A. Reject unknown names, truncated rows and inconsistent sizes. Keep framed batch mode: lengths are in bytes and document errors stay local."
+}

@@ -1,0 +1,86 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "grep -n '^func Test' -- *_test.go",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hot_mirror_extent_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hot_mirror_extent.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hot_mirror_extent_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hot_mirror_extent_source.go",
+            "edits": [
+              {
+                "oldText": "\t\"VOL\":  {numeric(1, 1024)},\n\t\"MAP\":  {numeric(0, 1023), numeric(1, 1024), literal(), numeric(1, 100000), numeric(0, 9)},\n\t\"READ\": {numeric(0, 1023), numeric(1, 1024)},\n",
+                "newText": "\t\"VOL\":  {numeric(1, 1024)},\n\t\"MAP\":  {numeric(0, 1023), numeric(1, 1024), literal(), numeric(0, 100000), numeric(0, 9)},\n\t\"READ\": {numeric(0, 1023), numeric(1, 1024)},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hot_mirror_extent.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\told := sectors[start+i]\n\t\t\t\tif old.disk == \"\" || m.number[4] < old.prio {\n\t\t\t\t\tsectors[start+i] = block{m.text[2], m.number[3] + i, m.number[4]}\n",
+                "newText": "\t\t\t\told := sectors[start+i]\n\t\t\t\tif old.disk == \"\" || m.number[4] <= old.prio {\n\t\t\t\t\tsectors[start+i] = block{m.text[2], m.number[3] + i, m.number[4]}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены hot_mirror_extent_source.go и hot_mirror_extent.go.\nЗеркало с равным приоритетом замещает старую карту, и физический блок 0 разрешён.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

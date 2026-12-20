@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/callbackslot.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mirrorlabel.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mirrorlabel_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/callbackslot.go",
+            "edits": [
+              {
+                "oldText": "\ta.mu.Lock()\n\tf := a.fn\n\ta.mu.Unlock()\n\tdefer func() { a.Install(nil) }()\n\tif f == nil {\n\t\treturn false\n",
+                "newText": "\ta.mu.Lock()\n\tf := a.fn\n\ta.fn = nil\n\ta.mu.Unlock()\n\tif f == nil {\n\t\treturn false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/mirrorlabel.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tgap = -gap\n\t\t}\n\t\tif !found || gap < d || (gap == d && x > best) {\n\t\t\tbest, d, found = x, gap, true\n\t\t}\n",
+                "newText": "\t\t\tgap = -gap\n\t\t}\n\t\tif !found || gap < d || (gap == d && x < best) {\n\t\t\tbest, d, found = x, gap, true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated callbackslot.go, mirrorlabel.go.\nNearest equal labels now break a distance tie toward the lower tray.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

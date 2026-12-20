@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Shadow interval strip</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="sun-slot.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="tray" id="sun-slot">
+      <header class="mast">
+        <p class="edition">Shadow interval strip / Tray</p>
+        <h1>Shadow interval strip</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="sun-slot-operations">
+          <h2 id="sun-slot-operations">Controls</h2>
+          <form data-intent="hour" class="action-card">
+            <fieldset>
+              <legend>Hour</legend>
+              <label for="sun-slot-hour">Hour: value</label>
+              <input id="sun-slot-hour" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="hour">Hour</button>
+            </fieldset>
+          </form>
+          <form data-intent="shade" class="action-card">
+            <fieldset>
+              <legend>Shade</legend>
+
+              <button type="submit" data-command="shade">Shade</button>
+            </fieldset>
+          </form>
+          <form data-intent="clear" class="action-card">
+            <fieldset>
+              <legend>Clear</legend>
+
+              <button type="submit" data-command="clear">Clear</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="sun-slot-reading">
+          <h2 id="sun-slot-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Use the field label to pin the live reading.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

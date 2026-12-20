@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Ornament rail sampler</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="ornament-rails.css">
+    <script type="module" src="ornament-rails-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="ornament-rails">
+      <header class="mast">
+        <p class="edition">Ornament rail sampler / Ledger</p>
+        <h1>Ornament rail sampler</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="ornament-rails-operations">
+          <h2 id="ornament-rails-operations">Controls</h2>
+          <form data-intent="brush" class="action-card">
+            <fieldset>
+              <legend>Brush</legend>
+              <label for="ornament-rails-brush">Brush: choice</label>
+              <select name="value" id="ornament-rails-brush"><option value="red">red</option><option value="tan">tan</option><option value="sky">sky</option></select>
+              <button type="submit" data-command="brush">Brush</button>
+            </fieldset>
+          </form>
+          <form data-intent="bead" class="action-card">
+            <fieldset>
+              <legend>Bead</legend>
+              <label for="ornament-rails-bead">Bead: choice</label>
+              <select name="value" id="ornament-rails-bead"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+              <button type="submit" data-command="bead">Bead</button>
+            </fieldset>
+          </form>
+          <form data-intent="mirror" class="action-card">
+            <fieldset>
+              <legend>Mirror</legend>
+
+              <button type="submit" data-command="mirror">Mirror</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="ornament-rails-reading">
+          <h2 id="ornament-rails-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

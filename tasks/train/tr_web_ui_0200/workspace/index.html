@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Workshop collation count</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="page-sets.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="workbench" id="page-sets">
+      <header class="mast">
+        <p class="edition">Workshop collation count / Workbench</p>
+        <h1>Workshop collation count</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="page-sets-operations">
+          <h2 id="page-sets-operations">Controls</h2>
+          <form data-intent="add" class="action-card">
+            <fieldset>
+              <legend>Add</legend>
+              <label for="page-sets-add">Add: choice</label>
+              <select name="value" id="page-sets-add"><option value="cover">cover</option><option value="map">map</option><option value="note">note</option></select>
+              <button type="submit" data-command="add">Add</button>
+            </fieldset>
+          </form>
+          <form data-intent="bind" class="action-card">
+            <fieldset>
+              <legend>Bind all</legend>
+
+              <button type="submit" data-command="bind">Bind all</button>
+            </fieldset>
+          </form>
+          <form data-intent="break" class="action-card">
+            <fieldset>
+              <legend>Break one</legend>
+
+              <button type="submit" data-command="break">Break one</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="page-sets-reading">
+          <h2 id="page-sets-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

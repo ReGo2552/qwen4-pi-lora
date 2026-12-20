@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0154",
+  "category": "go",
+  "tags": [
+    "mapped_address_rollup",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair MappedAddressRollup in mapped_address_rollup.go. The offline connection log contains one IP literal per nonblank line, with no ports or zones. Normalize IPv4-mapped IPv6 addresses with net/netip so they count as their IPv4 address. Keep all other IPv6 distinct; sort using Addr.Compare rather than string or byte lexicographic order. Emit normalized=count, one per line. Reject a bad or zoned address without returning a partial report."
+}

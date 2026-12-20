@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0099",
+  "category": "fullstack",
+  "tags": [
+    "reel-overlaps",
+    "signal",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Reel overlap marks. Each line gives a nonempty strip of Unicode code points. Assemble readings in order, appending only the suffix not already covered by the LONGEST overlap between the accumulated strip's suffix and the new strip’s prefix. Return the full assembled text after each strip. A wholly covered strip still yields an output. Watch opens a real EventSource with after=current revision. Accept one later snapshot through the project-named event (use the newest available even if versions were skipped), then disconnect. Do not send stale snapshots or leave cancelled requests waiting. Keep the existing API at /api/reel-overlaps, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

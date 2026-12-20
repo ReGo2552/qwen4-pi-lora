@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0106",
+  "category": "web",
+  "tags": [
+    "window-vellum",
+    "repair_ui",
+    "tray"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Repair the vellum layering panel. Lay a nonempty label at most once on each of the two faces, front or back. Face changes the working face without moving pieces. Peek reads front from last-laid to first, then back from first-laid to last, listing a label only the FIRST time it becomes visible. Peel removes only the newest layer of the working face. Undo/Replay must traverse accepted changes, including compound changes, without keeping the abandoned future after a fresh action. Selecting an alternative previews only the fields that would change, with before/after columns. Do not mutate the main panel until Apply; apply precisely the previewed row."
+}

@@ -1,0 +1,271 @@
+[
+  {
+    "case": "first to reach equal limit",
+    "input": {
+      "reserve": 3,
+      "step": 2,
+      "bids": [
+        [
+          "x",
+          4
+        ],
+        [
+          "y",
+          7
+        ],
+        [
+          "x",
+          7
+        ],
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        3
+      ],
+      [
+        "y",
+        6
+      ],
+      [
+        "y",
+        7
+      ],
+      [
+        "y",
+        7
+      ]
+    ]
+  },
+  {
+    "case": "below threshold",
+    "input": {
+      "reserve": 5,
+      "step": 1,
+      "bids": [
+        [
+          "a",
+          2
+        ],
+        [
+          "a",
+          5
+        ]
+      ]
+    },
+    "expected": [
+      [
+        null,
+        null
+      ],
+      [
+        "a",
+        5
+      ]
+    ]
+  },
+  {
+    "case": "sole buyer",
+    "input": {
+      "reserve": 2,
+      "step": 3,
+      "bids": [
+        [
+          "a",
+          12
+        ],
+        [
+          "a",
+          15
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        2
+      ],
+      [
+        "a",
+        2
+      ]
+    ]
+  },
+  {
+    "case": "check: reserve 1 step 1",
+    "input": {
+      "reserve": 1,
+      "step": 1,
+      "bids": [
+        [
+          "first",
+          1
+        ],
+        [
+          "later",
+          3
+        ],
+        [
+          "first",
+          3
+        ],
+        [
+          "first",
+          1
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "first",
+        1
+      ],
+      [
+        "later",
+        2
+      ],
+      [
+        "later",
+        3
+      ],
+      [
+        "later",
+        3
+      ]
+    ]
+  },
+  {
+    "case": "check: reserve 1 step 8",
+    "input": {
+      "reserve": 1,
+      "step": 8,
+      "bids": [
+        [
+          "first",
+          1
+        ],
+        [
+          "later",
+          3
+        ],
+        [
+          "first",
+          3
+        ],
+        [
+          "first",
+          1
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "first",
+        1
+      ],
+      [
+        "later",
+        3
+      ],
+      [
+        "later",
+        3
+      ],
+      [
+        "later",
+        3
+      ]
+    ]
+  },
+  {
+    "case": "check: reserve 5 step 3",
+    "input": {
+      "reserve": 5,
+      "step": 3,
+      "bids": [
+        [
+          "first",
+          5
+        ],
+        [
+          "later",
+          7
+        ],
+        [
+          "first",
+          7
+        ],
+        [
+          "first",
+          5
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "first",
+        5
+      ],
+      [
+        "later",
+        7
+      ],
+      [
+        "later",
+        7
+      ],
+      [
+        "later",
+        7
+      ]
+    ]
+  },
+  {
+    "case": "check: reserve 9 step 1",
+    "input": {
+      "reserve": 9,
+      "step": 1,
+      "bids": [
+        [
+          "first",
+          9
+        ],
+        [
+          "later",
+          11
+        ],
+        [
+          "first",
+          11
+        ],
+        [
+          "first",
+          9
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "first",
+        9
+      ],
+      [
+        "later",
+        10
+      ],
+      [
+        "later",
+        11
+      ],
+      [
+        "later",
+        11
+      ]
+    ]
+  }
+]

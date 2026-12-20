@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0165",
+  "category": "go",
+  "tags": [
+    "isobmff_topboxes",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair IsobmffTopboxes in isobmff_topboxes.go. List top-level ISO BMFF boxes in a hex snippet. A box starts with a big-endian uint32 total size and a four-byte printable type. Size 1 uses the following uint64 extended total size (16-byte header); size 0 extends to EOF. Output type@payloadOffset+payloadLength, in bytes. Length includes the header. Check bounds before slicing, reject small declared sizes, nonprintable types and trailing partial headers. Do not descend into payloads."
+}

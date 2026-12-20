@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/venue-pass-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/venue-pass-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/venue-pass-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/venue-pass-state.mjs",
+            "edits": [
+              {
+                "oldText": "      if(state.left>0){s.left=0;s.cards.push(s.minutes);}",
+                "newText": "      if(s.left>0){s.left=0;s.minutes=0;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/venue-pass-state.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/venue-pass-state.mjs",
+            "edits": [
+              {
+                "oldText": "      if(s.left>0){s.left=0;s.cards.push(s.minutes);}",
+                "newText": "      if(s.left>0){s.left=0;s.minutes=0;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/venue-pass-panel.mjs",
+            "edits": [
+              {
+                "oldText": "      if (pins.has(label)) pins.add(label); else pins.add(label);",
+                "newText": "      if (pins.has(label)) pins.delete(label); else pins.add(label);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check venue-pass-state.mjs && node --check venue-pass-panel.mjs && node venue-pass-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the rules in venue-pass-state.mjs and the panel in venue-pass-panel.mjs.\nKept the controls in the supplied layout.\nSyntax checks and venue-pass-smoke.mjs passed."
+    }
+  ]
+}

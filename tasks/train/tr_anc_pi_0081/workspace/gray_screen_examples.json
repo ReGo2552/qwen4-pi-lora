@@ -1,0 +1,127 @@
+[
+  {
+    "case": "exact threshold",
+    "input": {
+      "pixels": [
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "expected": [
+      "10"
+    ]
+  },
+  {
+    "case": "reverse the second row",
+    "input": {
+      "pixels": [
+        [
+          0,
+          0
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "expected": [
+      "00",
+      "01"
+    ]
+  },
+  {
+    "case": "paper",
+    "input": {
+      "pixels": [
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          0
+        ]
+      ]
+    },
+    "expected": [
+      "01",
+      "10"
+    ]
+  },
+  {
+    "case": "check: 2 columns on 255 border",
+    "input": {
+      "pixels": [
+        [
+          255,
+          255
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "expected": [
+      "11",
+      "01"
+    ]
+  },
+  {
+    "case": "check: 4 columns, scan starts left",
+    "input": {
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          128
+        ]
+      ]
+    },
+    "expected": [
+      "1010"
+    ]
+  },
+  {
+    "case": "check: 6 columns, scan starts left",
+    "input": {
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128
+        ]
+      ]
+    },
+    "expected": [
+      "101010"
+    ]
+  },
+  {
+    "case": "check: 8 columns, scan starts left",
+    "input": {
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128
+        ]
+      ]
+    },
+    "expected": [
+      "10101010"
+    ]
+  }
+]

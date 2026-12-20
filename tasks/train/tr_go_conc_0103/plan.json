@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/trimticket.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rectosign.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rectosign_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/trimticket_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/trimticket.go",
+            "edits": [
+              {
+                "oldText": "}\n\nfunc NewTicket() *TrimTicket { return &TrimTicket{done: make(chan struct{})} }\nfunc (t *TrimTicket) Seal(padding int) {\n\tt.once.Do(func() {\n\t\tt.padding = padding\n\t\tif padding != 0 {\n\t\t\tclose(t.done)\n\t\t}\n\t})\n}\nfunc (t *TrimTicket) Result() (int, bool) {\n\tselect {\n",
+                "newText": "}\n\nfunc NewTicket() *TrimTicket           { return &TrimTicket{done: make(chan struct{})} }\nfunc (t *TrimTicket) Seal(padding int) { t.once.Do(func() { t.padding = padding; close(t.done) }) }\nfunc (t *TrimTicket) Result() (int, bool) {\n\tselect {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rectosign.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"bind\":\n\t\tif s.used > 0 {\n\t\t\tv := s.w - s.used%s.w\n\t\t\ts.used = 0\n\t\t\treturn []int{v}\n",
+                "newText": "\tcase \"bind\":\n\t\tif s.used > 0 {\n\t\t\tv := (s.w - s.used%s.w) % s.w\n\t\t\ts.used = 0\n\t\t\treturn []int{v}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated trimticket.go, rectosign.go.\nA bound signature rounds up to its configured width; an aligned one needs zero blanks.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

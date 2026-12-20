@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0115",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "wave-coverage",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair a scalar waveform inspection tool. Input changes are [time,wire,value] in chronological order; at the same time the LAST change of a wire wins. Values are 0, 1 or null (unknown). Before any change a wire is unknown. For every requested wire return [timeAtOne,timeKnown] over the half-open interval [start,end), respecting changes before start. Duplicate requested names remain duplicate rows. Use event spans, not per-tick loops. Keep the JSON interface and --lines mode. See wave_coverage_examples.json for examples; run python3 -B wave_coverage.py."
+}

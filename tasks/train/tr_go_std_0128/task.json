@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0128",
+  "category": "go",
+  "tags": [
+    "multipart_root_part",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь RelatedRoot в multipart_root_part.go. Читалка локального письма получает multipart/related и параметр start (без угловых скобок). Если start указан, верни содержимое части с совпадающим Content-ID (по краям поля убери пробелы, одну пару < >), даже если перед ней есть другие части. Повтор совпадающего ID и отсутствие цели — ошибки. Без start корневая первая часть; всё равно проверь MIME до конца. Другие тела не смешивай с корневым."
+}

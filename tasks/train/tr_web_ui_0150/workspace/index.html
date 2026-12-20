@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Mechanical dial detents</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="mixer-notches.css">
+    <script type="module" src="mixer-notches-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="exhibit" id="mixer-notches">
+      <header class="mast">
+        <p class="edition">Mechanical dial detents / Exhibit</p>
+        <h1>Mechanical dial detents</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="mixer-notches-operations">
+          <h2 id="mixer-notches-operations">Controls</h2>
+          <form data-intent="drag" class="action-card">
+            <fieldset>
+              <legend>Drag</legend>
+              <label for="mixer-notches-drag">Drag: value</label>
+              <input id="mixer-notches-drag" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="drag">Drag</button>
+            </fieldset>
+          </form>
+          <form data-intent="release" class="action-card">
+            <fieldset>
+              <legend>Release</legend>
+
+              <button type="submit" data-command="release">Release</button>
+            </fieldset>
+          </form>
+          <form data-intent="abort" class="action-card">
+            <fieldset>
+              <legend>Abort</legend>
+
+              <button type="submit" data-command="abort">Abort</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="mixer-notches-reading">
+          <h2 id="mixer-notches-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" desk_lines.py execute_sheet.py desk_stack.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "desk_lines.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "execute_sheet.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_desk_stack_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "desk_stack_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "desk_lines.py",
+            "edits": [
+              {
+                "oldText": "code = line",
+                "newText": "code = line.partition(';')[0]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "execute_sheet.py",
+            "edits": [
+              {
+                "oldText": "del printed[len(printed):]",
+                "newText": "del printed[mark:]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_desk_stack.py test_desk_stack_laws.py && bash desk_stack-example.sh --verify 'after failed line'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "desk_lines.py: Semicolon comments no longer become commands.\nexecute_sheet.py: A failing script line rolls back both the stack and already printed values.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "case": "fixed amount deducted",
+    "input": {
+      "cells": 3,
+      "target": 10,
+      "fixed": [
+        1
+      ],
+      "limit": 8
+    },
+    "expected": [
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "case": "done",
+    "input": {
+      "cells": 2,
+      "target": 4,
+      "fixed": [
+        3,
+        1
+      ],
+      "limit": 4
+    },
+    "expected": [
+      []
+    ]
+  },
+  {
+    "case": "duplicate invalid",
+    "input": {
+      "cells": 2,
+      "target": 6,
+      "fixed": [
+        3,
+        3
+      ],
+      "limit": 8
+    },
+    "expected": []
+  },
+  {
+    "case": "check: [2], missing candidate 0",
+    "input": {
+      "fixed": [
+        2
+      ],
+      "cells": 2,
+      "target": 2,
+      "limit": 8
+    },
+    "expected": []
+  },
+  {
+    "case": "check: [2], missing candidate 9",
+    "input": {
+      "fixed": [
+        2
+      ],
+      "cells": 2,
+      "target": 11,
+      "limit": 8
+    },
+    "expected": []
+  },
+  {
+    "case": "check: [1, 4], missing candidate 9",
+    "input": {
+      "fixed": [
+        1,
+        4
+      ],
+      "cells": 3,
+      "target": 14,
+      "limit": 8
+    },
+    "expected": []
+  },
+  {
+    "case": "check: [2, 5, 7], missing candidate 7",
+    "input": {
+      "fixed": [
+        2,
+        5,
+        7
+      ],
+      "cells": 4,
+      "target": 21,
+      "limit": 8
+    },
+    "expected": []
+  }
+]

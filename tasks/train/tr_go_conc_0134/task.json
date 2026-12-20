@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0134",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "pantryline",
+    "resource-conflicts",
+    "admission-order",
+    "worker-join"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Pantry lots have Cabinet, Batch, Chute and Rinse. A chute numbered zero means hand filling, not a shared machine. Two jobs on the same cabinet collide if they use the same positive chute; a rinsing job also excludes every OTHER BATCH in that cabinet regardless of chute. Two hand jobs of one batch can coexist even when one rinses. Preserve input order for each conflicting pair: start a callback only after all of its conflicting predecessors finish. Unrelated jobs must progress without a global barrier. Predecessors lists direct earlier conflicts in index order. Run limits concurrency to width (minimum one) and reports by input position. On cancellation stop admitting work, join running callbacks, and return a partial Report with the cancellation cause. When a cabinet rinse ends, release every following lot that depended on it, not just the first one. Compatible child lots may both run; neither may vanish from the final report."
+}

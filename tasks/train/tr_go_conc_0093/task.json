@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0093",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "pagecorners",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A page jig has numbered cusps. Query k returns the discrete curvature v[k-1]-2*v[k]+v[k+1] at a strict turning point (a peak OR a valley). Incomplete or flat shoulders are not ready. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer. The copy desk files detached editions and hands them to proofreaders in filing order, even while the live corner measurements keep changing."
+}

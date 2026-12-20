@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0080",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "sample-linkage",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the offline clustering report for sound samples. Items are distinct strings and distances specify the unordered pairwise dissimilarity of every pair as [a,b,integer]. Start with singleton clusters. At each step join the pair with the least arithmetic mean of ALL original cross-cluster distances (not a mean of merge heights). For ties order each cluster by its sorted tuple of labels and choose the lexicographically smallest ordered pair. Record [leftLabels,rightLabels,[reducedNumerator,denominator]]. Stop when one cluster remains. Keep the JSON interface and --lines mode. See sample_linkage_examples.json for examples; run python3 -B sample_linkage.py."
+}

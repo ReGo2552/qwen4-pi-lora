@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "deb_description_lines_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "deb_description_lines.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "deb_description_lines.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif active {\n\t\t\t\tv := strings.TrimSpace(line)\n\t\t\t\tif v == \".\" {\n",
+                "newText": "\t\t\tif active {\n\t\t\t\tv := line[1:]\n\t\t\t\tif v == \".\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен deb_description_lines.go.\nСнимается один служебный отступ: исходные пробелы, табуляция и буквальная точка сохраняются.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

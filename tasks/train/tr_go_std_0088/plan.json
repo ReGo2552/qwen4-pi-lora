@@ -1,0 +1,86 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "grep -n '^func Test' -- *_test.go",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cube_interpolant_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cube_interpolant.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cube_interpolant_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cube_interpolant_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcase \"DOMAIN_MIN\":\n\t\t\t\tg.min = triple{t[0], t[0], t[0]}\n\t\t\tcase \"DOMAIN_MAX\":\n",
+                "newText": "\t\t\tcase \"DOMAIN_MIN\":\n\t\t\t\tg.min = t\n\t\t\tcase \"DOMAIN_MAX\":\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cube_interpolant.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\ttexel := doc.rows[at[2]+doc.side*(at[1]+doc.side*at[0])]\n\t\tfor i := range out {\n",
+                "newText": "\t\t}\n\t\ttexel := doc.rows[at[0]+doc.side*(at[1]+doc.side*at[2])]\n\t\tfor i := range out {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated cube_interpolant_source.go and cube_interpolant.go.\nThe probe now respects per-channel domains and uses red-fastest lattice indexing.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

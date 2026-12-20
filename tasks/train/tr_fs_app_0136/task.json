@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0136",
+  "category": "fullstack",
+  "tags": [
+    "cargo-index",
+    "stable",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Independent cart load factors. First line names two positive compartment capacities, front and rear. Each later row is a nonnegative addition to front and rear. Accept the whole pair only when neither cumulative component would exceed its own capacity. Report each decision in order as ok F,R or no F,R, where F,R are the loads AFTER the decision. Repeated publication of byte-identical source is a no-op. Distinct input is a new revision even when it produces the same result. Display the revision returned by the server, including after reload. In #insight show the number of rejected rows (no), regardless of whether their final load is empty. Keep the existing API at /api/cargo-index, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "qrc_language_lookup_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "qrc_language_lookup.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "qrc_language_lookup.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif v, ok := choices[\"\"]; ok {\n\t\treturn v, nil\n\t}\n\tif v, ok := choices[lang]; ok {\n\t\treturn v, nil\n",
+                "newText": "\t}\n\tif v, ok := choices[lang]; ok {\n\t\treturn v, nil\n\t}\n\tif v, ok := choices[\"\"]; ok {\n\t\treturn v, nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен qrc_language_lookup.go.\nТочный вариант lang теперь имеет приоритет над нейтральным ресурсом.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

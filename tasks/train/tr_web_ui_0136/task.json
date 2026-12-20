@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0136",
+  "category": "web",
+  "tags": [
+    "badge-matrix",
+    "repair_ui",
+    "exhibit"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Every paper badge has three punch positions 1, 2 and 3. Punch flips a hole on the open badge. Stack transfers that badge into an overlay pile and opens a blank one, even if it was blank. Overlay reads holes covered by an ODD number of stacked badges (ignore the open badge). Unstack restores the latest stacked badge into the open position only when the current badge is blank. Undo/Replay must traverse accepted changes, including compound changes, without keeping the abandoned future after a fresh action. Keep row selection separate from Apply. Remember persists only the selected key in localStorage. Reload must restore that last explicitly saved row but not model changes; fall back to the first row for an unknown key."
+}

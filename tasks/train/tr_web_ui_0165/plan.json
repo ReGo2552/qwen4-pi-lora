@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/courier-lap-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/courier-lap-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/courier-lap-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/courier-lap-state.mjs",
+            "edits": [
+              {
+                "oldText": "      const end=state.pos+Number(v);if(end<6)s.pos=end;else if(s.permits){s.permits--;s.laps++;s.pos=end%6;}else{s.pos=5;}",
+                "newText": "      const end=s.pos+Number(v);if(end<6)s.pos=end;else if(s.permits){s.permits--;s.laps++;s.pos=end%6;}else{void 0;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/courier-lap-state.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/courier-lap-state.mjs",
+            "edits": [
+              {
+                "oldText": "      const end=s.pos+Number(v);if(end<6)s.pos=end;else if(s.permits){s.permits--;s.laps++;s.pos=end%6;}else{s.pos=5;}",
+                "newText": "      const end=s.pos+Number(v);if(end<6)s.pos=end;else if(s.permits){s.permits--;s.laps++;s.pos=end%6;}else{void 0;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/courier-lap-panel.mjs",
+            "edits": [
+              {
+                "oldText": "monitor.addEventListener('close', () => { start.focus(); });",
+                "newText": "monitor.addEventListener('close', () => { openButton.focus(); });"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check courier-lap-state.mjs && node --check courier-lap-panel.mjs && node courier-lap-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил правила в courier-lap-state.mjs и панель courier-lap-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и courier-lap-smoke.mjs прошли."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Tape take selector</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="mix-sheet.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="workbench" id="mix-sheet">
+      <header class="mast">
+        <p class="edition">Tape take selector / Workbench</p>
+        <h1>Tape take selector</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="mix-sheet-operations">
+          <h2 id="mix-sheet-operations">Controls</h2>
+          <form data-intent="record" class="action-card">
+            <fieldset>
+              <legend>Record</legend>
+              <label for="mix-sheet-record">Record: value</label>
+              <input id="mix-sheet-record" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="record">Record</button>
+            </fieldset>
+          </form>
+          <form data-intent="listen" class="action-card">
+            <fieldset>
+              <legend>Listen</legend>
+              <label for="mix-sheet-listen">Listen: value</label>
+              <input id="mix-sheet-listen" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="listen">Listen</button>
+            </fieldset>
+          </form>
+          <form data-intent="discard" class="action-card">
+            <fieldset>
+              <legend>Discard</legend>
+
+              <button type="submit" data-command="discard">Discard</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="mix-sheet-reading">
+          <h2 id="mix-sheet-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

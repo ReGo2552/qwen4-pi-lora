@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/twoclients.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proofsieve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proofsieve_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/twoclients.go",
+            "edits": [
+              {
+                "oldText": "\tr, e := m.Await(ctx, k)\n\tif e != nil {\n\t\treturn Reading{}, client.Err()\n\t}\n\treturn r, nil\n",
+                "newText": "\tr, e := m.Await(ctx, k)\n\tif e != nil {\n\t\treturn Reading{}, context.Cause(ctx)\n\t}\n\treturn r, nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/proofsieve.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn 0, false\n\t\t}\n\t\tif w >= 0 {\n\t\t\treturn x, true\n\t\t}\n",
+                "newText": "\t\t\treturn 0, false\n\t\t}\n\t\tif w > 0 {\n\t\t\treturn x, true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены twoclients.go, proofsieve.go.\nНулевая проба продолжает серию, брак не выдаётся как готовность.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

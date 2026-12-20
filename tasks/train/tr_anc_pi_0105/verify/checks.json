@@ -1,0 +1,40 @@
+[
+  {
+    "name": "two absent names",
+    "request": {
+      "names": [
+        "none",
+        "none",
+        "x"
+      ],
+      "duration": [
+        "1ms",
+        "2ms",
+        "3ms"
+      ],
+      "delay": [
+        ".015s"
+      ]
+    },
+    "want": [
+      [
+        "x",
+        3,
+        18
+      ]
+    ]
+  },
+  {
+    "name": "zero events",
+    "request": {
+      "names": [],
+      "duration": [
+        "1s"
+      ],
+      "delay": [
+        "0s"
+      ]
+    },
+    "want": []
+  }
+]

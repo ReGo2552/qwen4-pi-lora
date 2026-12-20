@@ -1,0 +1,59 @@
+[
+  {
+    "name": "ignored heavy branch",
+    "request": {
+      "selectors": [
+        [
+          [
+            "where",
+            [
+              [
+                "id",
+                "id"
+              ]
+            ]
+          ],
+          [
+            "not",
+            [
+              [
+                "type",
+                "type"
+              ],
+              [
+                "class"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "want": [
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "name": "sum compound",
+    "request": {
+      "selectors": [
+        [
+          "id",
+          "class",
+          "type",
+          "attr"
+        ]
+      ]
+    },
+    "want": [
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "case": "specific platform",
+    "input": {
+      "wheels": [
+        [
+          "plain",
+          "py3-none-any"
+        ],
+        [
+          "multi",
+          "cp3.py3-abi.none-linux.any"
+        ]
+      ],
+      "supports": [
+        "cp3-abi-linux",
+        "py3-none-any"
+      ]
+    },
+    "expected": "multi"
+  },
+  {
+    "case": "first equal",
+    "input": {
+      "wheels": [
+        [
+          "first",
+          "py3-x-a"
+        ],
+        [
+          "last",
+          "py3-x-a"
+        ]
+      ],
+      "supports": [
+        "py3-x-a"
+      ]
+    },
+    "expected": "first"
+  },
+  {
+    "case": "unsupported",
+    "input": {
+      "wheels": [
+        [
+          "old",
+          "p-x-a"
+        ]
+      ],
+      "supports": [
+        "p-x-b"
+      ]
+    },
+    "expected": null
+  },
+  {
+    "case": "check: p/a/box",
+    "input": {
+      "wheels": [
+        [
+          "common",
+          "p-none-any"
+        ],
+        [
+          "multi",
+          "p.q-a.none-box.flat"
+        ]
+      ],
+      "supports": [
+        "p-a-box",
+        "p-none-any"
+      ]
+    },
+    "expected": "multi"
+  },
+  {
+    "case": "check: p/a/flat",
+    "input": {
+      "wheels": [
+        [
+          "common",
+          "p-none-any"
+        ],
+        [
+          "multi",
+          "p.q-a.none-box.flat"
+        ]
+      ],
+      "supports": [
+        "p-a-flat",
+        "p-none-any"
+      ]
+    },
+    "expected": "multi"
+  },
+  {
+    "case": "check: q/a/box",
+    "input": {
+      "wheels": [
+        [
+          "common",
+          "p-none-any"
+        ],
+        [
+          "multi",
+          "p.q-a.none-box.flat"
+        ]
+      ],
+      "supports": [
+        "q-a-box",
+        "p-none-any"
+      ]
+    },
+    "expected": "multi"
+  },
+  {
+    "case": "check: s/a/box",
+    "input": {
+      "wheels": [
+        [
+          "common",
+          "p-none-any"
+        ],
+        [
+          "multi",
+          "p.q-a.none-box.flat"
+        ]
+      ],
+      "supports": [
+        "s-a-box",
+        "p-none-any"
+      ]
+    },
+    "expected": "common"
+  }
+]

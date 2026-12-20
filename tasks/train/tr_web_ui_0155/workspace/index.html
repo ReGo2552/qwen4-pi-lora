@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Duet score ribbons</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="reverse-scores.css">
+    <script type="module" src="reverse-scores-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="reverse-scores">
+      <header class="mast">
+        <p class="edition">Duet score ribbons / Tray</p>
+        <h1>Duet score ribbons</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="reverse-scores-operations">
+          <h2 id="reverse-scores-operations">Controls</h2>
+          <form data-intent="part" class="action-card">
+            <fieldset>
+              <legend>Part</legend>
+              <label for="reverse-scores-part">Part: choice</label>
+              <select name="value" id="reverse-scores-part"><option value="cantus">cantus</option><option value="bass">bass</option></select>
+              <button type="submit" data-command="part">Part</button>
+            </fieldset>
+          </form>
+          <form data-intent="sing" class="action-card">
+            <fieldset>
+              <legend>Sing</legend>
+              <label for="reverse-scores-sing">Sing: choice</label>
+              <select name="value" id="reverse-scores-sing"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select>
+              <button type="submit" data-command="sing">Sing</button>
+            </fieldset>
+          </form>
+          <form data-intent="knife" class="action-card">
+            <fieldset>
+              <legend>Knife</legend>
+
+              <button type="submit" data-command="knife">Knife</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="reverse-scores-reading">
+          <h2 id="reverse-scores-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

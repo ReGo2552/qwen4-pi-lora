@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dovetail_brackets_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dovetail_brackets_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dovetail_brackets.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dovetail_brackets_source.go",
+            "edits": [
+              {
+                "oldText": "\t\"BOOK\":  {literal(), numeric(-1000, 1000), numeric(-1000, 1000)},\n\t\"MOVE\":  {literal(), numeric(0, 1000), numeric(0, 1000)},\n\t\"DROP\":  {literal()},\n",
+                "newText": "\t\"BOOK\":  {literal(), numeric(-1000, 1000), numeric(-1000, 1000)},\n\t\"MOVE\":  {literal(), numeric(-1000, 1000), numeric(-1000, 1000)},\n\t\"DROP\":  {literal()},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dovetail_brackets.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tfor name, s := range live {\n\t\t\t\t\tif name != id && s.lane == l && a <= s.b && s.a <= b {\n\t\t\t\t\t\treturn false\n",
+                "newText": "\t\t\t\tfor name, s := range live {\n\t\t\t\t\tif name != id && s.lane == l && a < s.b && s.a < b {\n\t\t\t\t\t\treturn false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены dovetail_brackets_source.go и dovetail_brackets.go.\nСцены могут касаться концами интервалов и перемещаться в отрицательную часть шкалы.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

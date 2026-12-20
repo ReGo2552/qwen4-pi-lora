@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0156",
+  "category": "go",
+  "tags": [
+    "elf_note_directory",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь ElfNoteDirectory в elf_note_directory.go. Инспектор коллекции объектных файлов читает отдельно секцию ELF notes, не загружая и не выполняя файлы. Первая строка LE или BE, далее hex: у каждой записи три u32 namesz, descsz, type. Затем имя с завершающим NUL (размер включает его; нулевой размер означает пустое имя), выравнивание до 4, двоичные данные, снова отдельно до 4. Байты заполнения могут быть любыми. Верни «name/type=lowercasehex» для каждой записи через LF. Отклоняй обрывы, в том числе недостающий паддинг."
+}

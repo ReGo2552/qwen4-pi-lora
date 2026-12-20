@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "zero_frames.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "packet_stream.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "unstuff_packets.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_zero_frames_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "zero_frames_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "packet_stream.py",
+            "edits": [
+              {
+                "oldText": "return frames + ([pending] if pending else [])",
+                "newText": "return frames"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "unstuff_packets.py",
+            "edits": [
+              {
+                "oldText": "if code<255:",
+                "newText": "if code<255 and end<len(frame):"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_zero_frames.py test_zero_frames_laws.py && bash zero_frames-example.sh --verify 'two blocks and tail'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "packet_stream.py: Незакрытый хвост не выдаётся как готовый кадр.\nunstuff_packets.py: Нулевой байт вставляется между блоками, но не после последнего.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

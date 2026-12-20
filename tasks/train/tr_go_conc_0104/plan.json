@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rollback.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dialunwrap.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dialunwrap_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rollback_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rollback.go",
+            "edits": [
+              {
+                "oldText": "\t\tprinted = append(printed, trial.Input(e.Kind, e.N)...)\n\t}\n\tb.wheel = trial\n\tif !accept(printed) {\n\t\treturn false\n\t}\n\treturn true\n}\n",
+                "newText": "\t\tprinted = append(printed, trial.Input(e.Kind, e.N)...)\n\t}\n\tif !accept(printed) {\n\t\treturn false\n\t}\n\tb.wheel = trial\n\treturn true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dialunwrap.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif s.seen {\n\t\t\ts.sum += n - s.prev\n\t\t}\n\t\ts.prev = n\n",
+                "newText": "\t\t}\n\t\tif s.seen {\n\t\t\ts.sum += (n - s.prev + 10) % 10\n\t\t}\n\t\ts.prev = n\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены rollback.go, dialunwrap.go.\nПереход 9→0 считается одним шагом; повторный отчёт без тиков пуст.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

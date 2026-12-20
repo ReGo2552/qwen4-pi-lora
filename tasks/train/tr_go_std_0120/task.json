@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0120",
+  "category": "go",
+  "tags": [
+    "final_status_observer",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь Observe в final_status_observer.go. Метрика локального HTTP-окна должна запомнить финальный статус ровно один раз после выхода обработчика. Ответы 100..199, кроме 101 Switching Protocols, промежуточны; запомни первый окончательный код, либо 200 при первом Write или отсутствии явного ответа. Все вызовы записи пересылай исходному ResponseWriter, интерфейс Header сохраняй."
+}

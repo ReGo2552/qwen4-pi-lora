@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/leaf-ladder-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/leaf-ladder.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/leaf-ladder-state.mjs",
+            "content": "export function initial() {\n  return {set:[1,3,5],mark:0};\n}\n\n// A command produces a new reading; callers may retain the prior one.\nexport function change(previous, intent, raw = '') {\n  const s = structuredClone(previous);\n  const v = String(raw).trim();\n  switch (intent) {\n    case 'set': {\n      const a=v?v.split(/\\s+/):[];if(a.length&&a.every(k=>/^-?\\d+$/.test(k)&&Math.abs(+k)<=50))s.set=[...new Set(a.map(Number))];\n      break;\n    }\n    case 'base': {\n      const n=Number(v);if(v&&Number.isInteger(n)&&Math.abs(n)<=50)s.mark=n;\n      break;\n    }\n    case 'up': {\n      const a=s.set.filter(n=>n>s.mark);if(a.length)s.mark=Math.min(...a);\n      break;\n    }\n    case 'down': {\n      const a=s.set.filter(n=>n<s.mark);if(a.length)s.mark=Math.max(...a);\n      break;\n    }\n    default:\n      return previous;\n  }\n  return s;\n}\n\nexport function visible(s) {\n  return {\n    mark:s.mark,\n    levels:[...s.set].sort((a,b)=>a-b).join(',')\n  };\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/leaf-ladder-panel.mjs",
+            "content": "import { initial, change, visible } from './leaf-ladder-state.mjs';\n\nconst root = document.querySelector('#leaf-ladder');\nconst list = root.querySelector('[data-results]');\nconst start = root.querySelector('[data-start]');\nconst forms = [...root.querySelectorAll('form[data-intent]')];\nlet current = initial();\n\n\nfunction reading() {\n  return visible(current);\n}\n\nfunction paint() {\n  const fragment = document.createDocumentFragment();\n  for (const [label, value] of Object.entries(reading())) {\n    const term = document.createElement('dt');\n    const detail = document.createElement('dd');\n    term.textContent = label;\n    detail.dataset.field = label;\n    detail.textContent = String(value);\n    fragment.append(term, detail);\n  }\n  list.replaceChildren(fragment);\n}\n\nfunction submit(event) {\n  event.preventDefault();\n  const form = event.currentTarget;\n  const control = form.elements.namedItem('value');\n  const intent = form.dataset.intent;\n  const value = control ? control.value : '';\n  \n  const next = change(current, intent, value);\n  if (JSON.stringify(next) === JSON.stringify(current)) return;\n  \n  current = next;\n  paint();\n}\n\nfor (const form of forms) {\n  form.addEventListener('submit', submit);\n}\n\nstart.addEventListener('click', () => {\n  current = initial();\n  \n  paint();\n  forms[0]?.querySelector('button')?.focus();\n});\n\npaint();\n\nconst openButton = root.querySelector('#inspect');\nconst monitor = root.querySelector('#monitor');\nopenButton.addEventListener('click', () => {\n  const snapshot = document.createDocumentFragment();\n  for (const [k,v] of Object.entries(reading())) {\n    const term = document.createElement('dt');\n    const desc = document.createElement('dd');\n    term.textContent = k;\n    desc.textContent = String(v);\n    snapshot.append(term,desc);\n  }\n  monitor.querySelector('dl').replaceChildren(snapshot);\n  monitor.showModal();\n});\nmonitor.querySelector('button').addEventListener('click', () => monitor.close());\nmonitor.addEventListener('close', () => { openButton.focus(); });\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/api.mjs",
+            "edits": [
+              {
+                "oldText": "export function initial() { return {}; }\nexport function change(state) { return state; }\nexport function visible() { return {status: 'unconfigured'}; }",
+                "newText": "export { initial, change, visible } from './leaf-ladder-state.mjs';"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script type=\"module\">document.querySelectorAll(\"form\").forEach(f => f.addEventListener(\"submit\", e => e.preventDefault()));</script>",
+                "newText": "<script type=\"module\" src=\"leaf-ladder-panel.mjs\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check leaf-ladder-state.mjs && node --check leaf-ladder-panel.mjs && node leaf-ladder-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил модель leaf-ladder-state.mjs к панели leaf-ladder-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и leaf-ladder-smoke.mjs прошли."
+    }
+  ]
+}

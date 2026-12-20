@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' void_index_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paper_voids.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cavity_index.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_void_index_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "void_index_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "paper_voids.py",
+            "edits": [
+              {
+                "oldText": "((0,1),(0,-1),(1,0),(-1,0),(1,1))",
+                "newText": "((0,1),(0,-1),(1,0),(-1,0))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cavity_index.py",
+            "edits": [
+              {
+                "oldText": "            for n in ((r+1,c),(r-1,c),(r,c+1),(r,c-1)):\n                if n not in remaining:\n                    faces += 1\n",
+                "newText": "            for n in ((r+1,c),(r-1,c),(r,c+1),(r,c-1)):\n                if n not in air:\n                    faces += 1\n"
+              },
+              {
+                "oldText": "                    todo.append(n)\n        out.append([*seed,size,4*size])\n    return out\n",
+                "newText": "                    todo.append(n)\n        out.append([*seed,size,faces])\n    return out\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_void_index.py test_void_index_laws.py && bash void_index-example.sh --verify 'touch outside at a point'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "paper_voids.py: Exterior flood-fill no longer crosses a diagonal corner.\ncavity_index.py: Each cavity reports its actual area and exposed faces rather than four faces per cell.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cocoa-tray-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cocoa-tray-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cocoa-tray-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node cocoa-tray-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cocoa-tray-state.mjs",
+            "edits": [
+              {
+                "oldText": "      let l=Number(v),r=l;if(s.filled.includes(l)){while(s.filled.includes(l-1))l--;while(s.filled.includes(r+1))r++;if(r>=l)s.filled=s.filled.filter(n=>n<l||n>r);}",
+                "newText": "      let l=Number(v),r=l;if(s.filled.includes(l)){while(s.filled.includes(l-1))l--;while(s.filled.includes(r+1))r++;if(r>l)s.filled=s.filled.filter(n=>n<l||n>r);}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cocoa-tray-panel.mjs",
+            "edits": [
+              {
+                "oldText": "  const key = memoryPrefix + 'entry';",
+                "newText": "  const key = memoryPrefix + form.dataset.intent;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check cocoa-tray-state.mjs && node --check cocoa-tray-panel.mjs && node cocoa-tray-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the rules in cocoa-tray-state.mjs and the panel in cocoa-tray-panel.mjs.\nKept the controls in the supplied layout.\nSyntax checks and cocoa-tray-smoke.mjs passed."
+    }
+  ]
+}

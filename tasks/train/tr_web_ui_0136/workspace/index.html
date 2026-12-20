@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Badge punch parity</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="badge-matrix.css">
+    <script type="module" src="badge-matrix-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="exhibit" id="badge-matrix">
+      <header class="mast">
+        <p class="edition">Badge punch parity / Exhibit</p>
+        <h1>Badge punch parity</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="badge-matrix-operations">
+          <h2 id="badge-matrix-operations">Controls</h2>
+          <form data-intent="punch" class="action-card">
+            <fieldset>
+              <legend>Punch</legend>
+              <label for="badge-matrix-punch">Punch: choice</label>
+              <select name="value" id="badge-matrix-punch"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+              <button type="submit" data-command="punch">Punch</button>
+            </fieldset>
+          </form>
+          <form data-intent="stack" class="action-card">
+            <fieldset>
+              <legend>Stack</legend>
+
+              <button type="submit" data-command="stack">Stack</button>
+            </fieldset>
+          </form>
+          <form data-intent="unstack" class="action-card">
+            <fieldset>
+              <legend>Unstack</legend>
+
+              <button type="submit" data-command="unstack">Unstack</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="badge-matrix-reading">
+          <h2 id="badge-matrix-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Undo last change</button>
+        <button type="button" data-version="two">Replay change</button>
+      </aside>
+      <section data-sheet aria-label="Punch guide"><h2>Punch guide</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sashwindow.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sashwindow_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\tfor j, key := range s.order {\n\t\tif key == id {\n\t\t\ts.order = s.order[:j]\n\t\t\tbreak\n\t\t}\n",
+                "newText": "\tfor j, key := range s.order {\n\t\tif key == id {\n\t\t\ts.order = append(s.order[:j], s.order[j+1:]...)\n\t\t\tbreak\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sashwindow.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"hit\":\n\t\tif s.active {\n\t\t\treturn []int{s.origin - n}\n\t\t}\n\t}\n",
+                "newText": "\tcase \"hit\":\n\t\tif s.active {\n\t\t\treturn []int{n - s.origin}\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены dispatch.go, sashwindow.go.\nДвижение лекала отделено от самих измерений.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

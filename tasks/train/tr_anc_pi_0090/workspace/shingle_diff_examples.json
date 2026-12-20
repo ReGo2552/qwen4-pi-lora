@@ -1,0 +1,117 @@
+[
+  {
+    "case": "paragraph boundary and repeats",
+    "input": {
+      "a": [
+        "A A A",
+        "",
+        "x"
+      ],
+      "b": [
+        "a a",
+        "a a"
+      ]
+    },
+    "expected": [
+      2,
+      3
+    ]
+  },
+  {
+    "case": "join soft newline",
+    "input": {
+      "a": [
+        "a",
+        "b"
+      ],
+      "b": [
+        "A B"
+      ]
+    },
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "case": "empty",
+    "input": {
+      "a": [
+        ""
+      ],
+      "b": []
+    },
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "case": "check: paragraphs 1+1, peer 1",
+    "input": {
+      "a": [
+        "a",
+        "",
+        "A"
+      ],
+      "b": [
+        "A"
+      ]
+    },
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "case": "check: paragraphs 2+1, peer 1",
+    "input": {
+      "a": [
+        "a a",
+        "",
+        "A"
+      ],
+      "b": [
+        "A"
+      ]
+    },
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "case": "check: paragraphs 4+1, peer 1",
+    "input": {
+      "a": [
+        "a a a a",
+        "",
+        "A"
+      ],
+      "b": [
+        "A"
+      ]
+    },
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "case": "check: paragraphs 4+3, peer 1",
+    "input": {
+      "a": [
+        "a a a a",
+        "",
+        "A A A"
+      ],
+      "b": [
+        "A"
+      ]
+    },
+    "expected": [
+      0,
+      5
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0125",
+  "category": "go",
+  "tags": [
+    "http_location_reference",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь ResolveNext в http_location_reference.go. Симулятор без сети получает только уже сохранённые ответы. ResolveNext(base,*http.Response) должен читать единственное непустое Location лишь при кодах 301,302,303,307,308 (прочие дают false без ошибки), разрешать относительную ссылку относительно base через стандартный net/url и возвращать новый URL, не меняя base. При отсутствующей/повторной строке заголовка и ошибке синтаксиса ссылки вернуть ошибку, а не произвольный первый URL."
+}

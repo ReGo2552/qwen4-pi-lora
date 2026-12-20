@@ -1,0 +1,45 @@
+[
+  {
+    "name": "three lengths take longest",
+    "request": {
+      "alphabet": [
+        "t",
+        "x",
+        "ts",
+        "tsh"
+      ],
+      "entries": [
+        "Tsh",
+        "x",
+        "ts",
+        "t",
+        "tsh"
+      ]
+    },
+    "want": [
+      "t",
+      "x",
+      "ts",
+      "Tsh",
+      "tsh"
+    ]
+  },
+  {
+    "name": "stable folded ties",
+    "request": {
+      "alphabet": [
+        "a"
+      ],
+      "entries": [
+        "a",
+        "A",
+        "a"
+      ]
+    },
+    "want": [
+      "a",
+      "A",
+      "a"
+    ]
+  }
+]

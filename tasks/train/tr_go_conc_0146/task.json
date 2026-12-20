@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0146",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "orchardtransit",
+    "resource-conflicts",
+    "admission-order",
+    "worker-join"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Pickers move a crate from Source to Target on one Orchard, touching only positive endpoints. Two jobs conflict when one target equals any endpoint of the other: sharing just a source is allowed. A handoff whose source equals its own target still writes there. Preserve input order for each conflicting pair: start a callback only after all of its conflicting predecessors finish. Unrelated jobs must progress without a global barrier. Predecessors lists direct earlier conflicts in index order. Run limits concurrency to width (minimum one) and reports by input position. On cancellation stop admitting work, join running callbacks, and return a partial Report with the cancellation cause."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0117",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "selector-weight",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Почини измеритель специфичности из предварительно разобранного CSS. Каждый список атомов — один составной селектор. id даёт [1,0,0], class и attr — [0,1,0], type — [0,0,1], universal — ноль. Атомы [is,варианты], [not,варианты] и [where,варианты] содержат список вложенных селекторов. У is/not брать лексикографически наибольшую ТРОЙКУ целого варианта, не максимумы покомпонентно; where всегда ноль. Верни по тройке на каждый селектор, не переставляя список. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в selector_weight_examples.json, запуск: python3 -B selector_weight.py."
+}

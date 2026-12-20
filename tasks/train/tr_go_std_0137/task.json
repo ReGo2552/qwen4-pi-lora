@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0137",
+  "category": "go",
+  "tags": [
+    "flagfile_stdin_guard",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair ConcatOperands in flagfile_stdin_guard.go. In the local CLI, “-” names the single stdin reservoir and all other operands are served by open(name). Consume operands in order, copying each completely to dst. Never close stdin, always close files even if copying fails, do not open the next file after an error, and propagate close errors on otherwise successful copies. Reject a second \"-\" before processing any input. No actual filesystem is needed in tests."
+}

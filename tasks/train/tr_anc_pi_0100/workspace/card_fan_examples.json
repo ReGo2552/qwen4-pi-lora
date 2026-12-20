@@ -1,0 +1,194 @@
+[
+  {
+    "case": "wrap and repeated pocket",
+    "input": {
+      "pattern": [
+        "L",
+        "R",
+        "L"
+      ],
+      "offset": 1,
+      "cards": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "pick": [
+        "L",
+        "L"
+      ]
+    },
+    "expected": [
+      [
+        "e",
+        "c",
+        "b"
+      ],
+      2
+    ]
+  },
+  {
+    "case": "single pile",
+    "input": {
+      "pattern": [
+        "A"
+      ],
+      "offset": -3,
+      "cards": [
+        "x",
+        "y"
+      ],
+      "pick": [
+        "?",
+        "A"
+      ]
+    },
+    "expected": [
+      [
+        "y",
+        "x"
+      ],
+      0
+    ]
+  },
+  {
+    "case": "none collected",
+    "input": {
+      "pattern": [
+        "X"
+      ],
+      "offset": 0,
+      "cards": [
+        1,
+        2
+      ],
+      "pick": []
+    },
+    "expected": [
+      [],
+      2
+    ]
+  },
+  {
+    "case": "check: 2 cards, offset 0",
+    "input": {
+      "pattern": [
+        "blue",
+        "red"
+      ],
+      "offset": 0,
+      "cards": [
+        1,
+        2
+      ],
+      "pick": [
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        2
+      ],
+      0
+    ]
+  },
+  {
+    "case": "check: 3 cards, offset 0",
+    "input": {
+      "pattern": [
+        "blue",
+        "red"
+      ],
+      "offset": 0,
+      "cards": [
+        1,
+        2,
+        3
+      ],
+      "pick": [
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    "expected": [
+      [
+        3,
+        1,
+        2
+      ],
+      0
+    ]
+  },
+  {
+    "case": "check: 5 cards, offset 0",
+    "input": {
+      "pattern": [
+        "blue",
+        "red"
+      ],
+      "offset": 0,
+      "cards": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pick": [
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    "expected": [
+      [
+        5,
+        3,
+        1,
+        4,
+        2
+      ],
+      0
+    ]
+  },
+  {
+    "case": "check: 6 cards, offset 0",
+    "input": {
+      "pattern": [
+        "blue",
+        "red"
+      ],
+      "offset": 0,
+      "cards": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pick": [
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    "expected": [
+      [
+        5,
+        3,
+        1,
+        6,
+        4,
+        2
+      ],
+      0
+    ]
+  }
+]

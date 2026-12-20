@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0172",
+  "category": "web",
+  "tags": [
+    "mix-sheet",
+    "create_component",
+    "workbench"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Build an audition widget. The current reel accepts unique take names in recording order. Listen sets a cue to an existing take; Discard removes that take and cues its former NEXT neighbour, or the previous neighbour when discarding the last. Recording another take does not move an existing cue. The first recorded take becomes cued automatically. At a control button, F6 moves focus to the next control button and Shift+F6 to the previous, wrapping both ways without applying actions. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

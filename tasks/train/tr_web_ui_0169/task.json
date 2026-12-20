@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0169",
+  "category": "web",
+  "tags": [
+    "sun-slot",
+    "create_component",
+    "tray"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Build a shade strip for integer hours 6..18 inclusive. At the selected hour, Shade sets a mark and Clear removes it. Streak is the number of immediately consecutive shade marks ENDING AT the selected hour; it is zero when that hour is unmarked, even if a longer run exists elsewhere. Report the first hour of the streak or a dash. Ignore marks outside the strip. A reading can be pinned with its label button. Pinned labels sort ahead of the others but keep live values and the original relative order in each group. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

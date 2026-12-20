@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/face-index-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/face-index-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/face-index-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node face-index-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/face-index-state.mjs",
+            "edits": [
+              {
+                "oldText": "      s.marks=s.marks.filter(p=>p!==s.p);",
+                "newText": "      s.marks=s.marks.filter(p=>Math.ceil(p/2)!==Math.ceil(s.p/2));"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/face-index-panel.mjs",
+            "edits": [
+              {
+                "oldText": "  const target = Math.max(0, Math.min(buttons.length - 1, at + offset));",
+                "newText": "  const target = (at + offset + buttons.length) % buttons.length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check face-index-state.mjs && node --check face-index-panel.mjs && node face-index-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the rules in face-index-state.mjs and the panel in face-index-panel.mjs.\nKept the controls in the supplied layout.\nSyntax checks and face-index-smoke.mjs passed."
+    }
+  ]
+}

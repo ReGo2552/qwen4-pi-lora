@@ -1,0 +1,131 @@
+[
+  {
+    "case": "two equally short words",
+    "input": {
+      "label": "abc",
+      "tiles": [
+        "ab",
+        "c",
+        "a",
+        "bc",
+        "a",
+        ""
+      ]
+    },
+    "expected": [
+      2,
+      2,
+      [
+        "a",
+        "bc"
+      ]
+    ]
+  },
+  {
+    "case": "empty sign",
+    "input": {
+      "label": "",
+      "tiles": [
+        ""
+      ]
+    },
+    "expected": [
+      0,
+      1,
+      []
+    ]
+  },
+  {
+    "case": "gap",
+    "input": {
+      "label": "aba",
+      "tiles": [
+        "b",
+        "ab"
+      ]
+    },
+    "expected": null
+  },
+  {
+    "case": "check: length 0, double entries 1",
+    "input": {
+      "tiles": [
+        "aa",
+        "a",
+        "",
+        "a"
+      ],
+      "label": ""
+    },
+    "expected": [
+      0,
+      1,
+      []
+    ]
+  },
+  {
+    "case": "check: length 3, double entries 1",
+    "input": {
+      "tiles": [
+        "aa",
+        "a",
+        "",
+        "a"
+      ],
+      "label": "aaa"
+    },
+    "expected": [
+      2,
+      2,
+      [
+        "a",
+        "aa"
+      ]
+    ]
+  },
+  {
+    "case": "check: length 6, double entries 2",
+    "input": {
+      "tiles": [
+        "aa",
+        "aa",
+        "a",
+        "",
+        "a"
+      ],
+      "label": "aaaaaa"
+    },
+    "expected": [
+      3,
+      1,
+      [
+        "aa",
+        "aa",
+        "aa"
+      ]
+    ]
+  },
+  {
+    "case": "check: length 10, double entries 1",
+    "input": {
+      "tiles": [
+        "aa",
+        "a",
+        "",
+        "a"
+      ],
+      "label": "aaaaaaaaaa"
+    },
+    "expected": [
+      5,
+      1,
+      [
+        "aa",
+        "aa",
+        "aa",
+        "aa",
+        "aa"
+      ]
+    ]
+  }
+]

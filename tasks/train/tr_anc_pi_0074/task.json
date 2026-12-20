@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0074",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "slot-editor",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Choose a portfolio of editing slots [id,begin,end,weight] on a single desk. Times are integers, end>begin, weights nonnegative, ids unique. Between chosen slots allow the specified nonnegative gap (end+gap <= next begin). Maximize total weight; among optima use fewer slots, then the lexicographically smallest ordered list of ids in chronological order. Zero weight can be skipped. Return [total,ids]; input order need not match time order. Keep the JSON interface and --lines mode. See slot_editor_examples.json for examples; run python3 -B slot_editor.py."
+}

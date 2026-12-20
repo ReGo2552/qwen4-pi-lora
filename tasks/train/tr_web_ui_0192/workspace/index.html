@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Pedalboard rehearsal map</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pedal-map.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="exhibit" id="pedal-map">
+      <header class="mast">
+        <p class="edition">Pedalboard rehearsal map / Exhibit</p>
+        <h1>Pedalboard rehearsal map</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="pedal-map-operations">
+          <h2 id="pedal-map-operations">Controls</h2>
+          <form data-intent="link" class="action-card">
+            <fieldset>
+              <legend>Link</legend>
+              <label for="pedal-map-link">Link: choice</label>
+              <select name="value" id="pedal-map-link"><option value="AB">AB</option><option value="BC">BC</option><option value="AC">AC</option></select>
+              <button type="submit" data-command="link">Link</button>
+            </fieldset>
+          </form>
+          <form data-intent="press" class="action-card">
+            <fieldset>
+              <legend>Press</legend>
+              <label for="pedal-map-press">Press: choice</label>
+              <select name="value" id="pedal-map-press"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+              <button type="submit" data-command="press">Press</button>
+            </fieldset>
+          </form>
+          <form data-intent="unlink" class="action-card">
+            <fieldset>
+              <legend>Unlink</legend>
+
+              <button type="submit" data-command="unlink">Unlink</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="pedal-map-reading">
+          <h2 id="pedal-map-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

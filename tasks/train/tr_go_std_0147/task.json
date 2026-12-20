@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0147",
+  "category": "go",
+  "tags": [
+    "packed_decimal_receipt",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair PackedDecimalReceipt in packed_decimal_receipt.go. Read a COBOL-style packed-decimal value from hex, with decimal scale on the first line (0..32). Every nibble except the last is a decimal digit; the last is C or F for positive, D for negative. Reject invalid digits/signs or an empty byte string. Return canonical fixed point preserving exactly scale fractional digits, padding left as needed; normalize negative zero. Do not convert through float or a fixed-width integer."
+}

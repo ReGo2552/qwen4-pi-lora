@@ -1,0 +1,233 @@
+[
+  {
+    "case": "title drives suffix",
+    "input": {
+      "records": [
+        [
+          "1",
+          " De  Vries ",
+          2012,
+          "Zoo"
+        ],
+        [
+          "8",
+          "DE VRIES",
+          2012,
+          "Alpha"
+        ],
+        [
+          "3",
+          "De Vries",
+          2013,
+          "Alpha"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "1",
+        "De Vries 2012b"
+      ],
+      [
+        "8",
+        "DE VRIES 2012a"
+      ],
+      [
+        "3",
+        "De Vries 2013"
+      ]
+    ]
+  },
+  {
+    "case": "tie by id",
+    "input": {
+      "records": [
+        [
+          "b",
+          "Z",
+          4,
+          "a"
+        ],
+        [
+          "a",
+          "Z",
+          4,
+          "A"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "b",
+        "Z 4b"
+      ],
+      [
+        "a",
+        "Z 4a"
+      ]
+    ]
+  },
+  {
+    "case": "none",
+    "input": {
+      "records": []
+    },
+    "expected": []
+  },
+  {
+    "case": "check: 2 titles reverse=False",
+    "input": {
+      "records": [
+        [
+          "id-2",
+          "AL FA",
+          7,
+          "000"
+        ],
+        [
+          "id-1",
+          "al  fa",
+          7,
+          "001"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "id-2",
+        "AL FA 7a"
+      ],
+      [
+        "id-1",
+        "al fa 7b"
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 titles reverse=True",
+    "input": {
+      "records": [
+        [
+          "id-1",
+          "al  fa",
+          7,
+          "001"
+        ],
+        [
+          "id-2",
+          "AL FA",
+          7,
+          "000"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "id-1",
+        "al fa 7b"
+      ],
+      [
+        "id-2",
+        "AL FA 7a"
+      ]
+    ]
+  },
+  {
+    "case": "check: 3 titles reverse=True",
+    "input": {
+      "records": [
+        [
+          "id-1",
+          "AL FA",
+          7,
+          "002"
+        ],
+        [
+          "id-2",
+          "al  fa",
+          7,
+          "001"
+        ],
+        [
+          "id-3",
+          "AL FA",
+          7,
+          "000"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "id-1",
+        "AL FA 7c"
+      ],
+      [
+        "id-2",
+        "al fa 7b"
+      ],
+      [
+        "id-3",
+        "AL FA 7a"
+      ]
+    ]
+  },
+  {
+    "case": "check: 5 titles reverse=False",
+    "input": {
+      "records": [
+        [
+          "id-5",
+          "AL FA",
+          7,
+          "000"
+        ],
+        [
+          "id-4",
+          "al  fa",
+          7,
+          "001"
+        ],
+        [
+          "id-3",
+          "AL FA",
+          7,
+          "002"
+        ],
+        [
+          "id-2",
+          "al  fa",
+          7,
+          "003"
+        ],
+        [
+          "id-1",
+          "AL FA",
+          7,
+          "004"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "id-5",
+        "AL FA 7a"
+      ],
+      [
+        "id-4",
+        "al fa 7b"
+      ],
+      [
+        "id-3",
+        "AL FA 7c"
+      ],
+      [
+        "id-2",
+        "al fa 7d"
+      ],
+      [
+        "id-1",
+        "AL FA 7e"
+      ]
+    ]
+  }
+]

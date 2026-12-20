@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0089",
+  "category": "fullstack",
+  "tags": [
+    "index-rings",
+    "ledger",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Index-ring reader. The first line gives the width (2..6) of a reflected Gray-code ring on a label roll. Later tokens are bit strings of that exact width. Convert each to its ordinary position by prefix XOR from the left (binary bit i is XOR of Gray bits 0..i). The first valid position is the origin. Emit rows number:start, number:+, number:-, or number:= for origin, forward one, backward one or unchanged, with wrapping. Other well-formed positions emit number:skip WITHOUT advancing the last accepted position. Malformed tokens are ignored. Each submit appends a block to the shared journal separated from a prior nonempty block by a single newline. Clear the entry field only after confirmation; calculate from the complete journal, including after reload. Keep the existing API at /api/index-rings, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

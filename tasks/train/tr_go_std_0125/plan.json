@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "http_location_reference_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "http_location_reference.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "http_location_reference.go",
+            "edits": [
+              {
+                "oldText": "\tvalues := r.Header.Values(\"Location\")\n\tif len(values) < 1 || strings.TrimSpace(values[0]) == \"\" {\n\t\treturn nil, false, fmt.Errorf(\"one Location required\")\n",
+                "newText": "\tvalues := r.Header.Values(\"Location\")\n\tif len(values) != 1 || strings.TrimSpace(values[0]) == \"\" {\n\t\treturn nil, false, fmt.Errorf(\"one Location required\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен http_location_reference.go.\nПовторный Location отклоняется вместо выбора случайного назначения; относительные ссылки разрешаются от исходного URL.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

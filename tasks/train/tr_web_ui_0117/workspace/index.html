@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Typecase row returns</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="handset-rows.css">
+    <script type="module" src="handset-rows-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="studio" id="handset-rows">
+      <header class="mast">
+        <p class="edition">Typecase row returns / Studio</p>
+        <h1>Typecase row returns</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="handset-rows-operations">
+          <h2 id="handset-rows-operations">Controls</h2>
+          <form data-intent="pick" class="action-card">
+            <fieldset>
+              <legend>Pick</legend>
+              <label for="handset-rows-pick">Pick: choice</label>
+              <select name="value" id="handset-rows-pick"><option value="a">a</option><option value="b">b</option><option value="c">c</option></select>
+              <button type="submit" data-command="pick">Pick</button>
+            </fieldset>
+          </form>
+          <form data-intent="lock" class="action-card">
+            <fieldset>
+              <legend>Lock</legend>
+
+              <button type="submit" data-command="lock">Lock</button>
+            </fieldset>
+          </form>
+          <form data-intent="mend" class="action-card">
+            <fieldset>
+              <legend>Mend</legend>
+
+              <button type="submit" data-command="mend">Mend</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="handset-rows-reading">
+          <h2 id="handset-rows-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Park and start a blank copy</button>
+        <button type="button" data-version="two">Exchange copies</button>
+      </aside>
+      <section data-sheet aria-label="Pick quantities"><h2>Pick quantities</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

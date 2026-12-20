@@ -1,0 +1,137 @@
+[
+  {
+    "case": "zeros are visible",
+    "input": {
+      "samples": [
+        "001.00200",
+        "-0.00",
+        "+03"
+      ]
+    },
+    "expected": [
+      {
+        "i": "1",
+        "v": 5,
+        "w": 3,
+        "f": "200",
+        "t": "2"
+      },
+      {
+        "i": "0",
+        "v": 2,
+        "w": 0,
+        "f": "0",
+        "t": "0"
+      },
+      {
+        "i": "3",
+        "v": 0,
+        "w": 0,
+        "f": "0",
+        "t": "0"
+      }
+    ]
+  },
+  {
+    "case": "invalid forms",
+    "input": {
+      "samples": [
+        ".5",
+        "2.",
+        "3e2",
+        " 1"
+      ]
+    },
+    "expected": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "case": "large integral part",
+    "input": {
+      "samples": [
+        "9999999999999999999999.1"
+      ]
+    },
+    "expected": [
+      {
+        "i": "9999999999999999999999",
+        "v": 1,
+        "w": 1,
+        "f": "1",
+        "t": "1"
+      }
+    ]
+  },
+  {
+    "case": "check: fraction with 0 leading and 0 trailing zeros",
+    "input": {
+      "samples": [
+        "-0008.12"
+      ]
+    },
+    "expected": [
+      {
+        "i": "8",
+        "v": 2,
+        "w": 2,
+        "f": "12",
+        "t": "12"
+      }
+    ]
+  },
+  {
+    "case": "check: fraction with 1 leading and 0 trailing zeros",
+    "input": {
+      "samples": [
+        "-0008.012"
+      ]
+    },
+    "expected": [
+      {
+        "i": "8",
+        "v": 3,
+        "w": 3,
+        "f": "12",
+        "t": "12"
+      }
+    ]
+  },
+  {
+    "case": "check: fraction with 2 leading and 0 trailing zeros",
+    "input": {
+      "samples": [
+        "-0008.0012"
+      ]
+    },
+    "expected": [
+      {
+        "i": "8",
+        "v": 4,
+        "w": 4,
+        "f": "12",
+        "t": "12"
+      }
+    ]
+  },
+  {
+    "case": "check: fraction with 2 leading and 1 trailing zeros",
+    "input": {
+      "samples": [
+        "-0008.00120"
+      ]
+    },
+    "expected": [
+      {
+        "i": "8",
+        "v": 5,
+        "w": 4,
+        "f": "120",
+        "t": "12"
+      }
+    ]
+  }
+]

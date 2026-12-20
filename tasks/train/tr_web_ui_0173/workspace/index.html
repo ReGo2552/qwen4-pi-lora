@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Exhibit ferry balance</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="ferry-desk.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="studio" id="ferry-desk">
+      <header class="mast">
+        <p class="edition">Exhibit ferry balance / Studio</p>
+        <h1>Exhibit ferry balance</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="ferry-desk-operations">
+          <h2 id="ferry-desk-operations">Controls</h2>
+          <form data-intent="queue" class="action-card">
+            <fieldset>
+              <legend>Queue</legend>
+              <label for="ferry-desk-queue">Queue: value</label>
+              <input id="ferry-desk-queue" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="queue">Queue</button>
+            </fieldset>
+          </form>
+          <form data-intent="sail" class="action-card">
+            <fieldset>
+              <legend>Sail</legend>
+
+              <button type="submit" data-command="sail">Sail</button>
+            </fieldset>
+          </form>
+          <form data-intent="remove" class="action-card">
+            <fieldset>
+              <legend>Remove waiting</legend>
+              <label for="ferry-desk-remove">Remove waiting: value</label>
+              <input id="ferry-desk-remove" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="remove">Remove waiting</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="ferry-desk-reading">
+          <h2 id="ferry-desk-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

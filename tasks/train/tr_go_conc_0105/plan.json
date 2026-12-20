@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/diefeed.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/peakpress.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/peakpress_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/diefeed_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/diefeed.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tfor _, peak := range p.Input(e.Kind, e.N) {\n\t\t\t\tn++\n\t\t\t\tif err := press(ctx, peak); err != nil {\n\t\t\t\t\treturn n, err\n\t\t\t\t}\n\t\t\t}\n\t\t}\n",
+                "newText": "\t\t\t}\n\t\t\tfor _, peak := range p.Input(e.Kind, e.N) {\n\t\t\t\tif err := press(ctx, peak); err != nil {\n\t\t\t\t\treturn n, err\n\t\t\t\t}\n\t\t\t\tn++\n\t\t\t}\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/peakpress.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif s.prev == n {\n\t\t\ts.rising = false\n\t\t\tbreak\n\t\t}\n",
+                "newText": "\t\t}\n\t\tif s.prev == n {\n\t\t\tbreak\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены diefeed.go, peakpress.go.\nВершина подтверждается спадом после роста, включая горизонтальный участок.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

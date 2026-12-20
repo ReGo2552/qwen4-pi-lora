@@ -1,0 +1,90 @@
+[
+  {
+    "case": "text commas",
+    "input": {
+      "lines": [
+        "Dialogue: 0,a,b,c,d,e,f,g,h,A,B{tag}C",
+        "Comment: 0,a,b,c,d,e,f,g,h,skip"
+      ]
+    },
+    "expected": [
+      "A,BC"
+    ]
+  },
+  {
+    "case": "space and break",
+    "input": {
+      "lines": [
+        "Dialogue: 0,1,2,3,4,5,6,7,8,a\\hb\\Nc"
+      ]
+    },
+    "expected": [
+      "a b\nc"
+    ]
+  },
+  {
+    "case": "incomplete",
+    "input": {
+      "lines": [
+        "Dialogue: a,b"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "check: 0 commas, 0 initial spaces",
+    "input": {
+      "lines": [
+        "Comment: unused",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,A{position}B\\h\\NC",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,tail"
+      ]
+    },
+    "expected": [
+      "AB \nC",
+      "tail"
+    ]
+  },
+  {
+    "case": "check: 1 commas, 0 initial spaces",
+    "input": {
+      "lines": [
+        "Comment: unused",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,A,{position}B\\h\\NC",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,tail"
+      ]
+    },
+    "expected": [
+      "A,B \nC",
+      "tail"
+    ]
+  },
+  {
+    "case": "check: 2 commas, 0 initial spaces",
+    "input": {
+      "lines": [
+        "Comment: unused",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,A,,{position}B\\h\\NC",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,tail"
+      ]
+    },
+    "expected": [
+      "A,,B \nC",
+      "tail"
+    ]
+  },
+  {
+    "case": "check: 4 commas, 0 initial spaces",
+    "input": {
+      "lines": [
+        "Comment: unused",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,A,,,,{position}B\\h\\NC",
+        "Dialogue: f0,f1,f2,f3,f4,f5,f6,f7,f8,tail"
+      ]
+    },
+    "expected": [
+      "A,,,,B \nC",
+      "tail"
+    ]
+  }
+]

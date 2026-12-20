@@ -1,0 +1,284 @@
+[
+  {
+    "case": "swap",
+    "input": {
+      "before": [
+        "a",
+        "b"
+      ],
+      "after": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": [
+      [
+        0,
+        0,
+        [
+          "a"
+        ],
+        []
+      ],
+      [
+        2,
+        1,
+        [],
+        [
+          "a"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "space belongs to text",
+    "input": {
+      "before": [
+        "x \n",
+        "k\r\n"
+      ],
+      "after": [
+        "x\n",
+        "k"
+      ]
+    },
+    "expected": [
+      [
+        0,
+        0,
+        [
+          "x "
+        ],
+        [
+          "x"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "equal duplicates",
+    "input": {
+      "before": [
+        "a",
+        "a"
+      ],
+      "after": [
+        "a"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        [
+          "a"
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "case": "check: header 0 gap 1 ending '\\n'",
+    "input": {
+      "before": [
+        "lost \n",
+        "keep 0\n",
+        "a\n",
+        "b\n"
+      ],
+      "after": [
+        "gain",
+        "extra",
+        "keep 0",
+        "b",
+        "a"
+      ]
+    },
+    "expected": [
+      [
+        0,
+        0,
+        [
+          "lost "
+        ],
+        [
+          "gain",
+          "extra"
+        ]
+      ],
+      [
+        2,
+        3,
+        [
+          "a"
+        ],
+        []
+      ],
+      [
+        4,
+        4,
+        [],
+        [
+          "a"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: header 1 gap 1 ending '\\r\\n'",
+    "input": {
+      "before": [
+        "header 0\r\n",
+        "lost \r\n",
+        "keep 0\r\n",
+        "a\r\n",
+        "b\r\n"
+      ],
+      "after": [
+        "header 0",
+        "gain",
+        "extra",
+        "keep 0",
+        "b",
+        "a"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        [
+          "lost "
+        ],
+        [
+          "gain",
+          "extra"
+        ]
+      ],
+      [
+        3,
+        4,
+        [
+          "a"
+        ],
+        []
+      ],
+      [
+        5,
+        5,
+        [],
+        [
+          "a"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: header 3 gap 1 ending '\\n'",
+    "input": {
+      "before": [
+        "header 0\n",
+        "header 1\n",
+        "header 2\n",
+        "lost \n",
+        "keep 0\n",
+        "a\n",
+        "b\n"
+      ],
+      "after": [
+        "header 0",
+        "header 1",
+        "header 2",
+        "gain",
+        "extra",
+        "keep 0",
+        "b",
+        "a"
+      ]
+    },
+    "expected": [
+      [
+        3,
+        3,
+        [
+          "lost "
+        ],
+        [
+          "gain",
+          "extra"
+        ]
+      ],
+      [
+        5,
+        6,
+        [
+          "a"
+        ],
+        []
+      ],
+      [
+        7,
+        7,
+        [],
+        [
+          "a"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "check: header 4 gap 1 ending '\\n'",
+    "input": {
+      "before": [
+        "header 0\n",
+        "header 1\n",
+        "header 2\n",
+        "header 3\n",
+        "lost \n",
+        "keep 0\n",
+        "a\n",
+        "b\n"
+      ],
+      "after": [
+        "header 0",
+        "header 1",
+        "header 2",
+        "header 3",
+        "gain",
+        "extra",
+        "keep 0",
+        "b",
+        "a"
+      ]
+    },
+    "expected": [
+      [
+        4,
+        4,
+        [
+          "lost "
+        ],
+        [
+          "gain",
+          "extra"
+        ]
+      ],
+      [
+        6,
+        7,
+        [
+          "a"
+        ],
+        []
+      ],
+      [
+        8,
+        8,
+        [],
+        [
+          "a"
+        ]
+      ]
+    ]
+  }
+]

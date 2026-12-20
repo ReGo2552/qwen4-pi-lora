@@ -1,0 +1,308 @@
+[
+  {
+    "case": "two merging lines",
+    "input": {
+      "parents": [
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "b"
+        ],
+        [
+          "y",
+          "b"
+        ],
+        [
+          "y",
+          "a"
+        ],
+        [
+          "a",
+          "r"
+        ],
+        [
+          "b",
+          "r"
+        ]
+      ],
+      "query": [
+        "x",
+        "y"
+      ]
+    },
+    "expected": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "case": "isolated self",
+    "input": {
+      "parents": [],
+      "query": [
+        "v",
+        "v"
+      ]
+    },
+    "expected": [
+      "v"
+    ]
+  },
+  {
+    "case": "one strictly below",
+    "input": {
+      "parents": [
+        [
+          "s",
+          "r"
+        ],
+        [
+          "r",
+          "p"
+        ]
+      ],
+      "query": [
+        "s",
+        "r"
+      ]
+    },
+    "expected": [
+      "r"
+    ]
+  },
+  {
+    "case": "check: identity above 1, first=['seed', 'old']",
+    "input": {
+      "parents": [
+        [
+          "seed",
+          "old"
+        ],
+        [
+          "old",
+          "oldest"
+        ],
+        [
+          "edition-0",
+          "seed"
+        ],
+        [
+          "left",
+          "edition-0"
+        ],
+        [
+          "right",
+          "edition-0"
+        ]
+      ],
+      "query": [
+        "left",
+        "left"
+      ]
+    },
+    "expected": [
+      "left"
+    ]
+  },
+  {
+    "case": "check: identity above 2, first=['right', 'edition-1']",
+    "input": {
+      "parents": [
+        [
+          "right",
+          "edition-1"
+        ],
+        [
+          "right",
+          "edition-0"
+        ],
+        [
+          "left",
+          "edition-1"
+        ],
+        [
+          "left",
+          "edition-0"
+        ],
+        [
+          "edition-1",
+          "seed"
+        ],
+        [
+          "edition-0",
+          "seed"
+        ],
+        [
+          "old",
+          "oldest"
+        ],
+        [
+          "seed",
+          "old"
+        ]
+      ],
+      "query": [
+        "left",
+        "left"
+      ]
+    },
+    "expected": [
+      "left"
+    ]
+  },
+  {
+    "case": "check: identity above 4, first=['seed', 'old']",
+    "input": {
+      "parents": [
+        [
+          "seed",
+          "old"
+        ],
+        [
+          "old",
+          "oldest"
+        ],
+        [
+          "edition-0",
+          "seed"
+        ],
+        [
+          "edition-1",
+          "seed"
+        ],
+        [
+          "edition-2",
+          "seed"
+        ],
+        [
+          "edition-3",
+          "seed"
+        ],
+        [
+          "left",
+          "edition-0"
+        ],
+        [
+          "left",
+          "edition-1"
+        ],
+        [
+          "left",
+          "edition-2"
+        ],
+        [
+          "left",
+          "edition-3"
+        ],
+        [
+          "right",
+          "edition-0"
+        ],
+        [
+          "right",
+          "edition-1"
+        ],
+        [
+          "right",
+          "edition-2"
+        ],
+        [
+          "right",
+          "edition-3"
+        ]
+      ],
+      "query": [
+        "left",
+        "left"
+      ]
+    },
+    "expected": [
+      "left"
+    ]
+  },
+  {
+    "case": "check: identity above 5, first=['right', 'edition-4']",
+    "input": {
+      "parents": [
+        [
+          "right",
+          "edition-4"
+        ],
+        [
+          "right",
+          "edition-3"
+        ],
+        [
+          "right",
+          "edition-2"
+        ],
+        [
+          "right",
+          "edition-1"
+        ],
+        [
+          "right",
+          "edition-0"
+        ],
+        [
+          "left",
+          "edition-4"
+        ],
+        [
+          "left",
+          "edition-3"
+        ],
+        [
+          "left",
+          "edition-2"
+        ],
+        [
+          "left",
+          "edition-1"
+        ],
+        [
+          "left",
+          "edition-0"
+        ],
+        [
+          "edition-4",
+          "seed"
+        ],
+        [
+          "edition-3",
+          "seed"
+        ],
+        [
+          "edition-2",
+          "seed"
+        ],
+        [
+          "edition-1",
+          "seed"
+        ],
+        [
+          "edition-0",
+          "seed"
+        ],
+        [
+          "old",
+          "oldest"
+        ],
+        [
+          "seed",
+          "old"
+        ]
+      ],
+      "query": [
+        "left",
+        "left"
+      ]
+    },
+    "expected": [
+      "left"
+    ]
+  }
+]

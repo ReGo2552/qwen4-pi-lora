@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0162",
+  "category": "go",
+  "tags": [
+    "pax_record_cursor",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь PaxRecordCursor в pax_record_cursor.go. Выведи атрибуты из одного текстового блока POSIX pax: каждая запись «LEN key=value\\n», LEN — байты ВСЕЙ записи, включая цифры, пробел и конечный LF. Внутренний LF допустим в value, разбирай именно по длине. При дубле ключа сохраняй последнее значение, итог — отсортированные по ключу строки key=Go-quoted-value (strconv.Quote). Ключ непустой и однострочный. Нулевая длина, неполная запись, отсутствие последнего LF или ведущий ноль в LEN — ошибка."
+}

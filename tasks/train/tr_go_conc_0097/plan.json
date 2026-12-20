@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/probehead.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pressharmonic.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pressharmonic_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/probehead.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn false\n\t}\n\tp.mu.Unlock()\n\tsend(r)\n\tp.mu.Lock()\n\tp.armed = true\n\tp.last = r.Revision\n\tp.mu.Unlock()\n\treturn true\n}\n",
+                "newText": "\t\treturn false\n\t}\n\tp.armed = true\n\tp.last = r.Revision\n\tp.mu.Unlock()\n\tsend(r)\n\treturn true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pressharmonic.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tz, ok := v[2*x]\n\t\tif ok && w-z == k && (best == 0 || x < best) {\n\t\t\tbest = x\n\t\t}\n",
+                "newText": "\t\t}\n\t\tz, ok := v[2*x]\n\t\tif ok && z-w == k && (best == 0 || x < best) {\n\t\t\tbest = x\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены probehead.go, pressharmonic.go.\nУчитываются только реально измеренные гармонические пары.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

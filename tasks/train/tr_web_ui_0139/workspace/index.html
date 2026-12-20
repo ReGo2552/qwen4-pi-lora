@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Edition envelope</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="print-envelope.css">
+    <script type="module" src="print-envelope-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="print-envelope">
+      <header class="mast">
+        <p class="edition">Edition envelope / Ledger</p>
+        <h1>Edition envelope</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="print-envelope-operations">
+          <h2 id="print-envelope-operations">Controls</h2>
+          <form data-intent="allocate" class="action-card">
+            <fieldset>
+              <legend>Allocate</legend>
+              <label for="print-envelope-allocate">Allocate: choice</label>
+              <select name="value" id="print-envelope-allocate"><option value="lime">lime</option><option value="rust">rust</option><option value="blue">blue</option></select>
+              <button type="submit" data-command="allocate">Allocate</button>
+            </fieldset>
+          </form>
+          <form data-intent="seal" class="action-card">
+            <fieldset>
+              <legend>Seal</legend>
+
+              <button type="submit" data-command="seal">Seal</button>
+            </fieldset>
+          </form>
+          <form data-intent="unpack" class="action-card">
+            <fieldset>
+              <legend>Unpack</legend>
+
+              <button type="submit" data-command="unpack">Unpack</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="print-envelope-reading">
+          <h2 id="print-envelope-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Keep baseline</button>
+        <button type="button" data-version="two">Toggle baseline view</button>
+      </aside>
+      <section data-sheet aria-label="Available plates"><h2>Available plates</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

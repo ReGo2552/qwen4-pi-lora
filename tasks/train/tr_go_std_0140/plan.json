@@ -1,0 +1,61 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "suffix_hitmap_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "suffix_hitmap.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "suffix_hitmap.go",
+            "edits": [
+              {
+                "oldText": "\t\"strings\"\n)\n",
+                "newText": "\t\"strings\"\n\t\"unicode/utf8\"\n)\n"
+              },
+              {
+                "oldText": "\tfor _, pos := range hits {\n\t\trunes += len(body[at:pos])\n\t\tat = pos\n",
+                "newText": "\tfor _, pos := range hits {\n\t\trunes += utf8.RuneCountInString(body[at:pos])\n\t\tat = pos\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated suffix_hitmap.go.\nHits are returned in document order using rune offsets even after multibyte text.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

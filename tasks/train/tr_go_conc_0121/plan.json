@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pipettepair.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/syringelevel.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/syringelevel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pipettepair_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pipettepair.go",
+            "edits": [
+              {
+                "oldText": "\t\tn = z.left.vol\n\t}\n\tz.left.Input(\"drip\", n)\n\tz.right.Input(\"draw\", n)\n",
+                "newText": "\t\tn = z.left.vol\n\t}\n\tif free := z.right.cap - z.right.vol; free < n {\n\t\tn = free\n\t}\n\tz.left.Input(\"drip\", n)\n\tz.right.Input(\"draw\", n)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/syringelevel.go",
+            "edits": [
+              {
+                "oldText": "\t\tif n >= 0 {\n\t\t\ts.cap = n\n\t\t\tif s.vol < n {\n\t\t\t\ts.vol = n\n\t\t\t}\n",
+                "newText": "\t\tif n >= 0 {\n\t\t\ts.cap = n\n\t\t\tif s.vol > n {\n\t\t\t\ts.vol = n\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated pipettepair.go, syringelevel.go.\nBoth capacity changes and transfers clamp the retained volume.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

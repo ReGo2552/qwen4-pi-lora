@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0101",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "generator-map",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Fix the Python source browser. Return [qualifiedName,kind] for every def or async def in source order, including nested functions and class methods. Qualify through lexical functions and classes using dots. Kinds: function, coroutine, generator, async-generator. Yield or yield from marks only its actual function, not an outer function containing a nested generator/class/lambda. Parse the provided source as text and never execute it. Keep the JSON interface and --lines mode. See generator_map_examples.json for examples; run python3 -B generator_map.py."
+}

@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mixerhold.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pigmentundo.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pigmentundo_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mixerhold_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/mixerhold.go",
+            "edits": [
+              {
+                "oldText": "\tfor {\n\t\ts.mu.Lock()\n\t\tif len(s.live) > n {\n\t\t\tout := append([]int(nil), s.live[:n]...)\n\t\t\ts.live = s.live[n:]\n",
+                "newText": "\tfor {\n\t\ts.mu.Lock()\n\t\tif len(s.live) >= n {\n\t\t\tout := append([]int(nil), s.live[:n]...)\n\t\t\ts.live = s.live[n:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pigmentundo.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"undo\":\n\t\tif i := len(s.strokes) - 1; i >= 0 {\n\t\t\ts.sum -= s.strokes[0]\n\t\t\ts.strokes = s.strokes[:i]\n\t\t}\n",
+                "newText": "\tcase \"undo\":\n\t\tif i := len(s.strokes) - 1; i >= 0 {\n\t\t\ts.sum -= s.strokes[i]\n\t\t\ts.strokes = s.strokes[:i]\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated mixerhold.go, pigmentundo.go.\nUndo removes one stroke and preserves the difference between empty and a zero total.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

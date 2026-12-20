@@ -1,0 +1,66 @@
+[
+  {
+    "name": "double turn reverses position",
+    "request": {
+      "box": [
+        10,
+        20,
+        7,
+        3
+      ],
+      "tree": {
+        "turn": {
+          "turn": {
+            "cut": "x",
+            "gap": 0,
+            "weights": [
+              1,
+              1
+            ],
+            "children": [
+              "x",
+              "y"
+            ]
+          }
+        }
+      }
+    },
+    "want": [
+      [
+        "x",
+        14,
+        20,
+        3,
+        3
+      ],
+      [
+        "y",
+        10,
+        20,
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "outer origin once",
+    "request": {
+      "box": [
+        -3,
+        -7,
+        4,
+        3
+      ],
+      "tree": "k"
+    },
+    "want": [
+      [
+        "k",
+        -3,
+        -7,
+        4,
+        3
+      ]
+    ]
+  }
+]

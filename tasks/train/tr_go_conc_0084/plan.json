@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rehearsal.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pianoarc.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pianoarc_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rehearsal.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t}\n\t\tif err == nil {\n\t\t\tdone <- err\n\t\t}\n\t}()\n\treturn done\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tdone <- err\n\t}()\n\treturn done\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pianoarc.go",
+            "edits": [
+              {
+                "oldText": "\t\ta, al := v[k-d-1]\n\t\tb, bl := v[k+d+1]\n\t\tif !al || !bl || a >= l || b > r {\n\t\t\tbreak\n\t\t}\n",
+                "newText": "\t\ta, al := v[k-d-1]\n\t\tb, bl := v[k+d+1]\n\t\tif !al || !bl || a >= l || b >= r {\n\t\t\tbreak\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated rehearsal.go, pianoarc.go.\nThe two arms must both descend at every accepted radius.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0129",
+  "category": "fullstack",
+  "tags": [
+    "office-trays",
+    "ledger",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Office tray zipper. Each nonempty input line is one clerk’s tray, listing documents left to right. Pick one document per nonempty tray in rounds, scanning top to bottom on odd rounds and bottom to top on even rounds. A depleted tray does not consume an item or reset the direction. Return one row per round with picks separated by spaces. Each submit appends a block to the shared journal separated from a prior nonempty block by a single newline. Clear the entry field only after confirmation; calculate from the complete journal, including after reload. Display in #insight how many documents were picked during reverse-scanning rounds only; the first round runs forward. Keep the existing API at /api/office-trays, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

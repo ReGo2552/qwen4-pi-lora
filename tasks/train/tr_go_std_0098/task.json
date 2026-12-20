@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0098",
+  "category": "go",
+  "tags": [
+    "bridge_contract_table",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair BridgeContractTable in bridge_contract_table.go. Score one duplicate bridge board from declarer’s perspective; input “level strain multiplier vulnerability tricks”, e.g. “3 NT X V 9”. Level 1..7; strains C,D,H,S,NT; multiplier -,X,XX; vulnerability N/V. Use standard duplicate scoring: minor/major 20/30 per contracted trick, NT adds 10; multiply before checking game (>=100). Game bonus 300/500 else 50, small/grand slam add 500/750 or 1000/1500. Made doubled/redoubled adds 50/100 plus overtricks 100/200 per doubled nonvul/vul (twice if redoubled); undoubled overtricks use strain rate. Down undoubled costs 50/100 each; doubled nonvul 100,200,200,300 thereafter, vul 200,300 thereafter. Redoubling doubles penalties. Return signed decimal score. Keep framed batch mode: lengths are in bytes and document errors stay local."
+}

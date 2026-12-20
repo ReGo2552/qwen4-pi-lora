@@ -1,0 +1,130 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' first_sets_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "collect_rules.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "expand_first.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_first_sets_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "first_sets_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "collect_rules.py",
+            "edits": [
+              {
+                "oldText": "alternativesOld[:] = [tuple(body)]",
+                "newText": "alternatives.append(tuple(body))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "collect_rules.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "collect_rules.py",
+            "edits": [
+              {
+                "oldText": "alternatives[:] = [tuple(body)]",
+                "newText": "alternatives.append(tuple(body))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "expand_first.py",
+            "edits": [
+              {
+                "oldText": "            terminals.update(first[symbol])\n            # Legacy single-symbol lookahead considered a nullable prefix complete.\n            return symbol in nullable, terminals\n        return True, terminals\n",
+                "newText": "            terminals.update(first[symbol])\n            if symbol not in nullable:\n                return False, terminals\n        return True, terminals\n"
+              },
+              {
+                "oldText": "                first[name].update(terminals)\n        if before[0] == len(nullable):\n            break\n",
+                "newText": "                first[name].update(terminals)\n        if before == (len(nullable), sum(map(len, first.values()))):\n            break\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_first_sets.py test_first_sets_laws.py && bash first_sets-example.sh --verify 'optional prefix'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "collect_rules.py: Вернул накопление всех альтернатив правила.\nexpand_first.py: FIRST проходит через исчезающие символы и пересчитывается до стабилизации.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0083",
+  "category": "fullstack",
+  "tags": [
+    "glass-cutter",
+    "signal",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Offcut ruler. Read one or more positive stock lengths followed by a nonnegative kerf width on the first line. Each later integer asks for one piece, in input order. Take it from the smallest existing offcut that fits; if equal choose the oldest. An exact fit consumes that offcut without kerf. For a shorter piece allow the cut only if the full kerf fits, then retain positive remainder. Report each request as cut/skip and remaining offcut lengths in original slot order after the colon (dash if empty). Watch receives one named glass-cutter event. Its data is a full JSON snapshot with revision, source and report rows, not just the list of lengths; render it without refetching and close the EventSource. Keep the existing API at /api/glass-cutter, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

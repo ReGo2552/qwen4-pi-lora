@@ -1,0 +1,40 @@
+[
+  {
+    "name": "insertions can be free",
+    "request": {
+      "text": "abc",
+      "costs": {
+        "a": 0,
+        "c": 0
+      }
+    },
+    "want": [
+      0,
+      "acbca",
+      [
+        0,
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "prefer cost before length",
+    "request": {
+      "text": "abb",
+      "costs": {
+        "a": 10,
+        "b": 1
+      }
+    },
+    "want": [
+      2,
+      "bbabb",
+      [
+        2,
+        3,
+        4
+      ]
+    ]
+  }
+]

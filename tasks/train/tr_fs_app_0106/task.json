@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0106",
+  "category": "fullstack",
+  "tags": [
+    "ledger-ditto",
+    "compare",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Ditto column desk. Rows are nonempty tab-separated cells. A cell consisting of a single = repeats the cell in the same column of the PREVIOUS expanded row; if absent it becomes a dash. Shorter rows forget omitted columns, so older cells cannot leak across them. Output expanded rows joined by a vertical bar. Compare submitted base to the current revision. On conflict return the latest snapshot with applied:false and 200 without writing. Show the winning snapshot but retain the unsent draft for a retry. Keep the existing API at /api/ledger-ditto, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

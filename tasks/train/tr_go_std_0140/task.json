@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0140",
+  "category": "go",
+  "tags": [
+    "suffix_hitmap",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair SuffixHitmap in suffix_hitmap.go. An offline concordance gets a UTF-8 search phrase on line one and the document after that newline. Use index/suffixarray to find all occurrences, including overlaps; byte offsets returned by Lookup are not generally sorted. Report sorted zero-based rune offsets separated by commas. Reject an empty phrase; a nonempty phrase without hits reports the empty string."
+}

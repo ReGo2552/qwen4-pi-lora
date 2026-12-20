@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tokenqueue.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/romanrule.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/romanrule_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tokenqueue_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tokenqueue.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\told, ok := l.last[series]\n\tif ok && old > generation {\n\t\tl.mu.Unlock()\n\t\treturn false\n",
+                "newText": "\t}\n\told, ok := l.last[series]\n\tif ok && old >= generation {\n\t\tl.mu.Unlock()\n\t\treturn false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/romanrule.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif s.have {\n\t\t\tif s.prev <= n {\n\t\t\t\ts.sum -= s.prev\n\t\t\t} else {\n",
+                "newText": "\t\t}\n\t\tif s.have {\n\t\t\tif s.prev < n {\n\t\t\t\ts.sum -= s.prev\n\t\t\t} else {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены tokenqueue.go, romanrule.go.\nРавные соседние номиналы суммируются; вычитание зависит от следующего жетона.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

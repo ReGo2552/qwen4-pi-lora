@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample_linkage.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "distance_book.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "merge_history.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_sample_linkage_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample_linkage_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "distance_book.py",
+            "edits": [
+              {
+                "oldText": "key = (a,b)",
+                "newText": "key = tuple(sorted((a,b)))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "merge_history.py",
+            "edits": [
+              {
+                "oldText": "            values = [distances.get(tuple(sorted((i,j))),0) for i in a for j in b]\n            # Representative pairs sufficed for the older nearest-neighbour view.\n            distance = Fraction(min(values),1)\n            choices.append((distance,a,b))\n",
+                "newText": "            values = [distances.get(tuple(sorted((i,j))),0) for i in a for j in b]\n            distance = Fraction(sum(values),len(values))\n            choices.append((distance,a,b))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_sample_linkage.py test_sample_linkage_laws.py && bash sample_linkage-example.sh --verify 'mean not total'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "distance_book.py: Pair distances are indexed without an orientation.\nmerge_history.py: Cluster linkage uses the exact rational mean across every original cross-pair.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

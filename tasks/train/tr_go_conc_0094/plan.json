@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pause.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/letterbouts.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/letterbouts_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pause.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tr, ok := m.Try(k)\n\treturn r, !ok, nil\n}\n",
+                "newText": "\t}\n\tr, ok := m.Try(k)\n\treturn r, ok, nil\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/letterbouts.go",
+            "edits": [
+              {
+                "oldText": "\tfor x, w := range v {\n\t\tbefore, ok := v[x-1]\n\t\tif (ok || before == 0) && w == k && before != k {\n\t\t\tn++\n\t\t}\n",
+                "newText": "\tfor x, w := range v {\n\t\tbefore, ok := v[x-1]\n\t\tif ok && w == k && before != k {\n\t\t\tn++\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены pause.go, letterbouts.go.\nСчётчик включает только подтверждённые смены начертания.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

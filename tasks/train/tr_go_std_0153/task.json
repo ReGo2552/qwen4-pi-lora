@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0153",
+  "category": "go",
+  "tags": [
+    "wkb_point_members",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь WkbPointMembers в wkb_point_members.go. Географический блокнот передаёт hex одного OGC WKB MultiPoint в обычном двумерном формате без SRID. Каждая геометрия, включая вложенную точку, сама объявляет порядок байтов первым байтом: 0 big endian, 1 little endian. После флага — u32 тип (4 у коллекции, 1 у точки). Коллекция задаёт число точек u32 до 4096; точка несёт два IEEE-754 float64. Верни «x,y» по каждой точке через пробел с форматом strconv.FormatFloat(v,'g',-1,64); неверный тип, нечисло, бесконечность, обрыв и хвост отвергай."
+}

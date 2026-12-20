@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/walkthrough.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/meterstride.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/meterstride_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/walkthrough.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn n, e\n\t\t}\n\t\tn++\n\t\tif !arriveNow(r) {\n\t\t\treturn n, nil\n\t\t}\n\t}\n\treturn n, nil\n",
+                "newText": "\t\t\treturn n, e\n\t\t}\n\t\tif !arrive(r) {\n\t\t\treturn n, nil\n\t\t}\n\t\tn++\n\t}\n\treturn n, nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/walkthrough.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn n, e\n\t\t}\n\t\tn++\n\t\tif !arrive(r) {\n\t\t\treturn n, nil\n\t\t}\n\t}\n\treturn n, nil\n",
+                "newText": "\t\t\treturn n, e\n\t\t}\n\t\tif !arrive(r) {\n\t\t\treturn n, nil\n\t\t}\n\t\tn++\n\t}\n\treturn n, nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/meterstride.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tb, ok := v[x+1]\n\t\tif (ok || b == 0) && b == w && (!found || x < first) {\n\t\t\tfirst = x\n\t\t\tfound = true\n",
+                "newText": "\t\t}\n\t\tb, ok := v[x+1]\n\t\tif ok && b == w && (!found || x < first) {\n\t\t\tfirst = x\n\t\t\tfound = true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated walkthrough.go, meterstride.go.\nThe clock ignores gaps and returns the first real adjacent tie.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0153",
+  "category": "fullstack",
+  "tags": [
+    "caption-jackets",
+    "ledger",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Caption jacket indexing. A caption line may declare zero or more single-character labels in braces, e.g. {A}. Count a declaration only when it is exactly one Unicode LETTER between braces. Output valid labels in order of FIRST appearance as label:first-line:last-line; line numbers refer to all original lines, including blank lines. Repeated labels on one line do not move their first position. Each submit appends a block to the shared journal separated from a prior nonempty block by a single newline. Clear the entry field only after confirmation; calculate from the complete journal, including after reload. In #insight count labels spanning more than one original line. Repeated occurrences on the same line do not count. Keep the existing API at /api/caption-jackets, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "case": "diagonal sandwich",
+    "input": {
+      "board": [
+        "...",
+        ".O.",
+        "..X"
+      ],
+      "move": [
+        0,
+        0
+      ],
+      "side": "X"
+    },
+    "expected": [
+      "X..",
+      ".X.",
+      "..X"
+    ]
+  },
+  {
+    "case": "open ended",
+    "input": {
+      "board": [
+        ".OO"
+      ],
+      "move": [
+        0,
+        0
+      ],
+      "side": "X"
+    },
+    "expected": [
+      ".OO"
+    ]
+  },
+  {
+    "case": "both ways",
+    "input": {
+      "board": [
+        "XO.OX"
+      ],
+      "move": [
+        0,
+        2
+      ],
+      "side": "X"
+    },
+    "expected": [
+      "XXXXX"
+    ]
+  },
+  {
+    "case": "check: open diagonal 3 for X",
+    "input": {
+      "board": [
+        "...",
+        ".O.",
+        "..O"
+      ],
+      "side": "X",
+      "move": [
+        0,
+        0
+      ]
+    },
+    "expected": [
+      "...",
+      ".O.",
+      "..O"
+    ]
+  },
+  {
+    "case": "check: closed diagonal 3 for O",
+    "input": {
+      "board": [
+        "...",
+        ".X.",
+        "..O"
+      ],
+      "side": "O",
+      "move": [
+        0,
+        0
+      ]
+    },
+    "expected": [
+      "O..",
+      ".O.",
+      "..O"
+    ]
+  },
+  {
+    "case": "check: open diagonal 4 for O",
+    "input": {
+      "board": [
+        "....",
+        ".X..",
+        "..X.",
+        "...X"
+      ],
+      "side": "O",
+      "move": [
+        0,
+        0
+      ]
+    },
+    "expected": [
+      "....",
+      ".X..",
+      "..X.",
+      "...X"
+    ]
+  },
+  {
+    "case": "check: closed diagonal 6 for X",
+    "input": {
+      "board": [
+        "......",
+        ".O....",
+        "..O...",
+        "...O..",
+        "....O.",
+        ".....X"
+      ],
+      "side": "X",
+      "move": [
+        0,
+        0
+      ]
+    },
+    "expected": [
+      "X.....",
+      ".X....",
+      "..X...",
+      "...X..",
+      "....X.",
+      ".....X"
+    ]
+  }
+]

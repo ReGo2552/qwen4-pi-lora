@@ -1,0 +1,27 @@
+[
+  {
+    "name": "blank then space",
+    "request": {
+      "text": ">>> out\n<BLANKLINE>\n \n... end"
+    },
+    "want": [
+      [
+        [
+          "out"
+        ],
+        [
+          "",
+          " ",
+          "... end"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "no session",
+    "request": {
+      "text": "example\n... not code"
+    },
+    "want": []
+  }
+]

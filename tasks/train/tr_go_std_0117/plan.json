@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ldraw_hierarchy_source.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ldraw_hierarchy_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ldraw_hierarchy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ldraw_hierarchy_source.go",
+            "edits": [
+              {
+                "oldText": "\t\"DOT\":   {literal(), numeric(-1000, 1000), numeric(-1000, 1000)},\n\t\"USE\":   {literal(), numeric(-1000, 1000), numeric(-1000, 1000), numeric(0, 2)},\n\t\"END\":   {},\n",
+                "newText": "\t\"DOT\":   {literal(), numeric(-1000, 1000), numeric(-1000, 1000)},\n\t\"USE\":   {literal(), numeric(-1000, 1000), numeric(-1000, 1000), numeric(0, 3)},\n\t\"END\":   {},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ldraw_hierarchy.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tp := rot(xy{m.number[1], m.number[2]}, 0)\n\t\t\tp.x += base.x\n",
+                "newText": "\t\t\t}\n\t\t\tp := rot(xy{m.number[1], m.number[2]}, r)\n\t\t\tp.x += base.x\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены ldraw_hierarchy_source.go и ldraw_hierarchy.go.\nВложенные точки и сдвиги поворачиваются системой координат родителя; допускаются все четыре четверти оборота.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

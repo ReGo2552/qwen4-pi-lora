@@ -1,0 +1,245 @@
+[
+  {
+    "case": "exact transfer",
+    "input": {
+      "rides": [
+        [
+          "a",
+          "b",
+          0,
+          2,
+          "D"
+        ],
+        [
+          "b",
+          "c",
+          3,
+          4,
+          "E"
+        ],
+        [
+          "b",
+          "c",
+          2,
+          3,
+          "X"
+        ]
+      ],
+      "from": "a",
+      "goal": "c",
+      "start": 0,
+      "change": 1
+    },
+    "expected": [
+      4,
+      [
+        "D",
+        "E"
+      ]
+    ]
+  },
+  {
+    "case": "same station",
+    "input": {
+      "rides": [],
+      "from": "a",
+      "goal": "a",
+      "start": 7,
+      "change": 2
+    },
+    "expected": [
+      7,
+      []
+    ]
+  },
+  {
+    "case": "direct at equal arrival",
+    "input": {
+      "rides": [
+        [
+          "a",
+          "c",
+          1,
+          5,
+          "z"
+        ],
+        [
+          "a",
+          "b",
+          0,
+          2,
+          "x"
+        ],
+        [
+          "b",
+          "c",
+          3,
+          5,
+          "y"
+        ]
+      ],
+      "from": "a",
+      "goal": "c",
+      "start": 0,
+      "change": 0
+    },
+    "expected": [
+      5,
+      [
+        "z"
+      ]
+    ]
+  },
+  {
+    "case": "check: from 0, change 1, pause 0, reversed=False",
+    "input": {
+      "from": "A",
+      "goal": "C",
+      "start": 0,
+      "change": 1,
+      "rides": [
+        [
+          "A",
+          "C",
+          1,
+          10,
+          "slow"
+        ],
+        [
+          "A",
+          "B",
+          0,
+          2,
+          "first"
+        ],
+        [
+          "B",
+          "C",
+          2,
+          5,
+          "fast"
+        ]
+      ]
+    },
+    "expected": [
+      10,
+      [
+        "slow"
+      ]
+    ]
+  },
+  {
+    "case": "check: from 0, change 2, pause 0, reversed=False",
+    "input": {
+      "from": "A",
+      "goal": "C",
+      "start": 0,
+      "change": 2,
+      "rides": [
+        [
+          "A",
+          "C",
+          1,
+          10,
+          "slow"
+        ],
+        [
+          "A",
+          "B",
+          0,
+          2,
+          "first"
+        ],
+        [
+          "B",
+          "C",
+          2,
+          5,
+          "fast"
+        ]
+      ]
+    },
+    "expected": [
+      10,
+      [
+        "slow"
+      ]
+    ]
+  },
+  {
+    "case": "check: from 3, change 1, pause 0, reversed=False",
+    "input": {
+      "from": "A",
+      "goal": "C",
+      "start": 3,
+      "change": 1,
+      "rides": [
+        [
+          "A",
+          "C",
+          4,
+          13,
+          "slow"
+        ],
+        [
+          "A",
+          "B",
+          3,
+          5,
+          "first"
+        ],
+        [
+          "B",
+          "C",
+          5,
+          8,
+          "fast"
+        ]
+      ]
+    },
+    "expected": [
+      13,
+      [
+        "slow"
+      ]
+    ]
+  },
+  {
+    "case": "check: from 3, change 2, pause 0, reversed=False",
+    "input": {
+      "from": "A",
+      "goal": "C",
+      "start": 3,
+      "change": 2,
+      "rides": [
+        [
+          "A",
+          "C",
+          4,
+          13,
+          "slow"
+        ],
+        [
+          "A",
+          "B",
+          3,
+          5,
+          "first"
+        ],
+        [
+          "B",
+          "C",
+          5,
+          8,
+          "fast"
+        ]
+      ]
+    },
+    "expected": [
+      13,
+      [
+        "slow"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0102",
+  "category": "web",
+  "tags": [
+    "sleeve-index",
+    "repair_ui",
+    "workbench"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "The archive has four translucent sleeves in the stack red, blue, gold, ash (top first). Lift removes the named sleeve into the hand if the hand is free. Tuck places that sleeve immediately UNDER the selected remaining sleeve. A target not in the stack must keep the hand occupied. Flip reverses only the sleeves still in the stack. Repair the controls and keep the hand and stack readouts consistent. Park the active sheet and open its original starting state. Exchange swaps the two independent sheets without resetting either one. Clicking a row opens its confirmation dialog. Escape cancels, Apply runs exactly the selected row once. Restore focus to the invoking row on close."
+}

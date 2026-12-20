@@ -1,0 +1,125 @@
+[
+  {
+    "case": "repeated declarations and questions",
+    "input": {
+      "config": "[paint]\n wet = yes\n wet = OFF\n flag\n",
+      "keys": [
+        "paint.wet",
+        "paint.flag",
+        "paint.wet"
+      ]
+    },
+    "expected": [
+      [
+        true,
+        false
+      ],
+      [
+        true
+      ],
+      [
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "case": "missing key",
+    "input": {
+      "config": "[edit]\n",
+      "keys": [
+        "edit.missing"
+      ]
+    },
+    "expected": [
+      []
+    ]
+  },
+  {
+    "case": "mixed spelling",
+    "input": {
+      "config": "[Model]\n use = ON\n",
+      "keys": [
+        "model.use"
+      ]
+    },
+    "expected": [
+      [
+        true
+      ]
+    ]
+  },
+  {
+    "case": "check: entries ['on'] repeated query 1",
+    "input": {
+      "config": "[Desk]\n active = on\n",
+      "keys": [
+        "desk.active",
+        "desk.other"
+      ]
+    },
+    "expected": [
+      [
+        true
+      ],
+      []
+    ]
+  },
+  {
+    "case": "check: entries ['off', 'YES'] repeated query 1",
+    "input": {
+      "config": "[Desk]\n active = off\n active = YES\n",
+      "keys": [
+        "desk.active",
+        "desk.other"
+      ]
+    },
+    "expected": [
+      [
+        false,
+        true
+      ],
+      []
+    ]
+  },
+  {
+    "case": "check: entries ['off', 'YES'] repeated query 2",
+    "input": {
+      "config": "[Desk]\n active = off\n active = YES\n",
+      "keys": [
+        "desk.active",
+        "desk.active",
+        "desk.other"
+      ]
+    },
+    "expected": [
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      []
+    ]
+  },
+  {
+    "case": "check: entries ['no', 'true', '0'] repeated query 1",
+    "input": {
+      "config": "[Desk]\n active = no\n active = true\n active = 0\n",
+      "keys": [
+        "desk.active",
+        "desk.other"
+      ]
+    },
+    "expected": [
+      [
+        false,
+        true,
+        false
+      ],
+      []
+    ]
+  }
+]

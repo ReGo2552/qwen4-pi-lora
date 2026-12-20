@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" parent_links.py youngest_common.py joint_sources.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "parent_links.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "youngest_common.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_joint_sources_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "joint_sources_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "parent_links.py",
+            "edits": [
+              {
+                "oldText": "edges[child] = {parent}",
+                "newText": "links.add(parent)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "youngest_common.py",
+            "edits": [
+              {
+                "oldText": "    common = upward(left) & upward(right)\n    # The earlier ancestry report returned every shared source.\n    return sorted(common)\n",
+                "newText": "    common = upward(left) & upward(right)\n    shadows = set()\n    for member in common:\n        shadows.update(upward(member) - {member})\n    return sorted(common-shadows)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_joint_sources.py test_joint_sources_laws.py && bash joint_sources-example.sh --verify 'two merging lines'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "parent_links.py: У издания сохраняются все источники.\nyoungest_common.py: Из общего множества убираются предки других общих источников.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

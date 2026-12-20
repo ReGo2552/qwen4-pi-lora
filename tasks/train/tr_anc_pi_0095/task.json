@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0095",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "desk-stack",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The script editor previews a tiny postfix desk calculator. Each line contains integer literals or commands dup, swap, over, +, -, ., with a semicolon starting a comment. Run lines in order; a failing line rolls back ALL its stack and printed values, records its one-based line number, and processing resumes. Division is not a command. Dot pops and prints, over copies the second item. Return {stack,printed,bad}. Keep the JSON interface and --lines mode. See desk_stack_examples.json for examples; run python3 -B desk_stack.py."
+}

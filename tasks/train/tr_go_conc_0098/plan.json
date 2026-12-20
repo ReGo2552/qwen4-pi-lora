@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/backup.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rulerhinge.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rulerhinge_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/backup.go",
+            "edits": [
+              {
+                "oldText": "\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tif r.stock == nil {\n\t\treturn false\n\t}\n",
+                "newText": "\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tif r.stock == nil || r.stock != who {\n\t\treturn false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rulerhinge.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn 0, false\n\t\t}\n\t\tsum++\n\t}\n\treturn sum, true\n",
+                "newText": "\t\t\treturn 0, false\n\t\t}\n\t\tsum += w\n\t}\n\treturn sum, true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены backup.go, rulerhinge.go.\nРазмер рассчитан из полного положительного префикса, а не из числа записей.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

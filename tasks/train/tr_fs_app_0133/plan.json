@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tracing_layers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_archive.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/tracing-layers.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tracing_layers.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t\tbreak\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_archive.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn f.history[len(f.history)-1]\n",
+                "newText": "\t\t\treturn f.history[at]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/tracing-layers.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(!rows.length||rows.at(-1)==='empty'?'-':rows.at(-1).split('/')[0]);\n",
+                "newText": "  return String(!rows.length||rows.at(-1)==='empty'?'-':rows.at(-1).split('/').at(-1));\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/tracing-layers.mjs && node site/tracing-layers.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated tracing_layers.go and site/tracing-layers.mjs.\nFixed the publication path in service_archive.go.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

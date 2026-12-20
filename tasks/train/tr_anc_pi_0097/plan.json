@@ -1,0 +1,126 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' git_flags_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flag_requests.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "collect_flags.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_git_flags_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "git_flags_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "flag_requests.py",
+            "edits": [
+              {
+                "oldText": "keysOld = list(dict.fromkeys(request['keys']))",
+                "newText": "keys = list(request['keys'])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flag_requests.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "flag_requests.py",
+            "edits": [
+              {
+                "oldText": "keys = list(dict.fromkeys(request['keys']))",
+                "newText": "keys = list(request['keys'])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "collect_flags.py",
+            "edits": [
+              {
+                "oldText": "'--get'",
+                "newText": "'--get-all'"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_git_flags.py test_git_flags_laws.py && bash git_flags-example.sh --verify 'repeated declarations and questions'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "flag_requests.py: Порядок и повторы запрошенных ключей сохранены.\ncollect_flags.py: Читаются все объявления логического ключа из переданного текста Git.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Herbarium fold gauges</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="leaf-ladder.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="ledger" id="leaf-ladder">
+      <header class="mast">
+        <p class="edition">Herbarium fold gauges / Ledger</p>
+        <h1>Herbarium fold gauges</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="leaf-ladder-operations">
+          <h2 id="leaf-ladder-operations">Controls</h2>
+          <form data-intent="set" class="action-card">
+            <fieldset>
+              <legend>Set set</legend>
+              <label for="leaf-ladder-set">Set set: value</label>
+              <input id="leaf-ladder-set" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="set">Set set</button>
+            </fieldset>
+          </form>
+          <form data-intent="base" class="action-card">
+            <fieldset>
+              <legend>Base</legend>
+              <label for="leaf-ladder-base">Base: value</label>
+              <input id="leaf-ladder-base" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="base">Base</button>
+            </fieldset>
+          </form>
+          <form data-intent="up" class="action-card">
+            <fieldset>
+              <legend>Up</legend>
+
+              <button type="submit" data-command="up">Up</button>
+            </fieldset>
+          </form>
+          <form data-intent="down" class="action-card">
+            <fieldset>
+              <legend>Down</legend>
+
+              <button type="submit" data-command="down">Down</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="leaf-ladder-reading">
+          <h2 id="leaf-ladder-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

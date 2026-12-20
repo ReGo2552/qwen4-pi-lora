@@ -1,0 +1,86 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "grep -n '^func Test' -- *_test.go",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bridge_contract_table_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bridge_contract_table.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bridge_contract_table_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bridge_contract_table_source.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"XX\":\n\t\tb.multiple = 2\n\tdefault:\n",
+                "newText": "\tcase \"XX\":\n\t\tb.multiple = 4\n\tdefault:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bridge_contract_table.go",
+            "edits": [
+              {
+                "oldText": "\tscore := base\n\tif base > 100 {\n\t\tif doc.vul {\n",
+                "newText": "\tscore := base\n\tif base >= 100 {\n\t\tif doc.vul {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated bridge_contract_table_source.go and bridge_contract_table.go.\nRedoubling now uses the correct multiplier, and exactly 100 contract points qualify for game.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

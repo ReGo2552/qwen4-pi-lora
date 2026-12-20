@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/milltooth_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/milltooth_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/milltooth_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/milltooth_job.go",
+            "edits": [
+              {
+                "oldText": "func teeth(j Job) map[int]bool {\n\tx := map[int]bool{}\n\tfor n := 0; n <= j.Count; n++ {\n\t\tx[j.First+n*j.Step] = true\n\t}\n",
+                "newText": "func teeth(j Job) map[int]bool {\n\tx := map[int]bool{}\n\tfor n := 0; n < j.Count; n++ {\n\t\tx[j.First+n*j.Step] = true\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/milltooth_admission.go",
+            "edits": [
+              {
+                "oldText": "\tx := teeth(a)\n\tfor p := range teeth(b) {\n\t\tif !x[p] {\n\t\t\treturn true\n\t\t}\n",
+                "newText": "\tx := teeth(a)\n\tfor p := range teeth(b) {\n\t\tif x[p] {\n\t\t\treturn true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated milltooth_job.go, milltooth_admission.go.\nFinite tooth sequences include negative strides but exclude the first unused tooth.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

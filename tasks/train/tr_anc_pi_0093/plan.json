@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' tap_receipt_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tap_records.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "receipt_counts.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tap_receipt_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tap_receipt_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tap_records.py",
+            "edits": [
+              {
+                "oldText": "line.lstrip()",
+                "newText": "line"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "receipt_counts.py",
+            "edits": [
+              {
+                "oldText": "slot = 3",
+                "newText": "slot = 4 if ok else 3"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_tap_receipt.py test_tap_receipt_laws.py && bash tap_receipt-example.sh --verify 'nested and unexpected'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "tap_records.py: Вложенные строки не считаются результатами верхнего уровня.\nreceipt_counts.py: Успешный TODO отделён от ожидаемой неудачи.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

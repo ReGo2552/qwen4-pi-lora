@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0129",
+  "category": "web",
+  "tags": [
+    "loop-labels",
+    "repair_ui",
+    "exhibit"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Each button A, B or C can record a text label in its own loop. Arm selects the destination. Record stages a nonempty label for the armed loop, but changing Arm must NOT retarget that staged label. Punch writes it to its original loop and consumes the stage. Rewind discards only the staged label. Render the three loop labels in A/B/C order. Keep takes a baseline. Toggle shows it read-only; toggle again returns to the live reading. It is not a destructive rollback. Clicking a row opens its confirmation dialog. Escape cancels, Apply runs exactly the selected row once. Restore focus to the invoking row on close."
+}

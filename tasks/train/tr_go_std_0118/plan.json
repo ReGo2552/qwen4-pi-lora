@@ -1,0 +1,86 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "grep -n '^func Test' -- *_test.go",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lf_block_restore_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lf_block_restore.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lf_block_restore_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lf_block_restore_source.go",
+            "edits": [
+              {
+                "oldText": "\tb.primary = n\n\tif r == \"\" {\n\t\treturn b, fmt.Errorf(\"empty payload\")\n\t}\n\tif r != \"\" {\n",
+                "newText": "\tb.primary = n\n\tif r != \"\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lf_block_restore.go",
+            "edits": [
+              {
+                "oldText": "\tfor i, c := range doc.last {\n\t\tnext[i] = start[c] + count[c] - 1 - seen[c]\n\t\tseen[c]++\n",
+                "newText": "\tfor i, c := range doc.last {\n\t\tnext[i] = start[c] + seen[c]\n\t\tseen[c]++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены lf_block_restore_source.go и lf_block_restore.go.\nСтабильное сопоставление повторяющихся байтов восстанавливает исходное слово; пустой блок тоже поддерживается.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

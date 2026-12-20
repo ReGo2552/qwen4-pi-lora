@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0110",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "plural-operands",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The localization preview must preserve trailing precision when extracting plural-rule operands. For a signed plain decimal string (ASCII digits, integer part required, no exponents), compute {i,v,w,f,t}: absolute integer digits as a canonical decimal string; visible fractional digit counts with and without trailing zeros; fractional digits as canonical integer strings with and without trailing zeros. Keep leading fractional zeros for the two counts. Empty fractional digits mean zero. Return null for invalid input, and keep the order of samples. Never round through float. Keep the JSON interface and --lines mode. See plural_operands_examples.json for examples; run python3 -B plural_operands.py."
+}

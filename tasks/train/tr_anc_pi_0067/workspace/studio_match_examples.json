@@ -1,0 +1,387 @@
+[
+  {
+    "case": "bumped to second choice",
+    "input": {
+      "applications": [
+        [
+          "a",
+          [
+            "s",
+            "t"
+          ]
+        ],
+        [
+          "b",
+          [
+            "s"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "s",
+          1,
+          [
+            "b",
+            "a"
+          ]
+        ],
+        [
+          "t",
+          1,
+          [
+            "a"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        "t"
+      ],
+      [
+        "b",
+        "s"
+      ]
+    ]
+  },
+  {
+    "case": "zero seats and unlisted",
+    "input": {
+      "applications": [
+        [
+          "a",
+          [
+            "z"
+          ]
+        ],
+        [
+          "b",
+          [
+            "t"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "z",
+          0,
+          [
+            "a"
+          ]
+        ],
+        [
+          "t",
+          2,
+          []
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        null
+      ],
+      [
+        "b",
+        null
+      ]
+    ]
+  },
+  {
+    "case": "spare places",
+    "input": {
+      "applications": [
+        [
+          "e",
+          [
+            "x"
+          ]
+        ],
+        [
+          "r",
+          [
+            "x"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "x",
+          2,
+          [
+            "e",
+            "r"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "e",
+        "x"
+      ],
+      [
+        "r",
+        "x"
+      ]
+    ]
+  },
+  {
+    "case": "check: cap 0, order abc/cb",
+    "input": {
+      "applications": [
+        [
+          "a",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "b",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "c",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "closed",
+          0,
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "print",
+          0,
+          [
+            "c",
+            "b"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        null
+      ],
+      [
+        "b",
+        null
+      ],
+      [
+        "c",
+        null
+      ]
+    ]
+  },
+  {
+    "case": "check: cap 1, order abc/cb",
+    "input": {
+      "applications": [
+        [
+          "a",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "b",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "c",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "closed",
+          0,
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "print",
+          1,
+          [
+            "c",
+            "b"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        null
+      ],
+      [
+        "b",
+        null
+      ],
+      [
+        "c",
+        "print"
+      ]
+    ]
+  },
+  {
+    "case": "check: cap 2, order abc/cb",
+    "input": {
+      "applications": [
+        [
+          "a",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "b",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "c",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "closed",
+          0,
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "print",
+          2,
+          [
+            "c",
+            "b"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        null
+      ],
+      [
+        "b",
+        "print"
+      ],
+      [
+        "c",
+        "print"
+      ]
+    ]
+  },
+  {
+    "case": "check: cap 5, order abc/cb",
+    "input": {
+      "applications": [
+        [
+          "a",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "b",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ],
+        [
+          "c",
+          [
+            "closed",
+            "unknown",
+            "print"
+          ]
+        ]
+      ],
+      "studios": [
+        [
+          "closed",
+          0,
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          "print",
+          5,
+          [
+            "c",
+            "b"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        null
+      ],
+      [
+        "b",
+        "print"
+      ],
+      [
+        "c",
+        "print"
+      ]
+    ]
+  }
+]

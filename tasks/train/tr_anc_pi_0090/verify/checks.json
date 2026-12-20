@@ -1,0 +1,35 @@
+[
+  {
+    "name": "hard break",
+    "request": {
+      "a": [
+        "a",
+        "",
+        "b",
+        "c"
+      ],
+      "b": [
+        "a b c"
+      ]
+    },
+    "want": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "three repeated edges",
+    "request": {
+      "a": [
+        "z z z z"
+      ],
+      "b": [
+        "z z"
+      ]
+    },
+    "want": [
+      1,
+      3
+    ]
+  }
+]

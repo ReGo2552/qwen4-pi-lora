@@ -1,0 +1,135 @@
+[
+  {
+    "case": "after failed line",
+    "input": {
+      "lines": [
+        "4 ; setup",
+        ". bogus",
+        "3 over - ."
+      ]
+    },
+    "expected": {
+      "stack": [
+        4
+      ],
+      "printed": [
+        -1
+      ],
+      "bad": [
+        2
+      ]
+    }
+  },
+  {
+    "case": "underflow recovers",
+    "input": {
+      "lines": [
+        "1",
+        "swap",
+        "2 + dup"
+      ]
+    },
+    "expected": {
+      "stack": [
+        3,
+        3
+      ],
+      "printed": [],
+      "bad": [
+        2
+      ]
+    }
+  },
+  {
+    "case": "just comments",
+    "input": {
+      "lines": [
+        "; .",
+        "-2 ."
+      ]
+    },
+    "expected": {
+      "stack": [],
+      "printed": [
+        -2
+      ],
+      "bad": []
+    }
+  },
+  {
+    "case": "check: value -2, unknown token 1/2",
+    "input": {
+      "lines": [
+        "-2 ; initial stack",
+        "dup . 12 1/2",
+        ". ; print the surviving value"
+      ]
+    },
+    "expected": {
+      "stack": [],
+      "printed": [
+        -2
+      ],
+      "bad": [
+        2
+      ]
+    }
+  },
+  {
+    "case": "check: value -2, unknown token bad",
+    "input": {
+      "lines": [
+        "-2 ; initial stack",
+        "dup . 12 bad",
+        ". ; print the surviving value"
+      ]
+    },
+    "expected": {
+      "stack": [],
+      "printed": [
+        -2
+      ],
+      "bad": [
+        2
+      ]
+    }
+  },
+  {
+    "case": "check: value 0, unknown token 1/2",
+    "input": {
+      "lines": [
+        "0 ; initial stack",
+        "dup . 12 1/2",
+        ". ; print the surviving value"
+      ]
+    },
+    "expected": {
+      "stack": [],
+      "printed": [
+        0
+      ],
+      "bad": [
+        2
+      ]
+    }
+  },
+  {
+    "case": "check: value 7, unknown token 1/2",
+    "input": {
+      "lines": [
+        "7 ; initial stack",
+        "dup . 12 1/2",
+        ". ; print the surviving value"
+      ]
+    },
+    "expected": {
+      "stack": [],
+      "printed": [
+        7
+      ],
+      "bad": [
+        2
+      ]
+    }
+  }
+]

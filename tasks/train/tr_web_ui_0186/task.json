@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0186",
+  "category": "web",
+  "tags": [
+    "polar-chain",
+    "create_component",
+    "workbench"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Build an optics bench for an unpolarized unit light source. Each ideal polarizer has one of four axis angles, 0, 45, 90 or 135 degrees. The first sheet halves the light. Each later sheet preserves it if parallel to its immediate predecessor, blocks it if perpendicular, and halves it for a 45- or 135-degree difference. Report 1 for an empty rack, 0 for extinction or 1/N as an exact fraction. Angle sets the held filter. Append adds it at the far end; Insert before inserts it at a valid one-based sheet position, including 1. Limit the rack to eight sheets. Removing the last filter must recompute from the remaining order. Remember the individual control values with localStorage, not the underlying experiment. Reload restores each control separately but starts a fresh experiment. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

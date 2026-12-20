@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Mural lift sheet</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="mural-rails.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="desk" id="mural-rails">
+      <header class="mast">
+        <p class="edition">Mural lift sheet / Desk</p>
+        <h1>Mural lift sheet</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="mural-rails-operations">
+          <h2 id="mural-rails-operations">Controls</h2>
+          <form data-intent="pack" class="action-card">
+            <fieldset>
+              <legend>Pack</legend>
+              <label for="mural-rails-pack">Pack: value</label>
+              <input id="mural-rails-pack" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="pack">Pack</button>
+            </fieldset>
+          </form>
+          <form data-intent="hoist" class="action-card">
+            <fieldset>
+              <legend>Hoist</legend>
+
+              <button type="submit" data-command="hoist">Hoist</button>
+            </fieldset>
+          </form>
+          <form data-intent="unpack" class="action-card">
+            <fieldset>
+              <legend>Unpack</legend>
+              <label for="mural-rails-unpack">Unpack: value</label>
+              <input id="mural-rails-unpack" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="unpack">Unpack</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="mural-rails-reading">
+          <h2 id="mural-rails-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Use the field label to pin the live reading.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this desk.</small>
+      </footer>
+    </main>
+  </body>
+</html>

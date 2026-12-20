@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/creasepacket.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/risofold.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/risofold_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/creasepacket.go",
+            "edits": [
+              {
+                "oldText": "\tcase <-ctx.Done():\n\t\treturn ctx.Err()\n\tcase width <- int(m.Sheet().Revision):\n\t\treturn nil\n\t}\n",
+                "newText": "\tcase <-ctx.Done():\n\t\treturn ctx.Err()\n\tcase width <- r.Value:\n\t\treturn nil\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/risofold.go",
+            "edits": [
+              {
+                "oldText": "\t\tb = -b\n\t}\n\treturn b - a, true\n}\n",
+                "newText": "\t\tb = -b\n\t}\n\treturn a - b, true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены creasepacket.go, risofold.go.\nСгиб различает знак направления и величину отклонения.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

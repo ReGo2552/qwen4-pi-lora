@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0084",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "pianoarc",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A rehearsal mark gives a pitch at one beat. For an apex at beat k, expand outward while the sampled pitches strictly decrease on both arms when moving away from k. Both neighboring samples must exist and be lower. Once either arm cannot extend, report the length of the symmetric lower arms (a radius, not total width). Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer. ListenPhrase asynchronously notifies a singer and then sends exactly one terminal error (including cancellation, nil on success) on its own buffered result channel before closing it. The caller owns the signal channel."
+}

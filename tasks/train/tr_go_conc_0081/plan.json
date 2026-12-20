@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/negativeproof.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/exposurepair.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/exposurepair_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/negativeproof.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn nil\n\tcase <-ctxNow.Done():\n\t\treturn nil\n\t}\n}\n",
+                "newText": "\t\treturn nil\n\tcase <-ctx.Done():\n\t\treturn ctx.Err()\n\t}\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/negativeproof.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn nil\n\tcase <-ctx.Done():\n\t\treturn nil\n\t}\n}\n",
+                "newText": "\t\treturn nil\n\tcase <-ctx.Done():\n\t\treturn ctx.Err()\n\t}\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/exposurepair.go",
+            "edits": [
+              {
+                "oldText": "\tbest := 0\n\tfor x, w := range v {\n\t\tif x > k && w == h && (best == 0 || x-k < best) {\n\t\t\tbest = x - k\n\t\t}\n",
+                "newText": "\tbest := 0\n\tfor x, w := range v {\n\t\tif x > k && w == -h && (best == 0 || x-k < best) {\n\t\t\tbest = x - k\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated negativeproof.go, exposurepair.go.\nThe darkroom selects the earliest later counter-exposure.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

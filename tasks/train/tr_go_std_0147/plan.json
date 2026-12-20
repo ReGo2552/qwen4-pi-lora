@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "packed_decimal_receipt.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "packed_decimal_receipt_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "packed_decimal_receipt.go",
+            "edits": [
+              {
+                "oldText": "\ts := strings.TrimLeft(digits.String(), \"0\")\n\tnegative := sign == 13\n\tfor len(s) <= scale {\n",
+                "newText": "\ts := strings.TrimLeft(digits.String(), \"0\")\n\tnegative := sign == 13 && s != \"\"\n\tfor len(s) <= scale {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated packed_decimal_receipt.go.\nNegative packed zero is normalized while the requested number of fractional digits is retained.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

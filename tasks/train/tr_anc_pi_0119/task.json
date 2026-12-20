@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0119",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "build-variants",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair a local build-matrix preview. Axes are an ordered list of [name,values]; expand their Cartesian product, rightmost axis fastest. A partial mapping in exclude removes every matching base row. Process extras in order AFTER exclusions: overlay an extra onto every retained original row whose original axis values agree with all axis keys present in that extra; later extras replace earlier non-axis values. If an extra matches no retained base row, append a standalone row as-is; those rows never participate in later merges. Return base rows followed by standalone rows. Keep the JSON interface and --lines mode. See build_variants_examples.json for examples; run python3 -B build_variants.py."
+}

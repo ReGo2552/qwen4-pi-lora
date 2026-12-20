@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0142",
+  "category": "go",
+  "tags": [
+    "tool_arg_annotations",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь ToolArgAnnotations в tool_arg_annotations.go. Инструмент документации читает полноценный исходный файл Go. С помощью go/parser и ast перечисли директивы //go:generate в порядке исходника. Срабатывают только однострочные комментарии, начинающиеся точно с //go:generate и пробела или TAB, на нулевой колонке (column=1); строки-примеры, // go:generate и вложенные в блок-комментарий не считаются. Выведи «номер строки:команда» с удалёнными внешними пробелами. Ничего не выполняй."
+}

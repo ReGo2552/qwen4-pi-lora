@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icc_tag_views_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icc_tag_views.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "icc_tag_views.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tout[key] = blob[a : a+size : a+size]\n\t}\n",
+                "newText": "\t\t}\n\t\tout[key] = append([]byte(nil), blob[a:a+size]...)\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icc_tag_views.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "icc_tag_views.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tout[key] = blob[a : a+size]\n\t}\n",
+                "newText": "\t\t}\n\t\tout[key] = append([]byte(nil), blob[a:a+size]...)\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен icc_tag_views.go.\nСигнатуры, разделяющие один диапазон ICC, теперь получают независимые копии данных.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

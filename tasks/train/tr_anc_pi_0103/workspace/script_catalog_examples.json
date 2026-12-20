@@ -1,0 +1,146 @@
+[
+  {
+    "case": "two groups",
+    "input": {
+      "text": "[project.scripts]\nz=\"a:b.c\"\na=\"plain:run\"\n[project.gui-scripts]\na=\"gui:main\""
+    },
+    "expected": [
+      [
+        "console",
+        "a",
+        "plain",
+        "run"
+      ],
+      [
+        "console",
+        "z",
+        "a",
+        "b.c"
+      ],
+      [
+        "gui",
+        "a",
+        "gui",
+        "main"
+      ]
+    ]
+  },
+  {
+    "case": "ignore noncalls",
+    "input": {
+      "text": "[project.scripts]\nbad=\"no-colon\"\ntest=\"a::b\"\n"
+    },
+    "expected": []
+  },
+  {
+    "case": "unrelated table",
+    "input": {
+      "text": "[tool.scripts]\nlaunch=\"m:f\"\n"
+    },
+    "expected": []
+  },
+  {
+    "case": "check: run/Cli",
+    "input": {
+      "text": "[project.scripts]\nzz = \"std:run\"\nrun = \"paper.api:Cli.start\"\n[project.gui-scripts]\nrun = \"visual:Window.show\""
+    },
+    "expected": [
+      [
+        "console",
+        "run",
+        "paper.api",
+        "Cli.start"
+      ],
+      [
+        "console",
+        "zz",
+        "std",
+        "run"
+      ],
+      [
+        "gui",
+        "run",
+        "visual",
+        "Window.show"
+      ]
+    ]
+  },
+  {
+    "case": "check: run/Main",
+    "input": {
+      "text": "[project.scripts]\nzz = \"std:run\"\nrun = \"paper.api:Main.start\"\n[project.gui-scripts]\nrun = \"visual:Window.show\""
+    },
+    "expected": [
+      [
+        "console",
+        "run",
+        "paper.api",
+        "Main.start"
+      ],
+      [
+        "console",
+        "zz",
+        "std",
+        "run"
+      ],
+      [
+        "gui",
+        "run",
+        "visual",
+        "Window.show"
+      ]
+    ]
+  },
+  {
+    "case": "check: build/Main",
+    "input": {
+      "text": "[project.scripts]\nzz = \"std:run\"\nbuild = \"paper.api:Main.start\"\n[project.gui-scripts]\nbuild = \"visual:Window.show\""
+    },
+    "expected": [
+      [
+        "console",
+        "build",
+        "paper.api",
+        "Main.start"
+      ],
+      [
+        "console",
+        "zz",
+        "std",
+        "run"
+      ],
+      [
+        "gui",
+        "build",
+        "visual",
+        "Window.show"
+      ]
+    ]
+  },
+  {
+    "case": "check: preview/Cli",
+    "input": {
+      "text": "[project.scripts]\nzz = \"std:run\"\npreview = \"paper.api:Cli.start\"\n[project.gui-scripts]\npreview = \"visual:Window.show\""
+    },
+    "expected": [
+      [
+        "console",
+        "preview",
+        "paper.api",
+        "Cli.start"
+      ],
+      [
+        "console",
+        "zz",
+        "std",
+        "run"
+      ],
+      [
+        "gui",
+        "preview",
+        "visual",
+        "Window.show"
+      ]
+    ]
+  }
+]

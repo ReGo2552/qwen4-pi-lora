@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icy_interleave_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icy_interleave_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icy_interleave.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "icy_interleave_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tsize := int(data[0])\n\t\tdata = data[1:]\n",
+                "newText": "\t\t}\n\t\tsize := int(data[0]) * 16\n\t\tdata = data[1:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "icy_interleave.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tval, tail, ok := strings.Cut(rest, \";\")\n\t\t\tif !ok {\n",
+                "newText": "\t\t\t}\n\t\t\tval, tail, ok := strings.Cut(rest, \"';\")\n\t\t\tif !ok {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены icy_interleave_source.go и icy_interleave.go.\nДлины блоков ICY отсчитываются по 16 байт; точка с запятой внутри названия не обрывает поле.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

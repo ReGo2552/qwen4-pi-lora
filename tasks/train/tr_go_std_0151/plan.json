@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "qoi_palette_history_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "qoi_palette_history.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "qoi_palette_history.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcopy(p[:n], b[:n])\n\t\t\tif op == 0xfe {\n\t\t\t\tp[3] = 255\n\t\t\t}\n\t\t\tb = b[n:]\n",
+                "newText": "\t\t\tcopy(p[:n], b[:n])\n\t\t\tb = b[n:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "qoi_palette_history.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "qoi_palette_history.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcopy(p[:n], b[:n])\n\t\t\tif op == 254 {\n\t\t\t\tp[3] = 255\n\t\t\t}\n\t\t\tb = b[n:]\n",
+                "newText": "\t\t\tcopy(p[:n], b[:n])\n\t\t\tb = b[n:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated qoi_palette_history.go.\nRGB literals now preserve the existing alpha component when updating a QOI palette entry.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

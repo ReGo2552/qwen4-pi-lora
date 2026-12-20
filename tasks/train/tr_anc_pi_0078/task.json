@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0078",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "sample-schema",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Почини агрегирование профиля JSON. Верхний список items — наблюдения, а не одна наблюдаемая коллекция. Для каждого узла верни объект с отсортированным массивом types из null,bool,int,string,list,object. Если встречались объекты, fields содержит по каждому ключу [обязателенВоВсехОбъектах,профильЗначенийГдеОнБыл]; отсутствие не считается null. Если встречались списки, elements — профиль их объединённых элементов, в том числе пустой. Входы содержат только перечисленные типы. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в sample_schema_examples.json, запуск: python3 -B sample_schema.py."
+}

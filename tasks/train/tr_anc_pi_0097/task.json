@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0097",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "git-flags",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Собери инспектор логических значений из переданного текста конфигурации Git, не из пользовательского репозитория. По каждому ключу из keys в исходном порядке верни массив ВСЕХ его значений как boolean в порядке объявления. Отсутствующий ключ даёт пустой массив. Без явного значения ключ истинен; on/off, yes/no и смешанный регистр интерпретирует сам Git. Не подключай внешние конфиги или include. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в git_flags_examples.json, запуск: python3 -B git_flags.py."
+}

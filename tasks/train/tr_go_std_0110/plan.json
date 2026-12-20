@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ink_line_demerits_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ink_line_demerits_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ink_line_demerits.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ink_line_demerits_source.go",
+            "edits": [
+              {
+                "oldText": "var signature = map[string][]fieldRule{\n\t\"WIDTH\": {numeric(1, 80)},\n\t\"WORD\":  {literal(), numeric(1, 100)},\n",
+                "newText": "var signature = map[string][]fieldRule{\n\t\"WIDTH\": {numeric(1, 100)},\n\t\"WORD\":  {literal(), numeric(1, 100)},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ink_line_demerits.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tv := cost[j+1]\n\t\t\t\tif j+1 <= n {\n\t\t\t\t\tsp := limit - line\n",
+                "newText": "\t\t\t\tv := cost[j+1]\n\t\t\t\tif j+1 < n {\n\t\t\t\t\tsp := limit - line\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены ink_line_demerits_source.go и ink_line_demerits.go.\nПереносы минимизируют штраф без учёта последней строки; допустимая ширина не урезается до 80.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

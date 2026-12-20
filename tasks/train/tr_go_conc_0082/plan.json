@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/overlay.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inkcontour.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inkcontour_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/overlay.go",
+            "edits": [
+              {
+                "oldText": "\to.mu.Lock()\n\tbatch := o.pending\n\to.pending = o.pending[:0]\n\to.mu.Unlock()\n\tif len(batch) > 0 {\n",
+                "newText": "\to.mu.Lock()\n\tbatch := o.pending\n\to.pending = nil\n\to.mu.Unlock()\n\tif len(batch) > 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/inkcontour.go",
+            "edits": [
+              {
+                "oldText": "\t\tcount++\n\t}\n\tgaps := hi - lo - count\n\treturn gaps, found && gaps > 0\n}\n",
+                "newText": "\t\tcount++\n\t}\n\tgaps := hi - lo + 1 - count\n\treturn gaps, found && gaps > 0\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены overlay.go, inkcontour.go.\nПромежутки учитывают как пустые точки, так и другой цвет.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

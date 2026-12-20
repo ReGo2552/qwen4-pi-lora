@@ -1,0 +1,64 @@
+[
+  {
+    "name": "propagating cycle",
+    "request": {
+      "inputs": {
+        "p": 0
+      },
+      "gates": [
+        [
+          "b",
+          "NOT",
+          "a"
+        ],
+        [
+          "a",
+          "AND",
+          "p",
+          "b"
+        ]
+      ],
+      "probe": [
+        "b",
+        "a",
+        "p"
+      ]
+    },
+    "want": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "three hops",
+    "request": {
+      "inputs": {
+        "p": 1
+      },
+      "gates": [
+        [
+          "c",
+          "NOT",
+          "b"
+        ],
+        [
+          "b",
+          "NOT",
+          "a"
+        ],
+        [
+          "a",
+          "NOT",
+          "p"
+        ]
+      ],
+      "probe": [
+        "c"
+      ]
+    },
+    "want": [
+      0
+    ]
+  }
+]

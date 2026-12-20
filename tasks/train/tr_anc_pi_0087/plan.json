@@ -1,0 +1,126 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" dialogue_fields.py render_copy.py dialogue_copy.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dialogue_fields.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "render_copy.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dialogue_copy_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dialogue_copy_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dialogue_fields.py",
+            "edits": [
+              {
+                "oldText": "columnsOld = payload.split(',')",
+                "newText": "columns = payload.split(',',9)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dialogue_fields.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dialogue_fields.py",
+            "edits": [
+              {
+                "oldText": "columns = payload.split(',')",
+                "newText": "columns = payload.split(',',9)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "render_copy.py",
+            "edits": [
+              {
+                "oldText": "output.append(value.replace(r'\\h',' '))",
+                "newText": "output.append(value.replace(r'\\h','\\u00a0'))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_dialogue_copy.py test_dialogue_copy_laws.py && bash dialogue_copy-example.sh --verify 'text commas'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "dialogue_fields.py: Разделение метаданных останавливается после девятой запятой.\nrender_copy.py: Реплика сохраняет запятые, перевод строки и настоящий неразрывный пробел.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

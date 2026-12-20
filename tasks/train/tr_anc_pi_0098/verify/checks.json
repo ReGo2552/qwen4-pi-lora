@@ -1,0 +1,30 @@
+[
+  {
+    "name": "semicolon label",
+    "request": {
+      "marker": ";",
+      "notes": [
+        ";cut\n# tag",
+        ""
+      ]
+    },
+    "want": [
+      [
+        "# tag"
+      ],
+      []
+    ]
+  },
+  {
+    "name": "blank note",
+    "request": {
+      "marker": "#",
+      "notes": [
+        "\n\n"
+      ]
+    },
+    "want": [
+      []
+    ]
+  }
+]

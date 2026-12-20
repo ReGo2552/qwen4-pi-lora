@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Rag doll hook groups</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pledged-hooks.css">
+    <script type="module" src="pledged-hooks-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="pledged-hooks">
+      <header class="mast">
+        <p class="edition">Rag doll hook groups / Workbench</p>
+        <h1>Rag doll hook groups</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="pledged-hooks-operations">
+          <h2 id="pledged-hooks-operations">Controls</h2>
+          <form data-intent="hook" class="action-card">
+            <fieldset>
+              <legend>Hook</legend>
+              <label for="pledged-hooks-hook">Hook: choice</label>
+              <select name="value" id="pledged-hooks-hook"><option value="L">L</option><option value="C">C</option><option value="R">R</option></select>
+              <button type="submit" data-command="hook">Hook</button>
+            </fieldset>
+          </form>
+          <form data-intent="hang" class="action-card">
+            <fieldset>
+              <legend>Hang</legend>
+              <label for="pledged-hooks-hang">Hang: value</label>
+              <input id="pledged-hooks-hang" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="hang">Hang</button>
+            </fieldset>
+          </form>
+          <form data-intent="clip" class="action-card">
+            <fieldset>
+              <legend>Clip</legend>
+
+              <button type="submit" data-command="clip">Clip</button>
+            </fieldset>
+          </form>
+          <form data-intent="shift" class="action-card">
+            <fieldset>
+              <legend>Shift</legend>
+              <label for="pledged-hooks-shift">Shift: choice</label>
+              <select name="value" id="pledged-hooks-shift"><option value="L">L</option><option value="C">C</option><option value="R">R</option></select>
+              <button type="submit" data-command="shift">Shift</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="pledged-hooks-reading">
+          <h2 id="pledged-hooks-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Doll pickup slips"><h2>Doll pickup slips</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' disc_lines_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "trace_discs.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "apply_turn.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_disc_lines_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "disc_lines_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "trace_discs.py",
+            "edits": [
+              {
+                "oldText": "if dr==dc: continue",
+                "newText": "if dr==dc==0: continue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "apply_turn.py",
+            "edits": [
+              {
+                "oldText": "if not board: return board",
+                "newText": "if not captured: return board"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_disc_lines.py test_disc_lines_laws.py && bash disc_lines-example.sh --verify 'diagonal sandwich'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "trace_discs.py: Проверяются все диагональные направления.\napply_turn.py: Ход, который не переворачивает ни одной фишки, не изменяет доску.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

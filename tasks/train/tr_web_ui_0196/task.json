@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0196",
+  "category": "web",
+  "tags": [
+    "ribbon-category",
+    "create_component",
+    "desk"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Build an operator's packing card. Feed appends exactly one colour mark. Divide at a positive integer width splits the marks into ordered batches of that width. The last undersized batch is shown in parentheses; full batches are plain. Width changes regroup ALL marks without changing their order. Pop undoes one feed, not one whole batch. Remember the individual control values with localStorage, not the underlying experiment. Reload restores each control separately but starts a fresh experiment. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

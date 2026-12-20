@@ -1,0 +1,308 @@
+[
+  {
+    "case": "excluded row remains standalone",
+    "input": {
+      "axes": [
+        [
+          "os",
+          [
+            "u",
+            "w"
+          ]
+        ],
+        [
+          "ver",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "exclude": [
+        {
+          "os": "w"
+        }
+      ],
+      "extras": [
+        {
+          "os": "w",
+          "tag": "single"
+        },
+        {
+          "tag": "all"
+        },
+        {
+          "ver": 2,
+          "tag": "new"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "os": "u",
+        "ver": 1,
+        "tag": "all"
+      },
+      {
+        "os": "u",
+        "ver": 2,
+        "tag": "new"
+      },
+      {
+        "os": "w",
+        "tag": "single"
+      }
+    ]
+  },
+  {
+    "case": "empty axes",
+    "input": {
+      "axes": [],
+      "exclude": [],
+      "extras": [
+        {
+          "foo": 1
+        }
+      ]
+    },
+    "expected": [
+      {
+        "foo": 1
+      }
+    ]
+  },
+  {
+    "case": "empty domain",
+    "input": {
+      "axes": [
+        [
+          "k",
+          []
+        ]
+      ],
+      "exclude": [],
+      "extras": [
+        {
+          "k": "x"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "k": "x"
+      }
+    ]
+  },
+  {
+    "case": "check: standalone lint, 1 overlays",
+    "input": {
+      "axes": [
+        [
+          "mode",
+          [
+            "normal",
+            "old"
+          ]
+        ],
+        [
+          "group",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "exclude": [
+        {
+          "mode": "old"
+        }
+      ],
+      "extras": [
+        {
+          "mode": "lint",
+          "i": 0
+        },
+        {
+          "workers": 1
+        }
+      ]
+    },
+    "expected": [
+      {
+        "mode": "normal",
+        "group": 1,
+        "workers": 1
+      },
+      {
+        "mode": "normal",
+        "group": 2,
+        "workers": 1
+      },
+      {
+        "mode": "lint",
+        "i": 0
+      }
+    ]
+  },
+  {
+    "case": "check: standalone unit, 1 overlays",
+    "input": {
+      "axes": [
+        [
+          "mode",
+          [
+            "normal",
+            "old"
+          ]
+        ],
+        [
+          "group",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "exclude": [
+        {
+          "mode": "old"
+        }
+      ],
+      "extras": [
+        {
+          "mode": "unit",
+          "i": 0
+        },
+        {
+          "workers": 1
+        }
+      ]
+    },
+    "expected": [
+      {
+        "mode": "normal",
+        "group": 1,
+        "workers": 1
+      },
+      {
+        "mode": "normal",
+        "group": 2,
+        "workers": 1
+      },
+      {
+        "mode": "unit",
+        "i": 0
+      }
+    ]
+  },
+  {
+    "case": "check: standalone unit, 2 overlays",
+    "input": {
+      "axes": [
+        [
+          "mode",
+          [
+            "normal",
+            "old"
+          ]
+        ],
+        [
+          "group",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "exclude": [
+        {
+          "mode": "old"
+        }
+      ],
+      "extras": [
+        {
+          "mode": "unit",
+          "i": 0
+        },
+        {
+          "mode": "unit",
+          "i": 1
+        },
+        {
+          "workers": 1
+        }
+      ]
+    },
+    "expected": [
+      {
+        "mode": "normal",
+        "group": 1,
+        "workers": 1
+      },
+      {
+        "mode": "normal",
+        "group": 2,
+        "workers": 1
+      },
+      {
+        "mode": "unit",
+        "i": 0
+      },
+      {
+        "mode": "unit",
+        "i": 1
+      }
+    ]
+  },
+  {
+    "case": "check: standalone local, 1 overlays",
+    "input": {
+      "axes": [
+        [
+          "mode",
+          [
+            "normal",
+            "old"
+          ]
+        ],
+        [
+          "group",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "exclude": [
+        {
+          "mode": "old"
+        }
+      ],
+      "extras": [
+        {
+          "mode": "local",
+          "i": 0
+        },
+        {
+          "workers": 1
+        }
+      ]
+    },
+    "expected": [
+      {
+        "mode": "normal",
+        "group": 1,
+        "workers": 1
+      },
+      {
+        "mode": "normal",
+        "group": 2,
+        "workers": 1
+      },
+      {
+        "mode": "local",
+        "i": 0
+      }
+    ]
+  }
+]

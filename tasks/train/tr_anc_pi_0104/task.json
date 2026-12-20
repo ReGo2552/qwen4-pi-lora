@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0104",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "example-transcript",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the single-session transcript extractor. A line beginning exactly with \">>> \" starts an example; immediate \"... \" continuation lines extend its source. Subsequent lines until the next prompt or a genuinely empty line comprise expected output. Within the expected output the literal <BLANKLINE> represents an empty string. A continuation-looking line after output begins is itself output. Ignore prose outside examples. Return [[sourceLines,expectedLines], ...], never execute the input. Keep the JSON interface and --lines mode. See example_transcript_examples.json for examples; run python3 -B example_transcript.py."
+}

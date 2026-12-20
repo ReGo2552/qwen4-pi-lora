@@ -1,0 +1,96 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ticket_tints.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_signal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/ticket-tints.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ticket_tints.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tout = append(out, fmt.Sprintf(\"%s:%s->%s(%d)\", p[0], old, p[1], counts[p[0]]+1))\n",
+                "newText": "\t\t\tout = append(out, fmt.Sprintf(\"%s:%s->%s(%d)\", p[0], old, p[1], counts[p[0]]))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/ticket-tints.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(new Set(rows.map(s=>s.split(':')[0])).size);\n",
+                "newText": "  return String(new Set(rows.filter(s=>!/\\(0\\)$/.test(s)).map(s=>s.split(':')[0])).size);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/ticket-tints.mjs && node site/ticket-tints.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated ticket_tints.go and site/ticket-tints.mjs.\nThe embedded editor now uses the server result.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

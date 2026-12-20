@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0164",
+  "category": "go",
+  "tags": [
+    "edid_timing_slot",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь EdidTimingSlot в edid_timing_slot.go. Утилита рабочего стола читает hex ровно одного 18-байтного detailed timing descriptor EDID. Частота пикселей — LE16 в единицах 10 кГц, ноль означает «не timing» (ошибка). Х12/BlankX12 — байты 2/3 плюс верхняя/нижняя тетрады байта 4; Y12/BlankY12 аналогично 5/6/7. Для прогрессивного дескриптора (бит 7 байта 17 = 0) верни «ширинаxвысота@частота» с двумя знаками Гц: pixelHz / ((x+blankX)*(y+blankY)). Нулевая активная ось, неверный размер и interlaced отвергай."
+}

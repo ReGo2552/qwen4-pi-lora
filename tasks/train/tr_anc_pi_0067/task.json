@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0067",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "studio-match",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Fix the workshop placement engine. Applications list applicants with their strictly ordered studio choices; studios give capacity and a strict preference list. Missing applicants/studios are unacceptable. Process each free applicant in input order: try the next acceptable choice, displacing only a worse current placement when full; rejected or displaced applicants continue until their list ends. Return [applicant,studio-or-null] in original application order. Zero-seat studios never admit anyone. Keep the JSON interface and --lines mode. See studio_match_examples.json for examples; run python3 -B studio_match.py."
+}

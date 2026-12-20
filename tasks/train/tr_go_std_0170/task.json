@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0170",
+  "category": "go",
+  "tags": [
+    "embedded_column_list",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair ColumnsFor in embedded_column_list.go. An offline table inspector lists exported, unambiguous fields using Go embedding visibility, not JSON field-promotion rules. Accept a struct or pointer(s) to a struct, even typed nil pointers, via reflect.Type. Skip anonymous container fields themselves, hidden/ambiguous names, unexported fields and tag column:\"-\". Use the Go field name when column is absent; an explicit empty tag suppresses the column. Return remaining column labels in reflect.VisibleFields order; reject non-struct/nil interface inputs."
+}

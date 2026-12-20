@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Comb binding fitter</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="vault-comb.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="ledger" id="vault-comb">
+      <header class="mast">
+        <p class="edition">Comb binding fitter / Ledger</p>
+        <h1>Comb binding fitter</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="vault-comb-operations">
+          <h2 id="vault-comb-operations">Controls</h2>
+          <form data-intent="add" class="action-card">
+            <fieldset>
+              <legend>Add section</legend>
+              <label for="vault-comb-add">Add section: value</label>
+              <input id="vault-comb-add" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="add">Add section</button>
+            </fieldset>
+          </form>
+          <form data-intent="split" class="action-card">
+            <fieldset>
+              <legend>Split</legend>
+
+              <button type="submit" data-command="split">Split</button>
+            </fieldset>
+          </form>
+          <form data-intent="double" class="action-card">
+            <fieldset>
+              <legend>Duplicate top</legend>
+
+              <button type="submit" data-command="double">Duplicate top</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="vault-comb-reading">
+          <h2 id="vault-comb-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

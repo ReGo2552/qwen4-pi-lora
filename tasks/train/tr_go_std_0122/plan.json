@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "chunk_flush_adapter.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "chunk_flush_adapter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "chunk_flush_adapter.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif n == 0 {\n\t\t\treturn io.ErrShortWrite\n",
+                "newText": "\t\t}\n\t\tif n != len(part) {\n\t\t\treturn io.ErrShortWrite\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен chunk_flush_adapter.go.\nНеполная запись возвращает ErrShortWrite и не вызывает flush для неполученной строки.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

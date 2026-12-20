@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0093",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "tap-receipt",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Выписка TAP содержит только верхнеуровневые ok/not ok [номер] [имя] [# TODO|SKIP причина], необязательный план 1..N, комментарии и вложенные строки с отступом. Считай только строки тестов без начального пробела; имя теста может содержать # без директивы. Верни [passed,failed,skipped,expectedFailures,unexpectedPasses,совпадаетЛиПлан]. TODO у not ok — ожидаемая неудача, у ok — неожиданная удача; SKIP имеет приоритет над результатом. Без плана последнее значение null. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в tap_receipt_examples.json, запуск: python3 -B tap_receipt.py."
+}

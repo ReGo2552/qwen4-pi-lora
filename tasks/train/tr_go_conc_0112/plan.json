@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/carbonstack.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/carbonstack_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tselect {\n\t\t\tcase out <- Print{id, v}:\n\t\t\t\ttally.Printed += 2\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn ctx.Err()\n",
+                "newText": "\t\t\tselect {\n\t\t\tcase out <- Print{id, v}:\n\t\t\t\ttally.Printed++\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn ctx.Err()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/carbonstack.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ts.sheets = s.sheets[:i]\n\t\t\tif i > 0 {\n\t\t\t\ts.sheets[i-1] = v\n\t\t\t}\n\t\t\treturn []int{v}\n",
+                "newText": "\t\t\ts.sheets = s.sheets[:i]\n\t\t\tif i > 0 {\n\t\t\t\ts.sheets[i-1] += v\n\t\t\t}\n\t\t\treturn []int{v}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated dispatch.go, carbonstack.go.\nLifting transfers once to the enclosing sheet; tearing discards the inner sum.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

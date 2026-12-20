@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proof_registration.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_rewind.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/proof-registration.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/proof_registration.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ty := b[(i+n-offset)%n]\n",
+                "newText": "\t\t\ty := b[(i+offset)%n]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_rewind.go",
+            "edits": [
+              {
+                "oldText": "\t\ttext = f.stack[0]\n",
+                "newText": "\t\ttext = f.stack[n-1]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/proof-registration.mjs",
+            "edits": [
+              {
+                "oldText": "    paint(intent===\"undo\"?frame:value,intent===\"undo\"?\"Restored\":\"Published\");\n",
+                "newText": "    paint(value,intent===\"undo\"?\"Restored\":\"Published\");\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/proof-registration.mjs && node site/proof-registration.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated proof_registration.go and site/proof-registration.mjs.\nFixed the publication path in service_rewind.go.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

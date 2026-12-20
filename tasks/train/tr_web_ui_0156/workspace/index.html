@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Cocoa mould defects</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="cocoa-tray.css">
+    <script type="module" src="cocoa-tray-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="notebook" id="cocoa-tray">
+      <header class="mast">
+        <p class="edition">Cocoa mould defects / Notebook</p>
+        <h1>Cocoa mould defects</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="cocoa-tray-operations">
+          <h2 id="cocoa-tray-operations">Controls</h2>
+          <form data-intent="fill" class="action-card">
+            <fieldset>
+              <legend>Fill</legend>
+              <label for="cocoa-tray-fill">Fill: choice</label>
+              <select name="value" id="cocoa-tray-fill"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+              <button type="submit" data-command="fill">Fill</button>
+            </fieldset>
+          </form>
+          <form data-intent="break" class="action-card">
+            <fieldset>
+              <legend>Break</legend>
+              <label for="cocoa-tray-break">Break: choice</label>
+              <select name="value" id="cocoa-tray-break"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+              <button type="submit" data-command="break">Break</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="cocoa-tray-reading">
+          <h2 id="cocoa-tray-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

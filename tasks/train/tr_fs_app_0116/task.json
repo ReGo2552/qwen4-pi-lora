@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0116",
+  "category": "fullstack",
+  "tags": [
+    "studio-fader",
+    "audition",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Fader touch ownership. Lines contain a desk name followed by touch, release, or set N (integer 0..100). The first touch acquires the single fader; other desks' actions cannot change it until its owner releases it. Output every ACCEPTED set, including repeats, as desk:value. Ignore invalid values without changing ownership. Try requests a server-side preview, without publishing it or advancing the revision. Revert preview restores the published view without writing. Only Publish commits the text. In #insight count desks that actually set the fader at least once, not the number of accepted moves. Keep the existing API at /api/studio-fader, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

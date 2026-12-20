@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/glass_cutter.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_signal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/glass-cutter.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/glass_cutter.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tif (v >= n+kerf) && (best < 0 || v < stock[best]) {\n",
+                "newText": "\t\t\t\tif (v == n || v >= n+kerf) && (best < 0 || v < stock[best]) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_signal.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tpayload, err := json.Marshal(snap.Rows)\n",
+                "newText": "\t\t\tpayload, err := json.Marshal(snap)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/glass-cutter.mjs",
+            "edits": [
+              {
+                "oldText": "    subscription.addEventListener(\"message\",event => {\n",
+                "newText": "    subscription.addEventListener(\"glass-cutter\",event => {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/glass-cutter.mjs && node site/glass-cutter.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated glass_cutter.go and site/glass-cutter.mjs.\nFixed the publication path in service_signal.go.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

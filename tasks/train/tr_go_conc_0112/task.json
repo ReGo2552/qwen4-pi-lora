@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0112",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "carbonstack",
+    "multiplex-stream",
+    "backpressure",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A manifold copies impressions into nested carbon sheets. begin pushes a sheet with zero sum. mark adds only to the innermost sheet. lift emits its sum, pops it, and transfers the sum to its parent once. tear pops without transfer. At EOF discard unlifted sheets. Each Lane has private state. \"/\" finishes only that lane; reopening starts fresh. EOF finishes remaining lanes newest first. The converter ignores unknown commands. Run counts consumed entries, actual sends and fully finished lanes; context cancellation interrupts either input or output. The caller owns the output channel."
+}

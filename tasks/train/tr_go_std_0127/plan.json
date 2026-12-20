@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "byte_window_writer.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "byte_window_writer_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "byte_window_writer.go",
+            "edits": [
+              {
+                "oldText": "\tn, e := s.Dst.Write(rest[:wanted])\n\ts.Take -= wanted\n\tif e != nil {\n",
+                "newText": "\tn, e := s.Dst.Write(rest[:wanted])\n\ts.Take -= n\n\tif e != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен byte_window_writer.go.\nПосле короткой записи окно помнит только действительно переданные байты и допускает корректный повтор.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Album crossfade sheet</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="crossfade-list.css">
+    <script type="module" src="crossfade-list-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="crossfade-list">
+      <header class="mast">
+        <p class="edition">Album crossfade sheet / Tray</p>
+        <h1>Album crossfade sheet</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="crossfade-list-operations">
+          <h2 id="crossfade-list-operations">Controls</h2>
+          <form data-intent="track" class="action-card">
+            <fieldset>
+              <legend>Track</legend>
+              <label for="crossfade-list-track">Track: value</label>
+              <input id="crossfade-list-track" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="track">Track</button>
+            </fieldset>
+          </form>
+          <form data-intent="seam" class="action-card">
+            <fieldset>
+              <legend>Seam</legend>
+              <label for="crossfade-list-seam">Seam: value</label>
+              <input id="crossfade-list-seam" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="seam">Seam</button>
+            </fieldset>
+          </form>
+          <form data-intent="remove" class="action-card">
+            <fieldset>
+              <legend>Remove last</legend>
+
+              <button type="submit" data-command="remove">Remove last</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="crossfade-list-reading">
+          <h2 id="crossfade-list-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

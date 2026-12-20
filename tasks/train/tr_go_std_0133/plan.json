@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "xml_language_stack_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "xml_language_stack.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "xml_language_stack.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tfor _, a := range z.Attr {\n\t\t\t\tif a.Name.Space == \"http://www.w3.org/XML/1998/namespace\" && a.Name.Local == \"lang\" && a.Value != \"\" {\n\t\t\t\t\tlang = a.Value\n",
+                "newText": "\t\t\tfor _, a := range z.Attr {\n\t\t\t\tif a.Name.Space == \"http://www.w3.org/XML/1998/namespace\" && a.Name.Local == \"lang\" {\n\t\t\t\t\tlang = a.Value\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated xml_language_stack.go.\nAn empty xml:lang resets the inherited value for that subtree, without affecting siblings.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

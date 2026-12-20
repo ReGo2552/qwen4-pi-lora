@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Warp colour changes</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="notch-weave.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="desk" id="notch-weave">
+      <header class="mast">
+        <p class="edition">Warp colour changes / Desk</p>
+        <h1>Warp colour changes</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="notch-weave-operations">
+          <h2 id="notch-weave-operations">Controls</h2>
+          <form data-intent="pick" class="action-card">
+            <fieldset>
+              <legend>Pick</legend>
+              <label for="notch-weave-pick">Pick: choice</label>
+              <select name="value" id="notch-weave-pick"><option value="wine">wine</option><option value="cream">cream</option><option value="ink">ink</option></select>
+              <button type="submit" data-command="pick">Pick</button>
+            </fieldset>
+          </form>
+          <form data-intent="pass" class="action-card">
+            <fieldset>
+              <legend>Pass</legend>
+
+              <button type="submit" data-command="pass">Pass</button>
+            </fieldset>
+          </form>
+          <form data-intent="unpick" class="action-card">
+            <fieldset>
+              <legend>Unpick</legend>
+
+              <button type="submit" data-command="unpick">Unpick</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="notch-weave-reading">
+          <h2 id="notch-weave-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this desk.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0091",
+  "category": "go",
+  "tags": [
+    "hls_slice_manifest",
+    "stdlib",
+    "multifile",
+    "recovery"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair HlsSliceManifest in hls_slice_manifest.go. Resolve media byte ranges in an offline HLS playlist. Require #EXTM3U. An #EXT-X-BYTERANGE:length[@offset] applies only to the next URI; length is positive. Without @, the immediately preceding media segment must be a range on that same URI. A whole-file segment breaks continuation. Skip other # lines and blanks. Print “URI start:end” (decimal, end exclusive) or “URI all” per segment. Reject duplicate pending tags, dangling tags, negative bounds and int64 overflow. Keep JSON batch processing: a rejected document must not discard the next record."
+}

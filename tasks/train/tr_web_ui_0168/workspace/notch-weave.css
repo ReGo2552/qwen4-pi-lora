@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light;
+  --ink: #345a49;
+  --rule: color-mix(in srgb, var(--ink) 28%, white);
+  --paper: #fffcf4;
+  --wash: color-mix(in srgb, var(--ink) 6%, white);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--wash);
+  color: #24292c;
+}
+.desk {
+  margin: 1rem auto;
+  width: min(94%, 68rem);
+  border: 1px solid var(--rule);
+  border-block-start: .45rem solid var(--ink);
+  background: var(--paper);
+  padding: clamp(.85rem, 3vw, 2rem);
+}
+.mast {
+  border-block-end: 1px solid var(--rule);
+  padding-block-end: .8rem;
+}
+h1, h2, p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font: 600 clamp(1.7rem, 4vw, 3.2rem)/1.15 Georgia, serif;
+  color: var(--ink);
+}
+h2 {
+  font-size: 1.1rem;
+  margin-block-end: .5rem;
+}
+.edition {
+  color: var(--ink);
+  letter-spacing: .075em;
+  font-size: .82rem;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0,1.0fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(.8rem, 2vw, 2rem);
+  margin-block: 1rem;
+}
+.actions, .reading {
+  min-inline-size: 0;
+}
+.action-card {
+  margin-block: .45rem;
+}
+fieldset {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .45rem;
+  min-inline-size: 0;
+  padding: .55rem;
+  border: 1px solid var(--rule);
+}
+legend, label {
+  font-size: .85rem;
+}
+input, select, button {
+  max-width: 100%;
+  min-height: 2.4rem;
+  font: inherit;
+}
+input, select {
+  flex: 1 1 7rem;
+  min-width: 0;
+  border: 1px solid var(--rule);
+}
+button {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  padding: .45rem .85rem;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #aa5a06;
+  outline-offset: 2px;
+}
+dl {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);
+  padding: .6rem;
+  background: var(--wash);
+}
+dt, dd {
+  margin: 0;
+  padding: .35rem;
+  overflow-wrap: anywhere;
+  border-block-end: 1px solid var(--rule);
+}
+dd {
+  font-variant-numeric: tabular-nums;
+}
+.versions, footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: .7rem;
+}
+@media (max-width: 40rem) {
+  .columns {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .desk {
+    width: 100%;
+    margin: 0;
+  }
+}

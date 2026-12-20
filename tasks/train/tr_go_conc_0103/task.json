@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0103",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "rectosign",
+    "multiplex-stream",
+    "backpressure",
+    "race-detector"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A typesetter emits the number of blank pages needed at signature boundaries. width sets a positive signature width and discards the old count; page adds a positive page count. bind emits padding to the next multiple (zero when already aligned) and clears the count. Only a nonempty configured signature is bound at EOF. Ignore invalid widths without clearing state. Each Lane has private state. \"/\" finishes only that lane; reopening starts fresh. EOF finishes remaining lanes in descending lane order. The converter ignores unknown commands. Run counts consumed entries, actual sends and fully finished lanes; context cancellation interrupts either input or output. The caller owns the output channel. TrimTicket publishes the first binding result, even if its padding is zero; all cutters that subscribed before or after sealing must be released."
+}

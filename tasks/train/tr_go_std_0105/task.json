@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0105",
+  "category": "go",
+  "tags": [
+    "clocked_bus_capture",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair ClockedBusCapture in clocked_bus_capture.go. The offline logic viewer reads WIDTH n (1..16), then clock tick 0|1, data tick unsignedValue, or enable tick 0|1. Tick values 0..100000 cannot decrease. Signals initially clock=0, data=0, enable=1. Apply all events at one tick together (last value of each signal wins), then sample the final bus only on a rising clock with enable=1. A bus value must fit its width. Output tick=value separated by spaces. No WIDTH changes after the header. Ignore blank lines and ; line comments. Keep the offline HTTP handler contract, including an empty body on HEAD."
+}

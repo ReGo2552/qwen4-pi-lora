@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/canalturn_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/canalturn_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/canalturn_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor _, j := range children[r.idx] {\n\t\t\tblocked[j]--\n\t\t\tif blocked[j] <= 1 {\n\t\t\t\tready = append(ready, j)\n\t\t\t}\n",
+                "newText": "\t\tfor _, j := range children[r.idx] {\n\t\t\tblocked[j]--\n\t\t\tif blocked[j] == 0 {\n\t\t\t\tready = append(ready, j)\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/canalturn_job.go",
+            "edits": [
+              {
+                "oldText": "func path(j Job) (int, int, int) {\n\tif j.To < j.From {\n\t\treturn j.To, j.From, 1\n\t}\n\treturn j.From, j.To, 1\n",
+                "newText": "func path(j Job) (int, int, int) {\n\tif j.To < j.From {\n\t\treturn j.To, j.From, -1\n\t}\n\treturn j.From, j.To, 1\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/canalturn_admission.go",
+            "edits": [
+              {
+                "oldText": "\tl, r, u := path(a)\n\tx, y, v := path(b)\n\treturn l < r && x < y && l < y && x < r && (u != v || (a.Wide != 0 && b.Wide != 0))\n}\n",
+                "newText": "\tl, r, u := path(a)\n\tx, y, v := path(b)\n\treturn l < r && x < y && l < y && x < r && (u != v || a.Wide != 0 || b.Wide != 0)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated team.go, canalturn_job.go, canalturn_admission.go.\nThe planner tests overlap of traversed segments and the direction of both boats.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0119",
+  "category": "web",
+  "tags": [
+    "milk-glass",
+    "repair_ui",
+    "desk"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "The tray holds up to three named glass samples. Place appends a new name (ignore duplicates and a full tray). Cap toggles the cover on a placed sample. Slide sends the first UNCOVERED sample to the back, preserving the relative order of every other sample, even covered ones before it. If all are covered, do nothing. Remove discards a name and its cover. Keep takes a baseline. Toggle shows it read-only; toggle again returns to the live reading. It is not a destructive rollback. The row table combines a case-insensitive substring search on keys AND an Available checkbox. Reapply both after a row action and preserve source order and model state. Available shows names that are not on the tray."
+}

@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vary_axis_union_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vary_axis_union.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "vary_axis_union.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tk := strings.TrimSpace(n)\n\t\t\tif n != \"\" && !seen[k] {\n",
+                "newText": "\t\t\t}\n\t\t\tk := strings.ToLower(n)\n\t\t\tif n != \"\" && !seen[k] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vary_axis_union.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "vary_axis_union.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tk := n\n\t\t\tif n != \"\" && !seen[k] {\n",
+                "newText": "\t\t\t}\n\t\t\tk := strings.ToLower(n)\n\t\t\tif n != \"\" && !seen[k] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен vary_axis_union.go.\nИзмерения Vary объединяются без учёта регистра, с сохранением первого написания.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

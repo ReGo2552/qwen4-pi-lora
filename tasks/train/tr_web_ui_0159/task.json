@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0159",
+  "category": "web",
+  "tags": [
+    "venue-pass",
+    "repair_ui",
+    "studio"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "A booth has one token opening exactly three listening intervals of lengths chosen by the operator. Insert works only while idle. Listen takes one remaining interval and adds its positive whole minutes to the card. A card automatically finishes after the third interval; a new Insert starts a new card while preserving the previous cards' totals. Invalid minutes do not consume an interval. A reading can be pinned with its label button. Pinned labels sort ahead of the others but keep live values and the original relative order in each group."
+}

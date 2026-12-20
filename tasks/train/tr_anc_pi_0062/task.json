@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0062",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "revision-hunks",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Локальный редактор сверяет две версии списка строк. Сними один конечный LF или CRLF из каждой записи, но не пробелы. Выбери кратчайший сценарий из keep/remove/add; при равной цене несовпадения сначала remove. Верни непрерывные группы изменений как [смещениеСтарое, смещениеНовое, удалённыеСтроки, добавленныеСтроки]. Смещения с нуля, keep разделяет группы. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в revision_hunks_examples.json, запуск: python3 -B revision_hunks.py."
+}

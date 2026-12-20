@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0121",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "syringelevel",
+    "multiplex-stream",
+    "backpressure",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "The measuring pipette has a nonnegative capacity set by cap. A new cap clamps the present volume; draw and drip accept nonnegative amounts and clamp at capacity or zero. read emits the actual volume each time, including zero, without changing it. Each Lane has private state. \"/\" finishes only that lane; reopening starts fresh. EOF finishes remaining lanes in opening order. The converter ignores unknown commands. Run counts consumed entries, actual sends and fully finished lanes; context cancellation interrupts either input or output. The caller owns the output channel. Pipettes.Pour moves only as much as the left cylinder contains and the right can receive, atomically across competing pours; Levels may not observe a lost sample."
+}

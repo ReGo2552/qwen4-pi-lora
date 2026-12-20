@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Fold-out index fingers</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="index-fingers.css">
+    <script type="module" src="index-fingers-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="index-fingers">
+      <header class="mast">
+        <p class="edition">Fold-out index fingers / Ledger</p>
+        <h1>Fold-out index fingers</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="index-fingers-operations">
+          <h2 id="index-fingers-operations">Controls</h2>
+          <form data-intent="spread" class="action-card">
+            <fieldset>
+              <legend>Spread</legend>
+              <label for="index-fingers-spread">Spread: choice</label>
+              <select name="value" id="index-fingers-spread"><option value="sun">sun</option><option value="oak">oak</option><option value="bay">bay</option></select>
+              <button type="submit" data-command="spread">Spread</button>
+            </fieldset>
+          </form>
+          <form data-intent="fold" class="action-card">
+            <fieldset>
+              <legend>Fold</legend>
+              <label for="index-fingers-fold">Fold: choice</label>
+              <select name="value" id="index-fingers-fold"><option value="sun">sun</option><option value="oak">oak</option><option value="bay">bay</option></select>
+              <button type="submit" data-command="fold">Fold</button>
+            </fieldset>
+          </form>
+          <form data-intent="erase" class="action-card">
+            <fieldset>
+              <legend>Erase trace</legend>
+
+              <button type="submit" data-command="erase">Erase trace</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="index-fingers-reading">
+          <h2 id="index-fingers-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Keep baseline</button>
+        <button type="button" data-version="two">Toggle baseline view</button>
+      </aside>
+      <section data-sheet aria-label="Finger selection"><h2>Finger selection</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

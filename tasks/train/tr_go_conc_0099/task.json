@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0099",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "mirrorlabel",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Each numbered tray reports a label. For the tray k, report the nearest *different* tray bearing the same label. If two trays are equally close choose the smaller tray number; return the tray number, not the distance. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer. An Announcer consumes its current callback exactly once, before invoking it. A callback may install its successor, and that successor must survive the first call."
+}

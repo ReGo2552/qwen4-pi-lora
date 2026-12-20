@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" collation_table.py order_entries.py letterpress_order.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "collation_table.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "order_entries.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_letterpress_order_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "letterpress_order_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "collation_table.py",
+            "edits": [
+              {
+                "oldText": "group.sort(key=lambda pair: len(pair[0]))",
+                "newText": "group.sort(key=lambda pair: -len(pair[0]))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "order_entries.py",
+            "edits": [
+              {
+                "oldText": "    def primary(word):\n        folded = word.lower()\n        key = []\n",
+                "newText": "    def primary(word):\n        folded = word.casefold()\n        key = []\n"
+              },
+              {
+                "oldText": "        return key\n    return sorted(words,key=lambda word:(primary(word),word))\n",
+                "newText": "        return key\n    return sorted(words,key=primary)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_letterpress_order.py test_letterpress_order_laws.py && bash letterpress_order-example.sh --verify 'digraph after d'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "collation_table.py: Long alphabet contractions take precedence over their own prefixes.\norder_entries.py: Entries use casefolded primary keys, with stable input order at a tie.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

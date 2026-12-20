@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "contour_fill_probe_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "contour_fill_probe_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "contour_fill_probe.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "contour_fill_probe_source.go",
+            "edits": [
+              {
+                "oldText": "var signature = map[string][]fieldRule{\n\t\"MOVE\":  {numeric(0, 10000), numeric(-10000, 10000)},\n\t\"LINE\":  {numeric(-10000, 10000), numeric(-10000, 10000)},\n",
+                "newText": "var signature = map[string][]fieldRule{\n\t\"MOVE\":  {numeric(-10000, 10000), numeric(-10000, 10000)},\n\t\"LINE\":  {numeric(-10000, 10000), numeric(-10000, 10000)},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "contour_fill_probe.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tans := \"out\"\n\t\t\tif inside {\n\t\t\t\tans = \"in\"\n\t\t\t} else if edge {\n\t\t\t\tans = \"edge\"\n\t\t\t}\n",
+                "newText": "\t\t\tans := \"out\"\n\t\t\tif edge {\n\t\t\t\tans = \"edge\"\n\t\t\t} else if inside {\n\t\t\t\tans = \"in\"\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены contour_fill_probe_source.go и contour_fill_probe.go.\nВнешние границы и отверстия поддерживают отрицательные координаты. Точка на ребре всегда помечается edge.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Tin badge backing</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="tin-pins.css">
+    <script type="module" src="tin-pins-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="tin-pins">
+      <header class="mast">
+        <p class="edition">Tin badge backing / Ledger</p>
+        <h1>Tin badge backing</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="tin-pins-operations">
+          <h2 id="tin-pins-operations">Controls</h2>
+          <form data-intent="side" class="action-card">
+            <fieldset>
+              <legend>Side</legend>
+              <label for="tin-pins-side">Side: choice</label>
+              <select name="value" id="tin-pins-side"><option value="left">left</option><option value="right">right</option></select>
+              <button type="submit" data-command="side">Side</button>
+            </fieldset>
+          </form>
+          <form data-intent="load" class="action-card">
+            <fieldset>
+              <legend>Load</legend>
+              <label for="tin-pins-load">Load: value</label>
+              <input id="tin-pins-load" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="load">Load</button>
+            </fieldset>
+          </form>
+          <form data-intent="strike" class="action-card">
+            <fieldset>
+              <legend>Strike</legend>
+
+              <button type="submit" data-command="strike">Strike</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="tin-pins-reading">
+          <h2 id="tin-pins-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Park and start a blank copy</button>
+        <button type="button" data-version="two">Exchange copies</button>
+      </aside>
+      <section data-sheet aria-label="Badge label proof"><h2>Badge label proof</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

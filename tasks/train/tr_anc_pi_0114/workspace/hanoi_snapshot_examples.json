@@ -1,0 +1,213 @@
+[
+  {
+    "case": "two disks",
+    "input": {
+      "n": 2,
+      "src": "A",
+      "spare": "B",
+      "dst": "C",
+      "moves": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "expected": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ],
+      null
+    ]
+  },
+  {
+    "case": "one disk",
+    "input": {
+      "n": 1,
+      "src": "left",
+      "spare": "middle",
+      "dst": "right",
+      "moves": [
+        -1,
+        1
+      ]
+    },
+    "expected": [
+      null,
+      [
+        "right"
+      ]
+    ]
+  },
+  {
+    "case": "no disks",
+    "input": {
+      "n": 0,
+      "src": "x",
+      "spare": "y",
+      "dst": "z",
+      "moves": [
+        0
+      ]
+    },
+    "expected": [
+      []
+    ]
+  },
+  {
+    "case": "check: 1 disks around halfway",
+    "input": {
+      "n": 1,
+      "src": "red",
+      "spare": "gold",
+      "dst": "green",
+      "moves": [
+        0,
+        1,
+        1
+      ]
+    },
+    "expected": [
+      [
+        "red"
+      ],
+      [
+        "green"
+      ],
+      [
+        "green"
+      ]
+    ]
+  },
+  {
+    "case": "check: 3 disks around halfway",
+    "input": {
+      "n": 3,
+      "src": "red",
+      "spare": "gold",
+      "dst": "green",
+      "moves": [
+        3,
+        4,
+        7
+      ]
+    },
+    "expected": [
+      [
+        "gold",
+        "gold",
+        "red"
+      ],
+      [
+        "gold",
+        "gold",
+        "green"
+      ],
+      [
+        "green",
+        "green",
+        "green"
+      ]
+    ]
+  },
+  {
+    "case": "check: 6 disks around halfway",
+    "input": {
+      "n": 6,
+      "src": "red",
+      "spare": "gold",
+      "dst": "green",
+      "moves": [
+        31,
+        32,
+        63
+      ]
+    },
+    "expected": [
+      [
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "red"
+      ],
+      [
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "green"
+      ],
+      [
+        "green",
+        "green",
+        "green",
+        "green",
+        "green",
+        "green"
+      ]
+    ]
+  },
+  {
+    "case": "check: 8 disks around halfway",
+    "input": {
+      "n": 8,
+      "src": "red",
+      "spare": "gold",
+      "dst": "green",
+      "moves": [
+        127,
+        128,
+        255
+      ]
+    },
+    "expected": [
+      [
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "red"
+      ],
+      [
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "gold",
+        "green"
+      ],
+      [
+        "green",
+        "green",
+        "green",
+        "green",
+        "green",
+        "green",
+        "green",
+        "green"
+      ]
+    ]
+  }
+]

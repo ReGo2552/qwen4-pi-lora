@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0168",
+  "category": "go",
+  "tags": [
+    "pdf_page_letters",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair PdfPageLetters in pdf_page_letters.go. A binder exports PDF-style page labels as a small text manifest. First line: physical page count 0..200. Each next line is index|style|start|prefix, index zero-based and strictly increasing, start positive <=5000; the first segment (if any) starts at 0. Style is D, A, a or none. D is decimal; PDF alphabetic is A..Z, AA..ZZ, AAA..ZZZ (repeat one letter, not spreadsheet columns). none emits only the prefix. Without segments use 1..N. For each page emit its label; restarting a segment resets its own ordinal. Reject segments pointing beyond the document."
+}

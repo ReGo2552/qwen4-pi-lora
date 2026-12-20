@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Workshop gear steps</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="bike-cogs.css">
+    <script type="module" src="bike-cogs-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="exhibit" id="bike-cogs">
+      <header class="mast">
+        <p class="edition">Workshop gear steps / Exhibit</p>
+        <h1>Workshop gear steps</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="bike-cogs-operations">
+          <h2 id="bike-cogs-operations">Controls</h2>
+          <form data-intent="spindle" class="action-card">
+            <fieldset>
+              <legend>Spindle</legend>
+              <label for="bike-cogs-spindle">Spindle: choice</label>
+              <select name="value" id="bike-cogs-spindle"><option value="36">36</option><option value="48">48</option></select>
+              <button type="submit" data-command="spindle">Spindle</button>
+            </fieldset>
+          </form>
+          <form data-intent="predict" class="action-card">
+            <fieldset>
+              <legend>Predict</legend>
+              <label for="bike-cogs-predict">Predict: choice</label>
+              <select name="value" id="bike-cogs-predict"><option value="easier">easier</option><option value="harder">harder</option></select>
+              <button type="submit" data-command="predict">Predict</button>
+            </fieldset>
+          </form>
+          <form data-intent="accept" class="action-card">
+            <fieldset>
+              <legend>Accept</legend>
+
+              <button type="submit" data-command="accept">Accept</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="bike-cogs-reading">
+          <h2 id="bike-cogs-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

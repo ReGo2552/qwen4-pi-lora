@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Woodgrain reversal</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="wood-stamps.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="studio" id="wood-stamps">
+      <header class="mast">
+        <p class="edition">Woodgrain reversal / Studio</p>
+        <h1>Woodgrain reversal</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="wood-stamps-operations">
+          <h2 id="wood-stamps-operations">Controls</h2>
+          <form data-intent="carve" class="action-card">
+            <fieldset>
+              <legend>Carve</legend>
+              <label for="wood-stamps-carve">Carve: value</label>
+              <input id="wood-stamps-carve" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="carve">Carve</button>
+            </fieldset>
+          </form>
+          <form data-intent="ink" class="action-card">
+            <fieldset>
+              <legend>Ink</legend>
+              <label for="wood-stamps-ink">Ink: choice</label>
+              <select name="value" id="wood-stamps-ink"><option value="normal">normal</option><option value="mirror">mirror</option></select>
+              <button type="submit" data-command="ink">Ink</button>
+            </fieldset>
+          </form>
+          <form data-intent="print" class="action-card">
+            <fieldset>
+              <legend>Print</legend>
+
+              <button type="submit" data-command="print">Print</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="wood-stamps-reading">
+          <h2 id="wood-stamps-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Use the field label to pin the live reading.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

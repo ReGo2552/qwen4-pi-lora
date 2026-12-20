@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bookhinge_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bookhinge_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bookhinge_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\tselect {\n\tcase <-ctx.Done():\n\t\tb.Stop(context.Cause(ctx))\n\t\treturn Report{}, context.Cause(ctx)\n\tcase <-b.done:\n",
+                "newText": "\tselect {\n\tcase <-ctx.Done():\n\t\treturn Report{}, context.Cause(ctx)\n\tcase <-b.done:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/bookhinge_job.go",
+            "edits": [
+              {
+                "oldText": "\tswitch j.Edge {\n\tcase -1:\n\t\treturn []int{j.Leaf}\n\tcase 1:\n\t\treturn []int{j.Leaf}\n",
+                "newText": "\tswitch j.Edge {\n\tcase -1:\n\t\treturn []int{j.Leaf - 1}\n\tcase 1:\n\t\treturn []int{j.Leaf}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/bookhinge_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\tif a.Book != b.Book || a.Sew == 0 || b.Sew == 0 {\n\t\treturn false\n\t}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\tif a.Book != b.Book || a.Sew == 0 && b.Sew == 0 {\n\t\treturn false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены team.go, bookhinge_job.go, bookhinge_admission.go.\nРазвёртка учитывает общий шов двух разных страниц.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

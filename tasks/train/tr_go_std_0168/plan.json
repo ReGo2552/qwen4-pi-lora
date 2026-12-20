@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pdf_page_letters_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pdf_page_letters.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pdf_page_letters.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\ts = strings.Repeat(string(first+rune((v-1)%26)), 1+v/26)\n\t\t}\n",
+                "newText": "\t\t\t}\n\t\t\ts = strings.Repeat(string(first+rune((v-1)%26)), 1+(v-1)/26)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated pdf_page_letters.go.\nAlphabetic PDF labels now switch from Z to AA only after the 26th page in a segment.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

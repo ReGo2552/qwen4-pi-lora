@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Card feed correction</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pinch-roller.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="studio" id="pinch-roller">
+      <header class="mast">
+        <p class="edition">Card feed correction / Studio</p>
+        <h1>Card feed correction</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="pinch-roller-operations">
+          <h2 id="pinch-roller-operations">Controls</h2>
+          <form data-intent="expected" class="action-card">
+            <fieldset>
+              <legend>Expected</legend>
+              <label for="pinch-roller-expected">Expected: value</label>
+              <input id="pinch-roller-expected" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="expected">Expected</button>
+            </fieldset>
+          </form>
+          <form data-intent="actual" class="action-card">
+            <fieldset>
+              <legend>Actual</legend>
+              <label for="pinch-roller-actual">Actual: value</label>
+              <input id="pinch-roller-actual" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="actual">Actual</button>
+            </fieldset>
+          </form>
+          <form data-intent="discard" class="action-card">
+            <fieldset>
+              <legend>Discard pending</legend>
+
+              <button type="submit" data-command="discard">Discard pending</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="pinch-roller-reading">
+          <h2 id="pinch-roller-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

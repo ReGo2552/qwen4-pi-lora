@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" meter_samples.py gate_events.py gate_meter.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "meter_samples.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gate_events.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_gate_meter_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gate_meter_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "meter_samples.py",
+            "edits": [
+              {
+                "oldText": "current.setdefault(tick,value)",
+                "newText": "current[tick] = value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "gate_events.py",
+            "edits": [
+              {
+                "oldText": "elif state=='high' and value<low:",
+                "newText": "elif state=='high' and value<=low:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_gate_meter.py test_gate_meter_laws.py && bash gate_meter-example.sh --verify 'replacement before thresholds'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "meter_samples.py: Поздний отсчёт замещает старое значение того же номера.\ngate_events.py: Нижний порог срабатывает и при точном равенстве.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

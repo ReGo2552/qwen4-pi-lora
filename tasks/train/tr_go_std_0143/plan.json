@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fd_probe_position_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fd_probe_position.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fd_probe_position.go",
+            "edits": [
+              {
+                "oldText": "\tdefer func() {\n\t\t_, back := rs.Seek(saved, io.SeekCurrent)\n\t\tif back != nil {\n",
+                "newText": "\tdefer func() {\n\t\t_, back := rs.Seek(saved, io.SeekStart)\n\t\tif back != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен fd_probe_position.go.\nПосле чтения метки курсор возвращается на сохранённое абсолютное смещение, включая случай короткого хвоста.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

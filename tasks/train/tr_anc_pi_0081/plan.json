@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' gray_screen_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "scan_grid.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "diffuse_tone.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_gray_screen_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gray_screen_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "scan_grid.py",
+            "edits": [
+              {
+                "oldText": "step = 1",
+                "newText": "step = -1 if r % 2 else 1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "diffuse_tone.py",
+            "edits": [
+              {
+                "oldText": "            value = levels[r][c]\n            lit = value > 128\n            out[r][c] = '1' if lit else '0'\n            err = value-(255 if lit else 0)\n            for dr,dc,weight in ((0,1,7),(1,-1,3),(1,0,5),(1,1,1)):\n                rr,cc = r+dr,c+dc\n",
+                "newText": "            value = levels[r][c]\n            lit = value >= 128\n            out[r][c] = '1' if lit else '0'\n            err = value-(255 if lit else 0)\n            for dr,dc,weight in ((0,step,7),(1,-step,3),(1,0,5),(1,step,1)):\n                rr,cc = r+dr,c+dc\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_gray_screen.py test_gray_screen_laws.py && bash gray_screen-example.sh --verify 'exact threshold'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "scan_grid.py: Нечётные строки обходятся справа налево.\ndiffuse_tone.py: На пороге включается белый пиксель; перенос ошибки отражается вместе с направлением обхода.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

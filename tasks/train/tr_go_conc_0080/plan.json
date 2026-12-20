@@ -1,0 +1,92 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/foyer.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ticketmatrix.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ticketmatrix_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/foyer.go",
+            "edits": [
+              {
+                "oldText": "\tcase <-g.token:\n\t}\n\tr, err := m.Await(ctx, k)\n\tif err != nil {\n",
+                "newText": "\tcase <-g.token:\n\t}\n\tdefer func() { g.token <- struct{}{} }()\n\tr, err := m.Await(ctx, k)\n\tif err != nil {\n"
+              },
+              {
+                "oldText": "\t}\n\twalk(r)\n\tg.token <- struct{}{}\n\treturn nil\n}\n",
+                "newText": "\t}\n\twalk(r)\n\treturn nil\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ticketmatrix.go",
+            "edits": [
+              {
+                "oldText": "\tfor pos < k {\n\t\tstep, ok := v[pos]\n\t\tif !ok || step <= 0 || false {\n\t\t\treturn 0, false\n\t\t}\n",
+                "newText": "\tfor pos < k {\n\t\tstep, ok := v[pos]\n\t\tif !ok || step <= 0 || step > k-pos {\n\t\t\treturn 0, false\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены foyer.go, ticketmatrix.go.\nМаршрут засчитывает только точное достижение выходного зала.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

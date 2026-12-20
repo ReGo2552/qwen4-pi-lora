@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_continuation_rows.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "code_tokens.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "statement_ranges.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_continuation_rows_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "continuation_rows_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "code_tokens.py",
+            "edits": [
+              {
+                "oldText": "return [(t.type,t.start[0],t.end[0]) for t in tokens if t.type != tokenize.ENDMARKER]",
+                "newText": "return [(t.type,t.start[0],t.end[0]) for t in tokens if t.type not in decorative]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "statement_ranges.py",
+            "edits": [
+              {
+                "oldText": "if kind == tokenize.NL: kind = tokenize.NEWLINE",
+                "newText": "if kind == tokenize.NL: continue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_continuation_rows.py test_continuation_rows_laws.py && bash continuation_rows-example.sh --verify 'blank inside brackets'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "code_tokens.py: Комментарии и служебные токены не открывают новый диапазон.\nstatement_ranges.py: Переносы внутри выражения не разрывают логический оператор.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

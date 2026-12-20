@@ -1,0 +1,105 @@
+[
+  {
+    "case": "blank inside brackets",
+    "input": {
+      "source": "# skip\nx = (\n  2,\n  3)\n\ny = 9"
+    },
+    "expected": [
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "case": "multiline string",
+    "input": {
+      "source": "a = \"\"\"x\ny\"\"\"\nb=2;c=3\n"
+    },
+    "expected": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "case": "comments only",
+    "input": {
+      "source": "# one\n\n# two\n"
+    },
+    "expected": []
+  },
+  {
+    "case": "check: 1 data lines after 0 decorative lines",
+    "input": {
+      "source": "items = [\n    3,\n]\nnext_item = 4"
+    },
+    "expected": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 data lines after 0 decorative lines",
+    "input": {
+      "source": "items = [\n    3,\n    3,\n]\nnext_item = 4"
+    },
+    "expected": [
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "case": "check: 4 data lines after 0 decorative lines",
+    "input": {
+      "source": "items = [\n    3,\n    3,\n    3,\n    3,\n]\nnext_item = 4"
+    },
+    "expected": [
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "case": "check: 8 data lines after 0 decorative lines",
+    "input": {
+      "source": "items = [\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n]\nnext_item = 4"
+    },
+    "expected": [
+      [
+        1,
+        10
+      ],
+      [
+        11,
+        11
+      ]
+    ]
+  }
+]

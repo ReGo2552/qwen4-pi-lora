@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "copied_formula_refs_source.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "copied_formula_refs_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "copied_formula_refs.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "copied_formula_refs_source.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tdst := []*int{&f.dy, &f.dx}\n\tfor i, s := range p {\n",
+                "newText": "\t}\n\tdst := []*int{&f.dx, &f.dy}\n\tfor i, s := range p {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "copied_formula_refs.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t\t\t}\n\t\t\t\t\t\tif m[1] == \"\" {\n\t\t\t\t\t\t\trow += int64(doc.dy)\n",
+                "newText": "\t\t\t\t\t\t}\n\t\t\t\t\t\tif m[3] == \"\" {\n\t\t\t\t\t\t\trow += int64(doc.dy)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated copied_formula_refs_source.go and copied_formula_refs.go.\nColumn and row offsets are no longer swapped, and each dollar anchor applies only to its own axis.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

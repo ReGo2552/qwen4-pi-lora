@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0107",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "echo-print",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the offline echo export. Each tap is [nonnegativeDelay, signedIntegerGain] in whole units, including any dry signal at delay zero. Sum gains at equal delays (cancelled taps have no tail). For a nonempty sample list and nonzero taps emit len(samples)+maxDelay mixed samples, applying the signed 16-bit clamp ONCE after all contributions to a position. No taps or no input yields []. Inputs and taps must remain unchanged. Keep the JSON interface and --lines mode. See echo_print_examples.json for examples; run python3 -B echo_print.py."
+}

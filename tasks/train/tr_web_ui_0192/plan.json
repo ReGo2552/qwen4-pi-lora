@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pedal-map-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pedal-map.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/pedal-map-state.mjs",
+            "content": "export function initial() {\n  return {on:[],link:''};\n}\n\n// A command produces a new reading; callers may retain the prior one.\nexport function change(previous, intent, raw = '') {\n  const s = structuredClone(previous);\n  const v = String(raw).trim();\n  switch (intent) {\n    case 'link': {\n      s.link=v;\n      break;\n    }\n    case 'press': {\n      const keys=s.link.includes(v)?s.link:v;for(const k of keys){if(s.on.includes(k))s.on=s.on.filter(x=>x!==k);else s.on.push(k);}\n      break;\n    }\n    case 'unlink': {\n      s.link='';\n      break;\n    }\n    default:\n      return previous;\n  }\n  return s;\n}\n\nexport function visible(s) {\n  return {\n    lit:[...'ABC'].filter(k=>s.on.includes(k)).join('')||'-',\n    link:s.link||'-'\n  };\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/pedal-map-panel.mjs",
+            "content": "import { initial, change, visible } from './pedal-map-state.mjs';\n\nconst root = document.querySelector('#pedal-map');\nconst list = root.querySelector('[data-results]');\nconst start = root.querySelector('[data-start]');\nconst forms = [...root.querySelectorAll('form[data-intent]')];\nlet current = initial();\n\n\nfunction reading() {\n  return visible(current);\n}\n\nfunction paint() {\n  const fragment = document.createDocumentFragment();\n  for (const [label, value] of Object.entries(reading())) {\n    const term = document.createElement('dt');\n    const detail = document.createElement('dd');\n    term.textContent = label;\n    detail.dataset.field = label;\n    detail.textContent = String(value);\n    fragment.append(term, detail);\n  }\n  list.replaceChildren(fragment);\n}\n\nfunction submit(event) {\n  event.preventDefault();\n  const form = event.currentTarget;\n  const control = form.elements.namedItem('value');\n  const intent = form.dataset.intent;\n  const value = control ? control.value : '';\n  \n  const next = change(current, intent, value);\n  if (JSON.stringify(next) === JSON.stringify(current)) return;\n  \n  current = next;\n  paint();\n}\n\nfor (const form of forms) {\n  form.addEventListener('submit', submit);\n}\n\nstart.addEventListener('click', () => {\n  current = initial();\n  \n  paint();\n  forms[0]?.querySelector('button')?.focus();\n});\n\npaint();\n\nconst buttons = forms.map(form => form.querySelector('button[type=submit]'));\nroot.addEventListener('keydown', e => {\n  if (e.key !== 'F6' || !buttons.includes(e.target)) return;\n  e.preventDefault();\n  const offset = e.shiftKey ? -1 : 1;\n  const at = buttons.indexOf(e.target);\n  const target = (at + offset + buttons.length) % buttons.length;\n  buttons[target].focus();\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/api.mjs",
+            "edits": [
+              {
+                "oldText": "export function initial() { return {}; }\nexport function change(state) { return state; }\nexport function visible() { return {status: 'unconfigured'}; }",
+                "newText": "export { initial, change, visible } from './pedal-map-state.mjs';"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script type=\"module\">document.querySelectorAll(\"form\").forEach(f => f.addEventListener(\"submit\", e => e.preventDefault()));</script>",
+                "newText": "<script type=\"module\" src=\"pedal-map-panel.mjs\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check pedal-map-state.mjs && node --check pedal-map-panel.mjs && node pedal-map-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Connected pedal-map-state.mjs and pedal-map-panel.mjs.\nKept the controls in the supplied layout.\nSyntax checks and pedal-map-smoke.mjs passed."
+    }
+  ]
+}

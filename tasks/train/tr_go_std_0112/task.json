@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0112",
+  "category": "go",
+  "tags": [
+    "copied_formula_refs",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair CopiedFormulaRefs in copied_formula_refs.go. A worksheet copier reads “deltaColumn deltaRow” on line 1, then one formula string. Offset cell references A1:Z style (columns up to XFD, rows 1..1048576), preserving $ independently before column and row. Emit #REF! for an individual reference shifted outside the sheet. Do not shift cell-shaped pieces of longer identifiers (letters, digits, dot, underscore) or anything in double-quoted string literals, which use doubled quotes. Preserve all remaining bytes, including spaces, operators and range colons. Reject unclosed strings and header offsets outside ±1048576. Only uppercase A1 references are in scope. Keep JSON batch processing: a rejected document must not discard the next record."
+}

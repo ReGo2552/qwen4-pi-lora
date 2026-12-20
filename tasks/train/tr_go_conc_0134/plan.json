@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pantryline_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pantryline_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pantryline_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t\tout.Values[r.idx] = r.val\n\t\tout.Completed[r.idx] = true\n\t\tsiblings := children[r.idx]\n\t\tif len(siblings) > 0 {\n\t\t\tsiblings = siblings[:1]\n\t\t}\n\t\tfor _, j := range siblings {\n\t\t\tblocked[j]--\n\t\t\tif blocked[j] == 0 {\n",
+                "newText": "\t\tout.Values[r.idx] = r.val\n\t\tout.Completed[r.idx] = true\n\t\tfor _, j := range children[r.idx] {\n\t\t\tblocked[j]--\n\t\t\tif blocked[j] == 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pantryline_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Cabinet, Batch, Chute, Rinse int }\n\nfunc machine(a, b Job) bool { return a.Chute == b.Chute }\n",
+                "newText": "type Job struct{ Cabinet, Batch, Chute, Rinse int }\n\nfunc machine(a, b Job) bool { return a.Chute > 0 && a.Chute == b.Chute }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pantryline_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Cabinet == b.Cabinet && (machine(a, b) || a.Batch == b.Batch && (a.Rinse != 0 || b.Rinse != 0))\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Cabinet == b.Cabinet && (machine(a, b) || a.Batch != b.Batch && (a.Rinse != 0 || b.Rinse != 0))\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated team.go, pantryline_job.go, pantryline_admission.go.\nThe dispatcher distinguishes hand filling from a shared chute and honors cross-batch rinsing.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

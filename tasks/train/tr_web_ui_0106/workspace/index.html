@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Vellum collage</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="window-vellum.css">
+    <script type="module" src="window-vellum-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="window-vellum">
+      <header class="mast">
+        <p class="edition">Vellum collage / Tray</p>
+        <h1>Vellum collage</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="window-vellum-operations">
+          <h2 id="window-vellum-operations">Controls</h2>
+          <form data-intent="face" class="action-card">
+            <fieldset>
+              <legend>Face</legend>
+              <label for="window-vellum-face">Face: choice</label>
+              <select name="value" id="window-vellum-face"><option value="front">front</option><option value="back">back</option></select>
+              <button type="submit" data-command="face">Face</button>
+            </fieldset>
+          </form>
+          <form data-intent="lay" class="action-card">
+            <fieldset>
+              <legend>Lay</legend>
+              <label for="window-vellum-lay">Lay: value</label>
+              <input id="window-vellum-lay" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="lay">Lay</button>
+            </fieldset>
+          </form>
+          <form data-intent="peel" class="action-card">
+            <fieldset>
+              <legend>Peel</legend>
+
+              <button type="submit" data-command="peel">Peel</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="window-vellum-reading">
+          <h2 id="window-vellum-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Undo last change</button>
+        <button type="button" data-version="two">Replay change</button>
+      </aside>
+      <section data-sheet aria-label="Face selector"><h2>Face selector</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+[
+  {
+    "case": "distinct empty note",
+    "input": {
+      "marker": ";",
+      "notes": [
+        "",
+        ";private\n#literal\n",
+        "\n X  \n\n\nY\n\n"
+      ]
+    },
+    "expected": [
+      [],
+      [
+        "#literal"
+      ],
+      [
+        " X",
+        "",
+        "Y"
+      ]
+    ]
+  },
+  {
+    "case": "line-leading only",
+    "input": {
+      "marker": "!",
+      "notes": [
+        " !keep\n!hide\nlast"
+      ]
+    },
+    "expected": [
+      [
+        " !keep",
+        "last"
+      ]
+    ]
+  },
+  {
+    "case": "default marker",
+    "input": {
+      "marker": "#",
+      "notes": [
+        "# comment"
+      ]
+    },
+    "expected": [
+      []
+    ]
+  },
+  {
+    "case": "check: marker ; trailing spaces 0",
+    "input": {
+      "marker": ";",
+      "notes": [
+        "",
+        ";discarded\ncaption\n\n\n \nother\n"
+      ]
+    },
+    "expected": [
+      [],
+      [
+        "caption",
+        "",
+        "other"
+      ]
+    ]
+  },
+  {
+    "case": "check: marker ! trailing spaces 0",
+    "input": {
+      "marker": "!",
+      "notes": [
+        "",
+        "!discarded\ncaption\n\n\n \nother\n"
+      ]
+    },
+    "expected": [
+      [],
+      [
+        "caption",
+        "",
+        "other"
+      ]
+    ]
+  },
+  {
+    "case": "check: marker ! trailing spaces 2",
+    "input": {
+      "marker": "!",
+      "notes": [
+        "",
+        "!discarded\ncaption  \n\n\n \nother  \n"
+      ]
+    },
+    "expected": [
+      [],
+      [
+        "caption",
+        "",
+        "other"
+      ]
+    ]
+  },
+  {
+    "case": "check: marker # trailing spaces 0",
+    "input": {
+      "marker": "#",
+      "notes": [
+        "",
+        "#discarded\ncaption\n\n\n \nother\n"
+      ]
+    },
+    "expected": [
+      [],
+      [
+        "caption",
+        "",
+        "other"
+      ]
+    ]
+  }
+]

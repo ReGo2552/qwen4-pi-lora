@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0119",
+  "category": "fullstack",
+  "tags": [
+    "cast-strokes",
+    "rewind",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Brush plunge ledger. A single brush starts dry. Lines are dip COLOR, wipe, or stroke length. Dip sets the colour AND fills it with exactly 6 units of paint. A positive integer stroke lays down at most the remaining units; output colour:painted/unpainted for each valid stroke, using dry for a stroke starting with no paint. Wipe empties the brush immediately, empty strokes change nothing. Remember the preceding source on each replacement. Undo restores one prior source, with a new increasing revision. Repeated undo goes farther back, not forward to the state just undone. No history is a no-op; display the returned server snapshot. In #insight show the total unpainted length across the reported brush strokes. Keep the existing API at /api/cast-strokes, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}
