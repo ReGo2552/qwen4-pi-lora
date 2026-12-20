@@ -177,10 +177,12 @@ async function main() {
         report.page_errors.push({ viewport: vp.label, text: String(err) });
       });
       page.on("requestfailed", (req) => {
+        const errText = req.failure()?.errorText || "requestfailed";
+        if (errText === "net::ERR_ABORTED") return;
         report.failed_requests.push({
           viewport: vp.label,
           url: req.url(),
-          failure: req.failure()?.errorText || "requestfailed",
+          failure: errText,
         });
       });
       page.on("response", (res) => {

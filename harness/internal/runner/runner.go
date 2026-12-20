@@ -231,8 +231,10 @@ func runAgentDocker(ctx context.Context, spec *task.Spec, workDir, taskOutDir, p
 	}
 	absPrompt, _ := filepath.Abs(promptFile)
 
+	cname := fmt.Sprintf("qwen4-agent-%d", time.Now().UnixNano())
 	args := []string{
 		"run", "--rm",
+		"--name", cname,
 		"--add-host=host.docker.internal:host-gateway",
 		"-v", absWork + ":/workspace",
 		"-v", absPrompt + ":/tmp/prompt.txt:ro",
@@ -248,14 +250,19 @@ func runAgentDocker(ctx context.Context, spec *task.Spec, workDir, taskOutDir, p
 
 	cmd := exec.CommandContext(ctx, "docker", args...)
 	out, err := cmd.CombinedOutput()
+	if ctx.Err() != nil {
+		_ = exec.Command("docker", "rm", "-f", cname).Run()
+	}
 	return out, exitCode(err), err
 }
 
 func runVerifyDocker(ctx context.Context, verifyDir, workDir, image string) ([]byte, int, error) {
 	absWork, _ := filepath.Abs(workDir)
 	absVerify, _ := filepath.Abs(verifyDir)
+	cname := fmt.Sprintf("qwen4-verify-%d", time.Now().UnixNano())
 	args := []string{
 		"run", "--rm",
+		"--name", cname,
 		"--network=none",
 		"-v", absWork + ":/workspace",
 		"-v", absVerify + ":/verify:ro",
@@ -264,6 +271,9 @@ func runVerifyDocker(ctx context.Context, verifyDir, workDir, image string) ([]b
 	}
 	cmd := exec.CommandContext(ctx, "docker", args...)
 	out, err := cmd.CombinedOutput()
+	if ctx.Err() != nil {
+		_ = exec.Command("docker", "rm", "-f", cname).Run()
+	}
 	return out, exitCode(err), err
 }
 
