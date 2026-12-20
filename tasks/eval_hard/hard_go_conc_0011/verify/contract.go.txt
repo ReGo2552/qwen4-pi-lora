@@ -1,0 +1,179 @@
+package sceneplan_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/sceneplan"
+	"runtime"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func TestInvalidComponentBeforeCallingPlay(t *testing.T) {
+	for _, p := range []Plan{{"intro": nil, "a": {"b"}, "b": {"a"}}, {"intro": nil, "end": {"lost"}}} {
+		ctx, off := context.WithTimeout(context.Background(), 150*time.Millisecond)
+		var n atomic.Int32
+		e := Execute(ctx, p, 1, func(context.Context, string) error { n.Add(1); return nil })
+		off()
+		if e != ErrPlan || n.Load() != 0 {
+			t.Fatal(e, n.Load())
+		}
+	}
+}
+func TestDiamondAndMaximumParallelism(t *testing.T) {
+	ctx, off := context.WithTimeout(context.Background(), 2*time.Second)
+	defer off()
+	starts := make(chan string, 10)
+	gates := map[string]chan struct{}{}
+	for _, k := range []string{"a", "b", "c", "join"} {
+		gates[k] = make(chan struct{})
+	}
+	p := Plan{"a": nil, "b": nil, "c": nil, "join": {"a", "b", "b", "c"}}
+	ret := make(chan error, 1)
+	go func() {
+		ret <- Execute(ctx, p, 2, func(c context.Context, k string) error {
+			starts <- k
+			select {
+			case <-gates[k]:
+				return nil
+			case <-c.Done():
+				return c.Err()
+			}
+		})
+	}()
+	a, b := read(t, starts), read(t, starts)
+	if a == b || a == "join" || b == "join" {
+		t.Fatal(a, b)
+	}
+	select {
+	case third := <-starts:
+		t.Fatal("limit exceeded", third)
+	case <-time.After(60 * time.Millisecond):
+	}
+	close(gates[a])
+	c := read(t, starts)
+	if c == "join" || c == a || c == b {
+		t.Fatal(c)
+	}
+	close(gates[b])
+	close(gates[c])
+	if k := read(t, starts); k != "join" {
+		t.Fatal(k)
+	}
+	close(gates["join"])
+	if e := read(t, ret); e != nil {
+		t.Fatal(e)
+	}
+}
+func TestAbortJoinsSiblingWorker(t *testing.T) {
+	p := Plan{"wait": nil, "fail": nil, "tail": {"fail"}}
+	sent := errors.New("cue")
+	started := make(chan struct{})
+	cancelled := make(chan struct{})
+	allow := make(chan struct{})
+	ret := make(chan error, 1)
+	go func() {
+		ret <- Execute(context.Background(), p, 2, func(c context.Context, k string) error {
+			switch k {
+			case "fail":
+				<-started
+				return sent
+			case "wait":
+				close(started)
+				<-c.Done()
+				close(cancelled)
+				<-allow
+				return c.Err()
+			}
+			return errors.New("tail ran")
+		})
+	}()
+	select {
+	case <-cancelled:
+	case <-time.After(time.Second):
+		t.Fatal("did not cancel in-flight sibling")
+	}
+	notReady(t, ret)
+	close(allow)
+	if e := read(t, ret); e != sent {
+		t.Fatal(e)
+	}
+}
+func TestLastPredecessorMustActuallyFinish(t *testing.T) {
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	release := make(chan struct{})
+	check := make(chan struct{})
+	joined := make(chan struct{}, 2)
+	ret := make(chan error, 1)
+	p := Plan{"slow": nil, "fast": nil, "witness": {"fast"}, "join": {"fast", "slow"}}
+	go func() {
+		ret <- Execute(ctx, p, 4, func(c context.Context, k string) error {
+			switch k {
+			case "slow":
+				select {
+				case <-release:
+				case <-c.Done():
+					return c.Err()
+				}
+			case "witness":
+				close(check)
+			case "join":
+				joined <- struct{}{}
+			}
+			return nil
+		})
+	}()
+	select {
+	case <-check:
+	case <-time.After(time.Second):
+		t.Fatal("independent successor stalled")
+	}
+	select {
+	case <-joined:
+		close(release)
+		t.Fatal("join ran with predecessor held")
+	case <-time.After(65 * time.Millisecond):
+	}
+	close(release)
+	if e := read(t, ret); e != nil {
+		t.Fatal(e)
+	}
+	if len(joined) != 1 {
+		t.Fatal("join not dispatched exactly once")
+	}
+}

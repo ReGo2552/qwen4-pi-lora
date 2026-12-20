@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_conc_0012",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "batching",
+    "fan-out",
+    "ownership"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "A local catalog batches card lookups. Add(key) returns a ticket; Pending counts distinct queued keys, in first-live-arrival order. Flush(ctx, limit, lookup) takes the first limit distinct keys (limit<=0: no-op) and every ticket currently queued for each. Remove that wave atomically before doing lookup, outside the queue lock: new tickets, including the same key, belong to a later Flush. Cancel only removes a ticket still queued; cancelling the last for a key loses its position. Wait(ctx) is independent and repeatable. Missing results yield ErrMissing only for that key. A batch error goes to every claimed ticket and is returned by Flush with the number of distinct keys claimed. Pre-cancelled Flush claims nothing. Different batches can resolve concurrently."
+}

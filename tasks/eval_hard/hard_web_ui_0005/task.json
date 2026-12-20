@@ -1,0 +1,14 @@
+{
+  "id": "hard_web_ui_0005",
+  "category": "web",
+  "tags": [
+    "interval-partition",
+    "overlay-toggle",
+    "draft-validation"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Repair a transcript overlay editor. Use the fixed ASCII transcript and unique labels in data.js. #label chooses a label; #start/#end are zero-based half-open character offsets. #paint replaces just that label's interval, including on an existing label; require two nonempty integers with 0 ≤ start < end ≤ text.length. On invalid input show 'range' in #notice and leave committed overlay and storage unchanged; a valid edit clears the notice. Clicking #erase removes only the currently selected label. Preserve the exact original characters in #line; output maximal adjacent runs with the same set of labels: one span[data-tags] per run, including unmarked runs (empty attribute). Join overlapping label IDs alphabetically with a single space; touching intervals do not overlap. The selector loads its own saved endpoints (or blank), with #erase disabled when absent. On page reload, restore intervals, not partially typed endpoints. The active overlay list #layers contains buttons [data-label] in fixture order for present labels. Clicking a layer selects its label, restores endpoints and focuses #start.\n\nUse offline HTML/CSS/vanilla JS only. Visible #work and #inspector panels (each at least 80 px wide and 20 px tall) sit side by side (in that order) at 1280×800 and stack in the same order at 390×844. No horizontal page overflow. All buttons must be keyboard operable."
+}

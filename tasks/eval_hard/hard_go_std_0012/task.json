@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_std_0012",
+  "category": "go",
+  "tags": [
+    "set-expression",
+    "recursive-descent",
+    "named-selections",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Fix the archive selection language. Atoms: id:name, tag:name, * (all), @name (text in Named), and parentheses. Names contain only lowercase ASCII letters, digits, hyphens or underscores, and are nonempty. Unary ! complements in the whole document universe; then & and backslash (difference) have equal precedence and associate LEFT; | is weakest. Ignore whitespace between tokens; reject missing/trailing tokens, invalid names and unknown/cyclic aliases when reached. An unused alias need not parse. Unknown valid tags/IDs select nothing. Validate all document IDs and tags, reject duplicate IDs. Return one array per query in ORIGINAL document order, unique per array. Reusing an alias or evaluating another query must not mutate previous/cached selections. Keep Solve(Input) (Output,error), the JSON schema in types.go, and the existing batch CLI contract; see public_test.go for sample exchanges."
+}

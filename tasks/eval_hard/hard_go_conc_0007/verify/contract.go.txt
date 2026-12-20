@@ -1,0 +1,112 @@
+package cuejoin_test
+
+import (
+	"context"
+	. "example.org/cuejoin"
+	"runtime"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func TestLiveWatermarksAndTies(t *testing.T) {
+	a, b := make(chan Cue, 8), make(chan Cue, 8)
+	ctx, off := context.WithCancel(context.Background())
+	defer off()
+	out := Merge(ctx, a, b)
+	a <- Cue{5, "later", false}
+	a <- Cue{2, "first", false}
+	a <- Cue{2, "second", false}
+	b <- Cue{2, "other", false}
+	a <- Cue{Tick: 5, Watermark: true}
+	b <- Cue{Tick: 2, Watermark: true}
+	for _, want := range []Item{{2, 0, "first"}, {2, 0, "second"}, {2, 1, "other"}} {
+		if got := read(t, out); got != want {
+			t.Fatal(got, want)
+		}
+	}
+	notReady(t, out)
+	close(b)
+	if got := read(t, out); got != (Item{5, 0, "later"}) {
+		t.Fatal(got)
+	}
+	close(a)
+	select {
+	case _, ok := <-out:
+		if ok {
+			t.Fatal("extra")
+		}
+	case <-time.After(time.Second):
+		t.Fatal("not closed")
+	}
+}
+func TestAbandonWithBlockedOutputOrInput(t *testing.T) {
+	for _, supply := range []bool{false, true} {
+		a := make(chan Cue)
+		ctx, stop := context.WithCancel(context.Background())
+		out := Merge(ctx, a)
+		if supply {
+			a <- Cue{7, "z", false}
+			a <- Cue{Tick: 7, Watermark: true}
+		}
+		stop()
+		finished := make(chan int, 1)
+		go func() {
+			n := 0
+			for range out {
+				n++
+			}
+			finished <- n
+		}()
+		if n := read(t, finished); n > 1 {
+			t.Fatal(n)
+		}
+	}
+	if _, ok := <-Merge(context.Background()); ok {
+		t.Fatal("empty")
+	}
+}
+func TestImplicitFinalFrontier(t *testing.T) {
+	s := make(chan Cue, 3)
+	s <- Cue{9, "last", false}
+	s <- Cue{1, "first", false}
+	close(s)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	out := Merge(ctx, s)
+	if read(t, out).Tick != 1 || read(t, out).Tick != 9 {
+		t.Fatal("final drain")
+	}
+}

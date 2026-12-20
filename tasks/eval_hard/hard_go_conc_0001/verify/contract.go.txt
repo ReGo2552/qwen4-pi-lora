@@ -1,0 +1,113 @@
+package pressroom_test
+
+import (
+	"context"
+	. "example.org/pressroom"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+type answer struct {
+	p *Permit
+	e error
+}
+
+func ask(r *Room, c context.Context, w int) chan answer {
+	ch := make(chan answer, 1)
+	go func() { p, e := r.Acquire(c, w); ch <- answer{p, e} }()
+	return ch
+}
+func TestHeadCancellationMovesQueue(t *testing.T) {
+	r := New(2)
+	held, e := r.Acquire(context.Background(), 1)
+	if e != nil {
+		t.Fatal(e)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	a := ask(r, ctx, 3)
+	observe(t, func() bool { return r.Stats().Waiting == 1 })
+	b := ask(r, context.Background(), 1)
+	observe(t, func() bool { return r.Stats().Waiting == 2 || r.Stats().Used == 2 })
+	if r.Stats().Waiting != 2 {
+		t.Fatal("lighter request bypassed head")
+	}
+	notReady(t, b)
+	cancel()
+	if x := read(t, a); x.e != context.Canceled {
+		t.Fatal(x)
+	}
+	x := read(t, b)
+	if x.e != nil {
+		t.Fatal(x.e)
+	}
+	x.p.Release()
+	held.Release()
+}
+func TestResizeOvercommitAndConcurrentRelease(t *testing.T) {
+	r := New(3)
+	hold, _ := r.Acquire(context.Background(), 3)
+	r.Resize(-5)
+	s := r.Stats()
+	if s.Limit != 0 || s.Used != 3 {
+		t.Fatal(s)
+	}
+	work := ask(r, context.Background(), 4)
+	observe(t, func() bool { return r.Stats().Waiting == 1 })
+	r.Resize(4)
+	notReady(t, work)
+	var wg sync.WaitGroup
+	for i := 0; i < 32; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); hold.Release() }()
+	}
+	wg.Wait()
+	x := read(t, work)
+	if x.p == nil || r.Stats() != (Snapshot{Limit: 4, Used: 4}) {
+		t.Fatal(r.Stats(), x)
+	}
+	x.p.Release()
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if p, e := r.Acquire(ctx, 1); p != nil || e != context.Canceled {
+		t.Fatal(p, e)
+	}
+	if _, e := r.Acquire(context.Background(), 0); e != ErrWeight {
+		t.Fatal(e)
+	}
+}

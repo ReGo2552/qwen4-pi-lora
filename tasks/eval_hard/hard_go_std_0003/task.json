@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_std_0003",
+  "category": "go",
+  "tags": [
+    "net/http",
+    "multipart",
+    "byte-ranges",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Fix the offline audio-preview handler. GET serves the complete text unless it receives a well-formed bytes= range list (ASCII decimal, no sign; whitespace around individual items allowed). A malformed item, unsupported unit, reversed bounds, or nonempty If-Range other than the exact quoted ETag \"clip-7\" ignores the whole Range. Otherwise clip explicit inclusive endpoints to the file, handle start- and -suffix forms, discard unsatisfiable items, sort and merge overlapping OR adjacent intervals. No surviving ranges: 416, Content-Range bytes */size, empty body. One: 206 with Content-Range and exact bytes. Several: 206 multipart/byteranges with ordered parts and one Content-Range per part. HEAD always 200 without a body; other methods 405. Operate on byte offsets. Preserve the existing handler and offline report adapter. Keep Solve(Input) (Output,error), the JSON schema in types.go, and the existing batch CLI contract; see public_test.go for sample exchanges."
+}

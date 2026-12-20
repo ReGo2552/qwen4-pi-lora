@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_conc_0003",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "bounded-log",
+    "replay",
+    "cursors"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "A score display feed has a bounded shared log, not a dropping per-screen queue. Subscribe starts after the last published record, even if another reader has a backlog; Publish waits when admitting one more record would overwrite any live reader's unread event. Without readers it succeeds without retaining anything. IDs are consecutive from 1, and cancellation must not allocate an ID. Next(ctx) advances only its own cursor; Drop removes that reader's pressure and makes its Next return ErrDropped. Feed.Close rejects new publishes (ErrClosed), but existing readers drain before io.EOF. Stats returns retained records, active readers and last assigned ID atomically. Both producers and readers blocked by an operation must be woken when their outcome changes. Keep the existing API."
+}

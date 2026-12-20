@@ -1,0 +1,14 @@
+{
+  "id": "hard_web_ui_0015",
+  "category": "web",
+  "tags": [
+    "three-way-merge",
+    "delete-versus-edit",
+    "published-snapshot"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Build a proof desk for the base/left/right catalogs in data.js. Missing means the record is absent. Three-way rule: equal sides coalesce, left unchanged takes right, right unchanged takes left. For records present in all three catalogs apply the rule separately to title and color, creating a conflict only for a field that remains undecided. When an add/delete is involved apply the rule to the entire record, with one atomic conflict if still undecided. Unresolved data previews the BASE value, including absence. #preview lists present records in fixture order as [data-id] rows with [data-field=title] and [data-field=color]. For each actual conflict #conflicts keeps two buttons [data-key='id.field'][data-side=left|right], using id.record for a whole-record conflict; aria-pressed denotes the current choice, switching is allowed. #remaining shows unresolved count. #publish is disabled until all decisions are made; publish copies the preview into #published using the same row contract. #clear discards only the current choices, not the last published proof. On reload restore published rows but begin a fresh unresolved preview. Never alter input catalogs. Each conflict button’s accessible name must include the record ID and side word (left/right).\n\nUse offline HTML/CSS/vanilla JS only. Visible #work and #inspector panels (each at least 80 px wide and 20 px tall) sit side by side (in that order) at 1280×800 and stack in the same order at 390×844. No horizontal page overflow. All buttons must be keyboard operable."
+}

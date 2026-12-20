@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_std_0005",
+  "category": "go",
+  "tags": [
+    "mime/multipart",
+    "alternative-selection",
+    "transfer-encoding",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Исправь предпросмотр локального редакционного письма MIME. Из text/plain и text/html выбери тело согласно Prefer. В multipart/alternative рассматривай рекурсивный результат каждой ветви: последняя ветка нужного типа побеждает, иначе первая с текстом. В обычном multipart (включая mixed) берётся первое тело, но вложения всех детей собираются; в alternative видны ТОЛЬКО вложения выбранной ветви. Content-Disposition: attachment не является телом; имя filename, при отсутствии — unnamed. Имена отсортируй, сохрани дубли. Бинарные части без attachment пропусти. Для текста декодируй base64 и quoted-printable; пустое текстовое тело допустимо. Неверный MIME, кодировка текста, значение Prefer или отсутствие тела — ошибка. Границы и CRLF обрабатываются MIME-парсером, не обрезай текст вручную. Интерфейс: Solve(Input) (Output,error); формат JSON и примеры см. в types.go и public_test.go. Интерфейс пакетной обработки менять не надо."
+}

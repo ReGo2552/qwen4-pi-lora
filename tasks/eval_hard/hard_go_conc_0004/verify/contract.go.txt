@@ -1,0 +1,115 @@
+package kilnwatch_test
+
+import (
+	. "example.org/kilnwatch"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func take(t *testing.T, c *Circuit, n int) *Ticket {
+	t.Helper()
+	x, ok := c.Admit(n)
+	if !ok || x == nil {
+		t.Fatalf("tick %d refused (%s)", n, c.State())
+	}
+	return x
+}
+func TestThresholdResetAndWindowBoundary(t *testing.T) {
+	c := New(2, 5)
+	take(t, c, 0).Finish(false, 0)
+	take(t, c, 1).Finish(true, 1)
+	take(t, c, 1).Finish(false, 1)
+	late := take(t, c, 2)
+	take(t, c, 2).Finish(false, 2)
+	if c.State() != "open" {
+		t.Fatal(c.State())
+	}
+	if _, ok := c.Admit(6); ok {
+		t.Fatal("cooldown shortened")
+	}
+	probe := take(t, c, 7)
+	late.Finish(true, 7)
+	if c.State() != "probe" {
+		t.Fatal("old result changed probe")
+	}
+	probe.Finish(false, 9)
+	if _, ok := c.Admit(13); ok {
+		t.Fatal("probe failure uses completion time")
+	}
+	take(t, c, 14).Finish(true, 14)
+	if c.State() != "closed" {
+		t.Fatal(c.State())
+	}
+}
+func TestOneProbeUnderContentionAndRetiredTickets(t *testing.T) {
+	c := New(1, 1)
+	old := take(t, c, 0)
+	take(t, c, 0).Finish(false, 1)
+	ch := make(chan *Ticket, 40)
+	var wg sync.WaitGroup
+	for i := 0; i < 40; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			tk, ok := c.Admit(3)
+			if ok {
+				ch <- tk
+			}
+		}()
+	}
+	wg.Wait()
+	if len(ch) != 1 {
+		t.Fatalf("admitted %d probes", len(ch))
+	}
+	p := <-ch
+	p.Finish(true, 4)
+	old.Finish(false, 4)
+	p.Finish(false, 5)
+	if c.State() != "closed" {
+		t.Fatal("retired ticket counted")
+	}
+	q := take(t, c, 5)
+	for i := 0; i < 20; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); q.Finish(false, 5) }()
+	}
+	wg.Wait()
+	if c.State() != "open" {
+		t.Fatal(c.State())
+	}
+}

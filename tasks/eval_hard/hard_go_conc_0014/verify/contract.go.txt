@@ -1,0 +1,141 @@
+package rendergrid_test
+
+import (
+	"context"
+	. "example.org/rendergrid"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+type waitProbe struct {
+	context.Context
+	entered chan struct{}
+	once    sync.Once
+}
+
+func (p *waitProbe) Done() <-chan struct{} {
+	p.once.Do(func() { close(p.entered) })
+	return p.Context.Done()
+}
+func probe(c context.Context) *waitProbe { return &waitProbe{Context: c, entered: make(chan struct{})} }
+func changing(g *Grid) bool              { _, b := g.Status(); return b }
+func TestOnlyMovingBucketsDrain(t *testing.T) {
+	bg := context.Background()
+	g := New([]string{"art", "book"})
+	old, _ := g.Begin(bg, 1)
+	stable, _ := g.Begin(bg, 0)
+	deadline, end := context.WithTimeout(bg, 600*time.Millisecond)
+	defer end()
+	m := make(chan error, 1)
+	go func() { m <- g.Change(deadline, []string{"art", "map"}) }()
+	observe(t, func() bool { return changing(g) })
+	u, e := g.Begin(deadline, 2)
+	if e != nil || u.Owner != "art" {
+		t.Fatal("unaffected key blocked", u, e)
+	}
+	u.Release()
+	move := make(chan *Session, 1)
+	go func() { s, _ := g.Begin(deadline, 1); move <- s }()
+	notReady(t, move)
+	if e := g.Change(bg, []string{"x"}); e != ErrBusy {
+		t.Fatal(e)
+	}
+	old.Release()
+	old.Release()
+	if e := read(t, m); e != nil {
+		t.Fatal("unaffected lease delayed switch", e)
+	}
+	fresh := read(t, move)
+	if fresh == nil || fresh.Owner != "map" {
+		t.Fatal(fresh)
+	}
+	fresh.Release()
+	stable.Release()
+}
+func TestRollbackAndCallerIsolation(t *testing.T) {
+	names := []string{"a", "b"}
+	g := New(names)
+	names[1] = "corrupt"
+	x, _ := g.Begin(context.Background(), 1)
+	if x.Owner != "b" {
+		t.Fatal(x)
+	}
+	ctx, stop := context.WithCancel(context.Background())
+	p := make(chan error, 1)
+	go func() { p <- g.Change(ctx, []string{"a", "c"}) }()
+	observe(t, func() bool { return changing(g) })
+	next := make(chan *Session, 1)
+	park := probe(context.Background())
+	go func() { s, _ := g.Begin(park, 1); next <- s }()
+	select {
+	case <-park.entered:
+	case <-time.After(100 * time.Millisecond):
+	}
+	stop()
+	if read(t, p) != context.Canceled {
+		t.Fatal("migration not cancelled")
+	}
+	newSession := read(t, next)
+	if newSession.Owner != "b" {
+		t.Fatal("rollback lost routing")
+	}
+	nextNames, busy := g.Status()
+	if busy {
+		t.Fatal("pending after cancellation")
+	}
+	nextNames[1] = "mutated"
+	again, _ := g.Status()
+	if again[1] != "b" {
+		t.Fatal(again)
+	}
+	newSession.Release()
+	x.Release()
+}
+func TestBadLayoutsAndPrecancelledBegin(t *testing.T) {
+	g := New([]string{"x"})
+	for _, v := range [][]string{nil, {""}, {"a", "a"}} {
+		if e := g.Change(context.Background(), v); e != ErrLayout {
+			t.Fatal(v, e)
+		}
+	}
+	cx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if s, e := g.Begin(cx, 0); s != nil || e != context.Canceled {
+		t.Fatal(s, e)
+	}
+}

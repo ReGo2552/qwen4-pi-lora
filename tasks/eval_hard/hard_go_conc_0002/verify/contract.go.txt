@@ -1,0 +1,146 @@
+package tilebuild_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/tilebuild"
+	"runtime"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+type reply struct {
+	v string
+	e error
+}
+
+func request(r *Registry, ctx context.Context, f Painter) chan reply {
+	c := make(chan reply, 1)
+	go func() { v, e := r.Build(ctx, "map", f); c <- reply{v, e} }()
+	return c
+}
+func TestEachSubscriberOwnsOnlyItsWait(t *testing.T) {
+	r := New()
+	entered := make(chan context.Context, 1)
+	release := make(chan struct{})
+	fn := func(c context.Context, k string) (string, error) {
+		entered <- c
+		select {
+		case <-release:
+			return k, nil
+		case <-c.Done():
+			return "", c.Err()
+		}
+	}
+	cc, cancel := context.WithCancel(context.Background())
+	a := request(r, cc, fn)
+	worker := read(t, entered)
+	b := request(r, context.Background(), fn)
+	observe(t, func() bool { return r.Subscribers("map") == 2 })
+	cancel()
+	if read(t, a).e != context.Canceled {
+		t.Fatal("cancelled subscriber")
+	}
+	if worker.Err() != nil {
+		t.Fatal("live subscriber lost its renderer")
+	}
+	close(release)
+	got := read(t, b)
+	if got != (reply{"map", nil}) {
+		t.Fatal(got)
+	}
+}
+func TestOldFinishDoesNotForgetReplacement(t *testing.T) {
+	r := New()
+	cc, cancel := context.WithCancel(context.Background())
+	start := make(chan context.Context, 1)
+	release := make(chan struct{})
+	exited := make(chan struct{})
+	a := request(r, cc, func(c context.Context, _ string) (string, error) {
+		start <- c
+		<-release
+		close(exited)
+		return "obsolete", nil
+	})
+	wc := read(t, start)
+	cancel()
+	if read(t, a).e != context.Canceled {
+		t.Fatal("old waiter")
+	}
+	select {
+	case <-wc.Done():
+	case <-time.After(time.Second):
+		t.Fatal("orphan renderer not cancelled")
+	}
+	newStart := make(chan struct{})
+	newRelease := make(chan struct{})
+	b := request(r, context.Background(), func(context.Context, string) (string, error) { close(newStart); <-newRelease; return "new", nil })
+	select {
+	case <-newStart:
+	case <-time.After(time.Second):
+		close(release)
+		t.Fatal("replacement attached to abandoned attempt")
+	}
+	close(release)
+	<-exited
+	c := request(r, context.Background(), func(context.Context, string) (string, error) { return "duplicate", nil })
+	observe(t, func() bool { return r.Subscribers("map") == 2 })
+	close(newRelease)
+	if read(t, b).v != "new" || read(t, c).v != "new" {
+		t.Fatal("replacement result lost")
+	}
+	r.Build(context.Background(), "map", func(context.Context, string) (string, error) { return "again", nil })
+}
+func TestNoRenderOnPrecancelAndRetryAfterError(t *testing.T) {
+	r := New()
+	cc, cancel := context.WithCancel(context.Background())
+	cancel()
+	var n atomic.Int32
+	sent := errors.New("paint missing")
+	fn := func(context.Context, string) (string, error) { n.Add(1); return "", sent }
+	if _, e := r.Build(cc, "z", fn); e != context.Canceled {
+		t.Fatal(e)
+	}
+	for i := 0; i < 2; i++ {
+		if _, e := r.Build(context.Background(), "z", fn); e != sent {
+			t.Fatal(e)
+		}
+	}
+	if n.Load() != 2 {
+		t.Fatal(n.Load())
+	}
+}

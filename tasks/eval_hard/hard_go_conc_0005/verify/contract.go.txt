@@ -1,0 +1,139 @@
+package printlane_test
+
+import (
+	"context"
+	. "example.org/printlane"
+	"io"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+type waitProbe struct {
+	context.Context
+	entered chan struct{}
+	once    sync.Once
+}
+
+func (p *waitProbe) Done() <-chan struct{} {
+	p.once.Do(func() { close(p.entered) })
+	return p.Context.Done()
+}
+func probe(c context.Context) *waitProbe { return &waitProbe{Context: c, entered: make(chan struct{})} }
+func acquire(t *testing.T, b *Board, id int) *Claim {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	q, e := b.Take(ctx)
+	if e != nil || q.Job.ID != id {
+		t.Fatal("wanted", id, "got", q, e)
+	}
+	return q
+}
+func TestBurstAndLockedLaneDoesNotHidePeers(t *testing.T) {
+	b := New(2)
+	j1 := b.Offer("book", true)
+	j2 := b.Offer("book", true)
+	j3 := b.Offer("map", true)
+	j4 := b.Offer("poster", true)
+	lo := b.Offer("note", false)
+	a := acquire(t, b, j1)
+	if b.Cancel(j1) {
+		t.Fatal("cancelled active claim")
+	}
+	acquire(t, b, j3).Finish()
+	acquire(t, b, lo).Finish()
+	acquire(t, b, j4).Finish()
+	a.Finish()
+	acquire(t, b, j2).Finish()
+}
+func TestSealDrainsBlockedKey(t *testing.T) {
+	b := New(1)
+	a := b.Offer("x", false)
+	c := b.Offer("x", true)
+	held := acquire(t, b, c)
+	b.Seal()
+	if b.Offer("late", false) != 0 {
+		t.Fatal("seal accepted")
+	}
+	type result struct {
+		q *Claim
+		e error
+	}
+	got := make(chan result, 1)
+	park := probe(context.Background())
+	go func() { q, e := b.Take(park); got <- result{q, e} }()
+	select {
+	case <-park.entered:
+	case x := <-got:
+		t.Fatal("sealed queue returned without waiting for active lane", x)
+	case <-time.After(100 * time.Millisecond):
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); held.Finish() }()
+	}
+	wg.Wait()
+	v := read(t, got)
+	if v.e != nil || v.q.Job.ID != a {
+		t.Fatal(v.e, v.q)
+	}
+	v.q.Finish()
+	if _, e := b.Take(context.Background()); e != io.EOF {
+		t.Fatal(e)
+	}
+}
+func TestWaitCancellationAndQueuedRemoval(t *testing.T) {
+	b := New(3)
+	i := b.Offer("one", false)
+	ctx, off := context.WithCancel(context.Background())
+	off()
+	if _, e := b.Take(ctx); e != context.Canceled {
+		t.Fatal(e)
+	}
+	if !b.Cancel(i) || b.Cancel(i) {
+		t.Fatal("removal")
+	}
+	ctx, off = context.WithCancel(context.Background())
+	r := make(chan error, 1)
+	go func() { _, e := b.Take(ctx); r <- e }()
+	off()
+	if read(t, r) != context.Canceled {
+		t.Fatal("blocked take not cancelled")
+	}
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_conc_0009",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "reorder-window",
+    "pipeline",
+    "join"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Index pages concurrently but deliver captions to the writer in index order. Run(ctx, n, width, render, emit) may have at most max(1,width) admitted-but-not-emitted indices ahead of the first uncommitted index; fast later pages must not open new slots while the first page is blocked. Run independent render calls in parallel. Stop on the first *in-order* render or emit error, commit no later page, cancel the render context and join all started goroutines before returning. Caller cancellation is an immediate stop, not an instruction to drain the remaining prefix. For empty input do nothing; pre-cancelled positive input must not invoke callbacks. Render is cancellation-aware and emit returns promptly. Preserve method signatures."
+}
