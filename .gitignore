@@ -11,6 +11,7 @@ outputs/
 runs/
 dataset/raw/*.jsonl
 dataset/curated/*.jsonl
+dataset/curated/*_stats.json
 dataset/dpo/*.jsonl
 contract/captures/
 contract/clean_pi_agent/auth.json
