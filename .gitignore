@@ -3,6 +3,9 @@
 *.exe
 *.test
 *.out
+__pycache__/
+*.pyc
+outputs/
 
 # Captured secrets or runtime runs
 runs/
