@@ -25,6 +25,8 @@ type CurateOptions struct {
 	LeakJaccardThreshold float64 // reject train prompt if 5-gram Jaccard vs any eval prompt >= threshold (default 0.45)
 	RequirePassed        bool    // default true
 	RequireToolCall      bool    // drop 0-tool trajectories except category=="anchor"
+	DisallowCJK          bool    // drop trajectories with CJK characters in assistant output/reasoning
+	DisallowBlindWrite   bool    // drop trajectories that call write/edit before inspecting via read/bash
 }
 
 // SFTSample is the final training-ready JSONL row (compatible with apply_chat_template + assistant-only loss).
@@ -239,6 +241,12 @@ func checkRecord(
 	}
 	if opts.RequireToolCall && rec.Category != "anchor" && m.ToolCallsTotal == 0 {
 		return "no_tool_calls"
+	}
+	if opts.DisallowCJK && m.CJKChars > 0 {
+		return "cjk_leakage"
+	}
+	if opts.DisallowBlindWrite && m.BlindWrite {
+		return "blind_write"
 	}
 	for _, msg := range rec.Messages {
 		if msg.Role == "assistant" {

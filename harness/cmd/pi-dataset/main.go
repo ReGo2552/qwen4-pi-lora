@@ -162,11 +162,13 @@ func cmdCurate(args []string) error {
 	inFlag := fs.String("in", "", "comma-separated input JSONL paths or glob patterns (e.g. dataset/raw/*.jsonl)")
 	outPath := fs.String("out", "dataset/curated/sft_v1.jsonl", "output curated SFT JSONL file")
 	statsPath := fs.String("stats", "", "optional stats JSON output path (defaults to <out>_stats.json)")
-	evalDir := fs.String("eval-dir", "tasks/eval", "holdout eval directory for zero-leakage check")
+	evalDir := fs.String("eval-dir", "tasks/eval,tasks/eval_hard", "comma-separated holdout eval directories for zero-leakage check")
 	contractPath := fs.String("contract", "contract/pi_contract.json", "path to pi_contract.json")
 	maxTokens := fs.Int("max-tokens", 16384, "maximum estimated tokens per trajectory")
 	maxReasoning := fs.Int("max-reasoning-chars", 2400, "maximum reasoning_content chars per assistant turn")
 	maxTurns := fs.Int("max-turns", 20, "maximum assistant turns per trajectory")
+	disallowCJK := fs.Bool("disallow-cjk", true, "drop trajectories containing CJK characters in assistant text/reasoning")
+	disallowBlindWrite := fs.Bool("disallow-blind-write", true, "drop trajectories that write/edit before inspecting via read/bash")
 	_ = fs.Parse(args)
 
 	if strings.TrimSpace(*inFlag) == "" {
@@ -193,13 +195,17 @@ func cmdCurate(args []string) error {
 	}
 
 	var evalTasks []*task.Spec
-	if *evalDir != "" {
-		if _, err := os.Stat(*evalDir); err == nil {
-			var errs []error
-			evalTasks, errs = task.LoadDir(*evalDir)
+	for _, ed := range strings.Split(*evalDir, ",") {
+		ed = strings.TrimSpace(ed)
+		if ed == "" {
+			continue
+		}
+		if _, err := os.Stat(ed); err == nil {
+			loaded, errs := task.LoadDir(ed)
 			if len(errs) > 0 {
-				return fmt.Errorf("load eval-dir %s: %v", *evalDir, errs[0])
+				return fmt.Errorf("load eval-dir %s: %v", ed, errs[0])
 			}
+			evalTasks = append(evalTasks, loaded...)
 		}
 	}
 
@@ -209,6 +215,8 @@ func cmdCurate(args []string) error {
 		MaxAssistantTurns:   *maxTurns,
 		RequirePassed:       true,
 		RequireToolCall:     true,
+		DisallowCJK:         *disallowCJK,
+		DisallowBlindWrite:  *disallowBlindWrite,
 	})
 	if err != nil {
 		return err

@@ -68,6 +68,9 @@ type Summary struct {
 	EditErrorsTotal     int                        `json:"edit_errors_total"`
 	EditFirstTryRate    float64                    `json:"edit_first_try_rate"`
 	WriteCallsTotal     int                        `json:"write_calls_total"`
+	BlindWriteTasks     int                        `json:"blind_write_tasks"`
+	CJKAffectedTasks    int                        `json:"cjk_affected_tasks"`
+	CJKCharsTotal       int                        `json:"cjk_chars_total"`
 	ByCategory          map[string]CategorySummary `json:"by_category"`
 }
 
@@ -437,6 +440,13 @@ func Summarize(results []TaskResult) Summary {
 			s.EditCallsTotal += r.Metrics.EditCalls
 			s.EditErrorsTotal += r.Metrics.EditErrors
 			s.WriteCallsTotal += r.Metrics.ToolCallsByName["write"]
+			if r.Metrics.BlindWrite {
+				s.BlindWriteTasks++
+			}
+			if r.Metrics.CJKChars > 0 {
+				s.CJKAffectedTasks++
+				s.CJKCharsTotal += r.Metrics.CJKChars
+			}
 		}
 	}
 

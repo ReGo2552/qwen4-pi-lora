@@ -32,6 +32,8 @@ type Metrics struct {
 	EditFirstTryRate  float64        `json:"edit_first_try_rate"`
 	ToolErrorsTotal   int            `json:"tool_errors_total"`
 	HasRecovery       bool           `json:"has_recovery"`
+	BlindWrite        bool           `json:"blind_write"`
+	CJKChars          int            `json:"cjk_chars"`
 	AssistantChars    int            `json:"assistant_chars"`
 	ReasoningChars    int            `json:"reasoning_chars"`
 	ToolOutputChars   int            `json:"tool_output_chars"`
@@ -43,22 +45,39 @@ func ComputeMetrics(messages []contract.ChatMessage, passed bool) Metrics {
 		ToolCallsByName: map[string]int{},
 	}
 	toolNameByID := map[string]string{}
+	inspectedBeforeModify := false
+	seenModify := false
 
 	for _, msg := range messages {
 		switch msg.Role {
 		case "assistant":
 			m.AssistantTurns++
-			m.AssistantChars += len(contract.ExtractMessageText(msg.Content))
+			contentText := contract.ExtractMessageText(msg.Content)
+			m.AssistantChars += len(contentText)
+			m.CJKChars += countCJK(contentText)
 			if msg.ReasoningContent != "" {
 				m.ReasoningChars += len(msg.ReasoningContent)
+				m.CJKChars += countCJK(msg.ReasoningContent)
 			} else if msg.Reasoning != "" {
 				m.ReasoningChars += len(msg.Reasoning)
+				m.CJKChars += countCJK(msg.Reasoning)
 			}
 			for _, tc := range msg.ToolCalls {
 				m.ToolCallsTotal++
 				m.ToolCallsByName[tc.Function.Name]++
 				if tc.ID != "" {
 					toolNameByID[tc.ID] = tc.Function.Name
+				}
+				switch tc.Function.Name {
+				case "read", "bash":
+					if !seenModify {
+						inspectedBeforeModify = true
+					}
+				case "write", "edit":
+					if !seenModify && !inspectedBeforeModify {
+						m.BlindWrite = true
+					}
+					seenModify = true
 				}
 				if tc.Function.Name == "edit" {
 					m.EditCalls++
@@ -89,6 +108,16 @@ func ComputeMetrics(messages []contract.ChatMessage, passed bool) Metrics {
 	}
 	m.HasRecovery = passed && m.ToolErrorsTotal > 0
 	return m
+}
+
+func countCJK(s string) int {
+	n := 0
+	for _, r := range s {
+		if (r >= 0x4E00 && r <= 0x9FFF) || (r >= 0x3400 && r <= 0x4DBF) {
+			n++
+		}
+	}
+	return n
 }
 
 func looksLikeToolError(output string) bool {

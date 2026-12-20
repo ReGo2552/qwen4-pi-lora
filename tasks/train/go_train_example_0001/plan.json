@@ -74,9 +74,9 @@
       ]
     },
     {
-      "reasoning_content": "Run go vet and go test -race to verify.",
+      "reasoning_content": "Run go vet and go test -race with -timeout 10s so any deadlock fails fast.",
       "tool_calls": [
-        { "name": "bash", "arguments": { "command": "go vet ./... && go test -race -count=1 ./..." } }
+        { "name": "bash", "arguments": { "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..." } }
       ]
     },
     {

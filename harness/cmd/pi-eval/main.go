@@ -341,6 +341,8 @@ func printSummary(s runner.Summary) {
 	fmt.Printf("Avg comp tokens:    %.1f\n", s.AvgCompletionTokens)
 	fmt.Printf("Avg reasoning ch:   %.1f\n", s.AvgReasoningChars)
 	fmt.Printf("Edit 1st-try rate:  %.1f%% (%d edit calls, %d errors; %d write calls)\n", s.EditFirstTryRate*100, s.EditCallsTotal, s.EditErrorsTotal, s.WriteCallsTotal)
+	fmt.Printf("Blind-write tasks:  %d/%d\n", s.BlindWriteTasks, s.TotalTasks)
+	fmt.Printf("CJK leakage:        %d/%d tasks (%d chars)\n", s.CJKAffectedTasks, s.TotalTasks, s.CJKCharsTotal)
 
 	cats := make([]string, 0, len(s.ByCategory))
 	for k := range s.ByCategory {
