@@ -1,0 +1,16 @@
+{
+  "id": "anc_pi_0019",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "history",
+    "nested-state",
+    "multifile",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В редакторе cue-desk откат иногда меняет счётчики истории, но оставляет отредактированную метку в дорожке; после бесполезной команды ещё и пропадает redo. Почини replay(initial,actions) в editor.mjs, не переписывая существующие обработчики команд. node cli.mjs читает {initial,actions} и возвращает {state,undo,redo}, где undo/redo — числа доступных шагов. Каждый результативный edit сохраняет независимый снимок прошлого состояния и очищает redo, а не изменившая ничего команда не влияет ни на один стек. undo/redo восстанавливают всё дерево (дорожки, метки, теги и их порядок), пустые стеки ничего не делают. События вроде cue.label, tag.add, track.gain и cue.transfer уже определены в таблице commands. Начальный документ менять нельзя."
+}

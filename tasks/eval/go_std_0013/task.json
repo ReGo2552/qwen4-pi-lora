@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0013",
+  "category": "go",
+  "tags": [
+    "net/http",
+    "i18n",
+    "content-negotiation"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix the local notice board's GET /greeting in NewHandler() http.Handler. Select en, ru or de from Accept-Language. Discard unknown tokens and entries whose q is malformed/outside (0,1]. Default q=1; ties use header order. Match region variants by primary subtag, case-insensitively; default to en when nothing matches. Return the existing one-line greeting, Content-Language and Vary: Accept-Language. The wildcard is not a supported token."
+}

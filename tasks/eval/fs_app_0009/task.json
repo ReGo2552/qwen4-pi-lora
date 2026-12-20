@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0009",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "post",
+    "playlist-clock"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Count valid M:SS durations (minutes >= 0, seconds exactly two digits from 00 to 59). Ignore blank and malformed rows rather than treating them as zero-length tracks. Return tracks=N and a normalized total as H:MM:SS. Do not lose complete hours. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #lines, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /api/duration; JSON {lines:string} → {\"summary\":[string, …]}; malformed JSON → 400."
+}

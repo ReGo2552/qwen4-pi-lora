@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Лист дегустации</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Лист дегустации</h1>
+    <p>Подбор блюд по нежелательным ингредиентам.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Лист дегустации">
+<fieldset id="avoid"><legend>Не показывать блюда с…</legend>
+<label><input type="checkbox" value="milk">Молоком</label>
+<label><input type="checkbox" value="nuts">Орехами</label>
+<label><input type="checkbox" value="oats">Овсом</label></fieldset>
+<ul id="menu"></ul><p id="empty" hidden>Ничего не найдено</p>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,402 @@
+{
+  "panel-1": {
+    "tare": 19,
+    "units": 12,
+    "grams": 8
+  },
+  "panel-2": {
+    "tare": 20,
+    "units": 24,
+    "grams": 16
+  },
+  "panel-3": {
+    "tare": 21,
+    "units": 36,
+    "grams": 24
+  },
+  "panel-4": {
+    "tare": 22,
+    "units": 48,
+    "grams": 32
+  },
+  "panel-5": {
+    "tare": 23,
+    "units": 60,
+    "grams": 40
+  },
+  "panel-6": {
+    "tare": 24,
+    "units": 72,
+    "grams": 48
+  },
+  "panel-7": {
+    "tare": 25,
+    "units": 84,
+    "grams": 56
+  },
+  "panel-8": {
+    "tare": 26,
+    "units": 96,
+    "grams": 64
+  },
+  "frame-1": {
+    "tare": 13,
+    "units": 8,
+    "grams": 7
+  },
+  "frame-2": {
+    "tare": 14,
+    "units": 16,
+    "grams": 14
+  },
+  "frame-3": {
+    "tare": 15,
+    "units": 24,
+    "grams": 21
+  },
+  "frame-4": {
+    "tare": 16,
+    "units": 32,
+    "grams": 28
+  },
+  "frame-5": {
+    "tare": 17,
+    "units": 40,
+    "grams": 35
+  },
+  "frame-6": {
+    "tare": 18,
+    "units": 48,
+    "grams": 42
+  },
+  "frame-7": {
+    "tare": 19,
+    "units": 56,
+    "grams": 49
+  },
+  "frame-8": {
+    "tare": 20,
+    "units": 64,
+    "grams": 56
+  },
+  "bracket-1": {
+    "tare": 5,
+    "units": 7,
+    "grams": 5
+  },
+  "bracket-2": {
+    "tare": 6,
+    "units": 14,
+    "grams": 10
+  },
+  "bracket-3": {
+    "tare": 7,
+    "units": 21,
+    "grams": 15
+  },
+  "bracket-4": {
+    "tare": 8,
+    "units": 28,
+    "grams": 20
+  },
+  "bracket-5": {
+    "tare": 9,
+    "units": 35,
+    "grams": 25
+  },
+  "bracket-6": {
+    "tare": 10,
+    "units": 42,
+    "grams": 30
+  },
+  "bracket-7": {
+    "tare": 11,
+    "units": 49,
+    "grams": 35
+  },
+  "bracket-8": {
+    "tare": 12,
+    "units": 56,
+    "grams": 40
+  },
+  "spacer-1": {
+    "tare": 3,
+    "units": 3,
+    "grams": 4
+  },
+  "spacer-2": {
+    "tare": 4,
+    "units": 6,
+    "grams": 8
+  },
+  "spacer-3": {
+    "tare": 5,
+    "units": 9,
+    "grams": 12
+  },
+  "spacer-4": {
+    "tare": 6,
+    "units": 12,
+    "grams": 16
+  },
+  "spacer-5": {
+    "tare": 7,
+    "units": 15,
+    "grams": 20
+  },
+  "spacer-6": {
+    "tare": 8,
+    "units": 18,
+    "grams": 24
+  },
+  "spacer-7": {
+    "tare": 9,
+    "units": 21,
+    "grams": 28
+  },
+  "spacer-8": {
+    "tare": 10,
+    "units": 24,
+    "grams": 32
+  },
+  "knob-1": {
+    "tare": 2,
+    "units": 5,
+    "grams": 4
+  },
+  "knob-2": {
+    "tare": 3,
+    "units": 10,
+    "grams": 8
+  },
+  "knob-3": {
+    "tare": 4,
+    "units": 15,
+    "grams": 12
+  },
+  "knob-4": {
+    "tare": 5,
+    "units": 20,
+    "grams": 16
+  },
+  "knob-5": {
+    "tare": 6,
+    "units": 25,
+    "grams": 20
+  },
+  "knob-6": {
+    "tare": 7,
+    "units": 30,
+    "grams": 24
+  },
+  "knob-7": {
+    "tare": 8,
+    "units": 35,
+    "grams": 28
+  },
+  "knob-8": {
+    "tare": 9,
+    "units": 40,
+    "grams": 32
+  },
+  "pack-1": {
+    "tare": 9,
+    "units": 9,
+    "grams": 9
+  },
+  "pack-2": {
+    "tare": 10,
+    "units": 18,
+    "grams": 18
+  },
+  "pack-3": {
+    "tare": 11,
+    "units": 27,
+    "grams": 27
+  },
+  "pack-4": {
+    "tare": 12,
+    "units": 36,
+    "grams": 36
+  },
+  "pack-5": {
+    "tare": 13,
+    "units": 45,
+    "grams": 45
+  },
+  "pack-6": {
+    "tare": 14,
+    "units": 54,
+    "grams": 54
+  },
+  "pack-7": {
+    "tare": 15,
+    "units": 63,
+    "grams": 63
+  },
+  "pack-8": {
+    "tare": 16,
+    "units": 72,
+    "grams": 72
+  },
+  "sleeve-1": {
+    "tare": 4,
+    "units": 4,
+    "grams": 6
+  },
+  "sleeve-2": {
+    "tare": 5,
+    "units": 8,
+    "grams": 12
+  },
+  "sleeve-3": {
+    "tare": 6,
+    "units": 12,
+    "grams": 18
+  },
+  "sleeve-4": {
+    "tare": 7,
+    "units": 16,
+    "grams": 24
+  },
+  "sleeve-5": {
+    "tare": 8,
+    "units": 20,
+    "grams": 30
+  },
+  "sleeve-6": {
+    "tare": 9,
+    "units": 24,
+    "grams": 36
+  },
+  "sleeve-7": {
+    "tare": 10,
+    "units": 28,
+    "grams": 42
+  },
+  "sleeve-8": {
+    "tare": 11,
+    "units": 32,
+    "grams": 48
+  },
+  "gasket-1": {
+    "tare": 3,
+    "units": 8,
+    "grams": 8
+  },
+  "gasket-2": {
+    "tare": 4,
+    "units": 16,
+    "grams": 16
+  },
+  "gasket-3": {
+    "tare": 5,
+    "units": 24,
+    "grams": 24
+  },
+  "gasket-4": {
+    "tare": 6,
+    "units": 32,
+    "grams": 32
+  },
+  "gasket-5": {
+    "tare": 7,
+    "units": 40,
+    "grams": 40
+  },
+  "gasket-6": {
+    "tare": 8,
+    "units": 48,
+    "grams": 48
+  },
+  "gasket-7": {
+    "tare": 9,
+    "units": 56,
+    "grams": 56
+  },
+  "gasket-8": {
+    "tare": 10,
+    "units": 64,
+    "grams": 64
+  },
+  "tray-1": {
+    "tare": 7,
+    "units": 10,
+    "grams": 7
+  },
+  "tray-2": {
+    "tare": 8,
+    "units": 20,
+    "grams": 14
+  },
+  "tray-3": {
+    "tare": 9,
+    "units": 30,
+    "grams": 21
+  },
+  "tray-4": {
+    "tare": 10,
+    "units": 40,
+    "grams": 28
+  },
+  "tray-5": {
+    "tare": 11,
+    "units": 50,
+    "grams": 35
+  },
+  "tray-6": {
+    "tare": 12,
+    "units": 60,
+    "grams": 42
+  },
+  "tray-7": {
+    "tare": 13,
+    "units": 70,
+    "grams": 49
+  },
+  "tray-8": {
+    "tare": 14,
+    "units": 80,
+    "grams": 56
+  },
+  "tube-1": {
+    "tare": 6,
+    "units": 4,
+    "grams": 12
+  },
+  "tube-2": {
+    "tare": 7,
+    "units": 8,
+    "grams": 24
+  },
+  "tube-3": {
+    "tare": 8,
+    "units": 12,
+    "grams": 36
+  },
+  "tube-4": {
+    "tare": 9,
+    "units": 16,
+    "grams": 48
+  },
+  "tube-5": {
+    "tare": 10,
+    "units": 20,
+    "grams": 60
+  },
+  "tube-6": {
+    "tare": 11,
+    "units": 24,
+    "grams": 72
+  },
+  "tube-7": {
+    "tare": 12,
+    "units": 28,
+    "grams": 84
+  },
+  "tube-8": {
+    "tare": 13,
+    "units": 32,
+    "grams": 96
+  }
+}

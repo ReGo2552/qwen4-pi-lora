@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0034",
+  "category": "web",
+  "tags": [
+    "rounding",
+    "per-item",
+    "inputs"
+  ],
+  "difficulty": "easy",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "In #items each li contains an input[data-sku] for desired pieces. Ship whole packs per item: round each positive request UP to its pack size independently; zero/blank requests contribute nothing. #packs is total packages, #actual is total pieces shipped, and #spare is shipped minus requested. Quantities are nonnegative integers. Recalculate on every edit including decreasing a single row; never combine partial packs of different SKUs. Interface selectors: #items, #packs, #actual, #spare. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

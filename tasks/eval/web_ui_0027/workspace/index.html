@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Форма нового выпуска</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Форма нового выпуска</h1>
+    <p>Редактор вводит шифр выпуска и две короткие подписи.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Форма нового выпуска">
+<form id="edition" novalidate><label id="left">Шифр<input id="code"></label>
+<label id="right">Название<input id="title"></label><p id="summary" role="status">Введите данные выпуска</p>
+<button id="submit" type="submit">Подтвердить</button></form>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

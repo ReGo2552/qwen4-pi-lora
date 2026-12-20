@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0004",
+  "category": "anchor",
+  "tags": [
+    "multifile",
+    "manifest",
+    "rounding",
+    "edit_existing"
+  ],
+  "difficulty": "easy",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix packingList(rows) in packing.mjs. node cli.mjs reads an array of {sku,amount} from stdin and returns JSON rows {sku,boxes,grams} sorted by SKU. First combine positive integer amounts of known SKUs, then count whole boxes including the final partial box. Weight is item grams × amount plus tare × boxes. Ignore unknown SKUs and nonpositive or noninteger amounts. The supplied packages.json is an immutable catalog."
+}

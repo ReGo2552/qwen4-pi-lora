@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0010",
+  "category": "anchor",
+  "tags": [
+    "markdown",
+    "parser",
+    "multifile",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix sectionTitles(md) in headings.mjs. node cli.mjs reads JSON {md} from stdin and returns a JSON array containing only level-two ATX heading texts outside backtick fences. Fences begin at column zero with a run of at least three backticks, optionally followed by a backtick-free info string. A closing line is only backticks (plus optional trailing spaces) and its run must be at least as long as the opening fence. Ignore headings inside unclosed fences. Preserve order and CRLF support; do not rewrite the sample notebook."
+}

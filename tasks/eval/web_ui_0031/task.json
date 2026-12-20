@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0031",
+  "category": "web",
+  "tags": [
+    "parser",
+    "table",
+    "transactional-form"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Repair the import preview for semicolon-separated rows. A quoted cell may contain semicolons and doubled double quotes stand for a literal double quote; preserve empty trailing cells and ignore wholly blank lines. Input is line-oriented (no multiline cells). #preview tbody tr td must show decoded cells in order. If any row contains an unclosed quoted field, #error must be visible and the last valid preview must remain unchanged; a subsequent valid parse clears the error. Interface selectors: #source, #parse, #error, #preview. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

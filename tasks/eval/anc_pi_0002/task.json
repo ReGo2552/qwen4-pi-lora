@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0002",
+  "category": "anchor",
+  "tags": [
+    "calendar",
+    "multifile",
+    "null-vs-missing",
+    "edit_existing"
+  ],
+  "difficulty": "easy",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В кассовом CLI нулевое исключение в календаре означает выходной, но вместо него показывается обычное расписание. Исправь hoursOn(iso) в hours.mjs. node cli.mjs принимает из stdin {\"date\":\"YYYY-MM-DD\"} и возвращает {date, hours, reason}. Присутствующее исключение (даже hours:null) заменяет недельную запись; иначе действуют часы дня недели UTC и причина \"Weekly timetable\". Сохрани календарь и записи о вечерних открытиях."
+}

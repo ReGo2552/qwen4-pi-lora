@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0028",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "stream",
+    "caption-feed"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Stream embedded captions as consecutive chunks of at most width Unicode code points, never splitting a UTF-8 character. Break each caption independently, preserving whitespace and punctuation. Empty/unknown tracks or invalid widths give only done. Use EventSource, close at done and render one row per chunk. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #track, #width, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: GET /events/captions; query → text/event-stream; event: caption (data: JSON string); event: done (data: {})."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0010",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "post",
+    "sound-levels"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Разбей целые значения 0–100 из списка через запятую на три корзины: 0–39 low, 40–69 mid, 70–100 high. Вне диапазона и мусор пропусти. Всегда верни три строки low=N, mid=N, high=N. Нужны корректные общие границы. Сохраните встроенную статику, запуск на ADDR и Routes() http.Handler. Интерфейс: введите параметры в #values и отправьте форму кнопкой #run. Покажите одну строку результата в каждом #results li, заменяя предыдущий результат; после ответа #status содержит число строк. Контракт HTTP: POST /api/histogram; JSON {values:string} → {\"bins\":[string, …]}; невалидный JSON → 400."
+}

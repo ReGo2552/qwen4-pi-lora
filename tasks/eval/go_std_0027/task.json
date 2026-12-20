@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0027",
+  "category": "go",
+  "tags": [
+    "flag",
+    "config",
+    "precedence"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Почини разрешение опций ResolveDisplay(args []string, config io.Reader) (Display,error) в утилите печати. Значения по умолчанию: Color=true, Columns=80, Title=\"Report\"; JSON-объект config может переопределять любые из color/columns/title, пустой поток означает отсутствие конфига. Затем применить только явно указанные CLI-флаги -color, -columns, -title; явный -color=false, -columns=0 и пустой -title= обязательны к учёту. Если флаг повторён, последнее значение выигрывает. Итоговый columns в [0,240]. Некорректный JSON, неизвестный флаг и позиционные аргументы — ошибки."
+}

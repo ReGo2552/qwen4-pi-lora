@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0005",
+  "category": "anchor",
+  "tags": [
+    "shell",
+    "jq",
+    "config-merge",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Профили редактора теряют выключенные флаги. Команда bash resolve.sh принимает JSON {view,patch} и печатает объект {name,density,palette,flags}. База defaults.json переопределяется views.json, затем patch; name берётся из профиля или базы. Словари palette и flags объединяются по ключам. Явное false является итоговым значением, ключ не удаляется. Не добавляй флаги сам и не меняй файлы настроек. Сохрани обработку неизвестного профиля как пустого."
+}

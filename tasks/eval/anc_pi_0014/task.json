@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0014",
+  "category": "anchor",
+  "tags": [
+    "unicode",
+    "multifile",
+    "offsets",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix excerpt(text,from,to) in excerpt.mjs. node cli.mjs accepts {text?,from:[row,column],to:[row,column]} and returns the selected string. Rows and columns are zero-based; to is exclusive. Columns count Unicode code points, not bytes, UTF-16 units or grapheme clusters. Coordinates are valid and ordered. On multiline selections normalize CRLF to LF and preserve blank lines. If text is absent use example/cues.txt; do not edit the cues."
+}

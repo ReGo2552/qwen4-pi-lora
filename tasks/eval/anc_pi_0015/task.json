@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0015",
+  "category": "anchor",
+  "tags": [
+    "document-edit",
+    "multifile",
+    "line-endings",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Исправь refresh(text,items) в handbook.mjs. node cli.mjs принимает {text?,items} и печатает JSON-строку. Только отдельные строки, ТОЧНО равные <!-- stock:begin --> и <!-- stock:end -->, ограничивают обновляемый список. Содержимое первого такого блока замени строками \"- \" + элемент из items по порядку. Вхождения маркеров в прозе не считаются. Если пары нет, верни исходник. Сохрани ручные строки снаружи, формат окончания строк (целиком LF либо CRLF) и наличие последнего перевода строки. Без text используй пример handbook.md, но не переписывай его."
+}

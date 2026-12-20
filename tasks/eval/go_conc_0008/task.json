@@ -1,0 +1,14 @@
+{
+  "id": "go_conc_0008",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "condition",
+    "waiting"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Редактор ждёт не просто «события», а следующей версии документа. Исправь Edition.WaitAfter(ctx, rev): верни (currentRev,text) только когда currentRev>rev; ожидание не должно мешать записи. Если порог уже пройден, вернуть текущий текст сразу. Промежуточные версии могут быть пропущены; все ожидающие должны проснуться. Порог ещё не достигнут и context отменён: вернуть ошибку ctx.Err(). NewEdition(text) задаёт нулевую версию, Edition.Replace повышает её на 1, Edition.Current атомарно возвращает текущую пару."
+}

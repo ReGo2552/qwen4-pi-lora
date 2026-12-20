@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Language cards</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Language cards</h1>
+    <p>Flash cards carry parallel translations that editors can add and remove.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Language cards">
+<ol id="pairs"></ol><div class="controls"><button id="add">Add row</button><button id="export">Export pairs</button></div>
+<label>TSV preview<textarea id="result" rows="4" readonly></textarea></label>
+    </section>
+  </main>
+  <footer>
+    <small>Offline edition</small>
+  </footer>
+</body>
+</html>

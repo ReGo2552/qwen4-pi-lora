@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Пункты самовывоза</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Пункты самовывоза</h1>
+    <p>Форма хранит последний пункт отдельно для каждого города.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Пункты самовывоза">
+<div class="controls"><label>Город <select id="city"><option value="birch">Берёзов</option><option value="lake">Озёрный</option></select></label>
+<label>Пункт <select id="site"></select></label></div>
+<p>Адрес: <output id="address"></output></p>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

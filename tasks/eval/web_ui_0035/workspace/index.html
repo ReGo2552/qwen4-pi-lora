@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Filtered reading queue</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Filtered reading queue</h1>
+    <p>A librarian only wants the visible results affected by a bulk action.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Filtered reading queue">
+<div class="controls"><label>Search <input id="search"></label><label><input id="pending" type="checkbox"> Unread only</label>
+<button id="mark">Mark results read</button></div><ul id="books"></ul><p>Read: <output id="done"></output></p>
+    </section>
+  </main>
+  <footer>
+    <small>Offline edition</small>
+  </footer>
+</body>
+</html>

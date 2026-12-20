@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0021",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "priority-queue",
+    "stable-order",
+    "coalescing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix a shared print scheduler. New(), (*Queue).Offer(id,priority), Cancel(id) bool, Next() (Job,bool), and Len() form the API (Job.ID and Job.Priority). Offer updates an existing job without duplicating it or changing its original arrival position. Highest priority comes first; break ties by original arrival, not alphabetically. Reoffering a canceled job makes it a new arrival. Calls may come from concurrent printers."
+}

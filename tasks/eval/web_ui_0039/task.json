@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0039",
+  "category": "web",
+  "tags": [
+    "localstorage",
+    "migration",
+    "css-variables"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Make v1 settings migrate to the current durable shape. Key reader.v1 stores a JSON object {large:boolean,night:boolean}; map large to size 20 (otherwise 16) and night to theme ink (otherwise paper). Key reader.v2 stores {size:16|20|24,theme:'paper'|'ink'|'sage'} and valid v2 always wins. Skip malformed or ill-typed saved objects; fall back to valid v1 then defaults 16/paper. Save valid v2 on loading/migration and when either control changes. Update #sample font size and background using the existing theme CSS variables; no forced refresh. Interface selectors: #size, #theme, #sample. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

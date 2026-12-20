@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0020",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "board",
+    "palette-history"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "add добавляет непустой цвет в конец. undo и redo отменяют/возвращают по одному добавлению. После undo любое новое add создаёт отдельную ветку истории: прежний redo больше недоступен. Команды на границе и пустой цвет состояние не трогают. Порядок и повторы цветов сохраняются. Сохраните встроенную статику, запуск на ADDR и Routes() http.Handler. Интерфейс: введите параметры в #action, #color и отправьте форму кнопкой #run. Покажите одну строку результата в каждом #results li, заменяя предыдущий результат; после ответа #status содержит число строк. Контракт HTTP: POST /api/palette; JSON {action:string, color:string} → {\"swatches\":[string, …]}; GET /api/palette → {\"swatches\":[string, …]}; плохой JSON → 400; покажи сохранённое состояние после перезагрузки.."
+}

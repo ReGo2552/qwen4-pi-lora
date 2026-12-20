@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0016",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "post",
+    "crew-rotation"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Return a circular left rotation of the comma-separated nonempty names. Signed offsets may exceed the roster size; negative offsets rotate right. Trim names and preserve duplicates. Blank rosters or noninteger offsets yield []. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #names, #offset, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /api/rotation; JSON {names:string, offset:string} → {\"order\":[string, …]}; malformed JSON → 400."
+}

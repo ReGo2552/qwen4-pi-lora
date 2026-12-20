@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0021",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "board",
+    "rehearsal-cues"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "append добавляет уникальную непустую метку. Команда move переставляет существующую cue непосредственно перед before; неизвестная цель или перемещение перед собой ничего не меняют. drop удаляет указанную метку. Порядок всего остального не меняется. Сохраните встроенную статику, запуск на ADDR и Routes() http.Handler. Интерфейс: введите параметры в #action, #cue, #before и отправьте форму кнопкой #run. Покажите одну строку результата в каждом #results li, заменяя предыдущий результат; после ответа #status содержит число строк. Контракт HTTP: POST /api/cues; JSON {action:string, cue:string, before:string} → {\"queue\":[string, …]}; GET /api/cues → {\"queue\":[string, …]}; плохой JSON → 400; покажи сохранённое состояние после перезагрузки.."
+}

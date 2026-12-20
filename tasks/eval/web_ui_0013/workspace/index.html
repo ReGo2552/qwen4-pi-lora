@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Склад ткани</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Склад ткани</h1>
+    <p>Остаток измеряется в метрах, но доступен и в сантиметрах.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Склад ткани">
+<div class="controls"><label>Длина <input type="number" step="any" id="length" value="2.5"></label>
+<label>Единицы <select id="unit"><option value="m">м</option><option value="cm">см</option></select></label>
+<label>Ширина (м) <input id="width" type="number" step="any" value="1.2"></label></div>
+<p>Площадь (м²): <output id="area"></output></p>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

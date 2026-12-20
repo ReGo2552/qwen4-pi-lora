@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0031",
+  "category": "go",
+  "tags": [
+    "io",
+    "streaming",
+    "state-machine"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix NormalizeBreaks(io.Reader, io.Writer) error in the notebook importer. Normalize CRLF pairs and lone CR bytes to exactly one LF, retaining all other bytes; never add a newline at EOF unless there was a trailing CR. Recognize pairs even across short reads, and process n bytes returned together with io.EOF before returning. Flush already-read content before a non-EOF read error and return it, unless emitting that content itself fails. Keep bounded memory; do not read the entire stream at once. Propagate writer errors, including io.ErrShortWrite for a short write with nil error."
+}

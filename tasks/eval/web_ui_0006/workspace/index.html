@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Записка смены</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Записка смены</h1>
+    <p>Заголовок попадает в сводку только после подтверждения.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Записка смены">
+<p>Запись: <strong id="caption">Утренняя смена</strong></p>
+<button id="edit">Редактировать</button>
+<dialog id="editor"><h2>Название смены</h2>
+<label>Новое название <input id="draft"></label>
+<div class="controls"><button id="commit">Сохранить</button><button id="cancel">Отмена</button></div>
+</dialog>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

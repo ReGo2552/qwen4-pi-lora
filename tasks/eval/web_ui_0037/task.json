@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0037",
+  "category": "web",
+  "tags": [
+    "keyboard-input",
+    "chips",
+    "normalization"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "#entry accepts a label on Enter or comma. Trim and collapse whitespace in names; labels are case-insensitively unique and keep first spelling/insertion order. On a commit the editor clears even for a duplicate or blank. Empty Backspace removes the last label, but Backspace in a nonempty editor must only edit text. In #tags each li has a span and its own remove button; removal must only affect that label. #length displays how many labels remain. Interface selectors: #entry, #tags, #length. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

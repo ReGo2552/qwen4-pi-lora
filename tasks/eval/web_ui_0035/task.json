@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0035",
+  "category": "web",
+  "tags": [
+    "bulk-action",
+    "filtered-view",
+    "identity"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "#mark should mark only currently visible books as read; earlier marks persist when filters change. A second bulk action must not toggle items back or modify hidden books. #search is a case-insensitive title substring; #pending hides read items. In #books li each row has a span title and a checkbox reflecting its state. Keep the original order; #done reports read count over the entire catalog, even on an empty filter. Interface selectors: #search, #pending, #mark, #books, #done. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

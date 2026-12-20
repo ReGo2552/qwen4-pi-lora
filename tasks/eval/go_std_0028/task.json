@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0028",
+  "category": "go",
+  "tags": [
+    "io/fs",
+    "walkdir",
+    "filesystem"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Repair DiscoverExhibits(fsys fs.FS, start string) ([]string,error) in the gallery indexer. Within the directory start, find regular files named exhibit.json and return their parent directory paths in slash-separated paths relative to start (the start itself is '.'). A directory containing a regular marker named .nolist must not contribute itself or any descendants. A directory named .nolist is not a marker. Sort the results lexicographically. Missing or non-directory starts and non-not-found filesystem errors must be reported. Do not follow symlinks."
+}

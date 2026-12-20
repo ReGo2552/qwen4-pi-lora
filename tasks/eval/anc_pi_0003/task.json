@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0003",
+  "category": "anchor",
+  "tags": [
+    "multifile",
+    "localization",
+    "resources",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "После миграции локализации пропал намеренно пустой текст. Почини translate(lang,key,vars) в i18n.mjs, не редактируя locales/. CLI node cli.mjs читает JSON {lang,key,vars} из stdin и печатает JSON-строку. Пустая строка является переводом; только отсутствующий ключ ищется в en, затем возвращается сам key. Все {имя} подставляй (включая 0); для отсутствующей переменной оставь маркер. Язык вне списка переходит на en."
+}

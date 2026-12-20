@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0023",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "board",
+    "ballot-tally"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "vote задаёт ровно один выбор участника. При переголосовании голос переносится, а не дублируется. clear снимает голос данного участника. Игнорируй пустого участника/пустой выбор. Результат: только положительные суммы, строки «название=число» по алфавиту. Сохраните встроенную статику, запуск на ADDR и Routes() http.Handler. Интерфейс: введите параметры в #action, #member, #pick и отправьте форму кнопкой #run. Покажите одну строку результата в каждом #results li, заменяя предыдущий результат; после ответа #status содержит число строк. Контракт HTTP: POST /api/ballots; JSON {action:string, member:string, pick:string} → {\"tally\":[string, …]}; GET /api/ballots → {\"tally\":[string, …]}; плохой JSON → 400; покажи сохранённое состояние после перезагрузки.."
+}

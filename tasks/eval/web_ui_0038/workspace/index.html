@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>League heat sheet</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>League heat sheet</h1>
+    <p>The board uses competition ranks and keeps registration order on ties.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="League heat sheet">
+<div class="controls"><label>Entrant <select id="entrant"></select></label><label>Points <input id="points" type="number" step="1"></label>
+<button id="save">Record</button></div><table id="scores"><thead><tr><th>Place</th><th>Name</th><th>Score</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <footer>
+    <small>Offline edition</small>
+  </footer>
+</body>
+</html>

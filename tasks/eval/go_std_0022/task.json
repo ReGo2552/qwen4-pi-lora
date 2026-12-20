@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0022",
+  "category": "go",
+  "tags": [
+    "compress/gzip",
+    "bufio",
+    "io"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix ListNotebooks(io.Reader, io.Writer) error: a notebook bundle is a concatenation of independent gzip members, not one text document. Report one TSV row per verified member, in stream order: gzip header name (or '-' if empty), uncompressed byte count, number of text lines. Count each LF and one final line only if the nonempty content lacks a final LF. Empty input is a valid bundle with no rows. Support non-seekable short readers. A corrupt or incomplete member must return an error; do not emit its row but retain completed rows."
+}

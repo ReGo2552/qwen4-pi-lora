@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0025",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "board",
+    "session-stopwatch"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "An explicitly clocked stopwatch starts paused at 0. start at integer tick T begins/resumes; pause at T adds T-startToThisRun only once; read at T reveals elapsed ticks without mutating state. GET reports the last submitted display. Repeated start or pause must not restart a running interval or count a paused interval twice. Negative or backward ticks are ignored. Show running or paused, then elapsed=N. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #action, #tick, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /api/watch; JSON {action:string, tick:string} → {\"display\":[string, …]}; GET /api/watch → {\"display\":[string, …]}; bad JSON → 400; restore the current snapshot on page reload.."
+}

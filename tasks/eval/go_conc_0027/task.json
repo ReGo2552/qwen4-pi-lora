@@ -1,0 +1,15 @@
+{
+  "id": "go_conc_0027",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "channel-zip",
+    "idle-stream",
+    "cancellation"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Two microphones produce independent channel streams. Fix Zip(ctx,left,right) <-chan Pair, where Pair.Left and Pair.Right are int. Pair the Nth value from each side, emit in sequence, and stop at the shorter side. In particular either side can be idle forever if the opposite side closes before sending any samples; don't wait on one side unconditionally or accumulate unbounded unmatched samples. Cancellation must release a blocked send or receive. Never close caller-owned inputs."
+}

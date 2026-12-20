@@ -1,0 +1,16 @@
+{
+  "id": "go_conc_0019",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "cache",
+    "invalidation",
+    "inflight",
+    "callbacks"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "После смены афиши старый, медленный рендер иногда снова попадает в кэш. Исправь New(), (*Cache).Read(key,build func() string) string, Forget(key) и Peek(key) (string,bool). Первый начатый Read может вернуть свой старый результат вызывающему, но после Forget не должен публиковать его в новом поколении кэша. Другие ключи остаются в кэше. Выполняй build без блокировки; новый рендер того же ключа не должен ждать предыдущий."
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Лента смен</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Лента смен</h1>
+    <p>Длинная запись не должна уносить заголовок списка.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Лента смен">
+<label>Вид <select id="kind"><option value="">Все</option><option value="day">День</option><option value="eve">Вечер</option></select></label>
+<div id="window" tabindex="0" aria-label="Смены"><div id="bar">Смены: <span id="shown"></span></div><ol id="entries"></ol></div>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

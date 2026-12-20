@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0027",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "stream",
+    "score-bulletin"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Сгенерируй события табло матча. H добавляет очко хозяевам, A гостям, X отменяет последнее засчитанное очко любой стороны. X без истории и посторонние символы не дают события. На каждое изменение выведи «H:A» в порядке журнала. Показывай результат через EventSource; на done закрой соединение. Сохраните встроенную статику, запуск на ADDR и Routes() http.Handler. Интерфейс: введите параметры в #match и отправьте форму кнопкой #run. Покажите одну строку результата в каждом #results li, заменяя предыдущий результат; после ответа #status содержит число строк. Контракт HTTP: GET /events/score; query → text/event-stream; event: score (data: JSON string); event: done (data: {})."
+}

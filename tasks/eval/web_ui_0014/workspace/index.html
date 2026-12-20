@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Ведомость абонементов</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Ведомость абонементов</h1>
+    <p>Счётчик различает активные, будущие и закончившиеся записи.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Ведомость абонементов">
+<label>Состояние на <input id="asof" type="date" value="2025-03-10"></label>
+<table id="ledger"><thead><tr><th>Абонемент</th><th>Статус</th></tr></thead><tbody></tbody></table>
+<p>Активных: <output id="active"></output></p>
+    </section>
+  </main>
+  <footer>
+    <small>Автономная версия</small>
+  </footer>
+</body>
+</html>

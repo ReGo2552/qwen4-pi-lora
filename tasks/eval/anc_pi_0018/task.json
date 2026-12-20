@@ -1,0 +1,15 @@
+{
+  "id": "anc_pi_0018",
+  "category": "anchor",
+  "tags": [
+    "large-file",
+    "numeric",
+    "affine-units",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В журнале измерений смешались абсолютная температура и её изменение. Почини convert(value,from,to,kind=\"absolute\") в большом units.mjs. node cli.mjs получает {value,from,to,kind?} и выводит JSON-число либо null. Для абсолютного измерения каноническая величина = значение × scale + offset, для разности (kind:\"delta\") offset обеих единиц не участвует. Обратное преобразование должно вернуть число в целевых единицах. Неизвестная единица, несовпадение dimension или нечисловое значение дают null. Каталог единиц и поведение длины, массы, времени и т.д. оставь как есть; округление не добавляй."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "go_std_0019",
+  "category": "go",
+  "tags": [
+    "encoding/json",
+    "merge-patch",
+    "preservation"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Fix PatchPreferences(io.Reader, io.Writer) error. It reads exactly two adjacent JSON values, existing preferences and a merge patch. When patch is an object, recursively merge its members with a target object (nonobject target starts empty); a null member deletes that key. All nonobject patches, including arrays and top-level null, replace the target as a single value. Preserve integer precision. Emit JSON via encoding/json with sorted object keys and a trailing newline; missing/extra values or invalid JSON must be errors."
+}

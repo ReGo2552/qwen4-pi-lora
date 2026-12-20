@@ -1,0 +1,15 @@
+{
+  "id": "fs_app_0019",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "board",
+    "loan-desk"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "check adds an unlisted nonempty book with a 14-day term. renew extends a current term by seven days (not reset to seven). return removes it. Rechecking an active loan is a no-op. Emit title:days sorted by title; multiple submissions and browser reloads share one desk. Keep the embedded assets, ADDR listener and Routes() http.Handler. Fill #action, #book, then submit with #run. Replace the items under #results (one string per li) and set #status to the row count after each response. HTTP contract: POST /api/loans; JSON {action:string, book:string} → {\"loans\":[string, …]}; GET /api/loans → {\"loans\":[string, …]}; bad JSON → 400; restore the current snapshot on page reload.."
+}

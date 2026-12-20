@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0032",
+  "category": "web",
+  "tags": [
+    "intervals",
+    "form-validation",
+    "ordering"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "Repair #reserve: #from and #until form a half-open interval [start,end) on a single day. Reject missing times, end <= start, and positive overlap with any existing booking. Touching endpoints are allowed. On acceptance insert into #slots li in chronological order as HH:MM–HH:MM and show “Booked” in #message. On rejection leave the list unchanged; show “Conflict” for overlap or “Invalid time” for invalid input. Check against all rows, not just the first. Interface selectors: #reserve, #from, #until, #book, #message, #slots. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "web_ui_0033",
+  "category": "web",
+  "tags": [
+    "bar-chart",
+    "signed-values",
+    "responsive-scale"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "The chart in #plot uses one symmetrical scale: zero is always the horizontal middle of every .track, negative .bar rectangles extend left of it and positive bars extend right. Use the maximum absolute value in the selected #period for both sides; a maximum magnitude fills half a track and zero has zero width. The order and signed data labels in .reading must follow the chosen series. Recompute proportions on filtering and resizing, including at 390px (geometry tolerance 2px). Interface selectors: #period, #plot. Keep the app offline, dependency-free and free of page-level horizontal overflow at 1280 and 390 px."
+}
