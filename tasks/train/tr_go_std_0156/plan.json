@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "elf_note_directory_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "elf_note_directory.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "elf_note_directory.go",
+            "edits": [
+              {
+                "oldText": "\t\tdata = data[12:]\n\t\tnp, dp := n, d\n\t\tif np+dp > uint64(len(data)) {\n",
+                "newText": "\t\tdata = data[12:]\n\t\tnp, dp := (n+3)&^3, (d+3)&^3\n\t\tif np+dp > uint64(len(data)) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "elf_note_directory.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "elf_note_directory.go",
+            "edits": [
+              {
+                "oldText": "\t\tdata = data[12:]\n\t\tnp, dp := n, (d+3)&^3\n\t\tif np+dp > uint64(len(data)) {\n",
+                "newText": "\t\tdata = data[12:]\n\t\tnp, dp := (n+3)&^3, (d+3)&^3\n\t\tif np+dp > uint64(len(data)) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен elf_note_directory.go.\nИ имя, и данные ELF note выравниваются отдельно, поэтому паддинг не попадает в дескриптор.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0182",
+  "category": "web",
+  "tags": [
+    "bottle-choir",
+    "create_component",
+    "desk"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Arrange a bottle choir in three front slots. Put exchanges the bottle in the selected front slot with the hand; it works equally when either is empty. Fetch brings a named bottle from the cupboard to an EMPTY hand only if it is not already on stage. Shelve returns just the hand to the cupboard. The same bottle may not appear in two places, and empty slots display a dash. At a control button, F6 moves focus to the next control button and Shift+F6 to the previous, wrapping both ways without applying actions. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

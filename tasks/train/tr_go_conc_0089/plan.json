@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/edition.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/labelmedian.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/labelmedian_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/edition.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn m.revision\n\t}\n\tfor idx := len(rows) - 1; idx >= 0; idx-- {\n\t\trow := rows[idx]\n\t\tm.marks[row.Key] = row.Value\n\t}\n",
+                "newText": "\t\treturn m.revision\n\t}\n\tfor _, row := range rows {\n\t\tm.marks[row.Key] = row.Value\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/labelmedian.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif a > b {\n\t\tb = c\n\t}\n\treturn b, true\n",
+                "newText": "\t}\n\tif a > b {\n\t\tb = a\n\t}\n\treturn b, true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены edition.go, labelmedian.go.\nМедиана трёх соседних секций учитывает нулевые значения.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

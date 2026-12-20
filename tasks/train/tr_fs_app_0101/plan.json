@@ -1,0 +1,123 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stall_maps.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_archive.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/stall-maps.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run TestExample ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stall_maps.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tpeak[k] = count[k]\n",
+                "newText": "\t\t\tpeak[k] = max(peak[k], count[k])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_archive.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn f.history[len(f.history)-1]\n",
+                "newText": "\t\t\treturn f.history[at]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/stall-maps.mjs",
+            "edits": [
+              {
+                "oldText": "  el(\"prev\").addEventListener(\"click\",() => run(() => load({at:Math.max(0,saved.revision-1)})));\n",
+                "newText": "  el(\"prev\").addEventListener(\"click\",() => run(() => load({at:Math.max(0,frame.revision-1)})));\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/stall-maps.mjs && node site/stall-maps.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил stall_maps.go и site/stall-maps.mjs.\nИсправил обработку редакций в service_archive.go.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

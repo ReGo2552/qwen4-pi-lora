@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Concertina fan gauge</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="paper-fans.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="exhibit" id="paper-fans">
+      <header class="mast">
+        <p class="edition">Concertina fan gauge / Exhibit</p>
+        <h1>Concertina fan gauge</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="paper-fans-operations">
+          <h2 id="paper-fans-operations">Controls</h2>
+          <form data-intent="pleat" class="action-card">
+            <fieldset>
+              <legend>Pleat</legend>
+              <label for="paper-fans-pleat">Pleat: value</label>
+              <input id="paper-fans-pleat" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="pleat">Pleat</button>
+            </fieldset>
+          </form>
+          <form data-intent="turn" class="action-card">
+            <fieldset>
+              <legend>Turn inside out</legend>
+
+              <button type="submit" data-command="turn">Turn inside out</button>
+            </fieldset>
+          </form>
+          <form data-intent="unpleat" class="action-card">
+            <fieldset>
+              <legend>Unpleat</legend>
+
+              <button type="submit" data-command="unpleat">Unpleat</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="paper-fans-reading">
+          <h2 id="paper-fans-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

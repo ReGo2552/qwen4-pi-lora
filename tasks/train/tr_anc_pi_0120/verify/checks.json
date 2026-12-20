@@ -1,0 +1,87 @@
+[
+  {
+    "name": "use declared priority",
+    "request": {
+      "merges": [
+        [
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "words": [
+        "abca",
+        "bc"
+      ]
+    },
+    "want": [
+      [
+        "a",
+        "bc",
+        "a"
+      ],
+      [
+        "bc"
+      ]
+    ]
+  },
+  {
+    "name": "inverted pair priority without duplicate",
+    "request": {
+      "merges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "words": [
+        "abc",
+        "abcabc"
+      ]
+    },
+    "want": [
+      [
+        "ab",
+        "c"
+      ],
+      [
+        "ab",
+        "c",
+        "ab",
+        "c"
+      ]
+    ]
+  },
+  {
+    "name": "overlap left to right",
+    "request": {
+      "merges": [
+        [
+          "a",
+          "a"
+        ]
+      ],
+      "words": [
+        "aaaaa"
+      ]
+    },
+    "want": [
+      [
+        "aa",
+        "aa",
+        "a"
+      ]
+    ]
+  }
+]

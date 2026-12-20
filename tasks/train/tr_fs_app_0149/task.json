@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0149",
+  "category": "fullstack",
+  "tags": [
+    "show-recalls",
+    "archive",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Showroom recall sections. Every line is a shelf scan (word labels, duplicates allowed). For each adjacent PAIR of scans, report labels present in the earlier scan and absent from the later one. Keep first-occurrence order from the earlier scan and output each missing label once. Return one comma-separated row per pair, or - for none. Keep immutable editions 0,1,…; a GET with at=N returns exactly that edition. Previous steps backward from the displayed edition, not from the latest one. Latest returns to the live edition. Display in #insight the number of missing-label appearances over all adjacent scan pairs: '-' counts as zero, a label missing in two comparisons counts twice. Keep the existing API at /api/show-recalls, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

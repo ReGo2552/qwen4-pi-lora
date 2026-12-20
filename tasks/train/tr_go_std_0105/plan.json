@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "clocked_bus_capture_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "clocked_bus_capture_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "clocked_bus_capture.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "clocked_bus_capture_source.go",
+            "edits": [
+              {
+                "oldText": "\t\"clock\":  {numeric(0, 100000), literal(\"0\", \"1\")},\n\t\"data\":   {numeric(0, 100000), numeric(0, 32767)},\n\t\"enable\": {numeric(0, 100000), literal(\"0\", \"1\")},\n",
+                "newText": "\t\"clock\":  {numeric(0, 100000), literal(\"0\", \"1\")},\n\t\"data\":   {numeric(0, 100000), numeric(0, 65535)},\n\t\"enable\": {numeric(0, 100000), literal(\"0\", \"1\")},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "clocked_bus_capture.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif clock != old && gate {\n\t\t\tout = append(out, fmt.Sprintf(\"%d=%d\", tick, bus))\n",
+                "newText": "\t\t}\n\t\tif !old && clock && gate {\n\t\t\tout = append(out, fmt.Sprintf(\"%d=%d\", tick, bus))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated clocked_bus_capture_source.go and clocked_bus_capture.go.\nThe viewer samples only an enabled rising edge and accepts the full 16-bit bus range.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

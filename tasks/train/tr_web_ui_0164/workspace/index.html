@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Glaze board witness tiles</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="glaze-board.css">
+    <script type="module" src="glaze-board-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="exhibit" id="glaze-board">
+      <header class="mast">
+        <p class="edition">Glaze board witness tiles / Exhibit</p>
+        <h1>Glaze board witness tiles</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="glaze-board-operations">
+          <h2 id="glaze-board-operations">Controls</h2>
+          <form data-intent="place" class="action-card">
+            <fieldset>
+              <legend>Place</legend>
+              <label for="glaze-board-place">Place: choice</label>
+              <select name="value" id="glaze-board-place"><option value="a">a</option><option value="b">b</option><option value="c">c</option></select>
+              <button type="submit" data-command="place">Place</button>
+            </fieldset>
+          </form>
+          <form data-intent="dip" class="action-card">
+            <fieldset>
+              <legend>Dip</legend>
+              <label for="glaze-board-dip">Dip: choice</label>
+              <select name="value" id="glaze-board-dip"><option value="moss">moss</option><option value="sand">sand</option><option value="grey">grey</option></select>
+              <button type="submit" data-command="dip">Dip</button>
+            </fieldset>
+          </form>
+          <form data-intent="fire" class="action-card">
+            <fieldset>
+              <legend>Fire</legend>
+              <label for="glaze-board-fire">Fire: choice</label>
+              <select name="value" id="glaze-board-fire"><option value="a">a</option><option value="b">b</option><option value="c">c</option></select>
+              <button type="submit" data-command="fire">Fire</button>
+            </fieldset>
+          </form>
+          <form data-intent="lift" class="action-card">
+            <fieldset>
+              <legend>Lift</legend>
+              <label for="glaze-board-lift">Lift: choice</label>
+              <select name="value" id="glaze-board-lift"><option value="a">a</option><option value="b">b</option><option value="c">c</option></select>
+              <button type="submit" data-command="lift">Lift</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="glaze-board-reading">
+          <h2 id="glaze-board-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Use the field label to pin the live reading.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

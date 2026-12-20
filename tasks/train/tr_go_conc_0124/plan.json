@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/reservoirtray.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/weirvolume.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/weirvolume_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/reservoirtray_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/reservoirtray.go",
+            "edits": [
+              {
+                "oldText": "\ttotal := 0\n\tfor _, l := range lanes {\n\t\ttotal += t.tanks[l]\n\t\tseen[l] = true\n\t}\n\tif total < capacity {\n",
+                "newText": "\ttotal := 0\n\tfor _, l := range lanes {\n\t\tif !seen[l] {\n\t\t\ttotal += t.tanks[l]\n\t\t\tseen[l] = true\n\t\t}\n\t}\n\tif total < capacity {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/weirvolume.go",
+            "edits": [
+              {
+                "oldText": "\t\tif n > 0 {\n\t\t\tq := s.volume / n\n\t\t\ts.volume = 0\n\t\t\treturn []int{q}\n\t\t}\n",
+                "newText": "\t\tif n > 0 {\n\t\t\tq := s.volume / n\n\t\t\ts.volume %= n\n\t\t\treturn []int{q}\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated reservoirtray.go, weirvolume.go.\nSpills retain the unmeasured remainder and handle an empty reservoir.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

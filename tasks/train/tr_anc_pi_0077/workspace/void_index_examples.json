@@ -1,0 +1,134 @@
+[
+  {
+    "case": "touch outside at a point",
+    "input": {
+      "grid": [
+        ".###",
+        "#..#",
+        "####"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        2,
+        6
+      ]
+    ]
+  },
+  {
+    "case": "two islands",
+    "input": {
+      "grid": [
+        "#####",
+        "#.#.#",
+        "#####"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        3,
+        1,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "no closed pocket",
+    "input": {
+      "grid": [
+        "#.#",
+        "#.#",
+        "#.#"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "check: 1x1 courtyard",
+    "input": {
+      "grid": [
+        "###",
+        "#.#",
+        "###"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "check: 2x1 courtyard",
+    "input": {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "###"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        2,
+        6
+      ]
+    ]
+  },
+  {
+    "case": "check: 3x1 courtyard",
+    "input": {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "#.#",
+        "###"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        3,
+        8
+      ]
+    ]
+  },
+  {
+    "case": "check: 5x1 courtyard",
+    "input": {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "###"
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        5,
+        12
+      ]
+    ]
+  }
+]

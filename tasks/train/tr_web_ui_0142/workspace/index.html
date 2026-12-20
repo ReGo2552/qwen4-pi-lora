@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Seam witness strip</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="seam-witness.css">
+    <script type="module" src="seam-witness-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="notebook" id="seam-witness">
+      <header class="mast">
+        <p class="edition">Seam witness strip / Notebook</p>
+        <h1>Seam witness strip</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="seam-witness-operations">
+          <h2 id="seam-witness-operations">Controls</h2>
+          <form data-intent="press" class="action-card">
+            <fieldset>
+              <legend>Press setting</legend>
+              <label for="seam-witness-press">Press setting: choice</label>
+              <select name="value" id="seam-witness-press"><option value="soft">soft</option><option value="firm">firm</option><option value="hard">hard</option></select>
+              <button type="submit" data-command="press">Press setting</button>
+            </fieldset>
+          </form>
+          <form data-intent="burnish" class="action-card">
+            <fieldset>
+              <legend>Burnish</legend>
+
+              <button type="submit" data-command="burnish">Burnish</button>
+            </fieldset>
+          </form>
+          <form data-intent="pass" class="action-card">
+            <fieldset>
+              <legend>Pass</legend>
+
+              <button type="submit" data-command="pass">Pass</button>
+            </fieldset>
+          </form>
+          <form data-intent="back" class="action-card">
+            <fieldset>
+              <legend>Back</legend>
+
+              <button type="submit" data-command="back">Back</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="seam-witness-reading">
+          <h2 id="seam-witness-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

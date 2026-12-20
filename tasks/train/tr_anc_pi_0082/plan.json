@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_panel_tree.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "panel_program.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "place_panels.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_panel_tree_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "panel_tree_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "panel_program.py",
+            "edits": [
+              {
+                "oldText": "return compile_node(node['turn'])",
+                "newText": "return ('turn',compile_node(node['turn']))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_panel_tree.py test_panel_tree_laws.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "place_panels.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "place_panels.py",
+            "edits": [
+              {
+                "oldText": "            child = layout(node[1],h,w)\n            # Child offsets are still those of the page before rotation.\n            return [[label,x,y,dy,dx] for label,x,y,dx,dy in child]\n        _,axis,raw_gap,p,q,a,b = node\n",
+                "newText": "            child = layout(node[1],h,w)\n            return [[label,w-y-dy,x,dy,dx] for label,x,y,dx,dy in child]\n        _,axis,raw_gap,p,q,a,b = node\n"
+              },
+              {
+                "oldText": "        first = remaining*p//(p+q)\n        second = remaining*q//(p+q)\n        if axis=='x':\n",
+                "newText": "        first = remaining*p//(p+q)\n        second = remaining-first\n        if axis=='x':\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_panel_tree.py test_panel_tree_laws.py && bash panel_tree-example.sh --verify 'turn an unequal split'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "panel_program.py: В дереве панелей сохраняется узел поворота.\nplace_panels.py: Координаты листьев переводятся обратно, неразделимый остаток остаётся второму ребёнку.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

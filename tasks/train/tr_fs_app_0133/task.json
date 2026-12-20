@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0133",
+  "category": "fullstack",
+  "tags": [
+    "tracing-layers",
+    "archive",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Tracing layer peel. Read a stack of labelled transparent sheets, bottom to top, on line one (labels separated by spaces); repeated labels allowed. Each later word requests peeling the TOPMOST matching sheet only, leaving all other sheets in the original order. After a successful peel output labels from top to bottom joined by /, or empty. Unknown labels emit no row. Keep immutable editions 0,1,…; a GET with at=N returns exactly that edition. Previous steps backward from the displayed edition, not from the latest one. Latest returns to the live edition. In #insight show the bottom sheet of the LAST resulting stack, or '-' for empty/no result. Keep the existing API at /api/tracing-layers, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

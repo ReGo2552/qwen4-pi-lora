@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Shuttered sand timer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="hourglass-shutter.css">
+    <script type="module" src="hourglass-shutter-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="studio" id="hourglass-shutter">
+      <header class="mast">
+        <p class="edition">Shuttered sand timer / Studio</p>
+        <h1>Shuttered sand timer</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="hourglass-shutter-operations">
+          <h2 id="hourglass-shutter-operations">Controls</h2>
+          <form data-intent="rate" class="action-card">
+            <fieldset>
+              <legend>Rate</legend>
+              <label for="hourglass-shutter-rate">Rate: choice</label>
+              <select name="value" id="hourglass-shutter-rate"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+              <button type="submit" data-command="rate">Rate</button>
+            </fieldset>
+          </form>
+          <form data-intent="tick" class="action-card">
+            <fieldset>
+              <legend>Tick</legend>
+              <label for="hourglass-shutter-tick">Tick: value</label>
+              <input id="hourglass-shutter-tick" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="tick">Tick</button>
+            </fieldset>
+          </form>
+          <form data-intent="gate" class="action-card">
+            <fieldset>
+              <legend>Gate</legend>
+
+              <button type="submit" data-command="gate">Gate</button>
+            </fieldset>
+          </form>
+          <form data-intent="flip" class="action-card">
+            <fieldset>
+              <legend>Flip</legend>
+
+              <button type="submit" data-command="flip">Flip</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="hourglass-shutter-reading">
+          <h2 id="hourglass-shutter-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside><button id="inspect" type="button">Inspect</button><dialog id="monitor"><h2>Reading at inspection</h2><dl></dl><button type="button">Close inspector</button></dialog></aside>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

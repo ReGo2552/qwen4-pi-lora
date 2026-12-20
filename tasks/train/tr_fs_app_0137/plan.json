@@ -1,0 +1,96 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/motion_slates.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_ledger.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/motion-slates.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/motion_slates.go",
+            "edits": [
+              {
+                "oldText": "\t\tnext += v[0]\n",
+                "newText": "\t\tnext += v[len(v)-1]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/motion-slates.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(rows.length<2?'-':String(rows.length-1));\n",
+                "newText": "  return String(rows.length<2?'-':rows.at(-2).split(':')[0]);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/motion-slates.mjs && node site/motion-slates.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил motion_slates.go и site/motion-slates.mjs.\nПанель отображает результат с сервера.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

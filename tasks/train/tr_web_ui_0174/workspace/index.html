@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Portion proof sheet</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="ledger-fractions.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="ledger" id="ledger-fractions">
+      <header class="mast">
+        <p class="edition">Portion proof sheet / Ledger</p>
+        <h1>Portion proof sheet</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="ledger-fractions-operations">
+          <h2 id="ledger-fractions-operations">Controls</h2>
+          <form data-intent="parts" class="action-card">
+            <fieldset>
+              <legend>Set parts</legend>
+              <label for="ledger-fractions-parts">Set parts: choice</label>
+              <select name="value" id="ledger-fractions-parts"><option value="2">2</option><option value="4">4</option><option value="8">8</option></select>
+              <button type="submit" data-command="parts">Set parts</button>
+            </fieldset>
+          </form>
+          <form data-intent="mark" class="action-card">
+            <fieldset>
+              <legend>Mark</legend>
+              <label for="ledger-fractions-mark">Mark: value</label>
+              <input id="ledger-fractions-mark" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="mark">Mark</button>
+            </fieldset>
+          </form>
+          <form data-intent="invert" class="action-card">
+            <fieldset>
+              <legend>Complement</legend>
+
+              <button type="submit" data-command="invert">Complement</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="ledger-fractions-reading">
+          <h2 id="ledger-fractions-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Use the field label to pin the live reading.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

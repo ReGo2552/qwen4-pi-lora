@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" collect_taps.py render_echo.py echo_print.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "collect_taps.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "render_echo.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_echo_print_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "echo_print_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "collect_taps.py",
+            "edits": [
+              {
+                "oldText": "gains[delay] = amount",
+                "newText": "gains[delay] += amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "render_echo.py",
+            "edits": [
+              {
+                "oldText": "output[i+delay] = max(-32768,min(32767,output[i+delay]+gain*sample))",
+                "newText": "output[i+delay] += gain*sample"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_echo_print.py test_echo_print_laws.py && bash echo_print-example.sh --verify 'cancellation at the end'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "collect_taps.py: Tap gains at equal delays now add and cancelled tails disappear.\nrender_echo.py: Contributions are accumulated before the signed 16-bit clamp.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

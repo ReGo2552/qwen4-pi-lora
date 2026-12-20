@@ -1,0 +1,122 @@
+[
+  {
+    "name": "a printed natural is not a double natural",
+    "request": {
+      "key": {
+        "B": -1
+      },
+      "events": [
+        [
+          "B",
+          6,
+          "n"
+        ],
+        [
+          "B",
+          6,
+          "n"
+        ],
+        [
+          "B",
+          6,
+          "#"
+        ],
+        [
+          "B",
+          6,
+          "b"
+        ],
+        [
+          "B",
+          5,
+          "b"
+        ],
+        "|",
+        [
+          "B",
+          6,
+          "#"
+        ]
+      ]
+    },
+    "want": [
+      "♮",
+      "(♮)",
+      "♯",
+      "♮♭",
+      "(♭)",
+      "♮♯"
+    ]
+  },
+  {
+    "name": "unwritten notes preserve signs from their exact position",
+    "request": {
+      "key": {},
+      "events": [
+        [
+          "E",
+          3,
+          "#"
+        ],
+        [
+          "E",
+          4,
+          null
+        ],
+        [
+          "E",
+          4,
+          "#"
+        ],
+        [
+          "G",
+          3,
+          "b"
+        ],
+        [
+          "E",
+          3,
+          null
+        ],
+        [
+          "E",
+          3,
+          "n"
+        ],
+        [
+          "G",
+          3,
+          "n"
+        ],
+        [
+          "G",
+          4,
+          "n"
+        ]
+      ]
+    },
+    "want": [
+      "♯",
+      "",
+      "♯",
+      "♭",
+      "",
+      "♮",
+      "♮",
+      "(♮)"
+    ]
+  },
+  {
+    "name": "empty proof has no note rows",
+    "request": {
+      "key": {
+        "F": 1
+      },
+      "events": [
+        "|",
+        "|"
+      ]
+    },
+    "want": []
+  }
+]

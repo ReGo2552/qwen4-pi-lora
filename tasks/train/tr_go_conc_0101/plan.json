@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/recordpass.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/punchloop.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/punchloop_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/recordpass_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/recordpass.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn false\n\t}\n\tp.mu.UnlockNow()\n\tdeliver()\n\tp.mu.Lock()\n\tdelete(p.take, track)\n\tp.mu.Unlock()\n\treturn true\n}\n",
+                "newText": "\t\treturn false\n\t}\n\tdelete(p.take, track)\n\tp.mu.Unlock()\n\tdeliver()\n\treturn true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/recordpass.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn false\n\t}\n\tp.mu.Unlock()\n\tdeliver()\n\tp.mu.Lock()\n\tdelete(p.take, track)\n\tp.mu.Unlock()\n\treturn true\n}\n",
+                "newText": "\t\treturn false\n\t}\n\tdelete(p.take, track)\n\tp.mu.Unlock()\n\tdeliver()\n\treturn true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/punchloop.go",
+            "edits": [
+              {
+                "oldText": "func (s *Page) Finish() []int {\n\tif s.active && s.hasHead && s.head >= s.start {\n\t\treturn []int{s.head}\n\t}\n\treturn nil\n",
+                "newText": "func (s *Page) Finish() []int {\n\tif s.active && s.hasHead && s.head >= s.start {\n\t\treturn []int{s.head - s.start}\n\t}\n\treturn nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены recordpass.go, punchloop.go.\nДлина дубля привязана к последнему открытию и кадру той же дорожки.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

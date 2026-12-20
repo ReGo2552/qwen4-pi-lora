@@ -1,0 +1,279 @@
+[
+  {
+    "case": "turn an unequal split",
+    "input": {
+      "box": [
+        2,
+        5,
+        4,
+        8
+      ],
+      "tree": {
+        "turn": {
+          "cut": "x",
+          "gap": 1,
+          "weights": [
+            1,
+            1
+          ],
+          "children": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    },
+    "expected": [
+      [
+        "a",
+        2,
+        5,
+        4,
+        3
+      ],
+      [
+        "b",
+        2,
+        9,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "same split without turn",
+    "input": {
+      "box": [
+        3,
+        2,
+        9,
+        4
+      ],
+      "tree": {
+        "cut": "x",
+        "gap": 2,
+        "weights": [
+          1,
+          1
+        ],
+        "children": [
+          "u",
+          "v"
+        ]
+      }
+    },
+    "expected": [
+      [
+        "u",
+        3,
+        2,
+        3,
+        4
+      ],
+      [
+        "v",
+        8,
+        2,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "oversized gutter",
+    "input": {
+      "box": [
+        0,
+        0,
+        2,
+        7
+      ],
+      "tree": {
+        "cut": "x",
+        "gap": 10,
+        "weights": [
+          1,
+          1
+        ],
+        "children": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "expected": [
+      [
+        "a",
+        0,
+        0,
+        0,
+        7
+      ],
+      [
+        "b",
+        2,
+        0,
+        0,
+        7
+      ]
+    ]
+  },
+  {
+    "case": "check: 7x5, 0 turns",
+    "input": {
+      "box": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "tree": {
+        "cut": "x",
+        "gap": 1,
+        "weights": [
+          1,
+          1
+        ],
+        "children": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    "expected": [
+      [
+        "first",
+        0,
+        0,
+        3,
+        5
+      ],
+      [
+        "second",
+        4,
+        0,
+        3,
+        5
+      ]
+    ]
+  },
+  {
+    "case": "check: 12x4, 0 turns",
+    "input": {
+      "box": [
+        0,
+        0,
+        12,
+        4
+      ],
+      "tree": {
+        "cut": "x",
+        "gap": 1,
+        "weights": [
+          1,
+          1
+        ],
+        "children": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    "expected": [
+      [
+        "first",
+        0,
+        0,
+        5,
+        4
+      ],
+      [
+        "second",
+        6,
+        0,
+        6,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "check: 3x10, 0 turns",
+    "input": {
+      "box": [
+        0,
+        0,
+        3,
+        10
+      ],
+      "tree": {
+        "cut": "x",
+        "gap": 1,
+        "weights": [
+          1,
+          1
+        ],
+        "children": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    "expected": [
+      [
+        "first",
+        0,
+        0,
+        1,
+        10
+      ],
+      [
+        "second",
+        2,
+        0,
+        1,
+        10
+      ]
+    ]
+  },
+  {
+    "case": "check: 3x10, 1 turns",
+    "input": {
+      "box": [
+        0,
+        0,
+        3,
+        10
+      ],
+      "tree": {
+        "turn": {
+          "cut": "x",
+          "gap": 1,
+          "weights": [
+            1,
+            1
+          ],
+          "children": [
+            "first",
+            "second"
+          ]
+        }
+      }
+    },
+    "expected": [
+      [
+        "first",
+        0,
+        0,
+        3,
+        4
+      ],
+      [
+        "second",
+        0,
+        5,
+        3,
+        5
+      ]
+    ]
+  }
+]

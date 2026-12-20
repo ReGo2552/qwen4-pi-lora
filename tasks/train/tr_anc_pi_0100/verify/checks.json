@@ -1,0 +1,49 @@
+[
+  {
+    "name": "negative offset",
+    "request": {
+      "pattern": [
+        "one",
+        "two"
+      ],
+      "offset": -1,
+      "cards": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "pick": [
+        "two",
+        "one",
+        "two"
+      ]
+    },
+    "want": [
+      [
+        3,
+        1,
+        4,
+        2
+      ],
+      0
+    ]
+  },
+  {
+    "name": "empty hand",
+    "request": {
+      "pattern": [
+        "x"
+      ],
+      "offset": 0,
+      "cards": [],
+      "pick": [
+        "x"
+      ]
+    },
+    "want": [
+      [],
+      0
+    ]
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" survey_grid.py drain_levels.py basin_spill.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "survey_grid.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "drain_levels.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_basin_spill_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "basin_spill_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "survey_grid.py",
+            "edits": [
+              {
+                "oldText": "if grid[r][c]:",
+                "newText": "if grid[r][c] is not None:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "drain_levels.py",
+            "edits": [
+              {
+                "oldText": "                continue\n            # The first visit supplied the level in the original single-drain preview.\n            if answer[nr][nc] is not None:\n                continue\n            answer[nr][nc] = h\n            heappush(work,(h,nr,nc))\n    return answer\n",
+                "newText": "                continue\n            next_level = max(level,h)\n            if answer[nr][nc] is None or next_level < answer[nr][nc]:\n                answer[nr][nc] = next_level\n                heappush(work,(next_level,nr,nc))\n    return answer\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_basin_spill.py test_basin_spill_laws.py && bash basin_spill-example.sh --verify 'lowest saddle'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "survey_grid.py: Outlets at elevation zero are valid again.\ndrain_levels.py: The survey now relaxes spill levels along competing routes and leaves sealed pockets null.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

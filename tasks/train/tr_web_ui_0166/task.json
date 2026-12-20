@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0166",
+  "category": "web",
+  "tags": [
+    "museum-loupe",
+    "create_component",
+    "studio"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Build a loupe for a slide with coordinates 0..99 on each axis. Aim accepts x,y. Zoom alternates 1x and 2x; at 2x snap the displayed coordinates DOWN to even values but retain precise underlying aim. Stamp records the currently DISPLAYED coordinate. Show the recorded marks, not the current coordinates rendered again at a different zoom. Remember the individual control values with localStorage, not the underlying experiment. Reload restores each control separately but starts a fresh experiment. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

@@ -1,0 +1,116 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_revision_hunks.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "compare_rows.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gather_hunks.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_revision_hunks_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "revision_hunks_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "compare_rows.py",
+            "edits": [
+              {
+                "oldText": "            return s[:-2]\n        return s.rstrip()\n\n",
+                "newText": "            return s[:-2]\n        return s.removesuffix('\\n')\n\n"
+              },
+              {
+                "oldText": "            else:\n                # Earlier builds used matching suffixes rather than alignments.\n                lens[i][j] = 0\n    return left, right, lens\n",
+                "newText": "            else:\n                lens[i][j] = max(lens[i+1][j], lens[i][j+1])\n    return left, right, lens\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "gather_hunks.py",
+            "edits": [
+              {
+                "oldText": "        if i < len(a) and j < len(b) and a[i] == b[j]:\n            i += 1\n",
+                "newText": "        if i < len(a) and j < len(b) and a[i] == b[j]:\n            open_group = None\n            i += 1\n"
+              },
+              {
+                "oldText": "            hunks.append(open_group)\n        if j == len(b) or (i < len(a) and lengths[i+1][j] > lengths[i][j+1]):\n            open_group[2].append(a[i])\n",
+                "newText": "            hunks.append(open_group)\n        if j == len(b) or (i < len(a) and lengths[i+1][j] >= lengths[i][j+1]):\n            open_group[2].append(a[i])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_revision_hunks.py test_revision_hunks_laws.py && bash revision_hunks-example.sh --verify 'swap'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "compare_rows.py: Сохраняются значимые пробелы, восстановлена таблица общих подпоследовательностей.\ngather_hunks.py: Изменения разделяются совпадающими строками; при равной цене выбирается удаление.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/citation-strip-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/citation-strip-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/citation-strip-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node citation-strip-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/citation-strip-state.mjs",
+            "edits": [
+              {
+                "oldText": "      const m=/^([^/]+)\\/([1-9]\\d*)$/.exec(v); if(m&&m[1].trim()){const page=m[2];const n=parseInt(page.charAt(0),10);s.rows.push([m[1].trim(),n]);}",
+                "newText": "      const m=/^([^/]+)\\/([1-9]\\d*)$/.exec(v); if(m&&m[1].trim()){const page=m[2];const n=Number(page);s.rows.push([m[1].trim(),n]);}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/citation-strip-panel.mjs",
+            "edits": [
+              {
+                "oldText": "      if (pins.has(label)) pins.add(label); else pins.add(label);",
+                "newText": "      if (pins.has(label)) pins.delete(label); else pins.add(label);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check citation-strip-state.mjs && node --check citation-strip-panel.mjs && node citation-strip-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил правила в citation-strip-state.mjs и панель citation-strip-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и citation-strip-smoke.mjs прошли."
+    }
+  ]
+}

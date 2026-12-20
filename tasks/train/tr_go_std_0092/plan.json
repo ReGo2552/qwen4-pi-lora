@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgf_mainline_source.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgf_mainline_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgf_mainline.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sgf_mainline_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif c == '\\n' {\n\t\t\t\tb.WriteByte(' ')\n\t\t\t\tcontinue\n",
+                "newText": "\t\t\tif c == '\\n' {\n\t\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sgf_mainline.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tbranch = branch.children[len(branch.children)-1]\n\t}\n",
+                "newText": "\t\t}\n\t\tbranch = branch.children[0]\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены sgf_mainline_source.go и sgf_mainline.go.\nИндекс идёт по первой вариации и не принимает экранированный перевод строки за часть координаты.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

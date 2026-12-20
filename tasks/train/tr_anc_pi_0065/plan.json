@@ -1,0 +1,130 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' ink_bands_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "clip_layers.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "compose_bands.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ink_bands_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ink_bands_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "clip_layers.py",
+            "edits": [
+              {
+                "oldText": "lowOld, high = a,b",
+                "newText": "low, high = sorted((a,b))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "clip_layers.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "clip_layers.py",
+            "edits": [
+              {
+                "oldText": "low, high = a,b",
+                "newText": "low, high = sorted((a,b))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "compose_bands.py",
+            "edits": [
+              {
+                "oldText": "        visible = background\n        for low, high, ink in layers:\n            if low <= x < high:\n",
+                "newText": "        visible = background\n        for low, high, ink in reversed(layers):\n            if low <= x < high:\n"
+              },
+              {
+                "oldText": "                break\n        # Export one row per cut point, as in the old layer-debug view.\n        bands.append([x,end,visible])\n    return bands\n",
+                "newText": "                break\n        if bands and bands[-1][2] == visible:\n            bands[-1][1] = end\n        else:\n            bands.append([x,end,visible])\n    return bands\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_ink_bands.py test_ink_bands_laws.py && bash ink_bands-example.sh --verify 'overprint and reverse'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "clip_layers.py: Разворачиваю границы обратных полос до обрезки.\ncompose_bands.py: Поздний слой закрывает ранний, соседние участки одного цвета склеиваются.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

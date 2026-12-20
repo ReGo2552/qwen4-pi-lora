@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lsp_body_framer_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lsp_body_framer.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lsp_body_framer.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ts := strings.TrimSpace(v)\n\t\t\tif length > 0 || s == \"\" || strings.Trim(s, \"0123456789\") != \"\" {\n\t\t\t\treturn nil, fmt.Errorf(\"bad Content-Length\")\n",
+                "newText": "\t\t\ts := strings.TrimSpace(v)\n\t\t\tif length >= 0 || s == \"\" || strings.Trim(s, \"0123456789\") != \"\" {\n\t\t\t\treturn nil, fmt.Errorf(\"bad Content-Length\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен lsp_body_framer.go.\nПовторный Content-Length отклоняется и тогда, когда первый заголовок объявил пустое тело.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

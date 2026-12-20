@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Triangle tasting cards</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="blind-flight.css">
+    <script type="module" src="blind-flight-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="blind-flight">
+      <header class="mast">
+        <p class="edition">Triangle tasting cards / Ledger</p>
+        <h1>Triangle tasting cards</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="blind-flight-operations">
+          <h2 id="blind-flight-operations">Controls</h2>
+          <form data-intent="deal" class="action-card">
+            <fieldset>
+              <legend>Deal</legend>
+              <label for="blind-flight-deal">Deal: choice</label>
+              <select name="value" id="blind-flight-deal"><option value="AAB">AAB</option><option value="ABA">ABA</option><option value="BAA">BAA</option><option value="ABB">ABB</option><option value="BAB">BAB</option><option value="BBA">BBA</option></select>
+              <button type="submit" data-command="deal">Deal</button>
+            </fieldset>
+          </form>
+          <form data-intent="choose" class="action-card">
+            <fieldset>
+              <legend>Choose cup</legend>
+              <label for="blind-flight-choose">Choose cup: choice</label>
+              <select name="value" id="blind-flight-choose"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+              <button type="submit" data-command="choose">Choose cup</button>
+            </fieldset>
+          </form>
+          <form data-intent="reveal" class="action-card">
+            <fieldset>
+              <legend>Reveal</legend>
+
+              <button type="submit" data-command="reveal">Reveal</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="blind-flight-reading">
+          <h2 id="blind-flight-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Mount a reference</button>
+        <button type="button" data-version="two">Recall reference</button>
+      </aside>
+      <section data-sheet aria-label="Tasting cup bookmarks"><h2>Tasting cup bookmarks</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

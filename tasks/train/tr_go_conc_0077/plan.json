@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/foldwatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/foldregister.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/foldregister_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/foldwatch.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn Reading{}, err\n\t\t}\n\t\tif ok && r >= after {\n\t\t\treturn Reading{r, n}, nil\n\t\t}\n",
+                "newText": "\t\t\treturn Reading{}, err\n\t\t}\n\t\tif ok && r > after {\n\t\t\treturn Reading{r, n}, nil\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/foldregister.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t}\n\treturn best + 1, best > 0\n}\n",
+                "newText": "\t\t}\n\t}\n\treturn best, best > 0\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены foldwatch.go, foldregister.go.\nРегистрация находит ближайшую пару равных стежков по обе стороны.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

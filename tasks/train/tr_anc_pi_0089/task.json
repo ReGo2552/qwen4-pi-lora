@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0089",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "cage-digits",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the pencilled cage worksheet. A cage has length cells and sum target, and some distinct digits are already placed. Use digits 1..limit, never repeating a digit in a cage. Return the lexicographically ordered list of sorted combinations of the missing digits only. A complete valid cage gives [[]]; repeated, out-of-range or excessive fixed digits give []. No permutations of the same completion. Keep the JSON interface and --lines mode. See cage_digits_examples.json for examples; run python3 -B cage_digits.py."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0098",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "note-cleanup",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the print-history preview. A request has notes (complete strings) and a one-character comment marker. Clean each independently using real git stripspace with comment stripping and that marker: remove marked lines and trailing whitespace, trim blank margins and collapse internal blank runs. Return each cleaned note as an array of lines, including a distinct empty array for an empty note. Do not read the current repository or write files. Keep the JSON interface and --lines mode. See note_cleanup_examples.json for examples; run python3 -B note_cleanup.py."
+}

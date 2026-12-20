@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pcm24_envelope.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pcm24_envelope_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pcm24_envelope.go",
+            "edits": [
+              {
+                "oldText": "\t\tn := int32(buf[0]) | int32(buf[1])<<8 | int32(buf[2])<<16\n\t\tif n > 0x800000 {\n\t\t\tn -= 1 << 23\n\t\t}\n",
+                "newText": "\t\tn := int32(buf[0]) | int32(buf[1])<<8 | int32(buf[2])<<16\n\t\tif n&0x800000 != 0 {\n\t\t\tn -= 1 << 24\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен pcm24_envelope.go.\nОтрицательные 24-битные сэмплы теперь правильно расширяются со знаком до расчёта пиков.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

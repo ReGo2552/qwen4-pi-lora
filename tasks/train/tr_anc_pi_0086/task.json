@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0086",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "xpm-rows",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the XPM row preview. The input supplies a positive characters-per-pixel value cpp, a palette of [fixedWidthSymbol,color] pairs and rows of concatenated symbols. Symbols are literal and may include spaces. The color name None (case-insensitive) denotes transparency; unknown symbols return the supplied fallback. Split into complete pixels only; reject an incomplete final pixel by returning null for that row. Return the ordered array of parsed rows. Keep the JSON interface and --lines mode. See xpm_rows_examples.json for examples; run python3 -B xpm_rows.py."
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paired_hands.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_pair.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/paired-hands.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paired_hands.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, deal = range records(raw) {\n\t\twaiting = \"\"\n",
+                "newText": "\tfor _, deal := range records(raw) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paired_hands.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, deal := range records(raw) {\n\t\twaiting = \"\"\n",
+                "newText": "\tfor _, deal := range records(raw) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/paired-hands.mjs",
+            "edits": [
+              {
+                "oldText": "    const response = await fetch(endpoint(\"oak\",{intent}), {\n",
+                "newText": "    const response = await fetch(endpoint(lane,{intent}), {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/paired-hands.mjs && node site/paired-hands.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated paired_hands.go and site/paired-hands.mjs.\nThe embedded editor now uses the server result.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

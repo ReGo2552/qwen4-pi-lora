@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Brass rehearsal breaths</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="quiet-brass.css">
+    <script type="module" src="quiet-brass-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="quiet-brass">
+      <header class="mast">
+        <p class="edition">Brass rehearsal breaths / Tray</p>
+        <h1>Brass rehearsal breaths</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="quiet-brass-operations">
+          <h2 id="quiet-brass-operations">Controls</h2>
+          <form data-intent="switch" class="action-card">
+            <fieldset>
+              <legend>Switch</legend>
+              <label for="quiet-brass-switch">Switch: choice</label>
+              <select name="value" id="quiet-brass-switch"><option value="alto">alto</option><option value="tenor">tenor</option></select>
+              <button type="submit" data-command="switch">Switch</button>
+            </fieldset>
+          </form>
+          <form data-intent="mark" class="action-card">
+            <fieldset>
+              <legend>Mark</legend>
+              <label for="quiet-brass-mark">Mark: value</label>
+              <input id="quiet-brass-mark" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="mark">Mark</button>
+            </fieldset>
+          </form>
+          <form data-intent="rest" class="action-card">
+            <fieldset>
+              <legend>Rest</legend>
+
+              <button type="submit" data-command="rest">Rest</button>
+            </fieldset>
+          </form>
+          <form data-intent="reopen" class="action-card">
+            <fieldset>
+              <legend>Reopen</legend>
+
+              <button type="submit" data-command="reopen">Reopen</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="quiet-brass-reading">
+          <h2 id="quiet-brass-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Voice desk"><h2>Voice desk</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

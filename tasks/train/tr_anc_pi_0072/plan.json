@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "rail_tick.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "desired_moves.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "settle_motion.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_rail_tick_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "rail_tick_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "desired_moves.py",
+            "edits": [
+              {
+                "oldText": "goal = {k:v for k,v in goal.items() if counts[v] >= 1}",
+                "newText": "goal = {k:v for k,v in goal.items() if counts[v] == 1}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "settle_motion.py",
+            "edits": [
+              {
+                "oldText": "    mobile = set(goal)\n    # Single-pass occupancy snapshot from the original single-cart board.\n    stopped = {i for i in mobile if goal[i] in resident}\n    mobile.difference_update(stopped)\n    return [goal[i] if i in mobile else pos for i,pos in enumerate(positions)]\n",
+                "newText": "    mobile = set(goal)\n    while True:\n        stopped = {i for i in mobile if goal[i] in resident and resident[goal[i]] not in mobile}\n        if not stopped:\n            break\n        mobile -= stopped\n        if not mobile:\n            break\n    return [goal[i] if i in mobile else pos for i,pos in enumerate(positions)]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_rail_tick.py test_rail_tick_laws.py && bash rail_tick-example.sh --verify 'blocked chain'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "desired_moves.py: Спорная клетка отклоняет все встречные заявки.\nsettle_motion.py: Остановки распространяются по цепочке, а свободные замкнутые обмены выполняются.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

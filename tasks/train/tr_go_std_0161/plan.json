@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ihex_linear_map_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ihex_linear_map.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ihex_linear_map.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\thigh += uint32(binary.BigEndian.Uint16(data)) << 16\n\t\tdefault:\n",
+                "newText": "\t\t\t}\n\t\t\thigh = uint32(binary.BigEndian.Uint16(data)) << 16\n\t\tdefault:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ihex_linear_map.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ihex_linear_map.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\thigh |= uint32(binary.BigEndian.Uint16(data)) << 16\n\t\tdefault:\n",
+                "newText": "\t\t\t}\n\t\t\thigh = uint32(binary.BigEndian.Uint16(data)) << 16\n\t\tdefault:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated ihex_linear_map.go.\nEach extended-address record now replaces the previous high word instead of accumulating its bits.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

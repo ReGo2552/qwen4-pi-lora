@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0102",
+  "category": "go",
+  "tags": [
+    "footnote_backlinks",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair FootnoteBacklinks in footnote_backlinks.go. Build an index for a plain-text proofreader. A whole line “[ ^id ]: body” without spaces inside the brackets (e.g. [^x]: note) defines a footnote; a definition is not running text. Inline [^id] outside a definition counts as a reference, except when the opening bracket follows an odd run of backslashes. IDs contain ASCII letters, digits or hyphen. Definitions may follow references; duplicate definitions or references to a missing id fail, unused definitions do not appear. Emit “ordinal id count body” per referenced id in order of its first appearance; retain internal body whitespace. Keep the offline HTTP handler contract, including an empty body on HEAD."
+}

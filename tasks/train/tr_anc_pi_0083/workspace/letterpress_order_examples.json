@@ -1,0 +1,160 @@
+[
+  {
+    "case": "digraph after d",
+    "input": {
+      "alphabet": [
+        "c",
+        "d",
+        "ch"
+      ],
+      "entries": [
+        "ch",
+        "d",
+        "c",
+        "Ch",
+        "C"
+      ]
+    },
+    "expected": [
+      "c",
+      "C",
+      "d",
+      "ch",
+      "Ch"
+    ]
+  },
+  {
+    "case": "unknown characters",
+    "input": {
+      "alphabet": [
+        "b",
+        "a"
+      ],
+      "entries": [
+        "x",
+        "b",
+        "ba",
+        "A",
+        "a",
+        "z"
+      ]
+    },
+    "expected": [
+      "b",
+      "ba",
+      "A",
+      "a",
+      "x",
+      "z"
+    ]
+  },
+  {
+    "case": "empty key",
+    "input": {
+      "alphabet": [
+        "s",
+        "ss"
+      ],
+      "entries": [
+        "ß",
+        "",
+        "SS"
+      ]
+    },
+    "expected": [
+      "",
+      "ß",
+      "SS"
+    ]
+  },
+  {
+    "case": "check: ch contracted, empty=True",
+    "input": {
+      "alphabet": [
+        "c",
+        "z",
+        "ch"
+      ],
+      "entries": [
+        "",
+        "ch",
+        "c",
+        "z",
+        "CH"
+      ]
+    },
+    "expected": [
+      "",
+      "c",
+      "z",
+      "ch",
+      "CH"
+    ]
+  },
+  {
+    "case": "check: ch contracted, empty=False",
+    "input": {
+      "alphabet": [
+        "c",
+        "z",
+        "ch"
+      ],
+      "entries": [
+        "ch",
+        "c",
+        "z",
+        "CH"
+      ]
+    },
+    "expected": [
+      "c",
+      "z",
+      "ch",
+      "CH"
+    ]
+  },
+  {
+    "case": "check: ts contracted, empty=False",
+    "input": {
+      "alphabet": [
+        "t",
+        "z",
+        "ts"
+      ],
+      "entries": [
+        "ts",
+        "t",
+        "z",
+        "TS"
+      ]
+    },
+    "expected": [
+      "t",
+      "z",
+      "ts",
+      "TS"
+    ]
+  },
+  {
+    "case": "check: lj contracted, empty=False",
+    "input": {
+      "alphabet": [
+        "l",
+        "z",
+        "lj"
+      ],
+      "entries": [
+        "lj",
+        "l",
+        "z",
+        "LJ"
+      ]
+    },
+    "expected": [
+      "l",
+      "z",
+      "lj",
+      "LJ"
+    ]
+  }
+]

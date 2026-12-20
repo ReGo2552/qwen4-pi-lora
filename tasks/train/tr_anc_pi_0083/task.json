@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0083",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "letterpress-order",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "A dictionary editor has an explicit collation alphabet of nonempty tokens, in ascending primary order. Casefold the input and tokens, then consume the longest alphabet token matching at each position. Unlisted code points consume one character and sort after every known token by code point. Rank by the sequence of those keys (shorter prefix first); equal keys preserve input order, including case variants. Return the original spellings of entries. Keep the JSON interface and --lines mode. See letterpress_order_examples.json for examples; run python3 -B letterpress_order.py."
+}

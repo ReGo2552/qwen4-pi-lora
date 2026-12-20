@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0103",
+  "category": "fullstack",
+  "tags": [
+    "proof-registration",
+    "rewind",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Twin-strip registration. Input consists of two equal-length nonempty rings of labelled cells (Unicode code points; a dot is a missing sample). For each shift s=0..n-1 compare first[i] with second[(i+s) mod n]. Ignore positions where either side is missing. A match earns one, a disagreement costs two. Emit EVERY highest-scoring shift, in increasing order, as shift:matches/mismatches. Never infer missing positions as matches; rings with no readable pairs can tie at zero. Remember the preceding source on each replacement. Undo restores one prior source, with a new increasing revision. Repeated undo goes farther back, not forward to the state just undone. No history is a no-op; display the returned server snapshot. Keep the existing API at /api/proof-registration, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

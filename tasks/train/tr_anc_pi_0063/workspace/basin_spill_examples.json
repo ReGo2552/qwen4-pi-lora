@@ -1,0 +1,220 @@
+[
+  {
+    "case": "lowest saddle",
+    "input": {
+      "height": [
+        [
+          0,
+          8,
+          2
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        8,
+        4
+      ],
+      [
+        4,
+        4,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "sealed pocket",
+    "input": {
+      "height": [
+        [
+          -3,
+          null,
+          2
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          9,
+          9
+        ]
+      ]
+    },
+    "expected": [
+      [
+        -3,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "case": "no outlet",
+    "input": {
+      "height": [
+        [
+          0,
+          2
+        ]
+      ],
+      "outlets": []
+    },
+    "expected": [
+      [
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "case": "check: two drains -4/4/2",
+    "input": {
+      "height": [
+        [
+          -4,
+          4,
+          2,
+          null,
+          2
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "expected": [
+      [
+        -4,
+        4,
+        2,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "case": "check: two drains 0/4/2",
+    "input": {
+      "height": [
+        [
+          0,
+          4,
+          2,
+          null,
+          2
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        4,
+        2,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "case": "check: two drains 0/7/2",
+    "input": {
+      "height": [
+        [
+          0,
+          7,
+          2,
+          null,
+          2
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        7,
+        2,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "case": "check: two drains 3/4/2",
+    "input": {
+      "height": [
+        [
+          3,
+          4,
+          2,
+          null,
+          2
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "expected": [
+      [
+        3,
+        4,
+        2,
+        null,
+        null
+      ]
+    ]
+  }
+]

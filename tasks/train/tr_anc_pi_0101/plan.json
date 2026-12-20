@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' generator_map_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source_scopes.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "function_kinds.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_generator_map_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "generator_map_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "source_scopes.py",
+            "edits": [
+              {
+                "oldText": "name = child.name",
+                "newText": "name = '.'.join((*scope,child.name))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "function_kinds.py",
+            "edits": [
+              {
+                "oldText": "if isinstance(node,ast.Lambda): return False",
+                "newText": "if isinstance(node,(ast.Lambda,ast.ClassDef,ast.FunctionDef,ast.AsyncFunctionDef)): return False"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_generator_map.py test_generator_map_laws.py && bash generator_map-example.sh --verify 'nested generator'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "source_scopes.py: Lexical qualified names include enclosing classes and functions.\nfunction_kinds.py: A nested function’s yield no longer changes the kind of its parent.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Monotype segment proof</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="segment-proof.css">
+    <script type="module" src="segment-proof-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="notebook" id="segment-proof">
+      <header class="mast">
+        <p class="edition">Monotype segment proof / Notebook</p>
+        <h1>Monotype segment proof</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="segment-proof-operations">
+          <h2 id="segment-proof-operations">Controls</h2>
+          <form data-intent="word" class="action-card">
+            <fieldset>
+              <legend>Word</legend>
+              <label for="segment-proof-word">Word: value</label>
+              <input id="segment-proof-word" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="word">Word</button>
+            </fieldset>
+          </form>
+          <form data-intent="space" class="action-card">
+            <fieldset>
+              <legend>Space</legend>
+              <label for="segment-proof-space">Space: choice</label>
+              <select name="value" id="segment-proof-space"><option value="thin">thin</option><option value="wide">wide</option></select>
+              <button type="submit" data-command="space">Space</button>
+            </fieldset>
+          </form>
+          <form data-intent="back" class="action-card">
+            <fieldset>
+              <legend>Back</legend>
+
+              <button type="submit" data-command="back">Back</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="segment-proof-reading">
+          <h2 id="segment-proof-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Park and start a blank copy</button>
+        <button type="button" data-version="two">Exchange copies</button>
+      </aside>
+      <section data-sheet aria-label="Space cabinet"><h2>Space cabinet</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

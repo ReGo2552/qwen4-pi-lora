@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Paste-up freeze frames</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="paste-up.css">
+    <script type="module" src="paste-up-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="paste-up">
+      <header class="mast">
+        <p class="edition">Paste-up freeze frames / Tray</p>
+        <h1>Paste-up freeze frames</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="paste-up-operations">
+          <h2 id="paste-up-operations">Controls</h2>
+          <form data-intent="position" class="action-card">
+            <fieldset>
+              <legend>Position</legend>
+              <label for="paste-up-position">Position: choice</label>
+              <select name="value" id="paste-up-position"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select>
+              <button type="submit" data-command="position">Position</button>
+            </fieldset>
+          </form>
+          <form data-intent="dab" class="action-card">
+            <fieldset>
+              <legend>Dab</legend>
+              <label for="paste-up-dab">Dab: value</label>
+              <input id="paste-up-dab" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="dab">Dab</button>
+            </fieldset>
+          </form>
+          <form data-intent="freeze" class="action-card">
+            <fieldset>
+              <legend>Freeze</legend>
+
+              <button type="submit" data-command="freeze">Freeze</button>
+            </fieldset>
+          </form>
+          <form data-intent="clear" class="action-card">
+            <fieldset>
+              <legend>Clear</legend>
+
+              <button type="submit" data-command="clear">Clear</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="paste-up-reading">
+          <h2 id="paste-up-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Mount a reference</button>
+        <button type="button" data-version="two">Recall reference</button>
+      </aside>
+      <section data-sheet aria-label="Frame cue list"><h2>Frame cue list</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

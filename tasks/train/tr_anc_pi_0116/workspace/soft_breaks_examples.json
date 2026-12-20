@@ -1,0 +1,74 @@
+[
+  {
+    "case": "choose last fitting",
+    "input": {
+      "word": "ab­c­de­fgh",
+      "width": 4
+    },
+    "expected": [
+      "abc-",
+      "de-",
+      "fgh"
+    ]
+  },
+  {
+    "case": "hard wrap",
+    "input": {
+      "word": "abcdefg",
+      "width": 3
+    },
+    "expected": [
+      "abc",
+      "def",
+      "g"
+    ]
+  },
+  {
+    "case": "all invisible",
+    "input": {
+      "word": "­",
+      "width": 2
+    },
+    "expected": []
+  },
+  {
+    "case": "check: keep intact 1/2",
+    "input": {
+      "word": "a­bb",
+      "width": 3
+    },
+    "expected": [
+      "abb"
+    ]
+  },
+  {
+    "case": "check: keep intact 2/2",
+    "input": {
+      "word": "aa­bb",
+      "width": 4
+    },
+    "expected": [
+      "aabb"
+    ]
+  },
+  {
+    "case": "check: keep intact 2/3",
+    "input": {
+      "word": "aa­bbb",
+      "width": 5
+    },
+    "expected": [
+      "aabbb"
+    ]
+  },
+  {
+    "case": "check: keep intact 3/2",
+    "input": {
+      "word": "aaa­bb",
+      "width": 5
+    },
+    "expected": [
+      "aaabb"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cbor_byte_rope.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cbor_byte_rope_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cbor_byte_rope.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif pos > len(data) {\n\t\treturn \"\", fmt.Errorf(\"trailing bytes\")\n",
+                "newText": "\t}\n\tif pos != len(data) {\n\t\treturn \"\", fmt.Errorf(\"trailing bytes\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен cbor_byte_rope.go.\nПосле единственной строки CBOR больше нельзя незаметно оставить лишние байты.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

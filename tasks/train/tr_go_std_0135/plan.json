@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "env_delta_order_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "env_delta_order.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "env_delta_order.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tfor i, v := range order {\n\t\t\t\t\tif v == k {\n\t\t\t\t\t\torder = append(order[:i], order[i+1:]...)\n",
+                "newText": "\t\t\t\tfor i, v := range order {\n\t\t\t\t\tif v == id {\n\t\t\t\t\t\torder = append(order[:i], order[i+1:]...)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен env_delta_order.go.\nУдаление в режиме fold снимает запись и с её прежней позиции, даже если изменён регистр ключа.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

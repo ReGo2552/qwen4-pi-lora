@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_sample_schema.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample_kind.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "merge_profile.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_sample_schema_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample_schema_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sample_kind.py",
+            "edits": [
+              {
+                "oldText": "if not value: return 'null'",
+                "newText": "if value is None: return 'null'"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "merge_profile.py",
+            "edits": [
+              {
+                "oldText": "            selected = [obj[k] for obj in objects if k in obj]\n            required = len(selected) == len(values)\n            fields[k] = [required,merge_profile(selected)]\n",
+                "newText": "            selected = [obj[k] for obj in objects if k in obj]\n            required = len(selected) == len(objects)\n            fields[k] = [required,merge_profile(selected)]\n"
+              },
+              {
+                "oldText": "    if lists:\n        notes['elements'] = merge_profile(lists[0])\n    return notes\n",
+                "newText": "    if lists:\n        notes['elements'] = merge_profile([x for row in lists for x in row])\n    return notes\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_sample_schema.py test_sample_schema_laws.py && bash sample_schema-example.sh --verify 'mixed records'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "sample_kind.py: Пустые объекты, списки, false и ноль сохраняют свои типы.\nmerge_profile.py: Обязательность считается среди объектов, элементы объединяются из всех наблюдённых списков.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

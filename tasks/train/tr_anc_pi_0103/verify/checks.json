@@ -1,0 +1,29 @@
+[
+  {
+    "name": "preserve dotted names",
+    "request": {
+      "text": "[project.scripts]\nfoo=\"pkg.cmd:Cli.run\"\nbar=\"a:go\""
+    },
+    "want": [
+      [
+        "console",
+        "bar",
+        "a",
+        "go"
+      ],
+      [
+        "console",
+        "foo",
+        "pkg.cmd",
+        "Cli.run"
+      ]
+    ]
+  },
+  {
+    "name": "empty source",
+    "request": {
+      "text": ""
+    },
+    "want": []
+  }
+]

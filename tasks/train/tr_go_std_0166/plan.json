@@ -1,0 +1,64 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vcard_name_parts_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vcard_name_parts.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "vcard_name_parts.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tswitch r {\n\t\t\tcase ';', '\\\\':\n\t\t\t\tval.WriteRune(r)\n\t\t\tcase ',':\n\t\t\t\tflush()\n\t\t\tcase 'n', 'N':\n",
+                "newText": "\t\t\tswitch r {\n\t\t\tcase ';', ',', '\\\\':\n\t\t\t\tval.WriteRune(r)\n\t\t\tcase 'n', 'N':\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен vcard_name_parts.go.\nЭкранированная запятая внутри имени остаётся частью значения, а не начинает новый элемент.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0086",
+  "category": "fullstack",
+  "tags": [
+    "paired-hands",
+    "pair",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Hand-change cards. Each line is one deal of space-separated seat labels. Split it into adjacent pairs. If a deal has an odd last label, hold it as the first label of the NEXT deal; never drop it at a newline. At end emit a remaining label as label/bye. Emit pairs in order as left/right, including repeated labels. The editor has independent oak and ash lanes. Send lane on reads AND writes. An edit must not change the other lane’s source or revision; switching back restores that lane’s publication. Keep the existing API at /api/paired-hands, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

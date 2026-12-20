@@ -1,0 +1,171 @@
+[
+  {
+    "case": "two blocks and tail",
+    "input": {
+      "chunks": [
+        [
+          2,
+          65
+        ],
+        [
+          2,
+          66,
+          0,
+          1
+        ]
+      ]
+    },
+    "expected": [
+      [
+        65,
+        0,
+        66
+      ]
+    ]
+  },
+  {
+    "case": "zero and empty frame",
+    "input": {
+      "chunks": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "expected": [
+      [],
+      null,
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "case": "truncated embedded block",
+    "input": {
+      "chunks": [
+        [
+          4,
+          1,
+          0
+        ]
+      ]
+    },
+    "expected": [
+      null
+    ]
+  },
+  {
+    "case": "check: 1/1, cut 1",
+    "input": {
+      "chunks": [
+        [
+          2
+        ],
+        [],
+        [
+          1,
+          1,
+          2,
+          1,
+          0,
+          3
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: 1/2, cut 4",
+    "input": {
+      "chunks": [
+        [
+          2,
+          1,
+          1,
+          2
+        ],
+        [],
+        [
+          2,
+          0,
+          3
+        ]
+      ]
+    },
+    "expected": [
+      [
+        1,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "case": "check: 7/2, cut 1",
+    "input": {
+      "chunks": [
+        [
+          2
+        ],
+        [],
+        [
+          7,
+          1,
+          2,
+          2,
+          0,
+          3
+        ]
+      ]
+    },
+    "expected": [
+      [
+        7,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "case": "check: 42/1, cut 4",
+    "input": {
+      "chunks": [
+        [
+          2,
+          42,
+          1,
+          2
+        ],
+        [],
+        [
+          1,
+          0,
+          3
+        ]
+      ]
+    },
+    "expected": [
+      [
+        42,
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+]

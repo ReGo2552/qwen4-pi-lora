@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' selector_weight_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "selector_atoms.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "weight_rules.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_selector_weight_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "selector_weight_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "selector_atoms.py",
+            "edits": [
+              {
+                "oldText": "if kind == 'unused':",
+                "newText": "if kind == 'where':"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "weight_rules.py",
+            "edits": [
+              {
+                "oldText": "value = [max((x[i] for x in candidates),default=0) for i in range(3)]",
+                "newText": "value = max(candidates,default=[0,0,0])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_selector_weight.py test_selector_weight_laws.py && bash selector_weight-example.sh --verify 'lex max not coordinate maxima'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "selector_atoms.py: Внутренние атомы where не добавляют специфичности.\nweight_rules.py: У is/not выбирается целый лексикографически старший вариант.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ogg_lace_book_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ogg_lace_book_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ogg_lace_book.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ogg_lace_book_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tp := page{stream: binary.LittleEndian.Uint32(data[14:18]), seq: binary.LittleEndian.Uint32(data[18:22]), continuation: data[5] == 1, segments: lacing}\n\t\tif len(out) > 0 {\n",
+                "newText": "\t\t}\n\t\tp := page{stream: binary.LittleEndian.Uint32(data[14:18]), seq: binary.LittleEndian.Uint32(data[18:22]), continuation: data[5]&1 != 0, segments: lacing}\n\t\tif len(out) > 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ogg_lace_book.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tsizes = append(sizes, strconv.Itoa(total))\n\t\t\t\ttotal = int(n)\n\t\t\t}\n",
+                "newText": "\t\t\t\tsizes = append(sizes, strconv.Itoa(total))\n\t\t\t\ttotal = 0\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены ogg_lace_book_source.go и ogg_lace_book.go.\nПоток распознаёт combined continued/EOS и начинает каждый пакет с нулевой длины.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

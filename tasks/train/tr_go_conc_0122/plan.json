@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/axiswindow.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stitchnumber.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stitchnumber_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/axiswindow_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/axiswindow.go",
+            "edits": [
+              {
+                "oldText": "\t\tcase x, ok := <-calibration:\n\t\t\tif !ok {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\taxis = x\n",
+                "newText": "\t\tcase x, ok := <-calibration:\n\t\t\tif !ok {\n\t\t\t\tcalibration = nil\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\taxis = x\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stitchnumber.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"flip\":\n\t\tif s.valid {\n\t\t\ts.axis = n - s.axis\n\t\t}\n\tcase \"pos\":\n",
+                "newText": "\tcase \"flip\":\n\t\tif s.valid {\n\t\t\ts.axis = 2*n - s.axis\n\t\t}\n\tcase \"pos\":\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены axiswindow.go, stitchnumber.go.\nОсь и очередная точка отражаются в своих системах координат.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

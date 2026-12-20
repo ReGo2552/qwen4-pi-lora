@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0160",
+  "category": "go",
+  "tags": [
+    "qrc_language_lookup",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь QrcLanguageLookup в qrc_language_lookup.go. Коллекция ресурсов Qt приходит как первая строка «language|:/resource/path», затем XML RCC с блоками qresource (prefix по умолчанию /, lang необязателен) и элементами file. Виртуальное имя file задаёт alias, при его отсутствии — текст file; соединяй с prefix через path.Join. Сначала ищи точное значение lang, при его отсутствии нейтральный блок без lang (не первый попавшийся язык). Верни исходный текст file. Повтор совпадения в одной языковой категории — ошибка, как и отсутствие пути. Файлы не открывай."
+}

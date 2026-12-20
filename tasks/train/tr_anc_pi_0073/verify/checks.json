@@ -1,0 +1,24 @@
+[
+  {
+    "name": "right division must group",
+    "request": {
+      "tokens": [
+        "/",
+        "u",
+        "*",
+        "v",
+        "w"
+      ]
+    },
+    "want": "u/(v*w)"
+  },
+  {
+    "name": "atom",
+    "request": {
+      "tokens": [
+        "leaf"
+      ]
+    },
+    "want": "leaf"
+  }
+]

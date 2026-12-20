@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0139",
+  "category": "fullstack",
+  "tags": [
+    "ticket-tints",
+    "signal",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Transient route code labels. Each line contains a service label and its current route code. Render only moments when the code for a SEEN service changes, as service:old->new, followed by the number of earlier changes for that service in parentheses (starts at 0). A first assignment or duplicate does not increment the change count. Watch opens a real EventSource with after=current revision. Accept one later snapshot through the project-named event (use the newest available even if versions were skipped), then disconnect. Do not send stale snapshots or leave cancelled requests waiting. In #insight count services with at least TWO displayed changes; don't count a single change that revisits an earlier code. Keep the existing API at /api/ticket-tints, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

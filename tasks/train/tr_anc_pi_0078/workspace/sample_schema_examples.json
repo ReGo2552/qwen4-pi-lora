@@ -1,0 +1,205 @@
+[
+  {
+    "case": "mixed records",
+    "input": {
+      "items": [
+        {
+          "x": 0
+        },
+        {
+          "x": null,
+          "y": false
+        },
+        "v"
+      ]
+    },
+    "expected": {
+      "types": [
+        "object",
+        "string"
+      ],
+      "fields": {
+        "x": [
+          true,
+          {
+            "types": [
+              "int",
+              "null"
+            ]
+          }
+        ],
+        "y": [
+          false,
+          {
+            "types": [
+              "bool"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "empty arrays",
+    "input": {
+      "items": [
+        [],
+        []
+      ]
+    },
+    "expected": {
+      "types": [
+        "list"
+      ],
+      "elements": {
+        "types": []
+      }
+    }
+  },
+  {
+    "case": "nested elements",
+    "input": {
+      "items": [
+        [
+          [
+            true
+          ],
+          []
+        ],
+        [
+          null
+        ]
+      ]
+    },
+    "expected": {
+      "types": [
+        "list"
+      ],
+      "elements": {
+        "types": [
+          "list",
+          "null"
+        ],
+        "elements": {
+          "types": [
+            "bool"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "case": "check: present 1, missing 0, foreign 0",
+    "input": {
+      "items": [
+        {
+          "slot": null
+        }
+      ]
+    },
+    "expected": {
+      "types": [
+        "object"
+      ],
+      "fields": {
+        "slot": [
+          true,
+          {
+            "types": [
+              "null"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "check: present 1, missing 2, foreign 0",
+    "input": {
+      "items": [
+        {
+          "slot": null
+        },
+        {},
+        {}
+      ]
+    },
+    "expected": {
+      "types": [
+        "object"
+      ],
+      "fields": {
+        "slot": [
+          false,
+          {
+            "types": [
+              "null"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "check: present 2, missing 2, foreign 0",
+    "input": {
+      "items": [
+        {
+          "slot": null
+        },
+        {
+          "slot": null
+        },
+        {},
+        {}
+      ]
+    },
+    "expected": {
+      "types": [
+        "object"
+      ],
+      "fields": {
+        "slot": [
+          false,
+          {
+            "types": [
+              "null"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "check: present 3, missing 1, foreign 0",
+    "input": {
+      "items": [
+        {
+          "slot": null
+        },
+        {
+          "slot": null
+        },
+        {
+          "slot": null
+        },
+        {}
+      ]
+    },
+    "expected": {
+      "types": [
+        "object"
+      ],
+      "fields": {
+        "slot": [
+          false,
+          {
+            "types": [
+              "null"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Film perforation phase</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="punch-tab.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="notebook" id="punch-tab">
+      <header class="mast">
+        <p class="edition">Film perforation phase / Notebook</p>
+        <h1>Film perforation phase</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="punch-tab-operations">
+          <h2 id="punch-tab-operations">Controls</h2>
+          <form data-intent="advance" class="action-card">
+            <fieldset>
+              <legend>Advance</legend>
+              <label for="punch-tab-advance">Advance: value</label>
+              <input id="punch-tab-advance" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="advance">Advance</button>
+            </fieldset>
+          </form>
+          <form data-intent="frame" class="action-card">
+            <fieldset>
+              <legend>Frame</legend>
+              <label for="punch-tab-frame">Frame: choice</label>
+              <select name="value" id="punch-tab-frame"><option value="3">3</option><option value="4">4</option><option value="8">8</option></select>
+              <button type="submit" data-command="frame">Frame</button>
+            </fieldset>
+          </form>
+          <form data-intent="back" class="action-card">
+            <fieldset>
+              <legend>Back frame</legend>
+
+              <button type="submit" data-command="back">Back frame</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="punch-tab-reading">
+          <h2 id="punch-tab-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

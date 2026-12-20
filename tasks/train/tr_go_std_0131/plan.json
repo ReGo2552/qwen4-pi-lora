@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "quoted_line_budget_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "quoted_line_budget.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "quoted_line_budget.go",
+            "edits": [
+              {
+                "oldText": "\td := quotedprintable.NewReader(src)\n\tb, e := io.ReadAll(io.LimitReader(d, int64(limit-1)))\n\tif e != nil {\n",
+                "newText": "\td := quotedprintable.NewReader(src)\n\tb, e := io.ReadAll(io.LimitReader(d, int64(limit)+1))\n\tif e != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "quoted_line_budget.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "quoted_line_budget.go",
+            "edits": [
+              {
+                "oldText": "\td := quotedprintable.NewReader(src)\n\tb, e := io.ReadAll(io.LimitReader(d, int64(limit)))\n\tif e != nil {\n",
+                "newText": "\td := quotedprintable.NewReader(src)\n\tb, e := io.ReadAll(io.LimitReader(d, int64(limit)+1))\n\tif e != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен quoted_line_budget.go.\nЛимит проверяется после декодирования; превышение даже на один байт больше не маскируется усечением.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

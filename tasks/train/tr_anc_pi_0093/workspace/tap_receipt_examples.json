@@ -1,0 +1,151 @@
+[
+  {
+    "case": "nested and unexpected",
+    "input": {
+      "lines": [
+        "1..3",
+        "ok A",
+        "    not ok nested",
+        "ok B # TODO later",
+        "not ok C # TODO fix"
+      ]
+    },
+    "expected": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      true
+    ]
+  },
+  {
+    "case": "skip mixed case",
+    "input": {
+      "lines": [
+        "not ok 1 x # sKiP platform",
+        "not ok other # not a directive"
+      ]
+    },
+    "expected": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      null
+    ]
+  },
+  {
+    "case": "empty plan",
+    "input": {
+      "lines": [
+        "1..0"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      true
+    ]
+  },
+  {
+    "case": "check: 0 nested pairs, todo",
+    "input": {
+      "lines": [
+        "ok a # todo",
+        "not ok b # todo",
+        "ok c # skip",
+        "1..3",
+        "# ok diagnostic"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      true
+    ]
+  },
+  {
+    "case": "check: 1 nested pairs, todo",
+    "input": {
+      "lines": [
+        "ok a # todo",
+        "    ok nested",
+        "  not ok nested",
+        "not ok b # todo",
+        "ok c # skip",
+        "1..3",
+        "# ok diagnostic"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      true
+    ]
+  },
+  {
+    "case": "check: 2 nested pairs, todo",
+    "input": {
+      "lines": [
+        "ok a # todo",
+        "    ok nested",
+        "  not ok nested",
+        "    ok nested",
+        "  not ok nested",
+        "not ok b # todo",
+        "ok c # skip",
+        "1..3",
+        "# ok diagnostic"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      true
+    ]
+  },
+  {
+    "case": "check: 5 nested pairs, todo",
+    "input": {
+      "lines": [
+        "ok a # todo",
+        "    ok nested",
+        "  not ok nested",
+        "    ok nested",
+        "  not ok nested",
+        "    ok nested",
+        "  not ok nested",
+        "    ok nested",
+        "  not ok nested",
+        "    ok nested",
+        "  not ok nested",
+        "not ok b # todo",
+        "ok c # skip",
+        "1..3",
+        "# ok diagnostic"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      true
+    ]
+  }
+]

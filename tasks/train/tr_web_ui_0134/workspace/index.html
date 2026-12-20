@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Parcel route impression</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="signal-stamps.css">
+    <script type="module" src="signal-stamps-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="signal-stamps">
+      <header class="mast">
+        <p class="edition">Parcel route impression / Tray</p>
+        <h1>Parcel route impression</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="signal-stamps-operations">
+          <h2 id="signal-stamps-operations">Controls</h2>
+          <form data-intent="seen" class="action-card">
+            <fieldset>
+              <legend>Seen</legend>
+              <label for="signal-stamps-seen">Seen: choice</label>
+              <select name="value" id="signal-stamps-seen"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+              <button type="submit" data-command="seen">Seen</button>
+            </fieldset>
+          </form>
+          <form data-intent="cross" class="action-card">
+            <fieldset>
+              <legend>Cross</legend>
+              <label for="signal-stamps-cross">Cross: choice</label>
+              <select name="value" id="signal-stamps-cross"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+              <button type="submit" data-command="cross">Cross</button>
+            </fieldset>
+          </form>
+          <form data-intent="reverse" class="action-card">
+            <fieldset>
+              <legend>Reverse</legend>
+
+              <button type="submit" data-command="reverse">Reverse</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="signal-stamps-reading">
+          <h2 id="signal-stamps-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Keep baseline</button>
+        <button type="button" data-version="two">Toggle baseline view</button>
+      </aside>
+      <section data-sheet aria-label="Station index"><h2>Station index</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

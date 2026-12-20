@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Paper tide drift</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="drift-meter.css">
+    <script type="module" src="drift-meter-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="drift-meter">
+      <header class="mast">
+        <p class="edition">Paper tide drift / Ledger</p>
+        <h1>Paper tide drift</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="drift-meter-operations">
+          <h2 id="drift-meter-operations">Controls</h2>
+          <form data-intent="drift" class="action-card">
+            <fieldset>
+              <legend>Drift</legend>
+              <label for="drift-meter-drift">Drift: value</label>
+              <input id="drift-meter-drift" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="drift">Drift</button>
+            </fieldset>
+          </form>
+          <form data-intent="capture" class="action-card">
+            <fieldset>
+              <legend>Capture</legend>
+              <label for="drift-meter-capture">Capture: choice</label>
+              <select name="value" id="drift-meter-capture"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+              <button type="submit" data-command="capture">Capture</button>
+            </fieldset>
+          </form>
+          <form data-intent="between" class="action-card">
+            <fieldset>
+              <legend>Between</legend>
+              <label for="drift-meter-between">Between: choice</label>
+              <select name="value" id="drift-meter-between"><option value="AB">AB</option><option value="BC">BC</option><option value="CA">CA</option></select>
+              <button type="submit" data-command="between">Between</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="drift-meter-reading">
+          <h2 id="drift-meter-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Tide stations"><h2>Tide stations</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

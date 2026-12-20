@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ticket-folds-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ticket-folds-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ticket-folds-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ticket-folds-state.mjs",
+            "edits": [
+              {
+                "oldText": "      for(let i=0;i<Number(v)&&s.lo<s.hi;i++)s.stub.push(s.edge==='left'?s.lo++:s.hi--);",
+                "newText": "      for(let i=0;i<Number(v)&&s.lo<=s.hi;i++)s.stub.push(s.edge==='left'?s.lo++:s.hi--);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ticket-folds-panel.mjs",
+            "edits": [
+              {
+                "oldText": "    if (compact.checked && (!value || String(value) === '-')) continue;",
+                "newText": "    if (compact.checked && String(value) === '-') continue;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ticket-folds-state.mjs && node --check ticket-folds-panel.mjs && node ticket-folds-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил правила в ticket-folds-state.mjs и панель ticket-folds-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и ticket-folds-smoke.mjs прошли."
+    }
+  ]
+}

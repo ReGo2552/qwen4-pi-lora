@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0081",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "exposurepair",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A darkroom stores one signed exposure correction per frame number. For frame k, find the nearest *later* frame with the exact opposite correction. Both frames must exist, including when the correction is zero. Report the positive frame gap, never an earlier pair. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer. MatchDarkroom sends the confirmed match to the caller’s channel. If no printer accepts it before cancellation, return the context error, do not report delivery or close the channel."
+}

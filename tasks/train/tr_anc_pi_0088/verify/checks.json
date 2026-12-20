@@ -1,0 +1,21 @@
+[
+  {
+    "name": "upper corner one empty",
+    "request": {
+      "board": "B7/8/2n5/8/8/8/8/8",
+      "at": "a8"
+    },
+    "want": [
+      "b7",
+      "c6"
+    ]
+  },
+  {
+    "name": "lower corner blocked by friend",
+    "request": {
+      "board": "8/8/8/8/8/8/6p1/7b",
+      "at": "h1"
+    },
+    "want": []
+  }
+]

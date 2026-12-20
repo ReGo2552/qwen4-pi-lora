@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stamprack.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/punchstrip.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/punchstrip_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stamprack_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stamprack.go",
+            "edits": [
+              {
+                "oldText": "\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\ts.queue = append(s.queue, strip)\n\tclose(s.changed)\n\ts.changed = make(chan struct{})\n",
+                "newText": "\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\ts.queue = append(s.queue, append([]int(nil), strip...))\n\tclose(s.changed)\n\ts.changed = make(chan struct{})\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/punchstrip.go",
+            "edits": [
+              {
+                "oldText": "\tcase \"copy\":\n\t\tif l := len(s.digits); l > 0 {\n\t\t\ts.digits = append(s.digits, s.digits[0])\n\t\t}\n\tcase \"stamp\":\n",
+                "newText": "\tcase \"copy\":\n\t\tif l := len(s.digits); l > 0 {\n\t\t\ts.digits = append(s.digits, s.digits[l-1])\n\t\t}\n\tcase \"stamp\":\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated stamprack.go, punchstrip.go.\nA stamp preserves digit order, including replicated and leading zero digits.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

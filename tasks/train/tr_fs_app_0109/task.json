@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0109",
+  "category": "fullstack",
+  "tags": [
+    "potter-slips",
+    "archive",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Clay slip batches. First line is the batch size (positive). Each later line is a glaze name and nonnegative amount; add it to THAT glaze’s remainder. Whenever whole batches become possible output glaze:number-of-batches:remainder on that line; never mix different glazes and do not emit partial-only lines. Keep immutable editions 0,1,…; a GET with at=N returns exactly that edition. Previous steps backward from the displayed edition, not from the latest one. Latest returns to the live edition. Keep the existing API at /api/potter-slips, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

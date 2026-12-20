@@ -1,0 +1,246 @@
+[
+  {
+    "case": "replacement before thresholds",
+    "input": {
+      "samples": [
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "lower": 2,
+      "upper": 6
+    },
+    "expected": [
+      [
+        1,
+        "high"
+      ],
+      [
+        4,
+        "low"
+      ]
+    ]
+  },
+  {
+    "case": "starts low",
+    "input": {
+      "samples": [
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "lower": 2,
+      "upper": 5
+    },
+    "expected": []
+  },
+  {
+    "case": "exact high",
+    "input": {
+      "samples": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "lower": 3,
+      "upper": 8
+    },
+    "expected": [
+      [
+        1,
+        "high"
+      ],
+      [
+        3,
+        "low"
+      ]
+    ]
+  },
+  {
+    "case": "check: gate 0..2",
+    "input": {
+      "samples": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "lower": 0,
+      "upper": 2
+    },
+    "expected": [
+      [
+        1,
+        "high"
+      ],
+      [
+        4,
+        "low"
+      ]
+    ]
+  },
+  {
+    "case": "check: gate 2..4",
+    "input": {
+      "samples": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "lower": 2,
+      "upper": 4
+    },
+    "expected": [
+      [
+        1,
+        "high"
+      ],
+      [
+        4,
+        "low"
+      ]
+    ]
+  },
+  {
+    "case": "check: gate 2..5",
+    "input": {
+      "samples": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "lower": 2,
+      "upper": 5
+    },
+    "expected": [
+      [
+        1,
+        "high"
+      ],
+      [
+        4,
+        "low"
+      ]
+    ]
+  },
+  {
+    "case": "check: gate 5..7",
+    "input": {
+      "samples": [
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "lower": 5,
+      "upper": 7
+    },
+    "expected": [
+      [
+        1,
+        "high"
+      ],
+      [
+        4,
+        "low"
+      ]
+    ]
+  }
+]

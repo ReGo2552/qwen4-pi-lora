@@ -1,0 +1,123 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/slide_cues.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_signal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/slide-cues.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run TestExample ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/slide_cues.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tv[j] = max(0, a[1])\n",
+                "newText": "\t\t\tv[j] = max(v[j], a[1])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_signal.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tfmt.Fprintf(w, \"id: %d\\nevent: slide-cues\\ndata: %s\\n\", snap.Revision, payload)\n",
+                "newText": "\t\t\tfmt.Fprintf(w, \"id: %d\\nevent: slide-cues\\ndata: %s\\n\\n\", snap.Revision, payload)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/slide-cues.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(rows.filter(s=>!s.endsWith('=0')).length);\n",
+                "newText": "  return String(sum(rows.map(s=>{const [span,h]=s.split('=');const [a,b]=span.split('..').map(Number);return Number(h)>0?b-a+1:0})));\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/slide-cues.mjs && node site/slide-cues.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил slide_cues.go и site/slide-cues.mjs.\nИсправил обработку редакций в service_signal.go.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

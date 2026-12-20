@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/edition.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/notchspan.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/notchspan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/edition.go",
+            "edits": [
+              {
+                "oldText": "\tfor {\n\t\tm.mu.Lock()\n\t\tif err := ctx.Err(); err != nil && m.revision == 0 {\n\t\t\tm.mu.Unlock()\n\t\t\treturn Reading{}, err\n",
+                "newText": "\tfor {\n\t\tm.mu.Lock()\n\t\tif err := ctx.Err(); err != nil {\n\t\t\tm.mu.Unlock()\n\t\t\treturn Reading{}, err\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/notchspan.go",
+            "edits": [
+              {
+                "oldText": "\t\tnext := 0\n\t\tfor y, u := range v {\n\t\t\tif u == k && y > x && (next == 0 || y-x > next) {\n\t\t\t\tnext = y - x\n\t\t\t}\n",
+                "newText": "\t\tnext := 0\n\t\tfor y, u := range v {\n\t\t\tif u == k && y > x && (next == 0 || y-x < next) {\n\t\t\t\tnext = y - x\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated edition.go, notchspan.go.\nLargest spacing is computed between neighbors of the requested family.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Moth lamp register</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="moth-lamp.css">
+    <script type="module" src="moth-lamp-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="studio" id="moth-lamp">
+      <header class="mast">
+        <p class="edition">Moth lamp register / Studio</p>
+        <h1>Moth lamp register</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="moth-lamp-operations">
+          <h2 id="moth-lamp-operations">Controls</h2>
+          <form data-intent="expose" class="action-card">
+            <fieldset>
+              <legend>Expose</legend>
+              <label for="moth-lamp-expose">Expose: value</label>
+              <input id="moth-lamp-expose" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="expose">Expose</button>
+            </fieldset>
+          </form>
+          <form data-intent="shade" class="action-card">
+            <fieldset>
+              <legend>Shade</legend>
+
+              <button type="submit" data-command="shade">Shade</button>
+            </fieldset>
+          </form>
+          <form data-intent="seal" class="action-card">
+            <fieldset>
+              <legend>Seal</legend>
+
+              <button type="submit" data-command="seal">Seal</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="moth-lamp-reading">
+          <h2 id="moth-lamp-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Exposure strip"><h2>Exposure strip</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

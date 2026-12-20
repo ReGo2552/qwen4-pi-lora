@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stagecurtain_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stagecurtain_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stagecurtain_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t}\n\t\t\t}\n\t\t\tfor j := 0; j < index; j++ {\n\t\t\t\tif jobs[j] == job {\n\t\t\t\t\tselect {\n\t\t\t\t\tcase <-finished[j]:\n\t\t\t\t\t\treport.Values[index] = report.Values[j]\n\t\t\t\t\t\treport.Completed[index] = report.Completed[j]\n\t\t\t\t\t\treturn\n\t\t\t\t\tcase <-ctx.Done():\n\t\t\t\t\t\treturn\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tselect {\n\t\t\tcase permits <- struct{}{}:\n",
+                "newText": "\t\t\t\t}\n\t\t\t}\n\t\t\tselect {\n\t\t\tcase permits <- struct{}{}:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stagecurtain_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Stage, Left, Right, Mode int }\n\nfunc hits(x, y int) bool { return x == y }\n",
+                "newText": "type Job struct{ Stage, Left, Right, Mode int }\n\nfunc hits(x, y int) bool { return x > 0 && x == y }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stagecurtain_admission.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn false\n\t}\n\treturn hits(a.Left, b.Left) || hits(a.Right, b.Right) || hits(a.Left, b.Right)\n}\n",
+                "newText": "\t\treturn false\n\t}\n\treturn hits(a.Left, b.Left) || hits(a.Right, b.Right) || hits(a.Left, b.Right) || hits(a.Right, b.Left)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены team.go, stagecurtain_job.go, stagecurtain_admission.go.\nПерекрёстные канаты сериализуются на своей сцене, не блокируя две проверки.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

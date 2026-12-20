@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Margin flag correspondence</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="margin-flags.css">
+    <script type="module" src="margin-flags-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="margin-flags">
+      <header class="mast">
+        <p class="edition">Margin flag correspondence / Workbench</p>
+        <h1>Margin flag correspondence</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="margin-flags-operations">
+          <h2 id="margin-flags-operations">Controls</h2>
+          <form data-intent="left" class="action-card">
+            <fieldset>
+              <legend>Left flag</legend>
+              <label for="margin-flags-left">Left flag: value</label>
+              <input id="margin-flags-left" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="left">Left flag</button>
+            </fieldset>
+          </form>
+          <form data-intent="right" class="action-card">
+            <fieldset>
+              <legend>Right flag</legend>
+              <label for="margin-flags-right">Right flag: value</label>
+              <input id="margin-flags-right" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="right">Right flag</button>
+            </fieldset>
+          </form>
+          <form data-intent="stitch" class="action-card">
+            <fieldset>
+              <legend>Stitch</legend>
+
+              <button type="submit" data-command="stitch">Stitch</button>
+            </fieldset>
+          </form>
+          <form data-intent="unstitch" class="action-card">
+            <fieldset>
+              <legend>Unstitch</legend>
+
+              <button type="submit" data-command="unstitch">Unstitch</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="margin-flags-reading">
+          <h2 id="margin-flags-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Keep baseline</button>
+        <button type="button" data-version="two">Toggle baseline view</button>
+      </aside>
+      <section data-sheet aria-label="Left flag tray"><h2>Left flag tray</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

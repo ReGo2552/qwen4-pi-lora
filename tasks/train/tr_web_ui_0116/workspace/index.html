@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Ring binder parity</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="ring-binder.css">
+    <script type="module" src="ring-binder-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="ring-binder">
+      <header class="mast">
+        <p class="edition">Ring binder parity / Workbench</p>
+        <h1>Ring binder parity</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="ring-binder-operations">
+          <h2 id="ring-binder-operations">Controls</h2>
+          <form data-intent="slot" class="action-card">
+            <fieldset>
+              <legend>Slot</legend>
+              <label for="ring-binder-slot">Slot: choice</label>
+              <select name="value" id="ring-binder-slot"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+              <button type="submit" data-command="slot">Slot</button>
+            </fieldset>
+          </form>
+          <form data-intent="pencil" class="action-card">
+            <fieldset>
+              <legend>Pencil</legend>
+              <label for="ring-binder-pencil">Pencil: value</label>
+              <input id="ring-binder-pencil" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="pencil">Pencil</button>
+            </fieldset>
+          </form>
+          <form data-intent="turn" class="action-card">
+            <fieldset>
+              <legend>Turn</legend>
+              <label for="ring-binder-turn">Turn: choice</label>
+              <select name="value" id="ring-binder-turn"><option value="prev">prev</option><option value="next">next</option></select>
+              <button type="submit" data-command="turn">Turn</button>
+            </fieldset>
+          </form>
+          <form data-intent="blot" class="action-card">
+            <fieldset>
+              <legend>Blot</legend>
+
+              <button type="submit" data-command="blot">Blot</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="ring-binder-reading">
+          <h2 id="ring-binder-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Undo last change</button>
+        <button type="button" data-version="two">Replay change</button>
+      </aside>
+      <section data-sheet aria-label="Turn the binder"><h2>Turn the binder</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

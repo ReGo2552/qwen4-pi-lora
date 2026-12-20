@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0192",
+  "category": "web",
+  "tags": [
+    "pedal-map",
+    "create_component",
+    "exhibit"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "The three sound pedals A, B and C toggle independently. Link names a pair AB, BC or AC. Pressing either member of the linked pair toggles both members; the third pedal still toggles only itself. Unlink leaves all on/off states intact. Show lit pedals in A/B/C order and a dash when none are lit. At a control button, F6 moves focus to the next control button and Shift+F6 to the previous, wrapping both ways without applying actions. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

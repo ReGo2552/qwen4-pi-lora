@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0063",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "basin-spill",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the basin survey CLI. Each non-null height is a terrain cell; null is an impermeable wall. Only the listed outlet cells can drain. Flow moves orthogonally. For every cell return the least possible maximum elevation along any path to an outlet, including both endpoints. A wall or a pocket with no outlet reports null. Out-of-grid outlet coordinates and outlets on walls are ignored; negative elevations are valid. Keep the JSON interface and --lines mode. See basin_spill_examples.json for examples; run python3 -B basin_spill.py."
+}

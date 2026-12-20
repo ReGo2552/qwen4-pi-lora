@@ -1,0 +1,138 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paper-domes-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paper-domes-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paper-domes-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paper-domes-state.mjs",
+            "edits": [
+              {
+                "oldText": "      const free=state.r.filter((_,i)=>!s.pins.includes('ABCD'[i]));if(free.length){const m=Math.min(...s.r);s.r=s.r.map((x,i)=>s.pins.includes('ABCD'[i])?x:m);}",
+                "newText": "      const free=s.r.filter((_,i)=>!s.pins.includes('ABCD'[i]));if(free.length){const m=Math.min(...free);s.r=s.r.map((x,i)=>s.pins.includes('ABCD'[i])?x:m);}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paper-domes-state.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paper-domes-state.mjs",
+            "edits": [
+              {
+                "oldText": "      const free=s.r.filter((_,i)=>!s.pins.includes('ABCD'[i]));if(free.length){const m=Math.min(...s.r);s.r=s.r.map((x,i)=>s.pins.includes('ABCD'[i])?x:m);}",
+                "newText": "      const free=s.r.filter((_,i)=>!s.pins.includes('ABCD'[i]));if(free.length){const m=Math.min(...free);s.r=s.r.map((x,i)=>s.pins.includes('ABCD'[i])?x:m);}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paper-domes.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paper-domes-sheet.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paper-domes-panel.mjs",
+            "edits": [
+              {
+                "oldText": "    if (staged !== null) { current = staged; staged = structuredClone(current); }",
+                "newText": "    if (staged !== null) { current = staged; staged = null; }"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paper-domes-sheet.mjs",
+            "edits": [
+              {
+                "oldText": "      x.row.hidden=!(inText || inSet);",
+                "newText": "      x.row.hidden=!(inText && inSet);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check paper-domes-state.mjs && node --check paper-domes-panel.mjs && node --check paper-domes-sheet.mjs && node paper-domes-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил правила в paper-domes-state.mjs и панель paper-domes-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и paper-domes-smoke.mjs прошли."
+    }
+  ]
+}

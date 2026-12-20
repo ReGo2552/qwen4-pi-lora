@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quarryaxis_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quarryaxis_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quarryaxis_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quarryaxis_job.go",
+            "edits": [
+              {
+                "oldText": "\tl, r := j.From, j.To\n\tif l > r {\n\t\tl = r\n\t}\n\treturn l, r\n",
+                "newText": "\tl, r := j.From, j.To\n\tif l > r {\n\t\tl, r = r, l\n\t}\n\treturn l, r\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quarryaxis_admission.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn a.Line == b.Line && l <= y && x <= r\n\t}\n\treturn l <= b.Line && b.Line < r && x <= a.Line && a.Line <= y\n}\n",
+                "newText": "\t\treturn a.Line == b.Line && l <= y && x <= r\n\t}\n\treturn l <= b.Line && b.Line <= r && x <= a.Line && a.Line <= y\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены quarryaxis_job.go, quarryaxis_admission.go.\nПлан соблюдает пересечения как параллельных, так и поперечных пропилов.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

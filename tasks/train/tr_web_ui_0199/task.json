@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0199",
+  "category": "web",
+  "tags": [
+    "page-offset",
+    "create_component",
+    "exhibit"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Fit captions on a rail from position 0 to 20 inclusive. Place accepts a positive integer caption width, using the current cursor as its start; it occupies [cursor,cursor+width), and the cursor advances by that width plus a one-unit gap. The right edge may equal 20. A rejected caption does NOT consume the gap. Backspace removes the last caption and restores its starting cursor. Show the start/end pairs. A reading can be pinned with its label button. Pinned labels sort ahead of the others but keep live values and the original relative order in each group. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

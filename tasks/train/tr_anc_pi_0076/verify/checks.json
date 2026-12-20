@@ -1,0 +1,45 @@
+[
+  {
+    "name": "case-sensitive nested",
+    "request": {
+      "lines": [
+        "let Red",
+        "open",
+        "let red",
+        "let Red",
+        "use Red",
+        "close",
+        "use red"
+      ]
+    },
+    "want": [
+      [
+        "Red",
+        3
+      ],
+      [
+        "red",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "two closed siblings",
+    "request": {
+      "lines": [
+        "open",
+        "let x",
+        "close",
+        "open",
+        "use x",
+        "close"
+      ]
+    },
+    "want": [
+      [
+        "x",
+        null
+      ]
+    ]
+  }
+]

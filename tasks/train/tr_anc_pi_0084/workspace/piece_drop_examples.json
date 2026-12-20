@@ -1,0 +1,183 @@
+[
+  {
+    "case": "normalize trimmed piece",
+    "input": {
+      "board": [
+        "...",
+        "...",
+        "##."
+      ],
+      "pieces": [
+        [
+          2,
+          [
+            "..",
+            ".#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "...",
+        "...",
+        "..."
+      ],
+      1
+    ]
+  },
+  {
+    "case": "clear under surviving cell",
+    "input": {
+      "board": [
+        "...",
+        ".#.",
+        "##."
+      ],
+      "pieces": [
+        [
+          2,
+          [
+            "#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "...",
+        "...",
+        ".#."
+      ],
+      1
+    ]
+  },
+  {
+    "case": "blocked at spawn",
+    "input": {
+      "board": [
+        "#..",
+        "..."
+      ],
+      "pieces": [
+        [
+          0,
+          [
+            "#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "#..",
+        "..."
+      ],
+      0
+    ]
+  },
+  {
+    "case": "check: 2 columns 1 clears, border 0",
+    "input": {
+      "board": [
+        "..",
+        "#.",
+        "#."
+      ],
+      "pieces": [
+        [
+          1,
+          [
+            "#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "..",
+        "..",
+        "#."
+      ],
+      1
+    ]
+  },
+  {
+    "case": "check: 3 columns 1 clears, border 0",
+    "input": {
+      "board": [
+        "...",
+        "#..",
+        "##."
+      ],
+      "pieces": [
+        [
+          2,
+          [
+            "#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        "...",
+        "...",
+        "#.."
+      ],
+      1
+    ]
+  },
+  {
+    "case": "check: 5 columns 1 clears, border 0",
+    "input": {
+      "board": [
+        ".....",
+        "#....",
+        "####."
+      ],
+      "pieces": [
+        [
+          4,
+          [
+            "#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        ".....",
+        ".....",
+        "#...."
+      ],
+      1
+    ]
+  },
+  {
+    "case": "check: 5 columns 1 clears, border 1",
+    "input": {
+      "board": [
+        ".....",
+        "#....",
+        "####."
+      ],
+      "pieces": [
+        [
+          4,
+          [
+            ".#"
+          ]
+        ]
+      ]
+    },
+    "expected": [
+      [
+        ".....",
+        ".....",
+        "#...."
+      ],
+      1
+    ]
+  }
+]

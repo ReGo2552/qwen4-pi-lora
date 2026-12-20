@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0090",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "notchspan",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Instrument panel notches are placed at signed positions with an integer family code. For family k, report the largest gap between consecutive notches of that family, not the span between extremes. It takes two distinct notches to establish a gap. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer."
+}

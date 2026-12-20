@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/studio_fader.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_audition.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/studio-fader.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/studio_fader.go",
+            "edits": [
+              {
+                "oldText": "\t\t\towner = \"\" // current value\n",
+                "newText": "\t\t\tif owner == p[0] {\n\t\t\t\towner = \"\"\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/studio_fader.go",
+            "edits": [
+              {
+                "oldText": "\t\t\towner = \"\"\n",
+                "newText": "\t\t\tif owner == p[0] {\n\t\t\t\towner = \"\"\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/studio-fader.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(rows.length);\n",
+                "newText": "  return String(new Set(rows.map(r=>r.split(':')[0])).size);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/studio-fader.mjs && node site/studio-fader.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated studio_fader.go and site/studio-fader.mjs.\nThe embedded editor now uses the server result.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

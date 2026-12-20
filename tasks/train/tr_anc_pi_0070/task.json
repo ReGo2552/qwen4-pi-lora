@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0070",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "rollup-masks",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Repair the local OLAP export. Each dimension value is a string or null. The columns array names the ordered dimensions; every row is [dimensionValues, amountOrNull]. Emit each prefix grouping in decreasing prefix length down to the grand total. Within a level, keep first-occurrence order. Output [groupingMask, keysPaddedWithNull, rowCount, numericCount, sumOrNull]. Mask bits start at the RIGHTMOST dimension and are set only for omitted columns, never for a real null. Empty input still produces the empty grand total. Equal-looking keys from distinct levels must not merge. Keep the JSON interface and --lines mode. See rollup_masks_examples.json for examples; run python3 -B rollup_masks.py."
+}

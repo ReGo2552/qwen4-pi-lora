@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/duet.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cuecounterpoint.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cuecounterpoint_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/duet_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/duet.go",
+            "edits": [
+              {
+                "oldText": "\tvar l, r []int\n\tfor {\n\t\tif left == nil || right == nil {\n\t\t\treturn nil\n\t\t}\n",
+                "newText": "\tvar l, r []int\n\tfor {\n\t\tif left == nil && len(l) == 0 || right == nil && len(r) == 0 {\n\t\t\treturn nil\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cuecounterpoint.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif len(s.left) > 0 && len(s.right) > 0 {\n\t\tv := s.right[0] - s.left[len(s.left)-1]\n\t\ts.left = s.left[1:]\n\t\ts.right = s.right[1:]\n",
+                "newText": "\t}\n\tif len(s.left) > 0 && len(s.right) > 0 {\n\t\tv := s.right[0] - s.left[0]\n\t\ts.left = s.left[1:]\n\t\ts.right = s.right[1:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены duet.go, cuecounterpoint.go.\nКаждый интервал связывает две старейшие непропущенные ноты.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

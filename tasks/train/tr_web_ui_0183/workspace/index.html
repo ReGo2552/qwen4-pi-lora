@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Harbour pennant scraps</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="thread-length.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="tray" id="thread-length">
+      <header class="mast">
+        <p class="edition">Harbour pennant scraps / Tray</p>
+        <h1>Harbour pennant scraps</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="thread-length-operations">
+          <h2 id="thread-length-operations">Controls</h2>
+          <form data-intent="roll" class="action-card">
+            <fieldset>
+              <legend>Roll</legend>
+              <label for="thread-length-roll">Roll: choice</label>
+              <select name="value" id="thread-length-roll"><option value="A">A</option><option value="B">B</option></select>
+              <button type="submit" data-command="roll">Roll</button>
+            </fieldset>
+          </form>
+          <form data-intent="cut" class="action-card">
+            <fieldset>
+              <legend>Cut</legend>
+              <label for="thread-length-cut">Cut: value</label>
+              <input id="thread-length-cut" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="cut">Cut</button>
+            </fieldset>
+          </form>
+          <form data-intent="empty" class="action-card">
+            <fieldset>
+              <legend>Empty scrap box</legend>
+
+              <button type="submit" data-command="empty">Empty scrap box</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="thread-length-reading">
+          <h2 id="thread-length-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

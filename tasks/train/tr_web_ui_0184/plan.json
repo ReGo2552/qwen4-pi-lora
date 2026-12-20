@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pebble-rings-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pebble-rings.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/pebble-rings-state.mjs",
+            "content": "export function initial() {\n  return {ring:[0,0,0],hand:0};\n}\n\n// A command produces a new reading; callers may retain the prior one.\nexport function change(previous, intent, raw = '') {\n  const s = structuredClone(previous);\n  const v = String(raw).trim();\n  switch (intent) {\n    case 'sprinkle': {\n      const n=Number(v); if(v&&Number.isInteger(n)&&n>=1&&n<=12){let left=n;for(const i of [2,1,0]){const k=Math.min(left,[1,3,5][i]-s.ring[i]);s.ring[i]+=k;left-=k;}s.hand+=left;}\n      break;\n    }\n    case 'lift': {\n      const i=['inner','middle','outer'].indexOf(v);s.hand+=s.ring[i];s.ring[i]=0;\n      break;\n    }\n    case 'refill': {\n      for(const i of [2,1,0]){const k=Math.min(s.hand,[1,3,5][i]-s.ring[i]);s.ring[i]+=k;s.hand-=k;}\n      break;\n    }\n    default:\n      return previous;\n  }\n  return s;\n}\n\nexport function visible(s) {\n  return {\n    rings:s.ring.join('/'),\n    hand:s.hand\n  };\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/pebble-rings-panel.mjs",
+            "content": "import { initial, change, visible } from './pebble-rings-state.mjs';\n\nconst root = document.querySelector('#pebble-rings');\nconst list = root.querySelector('[data-results]');\nconst start = root.querySelector('[data-start]');\nconst forms = [...root.querySelectorAll('form[data-intent]')];\nlet current = initial();\n\n\nfunction reading() {\n  return visible(current);\n}\n\nconst pins = new Set();\n\nfunction paint() {\n  const fragment = document.createDocumentFragment();\n  const ordered = Object.entries(reading()).sort(([a],[b]) => Number(pins.has(b)) - Number(pins.has(a)));\n  for (const [label, value] of ordered) {\n    const term = document.createElement('dt');\n    const detail = document.createElement('dd');\n    const pin = document.createElement('button');\n    pin.type = 'button';\n    pin.dataset.pin = label;\n    pin.textContent = label;\n    pin.setAttribute('aria-pressed',String(pins.has(label)));\n    pin.addEventListener('click', () => {\n      if (pins.has(label)) pins.delete(label); else pins.add(label);\n      paint();\n      [...root.querySelectorAll('button[data-pin]')].find(el=>el.dataset.pin===label)?.focus();\n    });\n    term.append(pin);\n    detail.dataset.field = label;\n    detail.textContent = String(value);\n    fragment.append(term, detail);\n  }\n  list.replaceChildren(fragment);\n}\n\nfunction submit(event) {\n  event.preventDefault();\n  const form = event.currentTarget;\n  const control = form.elements.namedItem('value');\n  const intent = form.dataset.intent;\n  const value = control ? control.value : '';\n  \n  const next = change(current, intent, value);\n  if (JSON.stringify(next) === JSON.stringify(current)) return;\n  \n  current = next;\n  paint();\n}\n\nfor (const form of forms) {\n  form.addEventListener('submit', submit);\n}\n\nstart.addEventListener('click', () => {\n  current = initial();\n  \n  paint();\n  forms[0]?.querySelector('button')?.focus();\n});\n\npaint();\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/api.mjs",
+            "edits": [
+              {
+                "oldText": "export function initial() { return {}; }\nexport function change(state) { return state; }\nexport function visible() { return {status: 'unconfigured'}; }",
+                "newText": "export { initial, change, visible } from './pebble-rings-state.mjs';"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script type=\"module\">document.querySelectorAll(\"form\").forEach(f => f.addEventListener(\"submit\", e => e.preventDefault()));</script>",
+                "newText": "<script type=\"module\" src=\"pebble-rings-panel.mjs\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check pebble-rings-state.mjs && node --check pebble-rings-panel.mjs && node pebble-rings-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил модель pebble-rings-state.mjs к панели pebble-rings-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и pebble-rings-smoke.mjs прошли."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+[
+  {
+    "case": "space and transparency",
+    "input": {
+      "cpp": 2,
+      "palette": [
+        [
+          "  ",
+          "None"
+        ],
+        [
+          ". ",
+          "red"
+        ]
+      ],
+      "rows": [
+        "  . XX",
+        "x",
+        ""
+      ],
+      "fallback": "?"
+    },
+    "expected": [
+      [
+        null,
+        "red",
+        "?"
+      ],
+      null,
+      []
+    ]
+  },
+  {
+    "case": "mixed case transparent",
+    "input": {
+      "cpp": 1,
+      "palette": [
+        [
+          ".",
+          "nOnE"
+        ],
+        [
+          "x",
+          "#fff"
+        ]
+      ],
+      "rows": [
+        ".xx"
+      ],
+      "fallback": "gray"
+    },
+    "expected": [
+      [
+        null,
+        "#fff",
+        "#fff"
+      ]
+    ]
+  },
+  {
+    "case": "empty palette",
+    "input": {
+      "cpp": 1,
+      "palette": [],
+      "rows": [
+        "bb"
+      ],
+      "fallback": "g"
+    },
+    "expected": [
+      [
+        "g",
+        "g"
+      ]
+    ]
+  },
+  {
+    "case": "check: cpp=2, repeated pairs=0",
+    "input": {
+      "cpp": 2,
+      "palette": [
+        [
+          " x",
+          "blue"
+        ],
+        [
+          "x ",
+          "red"
+        ],
+        [
+          "..",
+          "None"
+        ]
+      ],
+      "rows": [
+        "..",
+        "..?",
+        ""
+      ],
+      "fallback": "unknown"
+    },
+    "expected": [
+      [
+        null
+      ],
+      null,
+      []
+    ]
+  },
+  {
+    "case": "check: cpp=3, repeated pairs=0",
+    "input": {
+      "cpp": 3,
+      "palette": [
+        [
+          "  x",
+          "blue"
+        ],
+        [
+          "x  ",
+          "red"
+        ],
+        [
+          "...",
+          "None"
+        ]
+      ],
+      "rows": [
+        "...",
+        "...?",
+        ""
+      ],
+      "fallback": "unknown"
+    },
+    "expected": [
+      [
+        null
+      ],
+      null,
+      []
+    ]
+  },
+  {
+    "case": "check: cpp=3, repeated pairs=1",
+    "input": {
+      "cpp": 3,
+      "palette": [
+        [
+          "  x",
+          "blue"
+        ],
+        [
+          "x  ",
+          "red"
+        ],
+        [
+          "...",
+          "None"
+        ]
+      ],
+      "rows": [
+        "  xx  ...",
+        "  xx  ...?",
+        "  xx  "
+      ],
+      "fallback": "unknown"
+    },
+    "expected": [
+      [
+        "blue",
+        "red",
+        null
+      ],
+      null,
+      [
+        "blue",
+        "red"
+      ]
+    ]
+  },
+  {
+    "case": "check: cpp=4, repeated pairs=0",
+    "input": {
+      "cpp": 4,
+      "palette": [
+        [
+          "   x",
+          "blue"
+        ],
+        [
+          "x   ",
+          "red"
+        ],
+        [
+          "....",
+          "None"
+        ]
+      ],
+      "rows": [
+        "....",
+        "....?",
+        ""
+      ],
+      "fallback": "unknown"
+    },
+    "expected": [
+      [
+        null
+      ],
+      null,
+      []
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "name": "optional value without synthetic null",
+    "request": {
+      "items": [
+        {},
+        {
+          "a": 2
+        },
+        []
+      ]
+    },
+    "want": {
+      "types": [
+        "list",
+        "object"
+      ],
+      "fields": {
+        "a": [
+          false,
+          {
+            "types": [
+              "int"
+            ]
+          }
+        ]
+      },
+      "elements": {
+        "types": []
+      }
+    }
+  },
+  {
+    "name": "non-records do not change requiredness",
+    "request": {
+      "items": [
+        null,
+        {
+          "ok": false
+        }
+      ]
+    },
+    "want": {
+      "types": [
+        "null",
+        "object"
+      ],
+      "fields": {
+        "ok": [
+          true,
+          {
+            "types": [
+              "bool"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

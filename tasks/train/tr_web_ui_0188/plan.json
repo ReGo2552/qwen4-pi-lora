@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sleeve-dates-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sleeve-dates.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/sleeve-dates-state.mjs",
+            "content": "export function initial() {\n  return {outer:[20,15],cut:[10,8]};\n}\n\n// A command produces a new reading; callers may retain the prior one.\nexport function change(previous, intent, raw = '') {\n  const s = structuredClone(previous);\n  const v = String(raw).trim();\n  switch (intent) {\n    case 'outer': {\n      const m=/^([1-9]\\d{0,2})x([1-9]\\d{0,2})$/.exec(v);if(m)s.outer=[+m[1],+m[2]];\n      break;\n    }\n    case 'window': {\n      const m=/^([1-9]\\d{0,2})x([1-9]\\d{0,2})$/.exec(v);if(m)s.cut=[+m[1],+m[2]];\n      break;\n    }\n    case 'rotate': {\n      s.cut.reverse();\n      break;\n    }\n    default:\n      return previous;\n  }\n  return s;\n}\n\nexport function visible(s) {\n  return {\n    edges:(()=>{const [w,h]=s.outer,[a,b]=s.cut;if(w<a||h<b)return 'invalid';const x=w-a,y=h-b;return [Math.floor(x/2),Math.floor(y/2),Math.ceil(x/2),Math.ceil(y/2)].join('/');})(),\n    cut:s.cut.join('x')\n  };\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/sleeve-dates-panel.mjs",
+            "content": "import { initial, change, visible } from './sleeve-dates-state.mjs';\n\nconst root = document.querySelector('#sleeve-dates');\nconst list = root.querySelector('[data-results]');\nconst start = root.querySelector('[data-start]');\nconst forms = [...root.querySelectorAll('form[data-intent]')];\nlet current = initial();\n\n\nfunction reading() {\n  return visible(current);\n}\n\nconst compact = root.querySelector('#compact');\ncompact.addEventListener('change', () => paint());\n\nfunction paint() {\n  const fragment = document.createDocumentFragment();\n  for (const [label, value] of Object.entries(reading())) {\n    if (compact.checked && String(value) === '-') continue;\n    const term = document.createElement('dt');\n    const detail = document.createElement('dd');\n    term.textContent = label;\n    detail.dataset.field = label;\n    detail.textContent = String(value);\n    fragment.append(term, detail);\n  }\n  list.replaceChildren(fragment);\n}\n\nfunction submit(event) {\n  event.preventDefault();\n  const form = event.currentTarget;\n  const control = form.elements.namedItem('value');\n  const intent = form.dataset.intent;\n  const value = control ? control.value : '';\n  \n  const next = change(current, intent, value);\n  if (JSON.stringify(next) === JSON.stringify(current)) return;\n  \n  current = next;\n  paint();\n}\n\nfor (const form of forms) {\n  form.addEventListener('submit', submit);\n}\n\nstart.addEventListener('click', () => {\n  current = initial();\n  \n  paint();\n  forms[0]?.querySelector('button')?.focus();\n});\n\npaint();\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/api.mjs",
+            "edits": [
+              {
+                "oldText": "export function initial() { return {}; }\nexport function change(state) { return state; }\nexport function visible() { return {status: 'unconfigured'}; }",
+                "newText": "export { initial, change, visible } from './sleeve-dates-state.mjs';"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script type=\"module\">document.querySelectorAll(\"form\").forEach(f => f.addEventListener(\"submit\", e => e.preventDefault()));</script>",
+                "newText": "<script type=\"module\" src=\"sleeve-dates-panel.mjs\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check sleeve-dates-state.mjs && node --check sleeve-dates-panel.mjs && node sleeve-dates-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил модель sleeve-dates-state.mjs к панели sleeve-dates-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и sleeve-dates-smoke.mjs прошли."
+    }
+  ]
+}

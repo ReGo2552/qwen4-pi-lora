@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0093",
+  "category": "fullstack",
+  "tags": [
+    "rail-ledgers",
+    "archive",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Platform zone handshake. Lines describe a passenger changing platform zones: passenger zone. The first sighting creates no transfer. For every transition to a DIFFERENT zone, count the directed pair old>new across passengers; repeated arrivals in the same zone do not count. Return sorted pair=count rows. Keep immutable editions 0,1,…; a GET with at=N returns exactly that edition. Previous steps backward from the displayed edition, not from the latest one. Latest returns to the live edition. Keep the existing API at /api/rail-ledgers, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

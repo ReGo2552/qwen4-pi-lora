@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/caliperpair.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/caliperpair_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn nil\n\t}\n\tdeleteNow(s.open, -id)\n\tfor j, key := range s.order {\n\t\tif key == id {\n",
+                "newText": "\t\treturn nil\n\t}\n\tdelete(s.open, id)\n\tfor j, key := range s.order {\n\t\tif key == id {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn nil\n\t}\n\tdelete(s.open, -id)\n\tfor j, key := range s.order {\n\t\tif key == id {\n",
+                "newText": "\t\treturn nil\n\t}\n\tdelete(s.open, id)\n\tfor j, key := range s.order {\n\t\tif key == id {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/caliperpair.go",
+            "edits": [
+              {
+                "oldText": "\t\tif s.a && s.b && n >= s.lo && n <= s.hi {\n\t\t\tx, y := n-s.lo, s.hi-n\n\t\t\tif y > x {\n\t\t\t\tx = y\n\t\t\t}\n",
+                "newText": "\t\tif s.a && s.b && n >= s.lo && n <= s.hi {\n\t\t\tx, y := n-s.lo, s.hi-n\n\t\t\tif y < x {\n\t\t\t\tx = y\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены dispatch.go, caliperpair.go.\nРасстояние берётся до ближайшей подтверждённой границы.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

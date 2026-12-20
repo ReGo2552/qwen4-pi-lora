@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "piece_drop.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "piece_masks.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "play_drops.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_piece_drop_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "piece_drop_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "piece_masks.py",
+            "edits": [
+              {
+                "oldText": "left = 0",
+                "newText": "left = min(c for r,c in cells)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "play_drops.py",
+            "edits": [
+              {
+                "oldText": "            grid[r+y][c] = '#'\n        keep = list(grid)\n        for ri,row in enumerate(grid):\n            if '.' not in row:\n                keep.pop(ri)\n                break\n        gone = h-len(keep)\n",
+                "newText": "            grid[r+y][c] = '#'\n        keep = [row for row in grid if '.' in row]\n        gone = h-len(keep)\n"
+              },
+              {
+                "oldText": "            cleared += gone\n            grid = keep+[['.']*w for _ in range(gone)]\n    return [[''.join(row) for row in grid],cleared]\n",
+                "newText": "            cleared += gone\n            grid = [['.']*w for _ in range(gone)]+keep\n    return [[''.join(row) for row in grid],cleared]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_piece_drop.py test_piece_drop_laws.py && bash piece_drop-example.sh --verify 'normalize trimmed piece'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "piece_masks.py: Пустая левая рамка фигуры больше не смещает её привязку.\nplay_drops.py: Полные строки удаляются одновременно; свободные строки появляются сверху.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

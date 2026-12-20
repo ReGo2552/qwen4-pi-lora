@@ -1,0 +1,30 @@
+[
+  {
+    "name": "platform cross product",
+    "request": {
+      "wheels": [
+        [
+          "broad",
+          "p.q-a.b-x.y"
+        ],
+        [
+          "plain",
+          "q-z-any"
+        ]
+      ],
+      "supports": [
+        "q-b-y",
+        "q-z-any"
+      ]
+    },
+    "want": "broad"
+  },
+  {
+    "name": "no tags",
+    "request": {
+      "wheels": [],
+      "supports": []
+    },
+    "want": null
+  }
+]

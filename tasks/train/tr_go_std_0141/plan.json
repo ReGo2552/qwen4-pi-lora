@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "block_template_clone_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "block_template_clone.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "block_template_clone.go",
+            "edits": [
+              {
+                "oldText": "func RenderVariant(base *template.Template, overlay string, data interface{}) (string, error) {\n\tt := base\n\tvar e error\n\tif overlay != \"\" {\n",
+                "newText": "func RenderVariant(base *template.Template, overlay string, data any) (string, error) {\n\tt, e := base.Clone()\n\tif e != nil {\n\t\treturn \"\", e\n\t}\n\tif overlay != \"\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "block_template_clone.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "block_template_clone.go",
+            "edits": [
+              {
+                "oldText": "func RenderVariant(base *template.Template, overlay string, data any) (string, error) {\n\tt := base\n\tvar e error\n\tif overlay != \"\" {\n",
+                "newText": "func RenderVariant(base *template.Template, overlay string, data any) (string, error) {\n\tt, e := base.Clone()\n\tif e != nil {\n\t\treturn \"\", e\n\t}\n\tif overlay != \"\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен block_template_clone.go.\nНаложение отрабатывает в клоне набора шаблонов; исходная открытка остаётся неизменной.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

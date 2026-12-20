@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0146",
+  "category": "go",
+  "tags": [
+    "fractional_audio_blocks",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь FractionalAudioBlocks в fractional_audio_blocks.go. Офлайн-звукорежиссёр задаёт sampleRate frameNum frameDen start count. Частота видео frameNum/frameDen кадров/с, номер start с нуля. Для каждого из count последовательных кадров верни число аудиосэмплов: граница k равна floor(k*sampleRate*frameDen/frameNum), а длина — разность соседних границ. Нельзя округлять длину каждого кадра отдельно. Значения частот 1..1000000, start от 0 до 10^18, count 0..1000; исключи переполнение."
+}

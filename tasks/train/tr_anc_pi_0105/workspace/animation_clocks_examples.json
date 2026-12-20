@@ -1,0 +1,204 @@
+[
+  {
+    "case": "skip name not time",
+    "input": {
+      "names": [
+        "none",
+        "fade",
+        "spin"
+      ],
+      "duration": [
+        "250ms",
+        ".5s"
+      ],
+      "delay": [
+        "-.1s"
+      ]
+    },
+    "expected": [
+      [
+        "fade",
+        500,
+        400
+      ],
+      [
+        "spin",
+        250,
+        150
+      ]
+    ]
+  },
+  {
+    "case": "start before end",
+    "input": {
+      "names": [
+        "a"
+      ],
+      "duration": [
+        "1ms"
+      ],
+      "delay": [
+        "-2s"
+      ]
+    },
+    "expected": [
+      [
+        "a",
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "case": "repeating delays",
+    "input": {
+      "names": [
+        "x",
+        "y",
+        "x"
+      ],
+      "duration": [
+        "1s"
+      ],
+      "delay": [
+        ".25s",
+        "0ms"
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        1000,
+        1250
+      ],
+      [
+        "y",
+        1000,
+        1000
+      ],
+      [
+        "x",
+        1000,
+        1250
+      ]
+    ]
+  },
+  {
+    "case": "check: 0 silent slots, delay 0",
+    "input": {
+      "names": [
+        "x",
+        "y"
+      ],
+      "duration": [
+        ".025s",
+        ".065s"
+      ],
+      "delay": [
+        "0ms"
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        25,
+        25
+      ],
+      [
+        "y",
+        65,
+        65
+      ]
+    ]
+  },
+  {
+    "case": "check: 1 silent slots, delay 0",
+    "input": {
+      "names": [
+        "none",
+        "x",
+        "y"
+      ],
+      "duration": [
+        ".025s",
+        ".065s"
+      ],
+      "delay": [
+        "0ms"
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        65,
+        65
+      ],
+      [
+        "y",
+        25,
+        25
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 silent slots, delay 0",
+    "input": {
+      "names": [
+        "none",
+        "none",
+        "x",
+        "y"
+      ],
+      "duration": [
+        ".025s",
+        ".065s"
+      ],
+      "delay": [
+        "0ms"
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        25,
+        25
+      ],
+      [
+        "y",
+        65,
+        65
+      ]
+    ]
+  },
+  {
+    "case": "check: 3 silent slots, delay 0",
+    "input": {
+      "names": [
+        "none",
+        "none",
+        "none",
+        "x",
+        "y"
+      ],
+      "duration": [
+        ".025s",
+        ".065s"
+      ],
+      "delay": [
+        "0ms"
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        65,
+        65
+      ],
+      [
+        "y",
+        25,
+        25
+      ]
+    ]
+  }
+]

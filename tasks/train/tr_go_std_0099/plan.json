@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pedal_capture_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pedal_capture_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pedal_capture.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pedal_capture_source.go",
+            "edits": [
+              {
+                "oldText": "\t\tat, e := strconv.Atoi(f[0])\n\t\tif e != nil || at < 0 || at <= prev {\n\t\t\treturn nil, fmt.Errorf(\"timestamp\")\n",
+                "newText": "\t\tat, e := strconv.Atoi(f[0])\n\t\tif e != nil || at < 0 || at < prev {\n\t\t\treturn nil, fmt.Errorf(\"timestamp\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pedal_capture.go",
+            "edits": [
+              {
+                "oldText": "\t\tcase \"down\":\n\t\t\tif !pedal || g.op == \"down\" {\n\t\t\t\tfor k, v := range voices {\n",
+                "newText": "\t\tcase \"down\":\n\t\t\tif !pedal {\n\t\t\t\tfor k, v := range voices {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены pedal_capture_source.go и pedal_capture.go.\nПовторное нажатие sostenuto не перехватывает более поздние ноты. Метки с одинаковым временем допустимы.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

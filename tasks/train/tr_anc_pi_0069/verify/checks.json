@@ -1,0 +1,40 @@
+[
+  {
+    "name": "repeated tiling",
+    "request": {
+      "label": "aaaaa",
+      "tiles": [
+        "a",
+        "aa",
+        "aaa",
+        "aaa"
+      ]
+    },
+    "want": [
+      2,
+      2,
+      [
+        "aa",
+        "aaa"
+      ]
+    ]
+  },
+  {
+    "name": "prefer fewer",
+    "request": {
+      "label": "abc",
+      "tiles": [
+        "abc",
+        "a",
+        "bc"
+      ]
+    },
+    "want": [
+      1,
+      1,
+      [
+        "abc"
+      ]
+    ]
+  }
+]

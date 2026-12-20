@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" outline_rows.py number_outline.py outline_tabs.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "outline_rows.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "number_outline.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_outline_tabs_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "outline_tabs_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "outline_rows.py",
+            "edits": [
+              {
+                "oldText": "depth = int(text.startswith('\\t'))",
+                "newText": "depth = len(text)-len(text.lstrip('\\t'))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "number_outline.py",
+            "edits": [
+              {
+                "oldText": "while stack and stack[-1][0] > depth:",
+                "newText": "while stack and stack[-1][0] >= depth:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_outline_tabs.py test_outline_tabs_laws.py && bash outline_tabs-example.sh --verify 'jumps and siblings'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "outline_rows.py: Ведущие табуляции измеряются на полной глубине.\nnumber_outline.py: При равной глубине начинается следующий брат, без промежуточного фиктивного узла.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

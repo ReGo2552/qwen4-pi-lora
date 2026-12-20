@@ -1,0 +1,337 @@
+[
+  {
+    "case": "shadow",
+    "input": {
+      "lines": [
+        "let Ink",
+        "open",
+        "let Ink",
+        "use Ink",
+        "use ink",
+        "close",
+        "use Ink"
+      ]
+    },
+    "expected": [
+      [
+        "Ink",
+        2
+      ],
+      [
+        "ink",
+        null
+      ],
+      [
+        "Ink",
+        1
+      ]
+    ]
+  },
+  {
+    "case": "duplicate declaration",
+    "input": {
+      "lines": [
+        "close",
+        "let A",
+        "let A",
+        "let B",
+        "use B"
+      ]
+    },
+    "expected": [
+      [
+        "B",
+        2
+      ]
+    ]
+  },
+  {
+    "case": "before declaration",
+    "input": {
+      "lines": [
+        "# skip",
+        "use x",
+        "let x",
+        "use x"
+      ]
+    },
+    "expected": [
+      [
+        "x",
+        null
+      ],
+      [
+        "x",
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: 1 nested redeclarations",
+    "input": {
+      "lines": [
+        "let Name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "close",
+        "use Name"
+      ]
+    },
+    "expected": [
+      [
+        "Name",
+        2
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 nested redeclarations",
+    "input": {
+      "lines": [
+        "let Name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "close",
+        "use Name",
+        "close",
+        "use Name"
+      ]
+    },
+    "expected": [
+      [
+        "Name",
+        2
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        3
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        2
+      ],
+      [
+        "Name",
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: 4 nested redeclarations",
+    "input": {
+      "lines": [
+        "let Name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "close",
+        "use Name",
+        "close",
+        "use Name",
+        "close",
+        "use Name",
+        "close",
+        "use Name"
+      ]
+    },
+    "expected": [
+      [
+        "Name",
+        2
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        3
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        4
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        5
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        4
+      ],
+      [
+        "Name",
+        3
+      ],
+      [
+        "Name",
+        2
+      ],
+      [
+        "Name",
+        1
+      ]
+    ]
+  },
+  {
+    "case": "check: 5 nested redeclarations",
+    "input": {
+      "lines": [
+        "let Name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "open",
+        "let Name",
+        "let Name",
+        "use Name",
+        "use name",
+        "close",
+        "use Name",
+        "close",
+        "use Name",
+        "close",
+        "use Name",
+        "close",
+        "use Name",
+        "close",
+        "use Name"
+      ]
+    },
+    "expected": [
+      [
+        "Name",
+        2
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        3
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        4
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        5
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        6
+      ],
+      [
+        "name",
+        null
+      ],
+      [
+        "Name",
+        5
+      ],
+      [
+        "Name",
+        4
+      ],
+      [
+        "Name",
+        3
+      ],
+      [
+        "Name",
+        2
+      ],
+      [
+        "Name",
+        1
+      ]
+    ]
+  }
+]

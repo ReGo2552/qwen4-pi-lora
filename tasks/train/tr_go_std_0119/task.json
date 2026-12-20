@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0119",
+  "category": "go",
+  "tags": [
+    "inherited_transitions",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair InheritedTransitions in inherited_transitions.go. An offline kiosk reads a state chart as NODE id parent (root uses literal -), INIT parent child, EDGE source event target, START id, then zero or more DO event. Nodes must declare parents first; initial targets are immediate children, edge targets and sources must exist. After START or a transition, repeatedly enter initial children. For DO search the active leaf then its ancestors for a matching edge; if none, stay put. Reject duplicate nodes, initializers or source/event edges, invalid ordering and an unknown start. Report the active leaf after START and after each DO, separated by spaces. Ignore blank lines and ; line comments. Keep framed batch mode: lengths are in bytes and document errors stay local."
+}

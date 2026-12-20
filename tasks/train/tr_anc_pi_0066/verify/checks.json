@@ -1,0 +1,54 @@
+[
+  {
+    "name": "long middle",
+    "request": {
+      "pattern": [
+        "b",
+        "**",
+        "?"
+      ],
+      "paths": [
+        [
+          "b",
+          "1",
+          "2",
+          "3",
+          "x"
+        ],
+        [
+          "b",
+          ""
+        ],
+        [
+          "b",
+          "z"
+        ]
+      ]
+    },
+    "want": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "name": "double star alone",
+    "request": {
+      "pattern": [
+        "**"
+      ],
+      "paths": [
+        [],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    "want": [
+      true,
+      true
+    ]
+  }
+]

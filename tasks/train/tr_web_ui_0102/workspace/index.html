@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Movable sleeve index</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="sleeve-index.css">
+    <script type="module" src="sleeve-index-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="sleeve-index">
+      <header class="mast">
+        <p class="edition">Movable sleeve index / Workbench</p>
+        <h1>Movable sleeve index</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="sleeve-index-operations">
+          <h2 id="sleeve-index-operations">Controls</h2>
+          <form data-intent="lift" class="action-card">
+            <fieldset>
+              <legend>Lift</legend>
+              <label for="sleeve-index-lift">Lift: choice</label>
+              <select name="value" id="sleeve-index-lift"><option value="red">red</option><option value="blue">blue</option><option value="gold">gold</option><option value="ash">ash</option></select>
+              <button type="submit" data-command="lift">Lift</button>
+            </fieldset>
+          </form>
+          <form data-intent="tuck" class="action-card">
+            <fieldset>
+              <legend>Tuck</legend>
+              <label for="sleeve-index-tuck">Tuck: choice</label>
+              <select name="value" id="sleeve-index-tuck"><option value="red">red</option><option value="blue">blue</option><option value="gold">gold</option><option value="ash">ash</option></select>
+              <button type="submit" data-command="tuck">Tuck</button>
+            </fieldset>
+          </form>
+          <form data-intent="flip" class="action-card">
+            <fieldset>
+              <legend>Flip</legend>
+
+              <button type="submit" data-command="flip">Flip</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="sleeve-index-reading">
+          <h2 id="sleeve-index-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Park and start a blank copy</button>
+        <button type="button" data-version="two">Exchange copies</button>
+      </aside>
+      <section data-sheet aria-label="Pick up a sleeve"><h2>Pick up a sleeve</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

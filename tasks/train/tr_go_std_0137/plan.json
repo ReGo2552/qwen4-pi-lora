@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flagfile_stdin_guard.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flagfile_stdin_guard_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "flagfile_stdin_guard.go",
+            "edits": [
+              {
+                "oldText": "\t\tif closeErr != nil {\n\t\t\treturn nil\n\t\t}\n",
+                "newText": "\t\tif closeErr != nil {\n\t\t\treturn closeErr\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated flagfile_stdin_guard.go.\nClose errors now stop concatenation and reach the caller instead of reporting success.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

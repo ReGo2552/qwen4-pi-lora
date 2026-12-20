@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Lacquer witness marks</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="lacquer-duo.css">
+    <script type="module" src="lacquer-duo-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="exhibit" id="lacquer-duo">
+      <header class="mast">
+        <p class="edition">Lacquer witness marks / Exhibit</p>
+        <h1>Lacquer witness marks</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="lacquer-duo-operations">
+          <h2 id="lacquer-duo-operations">Controls</h2>
+          <form data-intent="coat" class="action-card">
+            <fieldset>
+              <legend>Coat</legend>
+              <label for="lacquer-duo-coat">Coat: choice</label>
+              <select name="value" id="lacquer-duo-coat"><option value="a">a</option><option value="b">b</option></select>
+              <button type="submit" data-command="coat">Coat</button>
+            </fieldset>
+          </form>
+          <form data-intent="mark" class="action-card">
+            <fieldset>
+              <legend>Mark</legend>
+              <label for="lacquer-duo-mark">Mark: choice</label>
+              <select name="value" id="lacquer-duo-mark"><option value="a">a</option><option value="b">b</option></select>
+              <button type="submit" data-command="mark">Mark</button>
+            </fieldset>
+          </form>
+          <form data-intent="swap" class="action-card">
+            <fieldset>
+              <legend>Swap</legend>
+
+              <button type="submit" data-command="swap">Swap</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="lacquer-duo-reading">
+          <h2 id="lacquer-duo-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Repeat coating"><h2>Repeat coating</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this exhibit.</small>
+      </footer>
+    </main>
+  </body>
+</html>

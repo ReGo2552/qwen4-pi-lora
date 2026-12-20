@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0146",
+  "category": "web",
+  "tags": [
+    "choir-stands",
+    "repair_ui",
+    "ledger"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Positions along a rail are integer marks 0..12. Place makes a stand unless one is already at that mark; Lift removes one. Clearance is the SMALLEST positive distance between adjacent occupied marks in spatial order (a dash with fewer than two). Nudge moves a stand by one to the right only if the destination is inside the rail and free; blocked moves keep the stand. Remember the individual control values with localStorage, not the underlying experiment. Reload restores each control separately but starts a fresh experiment."
+}

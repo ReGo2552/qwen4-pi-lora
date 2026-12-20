@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fretslide_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fretslide_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fretslide_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/fretslide_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Neck, String, Fret, Press int }\n\nfunc stringsCross(a, b int) bool { return a == b }\n",
+                "newText": "type Job struct{ Neck, String, Fret, Press int }\n\nfunc stringsCross(a, b int) bool { return a == 0 || b == 0 || a == b }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/fretslide_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Neck == b.Neck && stringsCross(a.String, b.String) && (a.Press != 0 || b.Press != 0)\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Neck == b.Neck && a.Fret == b.Fret && stringsCross(a.String, b.String) && (a.Press != 0 || b.Press != 0)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены fretslide_job.go, fretslide_admission.go.\nОбласть баррэ расширяется по струнам, но не по ладам и грифам.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

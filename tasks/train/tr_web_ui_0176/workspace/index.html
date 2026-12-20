@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Spine title compositor</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="book-spine.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="tray" id="book-spine">
+      <header class="mast">
+        <p class="edition">Spine title compositor / Tray</p>
+        <h1>Spine title compositor</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="book-spine-operations">
+          <h2 id="book-spine-operations">Controls</h2>
+          <form data-intent="width" class="action-card">
+            <fieldset>
+              <legend>Set width</legend>
+              <label for="book-spine-width">Set width: value</label>
+              <input id="book-spine-width" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="width">Set width</button>
+            </fieldset>
+          </form>
+          <form data-intent="title" class="action-card">
+            <fieldset>
+              <legend>Set title</legend>
+              <label for="book-spine-title">Set title: value</label>
+              <input id="book-spine-title" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="title">Set title</button>
+            </fieldset>
+          </form>
+          <form data-intent="align" class="action-card">
+            <fieldset>
+              <legend>Align</legend>
+              <label for="book-spine-align">Align: choice</label>
+              <select name="value" id="book-spine-align"><option value="start">start</option><option value="centre">centre</option><option value="end">end</option></select>
+              <button type="submit" data-command="align">Align</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="book-spine-reading">
+          <h2 id="book-spine-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

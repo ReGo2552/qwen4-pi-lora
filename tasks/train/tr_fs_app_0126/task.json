@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0126",
+  "category": "fullstack",
+  "tags": [
+    "gallery-route",
+    "pair",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Walking label stations. The first line lists a circular sequence of distinct station IDs. Remaining whitespace-separated IDs are visits. Start at the first station; for each known visit choose the shorter number of steps clockwise or anticlockwise (clockwise on a tie); output cw:n or ccw:n, updating position. A visit to the current station yields cw:0. Unknown stations do nothing. The editor has independent oak and ash lanes. Send lane on reads AND writes. An edit must not change the other lane’s source or revision; switching back restores that lane’s publication. In #insight show net signed movement: sum cw steps minus ccw steps, without wrapping at the route length. Keep the existing API at /api/gallery-route, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

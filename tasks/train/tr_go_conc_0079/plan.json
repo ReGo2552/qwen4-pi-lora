@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/place.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lift.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/crossword_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/place.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcontinue\n\t\t}\n\t\tif occupied.writers[g.axis] != 0 {\n\t\t\treturn false\n\t\t}\n",
+                "newText": "\t\t\tcontinue\n\t\t}\n\t\tif occupied.writers[g.axis] != 0 || occupied.letter != g.letter {\n\t\t\treturn false\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/lift.go",
+            "edits": [
+              {
+                "oldText": "\t\titem := b.cells[g.at]\n\t\titem.writers[g.axis] = 0\n\t\tif item.writers[0] == 0 || item.writers[1] == 0 {\n\t\t\tdelete(b.cells, g.at)\n\t\t} else {\n",
+                "newText": "\t\titem := b.cells[g.at]\n\t\titem.writers[g.axis] = 0\n\t\tif item.writers[0] == 0 && item.writers[1] == 0 {\n\t\t\tdelete(b.cells, g.at)\n\t\t} else {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены place.go, lift.go.\nПри размещении проверяется совпадение букв в пересечении, при снятии сохраняется противоположное слово.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

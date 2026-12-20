@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Choir stand spacing</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="choir-stands.css">
+    <script type="module" src="choir-stands-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="choir-stands">
+      <header class="mast">
+        <p class="edition">Choir stand spacing / Ledger</p>
+        <h1>Choir stand spacing</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="choir-stands-operations">
+          <h2 id="choir-stands-operations">Controls</h2>
+          <form data-intent="place" class="action-card">
+            <fieldset>
+              <legend>Place</legend>
+              <label for="choir-stands-place">Place: value</label>
+              <input id="choir-stands-place" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="place">Place</button>
+            </fieldset>
+          </form>
+          <form data-intent="lift" class="action-card">
+            <fieldset>
+              <legend>Lift</legend>
+              <label for="choir-stands-lift">Lift: value</label>
+              <input id="choir-stands-lift" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="lift">Lift</button>
+            </fieldset>
+          </form>
+          <form data-intent="nudge" class="action-card">
+            <fieldset>
+              <legend>Nudge</legend>
+              <label for="choir-stands-nudge">Nudge: value</label>
+              <input id="choir-stands-nudge" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="nudge">Nudge</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="choir-stands-reading">
+          <h2 id="choir-stands-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

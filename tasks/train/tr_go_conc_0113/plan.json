@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cutallowance.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cutallowance_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\tcase item, ok := <-in:\n\t\t\tif !ok {\n\t\t\t\tif tally.Consumed > 0 {\n\t\t\t\t\treturn tally, nil\n\t\t\t\t}\n\t\t\t\tfor _, id := range book.closeOrder() {\n\t\t\t\t\tif err := publish(id, book.finish(id)); err != nil {\n",
+                "newText": "\t\tcase item, ok := <-in:\n\t\t\tif !ok {\n\t\t\t\tfor _, id := range book.closeOrder() {\n\t\t\t\t\tif err := publish(id, book.finish(id)); err != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cutallowance.go",
+            "edits": [
+              {
+                "oldText": "\t\ts.open = true\n\t\tif yes {\n\t\t\tprev += s.width\n\t\t\tif prev < 0 {\n\t\t\t\tprev = 0\n",
+                "newText": "\t\ts.open = true\n\t\tif yes {\n\t\t\tprev -= s.width\n\t\t\tif prev < 0 {\n\t\t\t\tprev = 0\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены dispatch.go, cutallowance.go.\nПрипуск вычитается у предшествующей детали и никогда у последней.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "logic_probe.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "load_circuit.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "probe_wires.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_logic_probe_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "logic_probe_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "load_circuit.py",
+            "edits": [
+              {
+                "oldText": "if value:",
+                "newText": "if value is not None:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "probe_wires.py",
+            "edits": [
+              {
+                "oldText": "    absorbing = 0 if op == 'AND' else 1\n    if None in values:\n        return None\n    if absorbing in values:\n        return absorbing\n    return 1-absorbing\n",
+                "newText": "    absorbing = 0 if op == 'AND' else 1\n    if absorbing in values:\n        return absorbing\n    if None in values:\n        return None\n    return 1-absorbing\n"
+              },
+              {
+                "oldText": "        known.update(additions)\n        if old_size != len(known):\n            break\n",
+                "newText": "        known.update(additions)\n        if old_size == len(known):\n            break\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_logic_probe.py test_logic_probe_laws.py && bash logic_probe-example.sh --verify 'delayed cancellation'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "load_circuit.py: Явный вход 0 больше не пропадает.\nprobe_wires.py: Пороговое значение разрешает выход даже при неизвестном соседе, последующие ворота пересчитываются.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Eyepiece change cards</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="telescope-box.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="ledger" id="telescope-box">
+      <header class="mast">
+        <p class="edition">Eyepiece change cards / Ledger</p>
+        <h1>Eyepiece change cards</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="telescope-box-operations">
+          <h2 id="telescope-box-operations">Controls</h2>
+          <form data-intent="eye" class="action-card">
+            <fieldset>
+              <legend>Eyepiece</legend>
+              <label for="telescope-box-eye">Eyepiece: choice</label>
+              <select name="value" id="telescope-box-eye"><option value="wide">wide</option><option value="normal">normal</option><option value="detail">detail</option></select>
+              <button type="submit" data-command="eye">Eyepiece</button>
+            </fieldset>
+          </form>
+          <form data-intent="slot" class="action-card">
+            <fieldset>
+              <legend>Slot</legend>
+              <label for="telescope-box-slot">Slot: choice</label>
+              <select name="value" id="telescope-box-slot"><option value="a">a</option><option value="b">b</option></select>
+              <button type="submit" data-command="slot">Slot</button>
+            </fieldset>
+          </form>
+          <form data-intent="recall" class="action-card">
+            <fieldset>
+              <legend>Recall</legend>
+              <label for="telescope-box-recall">Recall: choice</label>
+              <select name="value" id="telescope-box-recall"><option value="a">a</option><option value="b">b</option></select>
+              <button type="submit" data-command="recall">Recall</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="telescope-box-reading">
+          <h2 id="telescope-box-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

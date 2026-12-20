@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "multipart_root_part_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "multipart_root_part.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "multipart_root_part.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tuse := idx == 0 || start != \"\" && id == start\n\t\tidx++\n",
+                "newText": "\t\t}\n\t\tuse := start == \"\" && idx == 0 || start != \"\" && id == start\n\t\tidx++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен multipart_root_part.go.\nКорневую часть теперь выбирает start, даже когда перед ней есть обложка или вложение.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

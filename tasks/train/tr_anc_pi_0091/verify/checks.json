@@ -1,0 +1,43 @@
+[
+  {
+    "name": "signature from flowed",
+    "request": {
+      "lines": [
+        "  hey ",
+        "-- ",
+        "  next"
+      ],
+      "delsp": false
+    },
+    "want": [
+      [
+        0,
+        " hey "
+      ],
+      [
+        0,
+        "-- "
+      ],
+      [
+        0,
+        " next"
+      ]
+    ]
+  },
+  {
+    "name": "same depth joins",
+    "request": {
+      "lines": [
+        ">> x ",
+        ">> y"
+      ],
+      "delsp": true
+    },
+    "want": [
+      [
+        2,
+        "xy"
+      ]
+    ]
+  }
+]

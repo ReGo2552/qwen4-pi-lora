@@ -1,0 +1,49 @@
+[
+  {
+    "name": "earlier clip would change result",
+    "request": {
+      "samples": [
+        20000,
+        21000
+      ],
+      "taps": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -1
+        ]
+      ]
+    },
+    "want": [
+      32767,
+      22000,
+      -21000
+    ]
+  },
+  {
+    "name": "sum at same delay",
+    "request": {
+      "samples": [
+        3
+      ],
+      "taps": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "want": [
+      0,
+      0,
+      18
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Binocular observation pairs</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="sight-cells.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="workbench" id="sight-cells">
+      <header class="mast">
+        <p class="edition">Binocular observation pairs / Workbench</p>
+        <h1>Binocular observation pairs</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="sight-cells-operations">
+          <h2 id="sight-cells-operations">Controls</h2>
+          <form data-intent="left" class="action-card">
+            <fieldset>
+              <legend>Left</legend>
+              <label for="sight-cells-left">Left: value</label>
+              <input id="sight-cells-left" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="left">Left</button>
+            </fieldset>
+          </form>
+          <form data-intent="right" class="action-card">
+            <fieldset>
+              <legend>Right</legend>
+              <label for="sight-cells-right">Right: value</label>
+              <input id="sight-cells-right" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="right">Right</button>
+            </fieldset>
+          </form>
+          <form data-intent="pair" class="action-card">
+            <fieldset>
+              <legend>Pair</legend>
+
+              <button type="submit" data-command="pair">Pair</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="sight-cells-reading">
+          <h2 id="sight-cells-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

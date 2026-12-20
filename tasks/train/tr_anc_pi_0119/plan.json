@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" base_variants.py apply_extras.py build_variants.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "base_variants.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "apply_extras.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_build_variants_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "build_variants_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "base_variants.py",
+            "edits": [
+              {
+                "oldText": "excluded = any(row==x for x in request['exclude'])",
+                "newText": "excluded = any(all(row.get(k)==v for k,v in x.items()) for x in request['exclude'])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "apply_extras.py",
+            "edits": [
+              {
+                "oldText": "out.insert(0,extra.copy())",
+                "newText": "unmatched.append(extra.copy())"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_build_variants.py test_build_variants_laws.py && bash build_variants-example.sh --verify 'excluded row remains standalone'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "base_variants.py: Partial exclusion mappings now remove the matching base rows.\napply_extras.py: Unmatched extras stay separate from the base matrix and from later overlays.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/braidthread_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/braidthread_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/braidthread_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/braidthread_job.go",
+            "edits": [
+              {
+                "oldText": "\tr := []int{j.Strand}\n\tif j.Fork == 1 {\n\t\tr = append(r, 2*j.Strand, 2*j.Strand-1)\n\t}\n\treturn r\n",
+                "newText": "\tr := []int{j.Strand}\n\tif j.Fork == 1 {\n\t\tr = append(r, 2*j.Strand, 2*j.Strand+1)\n\t}\n\treturn r\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/braidthread_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\tif false {\n\t\treturn false\n\t}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\tif a.Loom != b.Loom {\n\t\treturn false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены braidthread_job.go, braidthread_admission.go.\nПроверены оба дочерних номера и независимость ручной работы.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

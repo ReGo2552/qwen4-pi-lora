@@ -1,0 +1,164 @@
+[
+  {
+    "case": "blocked chain",
+    "input": {
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "aim": [
+        "b",
+        "c",
+        null
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "case": "conflict",
+    "input": {
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "aim": [
+        "u",
+        "u",
+        "a"
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "case": "swap cycle",
+    "input": {
+      "places": [
+        "p",
+        "q",
+        "r"
+      ],
+      "aim": [
+        "q",
+        "r",
+        "p"
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "q",
+      "r",
+      "p"
+    ]
+  },
+  {
+    "case": "check: chain 2: still",
+    "input": {
+      "places": [
+        "pos-0",
+        "pos-1"
+      ],
+      "aim": [
+        "pos-1",
+        null
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "pos-0",
+      "pos-1"
+    ]
+  },
+  {
+    "case": "check: chain 3: rotation",
+    "input": {
+      "places": [
+        "pos-0",
+        "pos-1",
+        "pos-2"
+      ],
+      "aim": [
+        "pos-1",
+        "pos-2",
+        "pos-0"
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "pos-1",
+      "pos-2",
+      "pos-0"
+    ]
+  },
+  {
+    "case": "check: chain 5: still",
+    "input": {
+      "places": [
+        "pos-0",
+        "pos-1",
+        "pos-2",
+        "pos-3",
+        "pos-4"
+      ],
+      "aim": [
+        "pos-1",
+        "pos-2",
+        "pos-3",
+        "pos-4",
+        null
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "pos-0",
+      "pos-1",
+      "pos-2",
+      "pos-3",
+      "pos-4"
+    ]
+  },
+  {
+    "case": "check: chain 7: still",
+    "input": {
+      "places": [
+        "pos-0",
+        "pos-1",
+        "pos-2",
+        "pos-3",
+        "pos-4",
+        "pos-5",
+        "pos-6"
+      ],
+      "aim": [
+        "pos-1",
+        "pos-2",
+        "pos-3",
+        "pos-4",
+        "pos-5",
+        "pos-6",
+        null
+      ],
+      "blocked": []
+    },
+    "expected": [
+      "pos-0",
+      "pos-1",
+      "pos-2",
+      "pos-3",
+      "pos-4",
+      "pos-5",
+      "pos-6"
+    ]
+  }
+]

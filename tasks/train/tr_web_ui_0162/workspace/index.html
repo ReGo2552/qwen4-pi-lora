@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Notebook recto index</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="face-index.css">
+    <script type="module" src="face-index-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="face-index">
+      <header class="mast">
+        <p class="edition">Notebook recto index / Tray</p>
+        <h1>Notebook recto index</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="face-index-operations">
+          <h2 id="face-index-operations">Controls</h2>
+          <form data-intent="go" class="action-card">
+            <fieldset>
+              <legend>Go</legend>
+              <label for="face-index-go">Go: value</label>
+              <input id="face-index-go" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="go">Go</button>
+            </fieldset>
+          </form>
+          <form data-intent="mark" class="action-card">
+            <fieldset>
+              <legend>Mark</legend>
+
+              <button type="submit" data-command="mark">Mark</button>
+            </fieldset>
+          </form>
+          <form data-intent="rub" class="action-card">
+            <fieldset>
+              <legend>Rub</legend>
+
+              <button type="submit" data-command="rub">Rub</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="face-index-reading">
+          <h2 id="face-index-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

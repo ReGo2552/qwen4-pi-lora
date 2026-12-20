@@ -1,0 +1,44 @@
+[
+  {
+    "name": "extra input source",
+    "request": {
+      "parents": [
+        [
+          "m",
+          "a"
+        ],
+        [
+          "m",
+          "b"
+        ],
+        [
+          "n",
+          "b"
+        ],
+        [
+          "n",
+          "a"
+        ]
+      ],
+      "query": [
+        "m",
+        "n"
+      ]
+    },
+    "want": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "name": "disjoint roots",
+    "request": {
+      "parents": [],
+      "query": [
+        "a",
+        "b"
+      ]
+    },
+    "want": []
+  }
+]

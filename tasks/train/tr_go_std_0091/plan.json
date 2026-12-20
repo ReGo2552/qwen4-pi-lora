@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hls_slice_manifest_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hls_slice_manifest_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hls_slice_manifest.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hls_slice_manifest_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tpending = &clip{length: size, automatic: !explicit || o == \"0\"}\n\t\t\tif explicit {\n",
+                "newText": "\t\t\t}\n\t\t\tpending = &clip{length: size, automatic: !explicit}\n\t\t\tif explicit {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hls_slice_manifest.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tlines = append(lines, part.uri+\" whole\")\n\t\t\tcontinue\n",
+                "newText": "\t\t\tlines = append(lines, part.uri+\" all\")\n\t\t\tprev = \"\"\n\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hls_slice_manifest.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hls_slice_manifest.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tlines = append(lines, part.uri+\" all\")\n\t\t\tcontinue\n",
+                "newText": "\t\t\tlines = append(lines, part.uri+\" all\")\n\t\t\tprev = \"\"\n\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated hls_slice_manifest_source.go and hls_slice_manifest.go.\nAn explicit zero offset starts a range; a whole-file segment breaks implicit continuation.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

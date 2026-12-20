@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Caption transfer tally</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="caption-ledger.css">
+    <script type="module" src="caption-ledger-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="studio" id="caption-ledger">
+      <header class="mast">
+        <p class="edition">Caption transfer tally / Studio</p>
+        <h1>Caption transfer tally</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="caption-ledger-operations">
+          <h2 id="caption-ledger-operations">Controls</h2>
+          <form data-intent="push" class="action-card">
+            <fieldset>
+              <legend>Push</legend>
+              <label for="caption-ledger-push">Push: value</label>
+              <input id="caption-ledger-push" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="push">Push</button>
+            </fieldset>
+          </form>
+          <form data-intent="fit" class="action-card">
+            <fieldset>
+              <legend>Fit</legend>
+              <label for="caption-ledger-fit">Fit: value</label>
+              <input id="caption-ledger-fit" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="fit">Fit</button>
+            </fieldset>
+          </form>
+          <form data-intent="snip" class="action-card">
+            <fieldset>
+              <legend>Snip</legend>
+
+              <button type="submit" data-command="snip">Snip</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="caption-ledger-reading">
+          <h2 id="caption-ledger-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

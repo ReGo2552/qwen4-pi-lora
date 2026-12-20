@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dbase_live_rows_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dbase_live_rows_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dbase_live_rows.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dbase_live_rows_source.go",
+            "edits": [
+              {
+                "oldText": "\tt.columns = map[string]column{}\n\tat := 0\n\tfor j := 32; j < h-1; j += 32 {\n",
+                "newText": "\tt.columns = map[string]column{}\n\tat := 1\n\tfor j := 32; j < h-1; j += 32 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dbase_live_rows.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor _, f := range fields {\n\t\t\tv := strings.TrimSpace(string(raw[f.off : f.off+f.n]))\n\t\t\tif f.kind == 'N' {\n",
+                "newText": "\t\tfor _, f := range fields {\n\t\t\tv := strings.TrimRight(string(raw[f.off:f.off+f.n]), \" \")\n\t\t\tif f.kind == 'N' {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated dbase_live_rows_source.go and dbase_live_rows.go.\nRecord boundaries include the deletion flag, and leading spaces in character fields are preserved.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

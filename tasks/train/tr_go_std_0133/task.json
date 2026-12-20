@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0133",
+  "category": "go",
+  "tags": [
+    "xml_language_stack",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair ItemLanguages in xml_language_stack.go. Repair a streaming glossary inspector. For each item element emit its id and the effective xml:lang attribute, inherited from the closest ancestor. An explicitly empty xml:lang resets the inherited value (display -), a plain unrelated lang attribute must not override it. Emit rows in start-tag order and reject malformed XML without partial output. Use encoding/xml tokens, not regexes."
+}

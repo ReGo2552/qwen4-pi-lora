@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "grace_hook_stack_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "grace_hook_stack.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "grace_hook_stack.go",
+            "edits": [
+              {
+                "oldText": "\tvar failed []error\n\tfor i := 0; i != len(hooks); i++ {\n\t\tif hooks[i] == nil {\n",
+                "newText": "\tvar failed []error\n\tfor i := len(hooks) - 1; i >= 0; i-- {\n\t\tif hooks[i] == nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "grace_hook_stack.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "grace_hook_stack.go",
+            "edits": [
+              {
+                "oldText": "\tvar failed []error\n\tfor i := 0; i < len(hooks); i++ {\n\t\tif hooks[i] == nil {\n",
+                "newText": "\tvar failed []error\n\tfor i := len(hooks) - 1; i >= 0; i-- {\n\t\tif hooks[i] == nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated grace_hook_stack.go.\nCleanup hooks now run in reverse order, without skipping later cleanup after a failure.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

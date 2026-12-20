@@ -1,0 +1,110 @@
+[
+  {
+    "case": "nested generator",
+    "input": {
+      "source": "def f():\n def g():\n  yield 1\n return g\n"
+    },
+    "expected": [
+      [
+        "f",
+        "function"
+      ],
+      [
+        "f.g",
+        "generator"
+      ]
+    ]
+  },
+  {
+    "case": "class methods",
+    "input": {
+      "source": "class A:\n async def read(self):\n  yield self\n async def stop(self):\n  return None"
+    },
+    "expected": [
+      [
+        "A.read",
+        "async-generator"
+      ],
+      [
+        "A.stop",
+        "coroutine"
+      ]
+    ]
+  },
+  {
+    "case": "yield from",
+    "input": {
+      "source": "def pages():\n yield from []"
+    },
+    "expected": [
+      [
+        "pages",
+        "generator"
+      ]
+    ]
+  },
+  {
+    "case": "check: Sketch/def",
+    "input": {
+      "source": "def factory():\n    class Sketch:\n        def samples(self):\n            yield self\n    return Sketch"
+    },
+    "expected": [
+      [
+        "factory",
+        "function"
+      ],
+      [
+        "factory.Sketch.samples",
+        "generator"
+      ]
+    ]
+  },
+  {
+    "case": "check: Paper/def",
+    "input": {
+      "source": "def factory():\n    class Paper:\n        def samples(self):\n            yield self\n    return Paper"
+    },
+    "expected": [
+      [
+        "factory",
+        "function"
+      ],
+      [
+        "factory.Paper.samples",
+        "generator"
+      ]
+    ]
+  },
+  {
+    "case": "check: Paper/async def",
+    "input": {
+      "source": "def factory():\n    class Paper:\n        async def samples(self):\n            yield self\n    return Paper"
+    },
+    "expected": [
+      [
+        "factory",
+        "function"
+      ],
+      [
+        "factory.Paper.samples",
+        "async-generator"
+      ]
+    ]
+  },
+  {
+    "case": "check: Ink/def",
+    "input": {
+      "source": "def factory():\n    class Ink:\n        def samples(self):\n            yield self\n    return Ink"
+    },
+    "expected": [
+      [
+        "factory",
+        "function"
+      ],
+      [
+        "factory.Ink.samples",
+        "generator"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mix-sheet-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/mix-sheet.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/mix-sheet-state.mjs",
+            "content": "export function initial() {\n  return {takes:[],cue:''};\n}\n\n// A command produces a new reading; callers may retain the prior one.\nexport function change(previous, intent, raw = '') {\n  const s = structuredClone(previous);\n  const v = String(raw).trim();\n  switch (intent) {\n    case 'record': {\n      if(v&&!s.takes.includes(v)){s.takes.push(v);if(!s.cue)s.cue=v;}\n      break;\n    }\n    case 'listen': {\n      if(s.takes.includes(v))s.cue=v;\n      break;\n    }\n    case 'discard': {\n      const i=s.takes.indexOf(s.cue);if(i>=0){s.takes.splice(i,1);s.cue=s.takes[i]??s.takes[i-1]??'';}\n      break;\n    }\n    default:\n      return previous;\n  }\n  return s;\n}\n\nexport function visible(s) {\n  return {\n    takes:s.takes.join('/')||'-',\n    cue:s.cue||'-'\n  };\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/mix-sheet-panel.mjs",
+            "content": "import { initial, change, visible } from './mix-sheet-state.mjs';\n\nconst root = document.querySelector('#mix-sheet');\nconst list = root.querySelector('[data-results]');\nconst start = root.querySelector('[data-start]');\nconst forms = [...root.querySelectorAll('form[data-intent]')];\nlet current = initial();\n\n\nfunction reading() {\n  return visible(current);\n}\n\nfunction paint() {\n  const fragment = document.createDocumentFragment();\n  for (const [label, value] of Object.entries(reading())) {\n    const term = document.createElement('dt');\n    const detail = document.createElement('dd');\n    term.textContent = label;\n    detail.dataset.field = label;\n    detail.textContent = String(value);\n    fragment.append(term, detail);\n  }\n  list.replaceChildren(fragment);\n}\n\nfunction submit(event) {\n  event.preventDefault();\n  const form = event.currentTarget;\n  const control = form.elements.namedItem('value');\n  const intent = form.dataset.intent;\n  const value = control ? control.value : '';\n  \n  const next = change(current, intent, value);\n  if (JSON.stringify(next) === JSON.stringify(current)) return;\n  \n  current = next;\n  paint();\n}\n\nfor (const form of forms) {\n  form.addEventListener('submit', submit);\n}\n\nstart.addEventListener('click', () => {\n  current = initial();\n  \n  paint();\n  forms[0]?.querySelector('button')?.focus();\n});\n\npaint();\n\nconst buttons = forms.map(form => form.querySelector('button[type=submit]'));\nroot.addEventListener('keydown', e => {\n  if (e.key !== 'F6' || !buttons.includes(e.target)) return;\n  e.preventDefault();\n  const offset = e.shiftKey ? -1 : 1;\n  const at = buttons.indexOf(e.target);\n  const target = (at + offset + buttons.length) % buttons.length;\n  buttons[target].focus();\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/api.mjs",
+            "edits": [
+              {
+                "oldText": "export function initial() { return {}; }\nexport function change(state) { return state; }\nexport function visible() { return {status: 'unconfigured'}; }",
+                "newText": "export { initial, change, visible } from './mix-sheet-state.mjs';"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script type=\"module\">document.querySelectorAll(\"form\").forEach(f => f.addEventListener(\"submit\", e => e.preventDefault()));</script>",
+                "newText": "<script type=\"module\" src=\"mix-sheet-panel.mjs\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check mix-sheet-state.mjs && node --check mix-sheet-panel.mjs && node mix-sheet-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Connected mix-sheet-state.mjs and mix-sheet-panel.mjs.\nKept the controls in the supplied layout.\nSyntax checks and mix-sheet-smoke.mjs passed."
+    }
+  ]
+}

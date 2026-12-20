@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/caption_jackets.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_ledger.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/caption-jackets.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/caption_jackets.go",
+            "edits": [
+              {
+                "oldText": "for i, s := range records(raw)",
+                "newText": "for i, s := range strings.Split(raw, \"\\n\")"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_ledger.go",
+            "edits": [
+              {
+                "oldText": "\t\ttext = f.now.Source + text\n",
+                "newText": "\t\ttext = f.now.Source + \"\\n\" + text\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/caption-jackets.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(rows.length);\n",
+                "newText": "  return String(rows.filter(s=>{const [,f,l]=s.split(':');return Number(l)>Number(f)}).length);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/caption-jackets.mjs && node site/caption-jackets.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated caption_jackets.go and site/caption-jackets.mjs.\nFixed the publication path in service_ledger.go.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

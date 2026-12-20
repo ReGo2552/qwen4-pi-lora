@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0179",
+  "category": "web",
+  "tags": [
+    "pinboard-editions",
+    "create_component",
+    "workbench"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Build a revision counter for a travelling exhibit. Edit adds a pending change to the chosen panel. Print publishes one NEW edition containing all panels with at least one change, listed alphabetically with their individual pending counts. Printing with no pending changes adds no edition. Defer moves only the chosen panel's pending changes OUT of this print; Recall brings its deferred changes back, adding to fresh edits made since. A reading can be pinned with its label button. Pinned labels sort ahead of the others but keep live values and the original relative order in each group. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

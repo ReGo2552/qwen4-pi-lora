@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Festival usher sweep</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="seat-sweep.css">
+    <script type="module" src="seat-sweep-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="notebook" id="seat-sweep">
+      <header class="mast">
+        <p class="edition">Festival usher sweep / Notebook</p>
+        <h1>Festival usher sweep</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="seat-sweep-operations">
+          <h2 id="seat-sweep-operations">Controls</h2>
+          <form data-intent="pass" class="action-card">
+            <fieldset>
+              <legend>Pass</legend>
+              <label for="seat-sweep-pass">Pass: choice</label>
+              <select name="value" id="seat-sweep-pass"><option value="N">N</option><option value="S">S</option><option value="W">W</option></select>
+              <button type="submit" data-command="pass">Pass</button>
+            </fieldset>
+          </form>
+          <form data-intent="round" class="action-card">
+            <fieldset>
+              <legend>Round</legend>
+
+              <button type="submit" data-command="round">Round</button>
+            </fieldset>
+          </form>
+          <form data-intent="forget" class="action-card">
+            <fieldset>
+              <legend>Forget</legend>
+              <label for="seat-sweep-forget">Forget: choice</label>
+              <select name="value" id="seat-sweep-forget"><option value="N">N</option><option value="S">S</option><option value="W">W</option></select>
+              <button type="submit" data-command="forget">Forget</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="seat-sweep-reading">
+          <h2 id="seat-sweep-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Staircase readings"><h2>Staircase readings</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "soft_breaks.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "soft_positions.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fit_word.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_soft_breaks_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "soft_breaks_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "soft_positions.py",
+            "edits": [
+              {
+                "oldText": "cuts.add(len(chars)+1)",
+                "newText": "cuts.add(len(chars))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fit_word.py",
+            "edits": [
+              {
+                "oldText": "end = min(candidates)",
+                "newText": "end = max(candidates)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_soft_breaks.py test_soft_breaks_laws.py && bash soft_breaks-example.sh --verify 'choose last fitting'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "soft_positions.py: Места мягких переносов считаются в видимых буквах.\nfit_word.py: Выбирается последнее подходящее место до границы строки.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

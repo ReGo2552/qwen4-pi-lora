@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "curling_hammer_source.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "curling_hammer_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "curling_hammer.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "curling_hammer_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tif n < 100 {\n\t\t\t\tend = append(end, rock{w[0], n})\n",
+                "newText": "\t\t\t}\n\t\t\tif n <= 100 {\n\t\t\t\tend = append(end, rock{w[0], n})\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "curling_hammer.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tif r.dist <= best[other] {\n\t\t\t\ttotal[r.team]++\n",
+                "newText": "\t\t\t}\n\t\t\tif r.dist < best[other] {\n\t\t\t\ttotal[r.team]++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены curling_hammer_source.go и curling_hammer.go.\nКамень на границе дома учитывается, а равная дистанция не приносит очка.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

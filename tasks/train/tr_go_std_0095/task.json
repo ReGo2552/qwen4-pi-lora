@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0095",
+  "category": "go",
+  "tags": [
+    "fits_blank_scale",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair FitsBlankScale in fits_blank_scale.go. Inspect a FITS primary image exported as one KEY=VALUE card per line, then END, then a hex line for the unpadded data area. Support BITPIX=16, NAXIS=2 with positive NAXIS1/NAXIS2 (up to 256). Read signed big-endian int16 pixels, scaled using integer BSCALE and BZERO (defaults 1 and 0, magnitude <=10000). Optional BLANK is compared to the unscaled signed integer, not the physical value. Reject duplicate/missing required cards, invalid lengths and unknown BITPIX or axis count. Emit physical min:max for each row, or blank for a row of missing samples. Ignore unrecognized metadata cards. Keep framed batch mode: lengths are in bytes and document errors stay local."
+}

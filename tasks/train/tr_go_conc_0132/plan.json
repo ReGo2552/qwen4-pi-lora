@@ -1,0 +1,114 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/brushbasin_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/brushbasin_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/brushbasin_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\tvar team sync.WaitGroup\n\tfor i, j := range jobs {\n\t\tpermits <- struct{}{}\n\t\tteam.Add(1)\n\t\tgo func(index int, job Job) {\n\t\t\tdefer team.Done()\n\t\t\tdefer close(finished[index])\n\t\t\tdefer func() { <-permits }()\n\t\t\tfor _, older := range deps[index] {\n\t\t\t\tselect {\n",
+                "newText": "\tvar team sync.WaitGroup\n\tfor i, j := range jobs {\n\t\tteam.Add(1)\n\t\tgo func(index int, job Job) {\n\t\t\tdefer team.Done()\n\t\t\tdefer close(finished[index])\n\t\t\tfor _, older := range deps[index] {\n\t\t\t\tselect {\n"
+              },
+              {
+                "oldText": "\t\t\t\t}\n\t\t\t}\n\t\t\tif ctx.Err() != nil {\n\t\t\t\treturn\n",
+                "newText": "\t\t\t\t}\n\t\t\t}\n\t\t\tselect {\n\t\t\tcase permits <- struct{}{}:\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn\n\t\t\t}\n\t\t\tdefer func() { <-permits }()\n\t\t\tif ctx.Err() != nil {\n\t\t\t\treturn\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/brushbasin_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Brush, Basin, Solvent, Dry int }\n\nfunc shared(x, y int) bool { return x == y }\n",
+                "newText": "type Job struct{ Brush, Basin, Solvent, Dry int }\n\nfunc shared(x, y int) bool { return x > 0 && x == y }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/brushbasin_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn shared(a.Brush, b.Brush) || (shared(a.Basin, b.Basin) && a.Dry == 0 && b.Dry == 0 && a.Solvent == b.Solvent)\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn shared(a.Brush, b.Brush) || (shared(a.Basin, b.Basin) && a.Dry == 0 && b.Dry == 0 && a.Solvent != b.Solvent)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены team.go, brushbasin_job.go, brushbasin_admission.go.\nПлан учитывает как занятую кисть, так и совместимость растворов в общей ванне.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

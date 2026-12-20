@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "edid_timing_slot_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "edid_timing_slot.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "edid_timing_slot.go",
+            "edits": [
+              {
+                "oldText": "\tclock := int(binary.LittleEndian.Uint16(b)) * 10000\n\tpair := func(i int) (int, int) { return int(b[i]) + int(b[i+2]>>4)*256, int(b[i+1]) + int(b[i+2]>>4)*256 }\n\tw, wb := pair(2)\n",
+                "newText": "\tclock := int(binary.LittleEndian.Uint16(b)) * 10000\n\tpair := func(i int) (int, int) { return int(b[i]) + int(b[i+2]>>4)*256, int(b[i+1]) + int(b[i+2]&15)*256 }\n\tw, wb := pair(2)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен edid_timing_slot.go.\nВерхние биты интервалов гашения берутся из правильной тетрады; частота считается по полным размерам кадра.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

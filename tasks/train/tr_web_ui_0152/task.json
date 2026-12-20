@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0152",
+  "category": "web",
+  "tags": [
+    "caption-ledger",
+    "repair_ui",
+    "studio"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Each subtitle row has a word count and may carry words left over from the previous row. Push accepts a positive integer count (one new row). Fit enforces a positive per-row capacity in reading order, carrying overflow forward and KEEPING any final overflow as additional rows until all words fit. Repeat Fit must preserve the total. Snip removes only the last row. At a control button, F6 moves focus to the next control button and Shift+F6 to the previous, wrapping both ways without applying actions."
+}

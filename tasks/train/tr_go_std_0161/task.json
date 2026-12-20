@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0161",
+  "category": "go",
+  "tags": [
+    "ihex_linear_map",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair IhexLinearMap in ihex_linear_map.go. Index an offline Intel HEX art-ROM listing. Each nonempty line is colon then hex bytes: count, BE16 address, record type, payload and a checksum making the unsigned sum of all these bytes zero modulo 256. Support data 00, EOF 01 (count=address=0, required final), and extended-linear address 04 (address=0, two big-endian bytes replacing the high 16 bits). A data record cannot cross a 64 KiB local boundary. Overlapping values may agree but conflicting writes fail. Output sorted absolute byte locations as eight lowercase hex digits=value (two lowercase hex digits) separated by spaces."
+}

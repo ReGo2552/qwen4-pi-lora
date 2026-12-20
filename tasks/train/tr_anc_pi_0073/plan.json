@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' phrase_codec_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "prefix_tree.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "infix_line.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_phrase_codec_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "phrase_codec_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "prefix_tree.py",
+            "edits": [
+              {
+                "oldText": "return (word,right,left)",
+                "newText": "return (word,left,right)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "infix_line.py",
+            "edits": [
+              {
+                "oldText": "        level = levels[op]\n        value = show(a,parent_level,False)+op+show(b,parent_level,True)\n        if level < parent_level:\n            return '('+value+')'\n",
+                "newText": "        level = levels[op]\n        value = show(a,level,False)+op+show(b,level,True)\n        if level < parent_level or (level == parent_level and right):\n            return '('+value+')'\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_phrase_codec.py test_phrase_codec_laws.py && bash phrase_codec-example.sh --verify 'right associative tree'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "prefix_tree.py: Сохранён исходный порядок левой и правой ветвей.\ninfix_line.py: Скобки учитывают уровень дочерней операции и её положение справа.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

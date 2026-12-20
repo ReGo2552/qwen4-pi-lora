@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0087",
+  "category": "go",
+  "tags": [
+    "bdf_bearing",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исправь BdfBearing в bdf_bearing.go. В предпросмотрщике шрифта восстанови извлечение чернильных границ одного глифа BDF. Читай STARTCHAR … ENDCHAR, BBX width height xoff yoff и BITMAP; прочие поля до BITMAP пропускай. Каждая верхняя строка первой: ровно ceil(width/8) байт hex, первый пиксель слева в старшем бите; биты за width игнорируй. Верни включающие координаты закрашенных пикселей «xmin,ymin..xmax,ymax» в системе шрифта с Y вверх, для пустого рисунка — empty. Размеры 1..128, оборванные/лишние строки и ошибочный hex недопустимы. Сохрани контракт локального HTTP-обработчика, в том числе пустое тело у HEAD."
+}

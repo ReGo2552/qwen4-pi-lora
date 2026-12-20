@@ -1,0 +1,30 @@
+[
+  {
+    "name": "nested class not enclosing yield",
+    "request": {
+      "source": "def make():\n class Page:\n  def eat(self):\n   yield self\n return Page"
+    },
+    "want": [
+      [
+        "make",
+        "function"
+      ],
+      [
+        "make.Page.eat",
+        "generator"
+      ]
+    ]
+  },
+  {
+    "name": "lambda has own scope",
+    "request": {
+      "source": "def f():\n return lambda: (yield 1)"
+    },
+    "want": [
+      [
+        "f",
+        "function"
+      ]
+    ]
+  }
+]

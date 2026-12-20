@@ -1,0 +1,123 @@
+[
+  {
+    "case": "roll the suffix",
+    "input": {
+      "pages": [
+        "199-02",
+        203,
+        "10-9",
+        19
+      ]
+    },
+    "expected": [
+      [
+        10,
+        19
+      ],
+      [
+        199,
+        203
+      ]
+    ]
+  },
+  {
+    "case": "drop reverse full end",
+    "input": {
+      "pages": [
+        "32-22",
+        "25-27",
+        26,
+        "bad"
+      ]
+    },
+    "expected": [
+      [
+        25,
+        27
+      ]
+    ]
+  },
+  {
+    "case": "large pages",
+    "input": {
+      "pages": [
+        "100000-100020",
+        100021
+      ]
+    },
+    "expected": [
+      [
+        100000,
+        100021
+      ]
+    ]
+  },
+  {
+    "case": "check: from 108 through next decade +1",
+    "input": {
+      "pages": [
+        108,
+        107,
+        112,
+        "108-1"
+      ]
+    },
+    "expected": [
+      [
+        107,
+        112
+      ]
+    ]
+  },
+  {
+    "case": "check: from 168 through next decade +1",
+    "input": {
+      "pages": [
+        168,
+        167,
+        172,
+        "168-1"
+      ]
+    },
+    "expected": [
+      [
+        167,
+        172
+      ]
+    ]
+  },
+  {
+    "case": "check: from 238 through next decade +1",
+    "input": {
+      "pages": [
+        238,
+        237,
+        242,
+        "238-1"
+      ]
+    },
+    "expected": [
+      [
+        237,
+        242
+      ]
+    ]
+  },
+  {
+    "case": "check: from 1008 through next decade +1",
+    "input": {
+      "pages": [
+        1008,
+        1007,
+        1012,
+        "1008-1"
+      ]
+    },
+    "expected": [
+      [
+        1007,
+        1012
+      ]
+    ]
+  }
+]

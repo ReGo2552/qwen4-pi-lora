@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mapped_address_rollup_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mapped_address_rollup.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mapped_address_rollup.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tcounts[a]++\n\t}\n",
+                "newText": "\t\t}\n\t\tcounts[a.Unmap()]++\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated mapped_address_rollup.go.\nMapped addresses are counted together with their IPv4 spelling before sorting.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

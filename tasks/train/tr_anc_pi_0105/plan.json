@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' animation_clocks_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "timing_lists.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "animation_ends.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_animation_clocks_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "animation_clocks_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "timing_lists.py",
+            "edits": [
+              {
+                "oldText": "return int(Decimal(s[:-1]))*1000",
+                "newText": "return int(Decimal(s[:-1])*1000)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "animation_ends.py",
+            "edits": [
+              {
+                "oldText": "pos = len(rows)",
+                "newText": "pos = i"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_animation_clocks.py test_animation_clocks_laws.py && bash animation_clocks-example.sh --verify 'skip name not time'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "timing_lists.py: Доли секунды точно переводятся в миллисекунды.\nanimation_ends.py: Даже имя none занимает позицию в списках задержек и длительностей.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

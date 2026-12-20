@@ -1,0 +1,42 @@
+[
+  {
+    "name": "corrected duplicate",
+    "request": {
+      "samples": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower": 0,
+      "upper": 2
+    },
+    "want": [
+      [
+        0,
+        "high"
+      ],
+      [
+        1,
+        "low"
+      ]
+    ]
+  },
+  {
+    "name": "quiet",
+    "request": {
+      "samples": [],
+      "lower": 0,
+      "upper": 1
+    },
+    "want": []
+  }
+]

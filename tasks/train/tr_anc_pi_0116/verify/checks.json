@@ -1,0 +1,23 @@
+[
+  {
+    "name": "ignore breaks at right edge",
+    "request": {
+      "word": "a­b­cde",
+      "width": 3
+    },
+    "want": [
+      "ab-",
+      "cde"
+    ]
+  },
+  {
+    "name": "already fits",
+    "request": {
+      "word": "a­b",
+      "width": 2
+    },
+    "want": [
+      "ab"
+    ]
+  }
+]

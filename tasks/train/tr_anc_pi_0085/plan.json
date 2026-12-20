@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' wheel_tags_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "expand_tag.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "choose_wheel.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_wheel_tags_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "wheel_tags_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "expand_tag.py",
+            "edits": [
+              {
+                "oldText": "[platform]",
+                "newText": "platform.split('.')"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "choose_wheel.py",
+            "edits": [
+              {
+                "oldText": "for tag in reversed(supports):",
+                "newText": "for tag in supports:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_wheel_tags.py test_wheel_tags_laws.py && bash wheel_tags-example.sh --verify 'specific platform'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "expand_tag.py: Сжатые платформы раскрываются независимо от ABI и Python-тегов.\nchoose_wheel.py: Выбор следует приоритету среды, затем порядку локальных сборок.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dxf_wire_walk_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dxf_wire_walk_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dxf_wire_walk.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dxf_wire_walk_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t} else {\n\t\t\t\tcurrent.closed = n == 1\n\t\t\t}\n",
+                "newText": "\t\t\t} else {\n\t\t\t\tcurrent.closed = n&1 != 0\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dxf_wire_walk.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ta, b := shape.points[i], shape.points[(i+1)%n]\n\t\t\tlength += math.Abs(b.x-a.x) + math.Abs(b.y-a.y)\n\t\t}\n",
+                "newText": "\t\t\ta, b := shape.points[i], shape.points[(i+1)%n]\n\t\t\tlength += math.Hypot(b.x-a.x, b.y-a.y)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены dxf_wire_walk_source.go и dxf_wire_walk.go.\nУ закрытой полилинии теперь учитывается последняя сторона; длина наклонного отрезка считается по координатам.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

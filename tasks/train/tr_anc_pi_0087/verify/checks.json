@@ -1,0 +1,24 @@
+[
+  {
+    "name": "paired features",
+    "request": {
+      "lines": [
+        "Dialogue: a,b,c,d,e,f,g,h,i,{x}A\\h,B\\nb"
+      ]
+    },
+    "want": [
+      "A ,B\nb"
+    ]
+  },
+  {
+    "name": "empty payload",
+    "request": {
+      "lines": [
+        "Dialogue: a,b,c,d,e,f,g,h,i,"
+      ]
+    },
+    "want": [
+      ""
+    ]
+  }
+]

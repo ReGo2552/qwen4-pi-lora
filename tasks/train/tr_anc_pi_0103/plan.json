@@ -1,0 +1,126 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" script_tables.py entry_list.py script_catalog.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "script_tables.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "entry_list.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_script_catalog_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "script_catalog_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "script_tables.py",
+            "edits": [
+              {
+                "oldText": "groupsOld.extend((kind,key,value) for key,value in rows.items())",
+                "newText": "groups.extend((kind,key,value) for key,value in sorted(rows.items()))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "script_tables.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "script_tables.py",
+            "edits": [
+              {
+                "oldText": "groups.extend((kind,key,value) for key,value in rows.items())",
+                "newText": "groups.extend((kind,key,value) for key,value in sorted(rows.items()))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "entry_list.py",
+            "edits": [
+              {
+                "oldText": "entries.append([kind,key,module,func.split('.')[-1]])",
+                "newText": "entries.append([kind,key,module,func])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_script_catalog.py test_script_catalog_laws.py && bash script_catalog-example.sh --verify 'two groups'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "script_tables.py: Имена команд упорядочены внутри своей таблицы.\nentry_list.py: Путь к вложенному атрибуту сохраняется целиком, без импорта модуля.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

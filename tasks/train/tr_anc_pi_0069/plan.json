@@ -1,0 +1,126 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' word_tiles_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_index.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "best_spelling.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_word_tiles_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "word_tiles_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tile_index.py",
+            "edits": [
+              {
+                "oldText": "            if tileOld:",
+                "newText": "            if tile not in group:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_index.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tile_index.py",
+            "edits": [
+              {
+                "oldText": "            if tile:",
+                "newText": "            if tile not in group:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "best_spelling.py",
+            "edits": [
+              {
+                "oldText": "                length,old_count,old_path = result[i]\n                # The original sign preview kept only one rendering of an equal solution.\n                result[i] = (length,1,max(old_path,candidate[2]))\n    if 0 not in result:\n",
+                "newText": "                length,old_count,old_path = result[i]\n                result[i] = (length,old_count+count,min(old_path,candidate[2]))\n    if 0 not in result:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_word_tiles.py test_word_tiles_laws.py && bash word_tiles-example.sh --verify 'two equally short words'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "tile_index.py: Дубликаты словаря не создают лишних вариантов.\nbest_spelling.py: При равной длине суммируются числа решений и выбирается лексикографически первое разбиение.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

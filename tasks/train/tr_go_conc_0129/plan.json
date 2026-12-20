@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rackbranch_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rackbranch_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rackbranch_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t\"context\"\n\t\"sync\"\n\t\"sync/atomic\"\n)\n\n",
+                "newText": "\t\"context\"\n\t\"sync\"\n)\n\n"
+              },
+              {
+                "oldText": "\tpermits := make(chan struct{}, width)\n\tvar team sync.WaitGroup\n\tvar finishedCount atomic.Uint32\n\tfor i, j := range jobs {\n\t\tteam.Add(1)\n",
+                "newText": "\tpermits := make(chan struct{}, width)\n\tvar team sync.WaitGroup\n\tfor i, j := range jobs {\n\t\tteam.Add(1)\n"
+              },
+              {
+                "oldText": "\t\t\t\treturn\n\t\t\t}\n\t\t\tvalue := work(ctx, index, job)\n\t\t\tslot := int(finishedCount.Add(1)) - 1\n\t\t\treport.Values[slot] = value\n\t\t\treport.Completed[slot] = true\n\t\t}(i, j)\n\t}\n",
+                "newText": "\t\t\t\treturn\n\t\t\t}\n\t\t\treport.Values[index] = work(ctx, index, job)\n\t\t\treport.Completed[index] = true\n\t\t}(i, j)\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rackbranch_job.go",
+            "edits": [
+              {
+                "oldText": "func overlap(a, b Job) bool {\n\tif a.Bin == 0 || b.Bin == 0 {\n\t\treturn a.Shelf == b.Shelf\n\t}\n\treturn a.Bin == b.Bin && (a.Shelf == 0 || b.Shelf == 0 || a.Shelf == b.Shelf)\n",
+                "newText": "func overlap(a, b Job) bool {\n\tif a.Bin == 0 || b.Bin == 0 {\n\t\treturn true\n\t}\n\treturn a.Bin == b.Bin && (a.Shelf == 0 || b.Shelf == 0 || a.Shelf == b.Shelf)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rackbranch_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Rack == b.Rack && overlap(a, b) && (a.Wash != 0 && b.Wash != 0)\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Rack == b.Rack && overlap(a, b) && (a.Wash != 0 || b.Wash != 0)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены team.go, rackbranch_job.go, rackbranch_admission.go.\nБлокировка участка буфета учитывает вложенность и режим уборки.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "case": "overprint and reverse",
+    "input": {
+      "width": 9,
+      "paper": "w",
+      "layers": [
+        [
+          7,
+          -1,
+          "a"
+        ],
+        [
+          2,
+          5,
+          "b"
+        ],
+        [
+          6,
+          8,
+          "a"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        2,
+        "a"
+      ],
+      [
+        2,
+        5,
+        "b"
+      ],
+      [
+        5,
+        8,
+        "a"
+      ],
+      [
+        8,
+        9,
+        "w"
+      ]
+    ]
+  },
+  {
+    "case": "paper covers ink",
+    "input": {
+      "width": 3,
+      "paper": "p",
+      "layers": [
+        [
+          0,
+          3,
+          "v"
+        ],
+        [
+          0,
+          3,
+          "p"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        3,
+        "p"
+      ]
+    ]
+  },
+  {
+    "case": "folded edge",
+    "input": {
+      "width": 0,
+      "paper": "w",
+      "layers": []
+    },
+    "expected": []
+  },
+  {
+    "case": "check: ink covers foil 2 reversed=False",
+    "input": {
+      "width": 8,
+      "paper": "plain",
+      "layers": [
+        [
+          2,
+          6,
+          "foil"
+        ],
+        [
+          -2,
+          10,
+          "ink"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        8,
+        "ink"
+      ]
+    ]
+  },
+  {
+    "case": "check: ink covers foil 2 reversed=True",
+    "input": {
+      "width": 8,
+      "paper": "plain",
+      "layers": [
+        [
+          6,
+          2,
+          "foil"
+        ],
+        [
+          10,
+          -2,
+          "ink"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        8,
+        "ink"
+      ]
+    ]
+  },
+  {
+    "case": "check: ink covers foil 4 reversed=True",
+    "input": {
+      "width": 16,
+      "paper": "plain",
+      "layers": [
+        [
+          12,
+          4,
+          "foil"
+        ],
+        [
+          20,
+          -4,
+          "ink"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        16,
+        "ink"
+      ]
+    ]
+  },
+  {
+    "case": "check: ink covers foil 8 reversed=False",
+    "input": {
+      "width": 32,
+      "paper": "plain",
+      "layers": [
+        [
+          8,
+          24,
+          "foil"
+        ],
+        [
+          -8,
+          40,
+          "ink"
+        ]
+      ]
+    },
+    "expected": [
+      [
+        0,
+        32,
+        "ink"
+      ]
+    ]
+  }
+]

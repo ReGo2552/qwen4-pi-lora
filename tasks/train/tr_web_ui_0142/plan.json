@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/seam-witness-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/seam-witness-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/seam-witness-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/seam-witness-state.mjs",
+            "edits": [
+              {
+                "oldText": "      if(!s.marks[s.pos])s.marks[s.pos]=s.press;",
+                "newText": "      s.marks[s.pos]=s.press;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/seam-witness-panel.mjs",
+            "edits": [
+              {
+                "oldText": "  const target = Math.max(0, Math.min(buttons.length - 1, at + offset));",
+                "newText": "  const target = (at + offset + buttons.length) % buttons.length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check seam-witness-state.mjs && node --check seam-witness-panel.mjs && node seam-witness-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the rules in seam-witness-state.mjs and the panel in seam-witness-panel.mjs.\nKept the controls in the supplied layout.\nSyntax checks and seam-witness-smoke.mjs passed."
+    }
+  ]
+}

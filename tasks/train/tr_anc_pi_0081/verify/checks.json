@@ -1,0 +1,36 @@
+[
+  {
+    "name": "right to left tie",
+    "request": {
+      "pixels": [
+        [
+          255,
+          0
+        ],
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "want": [
+      "10",
+      "01"
+    ]
+  },
+  {
+    "name": "diffuse across row",
+    "request": {
+      "pixels": [
+        [
+          100,
+          100,
+          100
+        ]
+      ]
+    },
+    "want": [
+      "010"
+    ]
+  }
+]

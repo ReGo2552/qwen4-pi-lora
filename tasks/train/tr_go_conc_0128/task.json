@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0128",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "canalturn",
+    "resource-conflicts",
+    "admission-order",
+    "worker-join"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Model boats use Canal, From, To and Wide. A same-direction pair can share a stretch unless either boat is wide; opposite directions may never share a stretch. Treat traversals as intervals between numbered gates: sharing just the end gate is allowed. A stationary boat occupies no stretch. Preserve input order for each conflicting pair: start a callback only after all of its conflicting predecessors finish. Unrelated jobs must progress without a global barrier. Predecessors lists direct earlier conflicts in index order. Run limits concurrency to width (minimum one) and reports by input position. On cancellation stop admitting work, join running callbacks, and return a partial Report with the cancellation cause. A wide return tow may conflict with two otherwise independent outbound boats. Releasing the first boat cannot release the tow early or enqueue the tow twice."
+}

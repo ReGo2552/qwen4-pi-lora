@@ -1,0 +1,90 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fractional_audio_blocks_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fractional_audio_blocks.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fractional_audio_blocks.go",
+            "edits": [
+              {
+                "oldText": "\tden := v[1]\n\tvar phase int64\n\tvar out []string\n",
+                "newText": "\tden := v[1]\n\tphase := (v[3] % den) * (step % den) % den\n\tvar out []string\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fractional_audio_blocks.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fractional_audio_blocks.go",
+            "edits": [
+              {
+                "oldText": "\tden := v[1]\n\tphase := int64(0)\n\tvar out []string\n",
+                "newText": "\tden := v[1]\n\tphase := (v[3] % den) * (step % den) % den\n\tvar out []string\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен fractional_audio_blocks.go.\nФаза сэмплов теперь учитывает номер начального кадра без накопления погрешности.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

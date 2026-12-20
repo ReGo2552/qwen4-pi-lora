@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ledger_ditto.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_compare.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/ledger-ditto.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ledger_ditto.go",
+            "edits": [
+              {
+                "oldText": "\t\tif len(cells) >= len(last) {\n\t\t\tlast = append([]string(nil), cells...)\n\t\t} // current value\n",
+                "newText": "\t\tlast = append([]string(nil), cells...)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ledger_ditto.go",
+            "edits": [
+              {
+                "oldText": "\t\tif len(cells) >= len(last) {\n\t\t\tlast = append([]string(nil), cells...)\n\t\t}\n",
+                "newText": "\t\tlast = append([]string(nil), cells...)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/ledger-ditto.mjs",
+            "edits": [
+              {
+                "oldText": "    el(\"draft\").value=value.source;\n",
+                "newText": "    if (value.applied) el(\"draft\").value=value.source;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/ledger-ditto.mjs && node site/ledger-ditto.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated ledger_ditto.go and site/ledger-ditto.mjs.\nThe embedded editor now uses the server result.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_slot_editor.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "slot_order.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "highest_value.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_slot_editor_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "slot_editor_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "slot_order.py",
+            "edits": [
+              {
+                "oldText": "bound = start+request['gap']",
+                "newText": "bound = start-request['gap']"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "highest_value.py",
+            "edits": [
+              {
+                "oldText": "        score,names = plan\n        return (-score,-len(names),names)\n    for (name,start,end,value),j in zip(events,before):\n",
+                "newText": "        score,names = plan\n        return (-score,len(names),names)\n    for (name,start,end,value),j in zip(events,before):\n"
+              },
+              {
+                "oldText": "        candidate = (score+value,old+(name,))\n        # The old list left the incumbent in place on an exact score tie.\n        best.append(candidate if candidate[0] > best[-1][0] else best[-1])\n    score,ids = best[-1]\n",
+                "newText": "        candidate = (score+value,old+(name,))\n        best.append(min(best[-1],candidate,key=order))\n    score,ids = best[-1]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_slot_editor.py test_slot_editor_laws.py && bash slot_editor-example.sh --verify 'gap at joint'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "slot_order.py: The predecessor search now subtracts the required changeover gap.\nhighest_value.py: The schedule uses value, slot count and chronological id list to resolve ties.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

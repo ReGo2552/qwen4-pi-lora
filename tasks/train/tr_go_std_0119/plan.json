@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inherited_transitions_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inherited_transitions_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inherited_transitions.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "inherited_transitions_source.go",
+            "edits": [
+              {
+                "oldText": "\t\"START\": {literal()},\n\t\"DO\":    {literal(\"open\", \"close\")},\n}\n",
+                "newText": "\t\"START\": {literal()},\n\t\"DO\":    {literal()},\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "inherited_transitions.go",
+            "edits": [
+              {
+                "oldText": "\tdescend := func(n string) string {\n\t\tif init[n] != \"\" {\n\t\t\tn = init[n]\n",
+                "newText": "\tdescend := func(n string) string {\n\t\tfor init[n] != \"\" {\n\t\t\tn = init[n]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated inherited_transitions_source.go and inherited_transitions.go.\nStartup follows the complete default-child chain; inherited events are not limited to two hard-coded names.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

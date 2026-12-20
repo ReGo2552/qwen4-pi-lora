@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/team.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stencilfield_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stencilfield_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stencilfield_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\ttypeNow result struct{ idx, val int }\n\tcompleted := make(chan result, n)\n\tactive := 0\n\tfor len(ready) > 0 || active > 0 {\n",
+                "newText": "\t}\n\ttype result struct{ idx, val int }\n\tcompleted := make(chan result)\n\tactive := 0\n\tfor len(ready) > 0 || active > 0 {\n"
+              },
+              {
+                "oldText": "\t\t}\n\t\tr := <-completed\n\t\tif ctx.Err() != nil {\n\t\t\treturn out, context.Cause(ctx)\n\t\t}\n\t\tactive--\n\t\tout.Values[r.idx] = r.val\n",
+                "newText": "\t\t}\n\t\tr := <-completed\n\t\tactive--\n\t\tout.Values[r.idx] = r.val\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/team.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\ttype result struct{ idx, val int }\n\tcompleted := make(chan result, n)\n\tactive := 0\n\tfor len(ready) > 0 || active > 0 {\n",
+                "newText": "\t}\n\ttype result struct{ idx, val int }\n\tcompleted := make(chan result)\n\tactive := 0\n\tfor len(ready) > 0 || active > 0 {\n"
+              },
+              {
+                "oldText": "\t\t}\n\t\tr := <-completed\n\t\tif ctx.Err() != nil {\n\t\t\treturn out, context.Cause(ctx)\n\t\t}\n\t\tactive--\n\t\tout.Values[r.idx] = r.val\n",
+                "newText": "\t\t}\n\t\tr := <-completed\n\t\tactive--\n\t\tout.Values[r.idx] = r.val\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stencilfield_job.go",
+            "edits": [
+              {
+                "oldText": "type Job struct{ Table, Row, Col, Size, Scrape int }\n\nfunc spans(x, n, y, m int) bool { return n > 0 && m > 0 && x < y+m && y <= x+n }\n",
+                "newText": "type Job struct{ Table, Row, Col, Size, Scrape int }\n\nfunc spans(x, n, y, m int) bool { return n > 0 && m > 0 && x < y+m && y < x+n }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stencilfield_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Table == b.Table && (a.Scrape != 0 || b.Scrape != 0) && spans(a.Row, a.Size, b.Row, b.Size) && spans(a.Row, a.Size, b.Row, b.Size)\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.Table == b.Table && (a.Scrape != 0 || b.Scrape != 0) && spans(a.Row, a.Size, b.Row, b.Size) && spans(a.Col, a.Size, b.Col, b.Size)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated team.go, stencilfield_job.go, stencilfield_admission.go.\nShared corners do not lock a square; both dimensions must overlap.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

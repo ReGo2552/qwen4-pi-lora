@@ -1,0 +1,46 @@
+[
+  {
+    "name": "earlier lower bid is not tie priority",
+    "request": {
+      "reserve": 1,
+      "step": 5,
+      "bids": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          3
+        ],
+        [
+          "a",
+          3
+        ]
+      ]
+    },
+    "want": [
+      [
+        "a",
+        1
+      ],
+      [
+        "b",
+        3
+      ],
+      [
+        "b",
+        3
+      ]
+    ]
+  },
+  {
+    "name": "no activity",
+    "request": {
+      "reserve": 3,
+      "step": 1,
+      "bids": []
+    },
+    "want": []
+  }
+]

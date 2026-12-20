@@ -1,0 +1,247 @@
+[
+  {
+    "case": "delayed cancellation",
+    "input": {
+      "inputs": {
+        "off": 0
+      },
+      "gates": [
+        [
+          "lamp",
+          "NOT",
+          "gate"
+        ],
+        [
+          "gate",
+          "AND",
+          "off",
+          "loop"
+        ],
+        [
+          "loop",
+          "NOT",
+          "loop"
+        ]
+      ],
+      "probe": [
+        "lamp",
+        "gate",
+        "loop",
+        "off"
+      ]
+    },
+    "expected": [
+      1,
+      0,
+      null,
+      0
+    ]
+  },
+  {
+    "case": "floating OR",
+    "input": {
+      "inputs": {
+        "x": 1
+      },
+      "gates": [
+        [
+          "y",
+          "OR",
+          "x",
+          "u"
+        ]
+      ],
+      "probe": [
+        "y",
+        "missing",
+        "y"
+      ]
+    },
+    "expected": [
+      1,
+      null,
+      1
+    ]
+  },
+  {
+    "case": "empty board",
+    "input": {
+      "inputs": {},
+      "gates": [],
+      "probe": []
+    },
+    "expected": []
+  },
+  {
+    "case": "check: None and/or 0 first=m",
+    "input": {
+      "inputs": {
+        "a": null,
+        "b": 0
+      },
+      "gates": [
+        [
+          "m",
+          "NOT",
+          "n"
+        ],
+        [
+          "n",
+          "NOT",
+          "both"
+        ],
+        [
+          "both",
+          "AND",
+          "a",
+          "b"
+        ],
+        [
+          "any",
+          "OR",
+          "a",
+          "b"
+        ]
+      ],
+      "probe": [
+        "m",
+        "any",
+        "both"
+      ]
+    },
+    "expected": [
+      0,
+      null,
+      0
+    ]
+  },
+  {
+    "case": "check: 0 and/or 0 first=m",
+    "input": {
+      "inputs": {
+        "a": 0,
+        "b": 0
+      },
+      "gates": [
+        [
+          "m",
+          "NOT",
+          "n"
+        ],
+        [
+          "n",
+          "NOT",
+          "both"
+        ],
+        [
+          "both",
+          "AND",
+          "a",
+          "b"
+        ],
+        [
+          "any",
+          "OR",
+          "a",
+          "b"
+        ]
+      ],
+      "probe": [
+        "m",
+        "any",
+        "both"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "case": "check: 0 and/or 0 first=any",
+    "input": {
+      "inputs": {
+        "a": 0,
+        "b": 0
+      },
+      "gates": [
+        [
+          "any",
+          "OR",
+          "a",
+          "b"
+        ],
+        [
+          "both",
+          "AND",
+          "a",
+          "b"
+        ],
+        [
+          "n",
+          "NOT",
+          "both"
+        ],
+        [
+          "m",
+          "NOT",
+          "n"
+        ]
+      ],
+      "probe": [
+        "m",
+        "any",
+        "both"
+      ]
+    },
+    "expected": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "case": "check: 1 and/or 0 first=m",
+    "input": {
+      "inputs": {
+        "a": 1,
+        "b": 0
+      },
+      "gates": [
+        [
+          "m",
+          "NOT",
+          "n"
+        ],
+        [
+          "n",
+          "NOT",
+          "both"
+        ],
+        [
+          "both",
+          "AND",
+          "a",
+          "b"
+        ],
+        [
+          "any",
+          "OR",
+          "a",
+          "b"
+        ]
+      ],
+      "probe": [
+        "m",
+        "any",
+        "both"
+      ]
+    },
+    "expected": [
+      0,
+      1,
+      0
+    ]
+  }
+]

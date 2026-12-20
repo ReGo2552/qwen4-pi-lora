@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/feed_racks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_stable.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/feed-racks.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/feed_racks.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ttick++\n\t\t\tif left == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n",
+                "newText": "\t\t\tif left == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\ttick++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_stable.go",
+            "edits": [
+              {
+                "oldText": "\tif text == \"\" && text == f.now.Source {\n",
+                "newText": "\tif text == f.now.Source {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/feed-racks.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(rows[0]?.split('@')[0]??'-');\n",
+                "newText": "  return String(rows.at(-1)?.split('@')[0]??'-');\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/feed-racks.mjs && node site/feed-racks.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил feed_racks.go и site/feed-racks.mjs.\nИсправил обработку редакций в service_stable.go.\nСинтаксис JS, smoke-тест, go vet и тесты с -race прошли."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0108",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "wallpaper-roll",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "В расчёте обоев phase — фаза рисунка у текущего края рулона (0..period−1). Для каждой полосы высотой height подрежь минимальное неотрицательное количество до требуемой фазы (первая 0, далее номерПолосы*drop по модулю period). Затем отрежь полосу, и следующую фазу считай от реально оставшегося края. Выведи [массивПодрезок, общаяДлинаСПодрезками, фазаПослеПоследней]. Все единицы целые, период положительный. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в wallpaper_roll_examples.json, запуск: python3 -B wallpaper_roll.py."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0162",
+  "category": "web",
+  "tags": [
+    "face-index",
+    "repair_ui",
+    "tray"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "A notebook numbers leaves from one. Right-hand pages are recto and left-hand pages are verso, so physical page p (starting at 1) belongs to leaf ceil(p/2) with odd p recto. Go accepts pages 1..40. Mark records the CURRENT leaf with its side, suppressing duplicates only on that exact side. Rub removes both sides of the current leaf but does not touch any neighbouring leaf. At a control button, F6 moves focus to the next control button and Shift+F6 to the previous, wrapping both ways without applying actions."
+}

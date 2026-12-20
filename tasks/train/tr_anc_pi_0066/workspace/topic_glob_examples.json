@@ -1,0 +1,240 @@
+[
+  {
+    "case": "deep and empty",
+    "input": {
+      "pattern": [
+        "**",
+        "a?"
+      ],
+      "paths": [
+        [
+          "a"
+        ],
+        [
+          "aZ"
+        ],
+        [
+          "x",
+          "y",
+          "a!"
+        ],
+        [
+          "aZZ"
+        ]
+      ]
+    },
+    "expected": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "case": "literal wildcard",
+    "input": {
+      "pattern": [
+        "\\*",
+        "*"
+      ],
+      "paths": [
+        [
+          "*",
+          ""
+        ],
+        [
+          "abc",
+          ""
+        ],
+        [
+          "*",
+          "abc"
+        ]
+      ]
+    },
+    "expected": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "case": "no segments",
+    "input": {
+      "pattern": [],
+      "paths": [
+        [],
+        [
+          ""
+        ]
+      ]
+    },
+    "expected": [
+      true,
+      false
+    ]
+  },
+  {
+    "case": "check: 0 groups, suffix length 0",
+    "input": {
+      "pattern": [
+        "root",
+        "**",
+        "a?",
+        "tail"
+      ],
+      "paths": [
+        [
+          "root",
+          "a",
+          "tail"
+        ],
+        [
+          "root",
+          "a",
+          "tail",
+          "extra"
+        ],
+        [
+          "other",
+          "a",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "case": "check: 1 groups, suffix length 2",
+    "input": {
+      "pattern": [
+        "root",
+        "**",
+        "a?",
+        "tail"
+      ],
+      "paths": [
+        [
+          "root",
+          "group-0",
+          "axy",
+          "tail"
+        ],
+        [
+          "root",
+          "group-0",
+          "axy",
+          "tail",
+          "extra"
+        ],
+        [
+          "other",
+          "group-0",
+          "axy",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "case": "check: 3 groups, suffix length 1",
+    "input": {
+      "pattern": [
+        "root",
+        "**",
+        "a?",
+        "tail"
+      ],
+      "paths": [
+        [
+          "root",
+          "group-0",
+          "group-1",
+          "group-2",
+          "ax",
+          "tail"
+        ],
+        [
+          "root",
+          "group-0",
+          "group-1",
+          "group-2",
+          "ax",
+          "tail",
+          "extra"
+        ],
+        [
+          "other",
+          "group-0",
+          "group-1",
+          "group-2",
+          "ax",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "case": "check: 5 groups, suffix length 0",
+    "input": {
+      "pattern": [
+        "root",
+        "**",
+        "a?",
+        "tail"
+      ],
+      "paths": [
+        [
+          "root",
+          "group-0",
+          "group-1",
+          "group-2",
+          "group-3",
+          "group-4",
+          "a",
+          "tail"
+        ],
+        [
+          "root",
+          "group-0",
+          "group-1",
+          "group-2",
+          "group-3",
+          "group-4",
+          "a",
+          "tail",
+          "extra"
+        ],
+        [
+          "other",
+          "group-0",
+          "group-1",
+          "group-2",
+          "group-3",
+          "group-4",
+          "a",
+          "tail"
+        ]
+      ]
+    },
+    "expected": [
+      false,
+      false,
+      false
+    ]
+  }
+]

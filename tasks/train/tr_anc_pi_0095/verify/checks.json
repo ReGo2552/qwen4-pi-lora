@@ -1,0 +1,37 @@
+[
+  {
+    "name": "discard line-local print",
+    "request": {
+      "lines": [
+        "7",
+        "1 . ???",
+        "; note",
+        "."
+      ]
+    },
+    "want": {
+      "stack": [],
+      "printed": [
+        7
+      ],
+      "bad": [
+        2
+      ]
+    }
+  },
+  {
+    "name": "unknown division",
+    "request": {
+      "lines": [
+        "3 0 /"
+      ]
+    },
+    "want": {
+      "stack": [],
+      "printed": [],
+      "bad": [
+        1
+      ]
+    }
+  }
+]

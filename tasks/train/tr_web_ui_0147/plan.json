@@ -1,0 +1,110 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-state.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-panel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-smoke.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-state.mjs",
+            "edits": [
+              {
+                "oldText": "      if(state.entry){const a='OP'.includes(s.entry),b='OP'.includes(v);s.tokens+=s.entry===v?0:a&&!b?2:1;s.entry='';}",
+                "newText": "      if(s.entry){const a='OP'.includes(s.entry),b='OP'.includes(v);s.tokens+=s.entry===v?0:a!==b?2:1;s.entry='';}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-state.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-state.mjs",
+            "edits": [
+              {
+                "oldText": "      if(s.entry){const a='OP'.includes(s.entry),b='OP'.includes(v);s.tokens+=s.entry===v?0:a&&!b?2:1;s.entry='';}",
+                "newText": "      if(s.entry){const a='OP'.includes(s.entry),b='OP'.includes(v);s.tokens+=s.entry===v?0:a!==b?2:1;s.entry='';}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/shuttle-tickets-panel.mjs",
+            "edits": [
+              {
+                "oldText": "  const target = Math.max(0, Math.min(buttons.length - 1, at + offset));",
+                "newText": "  const target = (at + offset + buttons.length) % buttons.length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check shuttle-tickets-state.mjs && node --check shuttle-tickets-panel.mjs && node shuttle-tickets-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил правила в shuttle-tickets-state.mjs и панель shuttle-tickets-panel.mjs.\nЭлементы управления работают в существующей разметке.\nПроверка синтаксиса и shuttle-tickets-smoke.mjs прошли."
+    }
+  ]
+}

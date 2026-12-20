@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mboxrd_body_unquote_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mboxrd_body_unquote.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mboxrd_body_unquote.go",
+            "edits": [
+              {
+                "oldText": "\t\tif at > 0 && strings.HasPrefix(line[at:], \"From \") {\n\t\t\tline = line[at:]\n\t\t}\n",
+                "newText": "\t\tif at > 0 && strings.HasPrefix(line[at:], \"From \") {\n\t\t\tline = line[1:]\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен mboxrd_body_unquote.go.\nС каждой подходящей строкой снимается ровно один уровень mboxrd-экранирования.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

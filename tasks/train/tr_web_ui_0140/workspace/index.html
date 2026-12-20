@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Registration crosshairs</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="witness-marks.css">
+    <script type="module" src="witness-marks-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="desk" id="witness-marks">
+      <header class="mast">
+        <p class="edition">Registration crosshairs / Desk</p>
+        <h1>Registration crosshairs</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="witness-marks-operations">
+          <h2 id="witness-marks-operations">Controls</h2>
+          <form data-intent="axis" class="action-card">
+            <fieldset>
+              <legend>Axis</legend>
+              <label for="witness-marks-axis">Axis: choice</label>
+              <select name="value" id="witness-marks-axis"><option value="u">u</option><option value="v">v</option></select>
+              <button type="submit" data-command="axis">Axis</button>
+            </fieldset>
+          </form>
+          <form data-intent="move" class="action-card">
+            <fieldset>
+              <legend>Move</legend>
+              <label for="witness-marks-move">Move: value</label>
+              <input id="witness-marks-move" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="move">Move</button>
+            </fieldset>
+          </form>
+          <form data-intent="cross" class="action-card">
+            <fieldset>
+              <legend>Cross</legend>
+
+              <button type="submit" data-command="cross">Cross</button>
+            </fieldset>
+          </form>
+          <form data-intent="snap" class="action-card">
+            <fieldset>
+              <legend>Snap</legend>
+
+              <button type="submit" data-command="snap">Snap</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="witness-marks-reading">
+          <h2 id="witness-marks-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Mount a reference</button>
+        <button type="button" data-version="two">Recall reference</button>
+      </aside>
+      <section data-sheet aria-label="Crosshair nudge table"><h2>Crosshair nudge table</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this desk.</small>
+      </footer>
+    </main>
+  </body>
+</html>

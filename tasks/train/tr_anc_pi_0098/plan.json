@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_note_cleanup.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "prepare_notes.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "strip_notes.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_note_cleanup_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "note_cleanup_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "prepare_notes.py",
+            "edits": [
+              {
+                "oldText": "notes = [n for n in request['notes'] if n]",
+                "newText": "notes = list(request['notes'])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "strip_notes.py",
+            "edits": [
+              {
+                "oldText": "'core.commentChar=#'",
+                "newText": "'core.commentChar='+mark"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_note_cleanup.py test_note_cleanup_laws.py && bash note_cleanup-example.sh --verify 'distinct empty note'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "prepare_notes.py: Empty notes remain individual records.\nstrip_notes.py: Each note is cleaned with its requested Git comment marker.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

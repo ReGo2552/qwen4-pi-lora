@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_topic_glob.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "compile_parts.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "match_topics.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_topic_glob_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "topic_glob_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "compile_parts.py",
+            "edits": [
+              {
+                "oldText": "            elif c == '?':\n                tokens.append(('many',None))",
+                "newText": "            elif c == '?':\n                tokens.append(('one',None))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "match_topics.py",
+            "edits": [
+              {
+                "oldText": "        if kind == 'many':\n            # Former field matcher treated stars as an optional single code point.\n            return visit(i+1,j) or (j<len(word) and visit(i+1,j+1))\n        return j < len(word) and (kind=='one' or word[j]==value) and visit(i+1,j+1)\n",
+                "newText": "        if kind == 'many':\n            return visit(i+1,j) or (j<len(word) and visit(i,j+1))\n        return j < len(word) and (kind=='one' or word[j]==value) and visit(i+1,j+1)\n"
+              },
+              {
+                "oldText": "            if parts[i] is None:\n                return walk(i+1,j) or (j<len(path) and walk(i+1,j+1))\n            return j<len(path) and accepts(parts[i],path[j]) and walk(i+1,j+1)\n",
+                "newText": "            if parts[i] is None:\n                return walk(i+1,j) or (j<len(path) and walk(i,j+1))\n            return j<len(path) and accepts(parts[i],path[j]) and walk(i+1,j+1)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_topic_glob.py test_topic_glob_laws.py && bash topic_glob-example.sh --verify 'deep and empty'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "compile_parts.py: Одиночный ? снова занимает ровно один символ.\nmatch_topics.py: Обычная звезда и ** работают на разных уровнях и допускают несколько совпадений.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

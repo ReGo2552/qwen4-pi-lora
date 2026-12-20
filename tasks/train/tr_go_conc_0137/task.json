@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0137",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "ringkiosk",
+    "resource-conflicts",
+    "admission-order",
+    "worker-join"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Jobs at a rotating ticket kiosk use Kiosk, Sector (any signed integer modulo 8) and Mode. Normal servicing occupies just the sector; a deep service (Mode>0) also occupies the clockwise neighbor. Any common occupied sector on one kiosk requires serialization. Preserve input order for each conflicting pair: start a callback only after all of its conflicting predecessors finish. Unrelated jobs must progress without a global barrier. Predecessors lists direct earlier conflicts in index order. Run limits concurrency to width (minimum one) and reports by input position. On cancellation stop admitting work, join running callbacks, and return a partial Report with the cancellation cause."
+}

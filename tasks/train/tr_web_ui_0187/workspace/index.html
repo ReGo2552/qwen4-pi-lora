@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Footwork phrase cards</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="floor-taps.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="studio" id="floor-taps">
+      <header class="mast">
+        <p class="edition">Footwork phrase cards / Studio</p>
+        <h1>Footwork phrase cards</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="floor-taps-operations">
+          <h2 id="floor-taps-operations">Controls</h2>
+          <form data-intent="tap" class="action-card">
+            <fieldset>
+              <legend>Tap</legend>
+              <label for="floor-taps-tap">Tap: choice</label>
+              <select name="value" id="floor-taps-tap"><option value="L">L</option><option value="R">R</option></select>
+              <button type="submit" data-command="tap">Tap</button>
+            </fieldset>
+          </form>
+          <form data-intent="rest" class="action-card">
+            <fieldset>
+              <legend>Rest</legend>
+
+              <button type="submit" data-command="rest">Rest</button>
+            </fieldset>
+          </form>
+          <form data-intent="erase" class="action-card">
+            <fieldset>
+              <legend>Erase finished pairs</legend>
+
+              <button type="submit" data-command="erase">Erase finished pairs</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="floor-taps-reading">
+          <h2 id="floor-taps-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">F6: next control. Shift+F6: previous.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pressroom.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/threadresidue.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/threadresidue_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pressroom.go",
+            "edits": [
+              {
+                "oldText": "\tr.mu.Lock()\n\told := r.pending\n\tr.mu.Unlock()\n\trows := make([]Mark, 0, len(old))\n",
+                "newText": "\tr.mu.Lock()\n\told := r.pending\n\tr.pending = nil\n\tr.mu.Unlock()\n\trows := make([]Mark, 0, len(old))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/threadresidue.go",
+            "edits": [
+              {
+                "oldText": "\t\tseen[(w%k+k)%k] = true\n\t}\n\tif len(seen) < k-2 {\n\t\treturn 0, false\n\t}\n",
+                "newText": "\t\tseen[(w%k+k)%k] = true\n\t}\n\tif len(seen) != k-1 {\n\t\treturn 0, false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены pressroom.go, threadresidue.go.\nВыдаётся единственный недостающий класс, в том числе при отрицательных метках.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

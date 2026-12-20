@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgr_span_ledger_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgr_span_ledger_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgr_span_ledger.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sgr_span_ledger_source.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif v == \"\" {\n\t\t\t\tcontinue\n",
+                "newText": "\t\t\tif v == \"\" {\n\t\t\t\tt.actions = append(t.actions, 0)\n\t\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sgr_span_ledger.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tcurr.b = 0\n\t\t\t\tcurr.i, curr.b = 0, 0\n\t\t\tcase a == 23:\n",
+                "newText": "\t\t\t\tcurr.b = 0\n\t\t\tcase a == 23:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sgr_span_ledger.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sgr_span_ledger.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tcurr.b = 0\n\t\t\t\tcurr.i = 0\n\t\t\tcase a == 23:\n",
+                "newText": "\t\t\t\tcurr.b = 0\n\t\t\tcase a == 23:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены sgr_span_ledger_source.go и sgr_span_ledger.go.\nПустой SGR-параметр работает как reset, а снятие жирности не выключает курсив.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

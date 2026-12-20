@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0077",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "void-index",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "A letter-cutting plotter needs a cavity index, not an outer perimeter. In a rectangular grid # is solid and . is air. Classify air connected to the outside via four orthogonal steps as exterior. For each enclosed air component report [topmost row, leftmost column in that top row, area, number of solid faces on its boundary]. Return cavities in row-major seed order. Diagonal contact never joins air pockets. Keep the JSON interface and --lines mode. See void_index_examples.json for examples; run python3 -B void_index.py."
+}

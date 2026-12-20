@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Postmark colour wheel</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="postmark-ink.css">
+    <script type="module" src="postmark-ink-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="workbench" id="postmark-ink">
+      <header class="mast">
+        <p class="edition">Postmark colour wheel / Workbench</p>
+        <h1>Postmark colour wheel</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="postmark-ink-operations">
+          <h2 id="postmark-ink-operations">Controls</h2>
+          <form data-intent="mask" class="action-card">
+            <fieldset>
+              <legend>Mask</legend>
+              <label for="postmark-ink-mask">Mask: choice</label>
+              <select name="value" id="postmark-ink-mask"><option value="red">red</option><option value="sand">sand</option><option value="teal">teal</option><option value="coal">coal</option></select>
+              <button type="submit" data-command="mask">Mask</button>
+            </fieldset>
+          </form>
+          <form data-intent="advance" class="action-card">
+            <fieldset>
+              <legend>Advance</legend>
+              <label for="postmark-ink-advance">Advance: choice</label>
+              <select name="value" id="postmark-ink-advance"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+              <button type="submit" data-command="advance">Advance</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="postmark-ink-reading">
+          <h2 id="postmark-ink-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

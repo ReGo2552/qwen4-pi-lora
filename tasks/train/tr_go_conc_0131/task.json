@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0131",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "stencilfield",
+    "resource-conflicts",
+    "admission-order",
+    "worker-join"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A stencil table accepts jobs with Table, Row, Col, Size and Scrape. A positive Size is the side of a half-open square starting at Row,Col; other sizes cover nothing. Two jobs interfere on equal tables only if both dimensions overlap and at least one scrapes. Preserve input order for each conflicting pair: start a callback only after all of its conflicting predecessors finish. Unrelated jobs must progress without a global barrier. Predecessors lists direct earlier conflicts in index order. Run limits concurrency to width (minimum one) and reports by input position. On cancellation stop admitting work, join running callbacks, and return a partial Report with the cancellation cause. Canceling a stencil batch closes admission, not its accounting: the dispatcher must join every previously started callback and keep its last returned value even after cancellation."
+}

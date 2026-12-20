@@ -1,0 +1,103 @@
+[
+  {
+    "name": "cycle gains both terminal and epsilon",
+    "request": {
+      "rules": [
+        [
+          "U",
+          [
+            "V"
+          ]
+        ],
+        [
+          "V",
+          [
+            "U"
+          ]
+        ],
+        [
+          "V",
+          []
+        ],
+        [
+          "V",
+          [
+            "leaf"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "U",
+          "end"
+        ],
+        [
+          "U"
+        ]
+      ]
+    },
+    "want": [
+      [
+        false,
+        [
+          "end",
+          "leaf"
+        ]
+      ],
+      [
+        true,
+        [
+          "leaf"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "look through two optional symbols",
+    "request": {
+      "rules": [
+        [
+          "P",
+          []
+        ],
+        [
+          "Q",
+          []
+        ],
+        [
+          "R",
+          [
+            "Q"
+          ]
+        ],
+        [
+          "P",
+          [
+            "p"
+          ]
+        ]
+      ],
+      "queries": [
+        [
+          "R",
+          "P",
+          "v"
+        ],
+        []
+      ]
+    },
+    "want": [
+      [
+        false,
+        [
+          "p",
+          "v"
+        ]
+      ],
+      [
+        true,
+        []
+      ]
+    ]
+  }
+]

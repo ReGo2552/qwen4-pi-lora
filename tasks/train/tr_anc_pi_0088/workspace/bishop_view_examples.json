@@ -1,0 +1,76 @@
+[
+  {
+    "case": "corner sees capture",
+    "input": {
+      "board": "8/8/8/8/8/2p5/8/B7",
+      "at": "a1"
+    },
+    "expected": [
+      "b2",
+      "c3"
+    ]
+  },
+  {
+    "case": "own blocker",
+    "input": {
+      "board": "8/8/8/8/8/8/1P6/B7",
+      "at": "a1"
+    },
+    "expected": []
+  },
+  {
+    "case": "black bishop",
+    "input": {
+      "board": "7b/6R1/8/8/8/8/8/8",
+      "at": "h8"
+    },
+    "expected": [
+      "g7"
+    ]
+  },
+  {
+    "case": "check: blocker 1, friend=False",
+    "input": {
+      "board": "8/8/8/8/8/8/1p6/B7",
+      "at": "a1"
+    },
+    "expected": [
+      "b2"
+    ]
+  },
+  {
+    "case": "check: blocker 2, friend=True",
+    "input": {
+      "board": "8/8/8/8/8/2P5/8/B7",
+      "at": "a1"
+    },
+    "expected": [
+      "b2"
+    ]
+  },
+  {
+    "case": "check: blocker 4, friend=True",
+    "input": {
+      "board": "8/8/8/4P3/8/8/8/B7",
+      "at": "a1"
+    },
+    "expected": [
+      "b2",
+      "c3",
+      "d4"
+    ]
+  },
+  {
+    "case": "check: blocker 5, friend=True",
+    "input": {
+      "board": "8/8/5P2/8/8/8/8/B7",
+      "at": "a1"
+    },
+    "expected": [
+      "b2",
+      "c3",
+      "d4",
+      "e5"
+    ]
+  }
+]

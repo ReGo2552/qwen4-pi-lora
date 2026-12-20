@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "request_body_copy_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "request_body_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "request_body_copy.go",
+            "edits": [
+              {
+                "oldText": "\tdefer stream.Close()\n\tb, e := io.ReadAll(r.Body)\n\tif e != nil {\n",
+                "newText": "\tdefer stream.Close()\n\tb, e := io.ReadAll(stream)\n\tif e != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated request_body_copy.go.\nReplay now reads and closes the fresh stream without consuming the request’s live body.\nChecks passed: go vet and go test -race with a 10s timeout."
+    }
+  ]
+}

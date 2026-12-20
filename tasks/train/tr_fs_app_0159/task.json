@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0159",
+  "category": "fullstack",
+  "tags": [
+    "floor-stops",
+    "rewind",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Lobby express stops. First line is the starting integer floor. Following floor requests are served in input order. Log a turning floor once whenever the direction of NONZERO travel reverses, and finally output total distance as distance:N. Duplicate requests do not create or erase direction; the last destination is not automatically a turn. Remember the preceding source on each replacement. Undo restores one prior source, with a new increasing revision. Repeated undo goes farther back, not forward to the state just undone. No history is a no-op; display the returned server snapshot. In #insight show the number of direction reversals; the distance row isn't a turning point. Keep the existing API at /api/floor-stops, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

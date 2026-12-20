@@ -1,0 +1,86 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "grep -n '^func Test' -- *_test.go",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "net_energy_tariffs_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "net_energy_tariffs.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "net_energy_tariffs_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "net_energy_tariffs_source.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tfor _, rows := range [][]entry{l.rates} {\n\t\tsort.Slice(rows, func(i, j int) bool { return rows[i].at < rows[j].at })\n",
+                "newText": "\t}\n\tfor _, rows := range [][]entry{l.rates, l.readings} {\n\t\tsort.Slice(rows, func(i, j int) bool { return rows[i].at < rows[j].at })\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "net_energy_tariffs.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tspan := min(b.at, limit) - max(a.at, price.at)\n\t\t\tif span == 0 {\n\t\t\t\tcontinue\n",
+                "newText": "\t\t\tspan := min(b.at, limit) - max(a.at, price.at)\n\t\t\tif span <= 0 {\n\t\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены net_energy_tariffs_source.go и net_energy_tariffs.go.\nПоказания сортируются до расчёта расхода; интервалы вне действующего тарифа не добавляют отрицательную стоимость.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

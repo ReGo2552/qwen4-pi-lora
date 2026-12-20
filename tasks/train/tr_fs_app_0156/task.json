@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0156",
+  "category": "fullstack",
+  "tags": [
+    "lounge-letters",
+    "audition",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Lounge letter ticker. Each line is one visible ticker frame (nonempty text). A legal next frame removes exactly one rune from the LEFT and appends exactly one rune on the RIGHT. Output one row for each adjacent pair: the newly appended rune if legal, otherwise ‘reset’. Equal-sized repeated frames can be legal; compare Unicode code points, not bytes. Try requests a server-side preview, without publishing it or advancing the revision. Revert preview restores the published view without writing. Only Publish commits the text. In #insight show the longest run of consecutive LEGAL frame advances, broken by every reset; this counts transitions, not frames. Keep the existing API at /api/lounge-letters, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

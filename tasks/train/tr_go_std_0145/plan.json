@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "prefix_book_lengths_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "prefix_book_lengths.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "prefix_book_lengths.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, v := range leaves {\n\t\tnext <<= max(0, v.n-prev-1)\n\t\tif next >= 1<<v.n {\n",
+                "newText": "\tfor _, v := range leaves {\n\t\tnext <<= v.n - prev\n\t\tif next >= 1<<v.n {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен prefix_book_lengths.go.\nПри смене длины следующий код сдвигается на всю разность, сохраняя канонический порядок.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

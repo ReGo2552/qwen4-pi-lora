@@ -1,0 +1,168 @@
+[
+  {
+    "case": "quoted indent",
+    "input": {
+      "lines": [
+        ">  left ",
+        "> right",
+        ">-- ",
+        "> tail"
+      ],
+      "delsp": true
+    },
+    "expected": [
+      [
+        1,
+        " leftright"
+      ],
+      [
+        1,
+        "-- "
+      ],
+      [
+        1,
+        "tail"
+      ]
+    ]
+  },
+  {
+    "case": "depth break",
+    "input": {
+      "lines": [
+        "a ",
+        "> b"
+      ],
+      "delsp": true
+    },
+    "expected": [
+      [
+        0,
+        "a "
+      ],
+      [
+        1,
+        "b"
+      ]
+    ]
+  },
+  {
+    "case": "retain soft space",
+    "input": {
+      "lines": [
+        "a ",
+        "b"
+      ],
+      "delsp": false
+    },
+    "expected": [
+      [
+        0,
+        "a b"
+      ]
+    ]
+  },
+  {
+    "case": "check: 0 quote marks, delsp=True, indent=1",
+    "input": {
+      "lines": [
+        " a ",
+        " b",
+        " -- ",
+        "  z"
+      ],
+      "delsp": true
+    },
+    "expected": [
+      [
+        0,
+        "ab"
+      ],
+      [
+        0,
+        "-- "
+      ],
+      [
+        0,
+        " z"
+      ]
+    ]
+  },
+  {
+    "case": "check: 0 quote marks, delsp=True, indent=3",
+    "input": {
+      "lines": [
+        "   a ",
+        " b",
+        " -- ",
+        "  z"
+      ],
+      "delsp": true
+    },
+    "expected": [
+      [
+        0,
+        "  ab"
+      ],
+      [
+        0,
+        "-- "
+      ],
+      [
+        0,
+        " z"
+      ]
+    ]
+  },
+  {
+    "case": "check: 1 quote marks, delsp=True, indent=1",
+    "input": {
+      "lines": [
+        "> a ",
+        "> b",
+        "> -- ",
+        ">  z"
+      ],
+      "delsp": true
+    },
+    "expected": [
+      [
+        1,
+        "ab"
+      ],
+      [
+        1,
+        "-- "
+      ],
+      [
+        1,
+        " z"
+      ]
+    ]
+  },
+  {
+    "case": "check: 2 quote marks, delsp=True, indent=1",
+    "input": {
+      "lines": [
+        ">> a ",
+        ">> b",
+        ">> -- ",
+        ">>  z"
+      ],
+      "delsp": true
+    },
+    "expected": [
+      [
+        2,
+        "ab"
+      ],
+      [
+        2,
+        "-- "
+      ],
+      [
+        2,
+        " z"
+      ]
+    ]
+  }
+]

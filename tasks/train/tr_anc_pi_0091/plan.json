@@ -1,0 +1,126 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" quoted_lines.py join_flows.py flowed_reply.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "quoted_lines.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "join_flows.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_flowed_reply_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flowed_reply_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "quoted_lines.py",
+            "edits": [
+              {
+                "oldText": "bodyOld = body.lstrip(' ')",
+                "newText": "body = body.removeprefix(' ')"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "quoted_lines.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "quoted_lines.py",
+            "edits": [
+              {
+                "oldText": "body = body.lstrip(' ')",
+                "newText": "body = body.removeprefix(' ')"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "join_flows.py",
+            "edits": [
+              {
+                "oldText": "flowed = body.endswith(' ')",
+                "newText": "flowed = body.endswith(' ') and body!='-- '"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_flowed_reply.py test_flowed_reply_laws.py && bash flowed_reply-example.sh --verify 'quoted indent'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "quoted_lines.py: После префикса цитаты снимается ровно один пробел.\njoin_flows.py: Строка подписи не склеивается со следующим фрагментом.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

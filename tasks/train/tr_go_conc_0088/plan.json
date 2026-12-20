@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/edition.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bannerladder.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bannerladder_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/edition.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn out, nil\n\t\t}\n\t\tchanged := make(chan struct{})\n\t\tm.listeners++\n\t\tm.mu.Unlock()\n",
+                "newText": "\t\t\treturn out, nil\n\t\t}\n\t\tchanged := m.changed\n\t\tm.listeners++\n\t\tm.mu.Unlock()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/bannerladder.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif n <= last {\n\t\t\treturn last, last > start\n\t\t}\n\t\tlast = n\n",
+                "newText": "\t\t}\n\t\tif n <= last {\n\t\t\treturn last - start, last > start\n\t\t}\n\t\tlast = n\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены edition.go, bannerladder.go.\nКонец лестницы подтверждает измеренная невозрастающая стойка.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

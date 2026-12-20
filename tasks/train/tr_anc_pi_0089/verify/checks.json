@@ -1,0 +1,33 @@
+[
+  {
+    "name": "different fixed value",
+    "request": {
+      "cells": 3,
+      "target": 9,
+      "fixed": [
+        3
+      ],
+      "limit": 6
+    },
+    "want": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "name": "impossible amount",
+    "request": {
+      "cells": 1,
+      "target": 8,
+      "fixed": [],
+      "limit": 4
+    },
+    "want": []
+  }
+]

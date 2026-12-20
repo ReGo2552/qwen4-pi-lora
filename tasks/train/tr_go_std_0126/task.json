@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0126",
+  "category": "go",
+  "tags": [
+    "grace_hook_stack",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair CloseStack in grace_hook_stack.go. A desktop HTTP service registers cleanup hooks while opening resources, then shuts down offline. Call non-nil hooks once in reverse registration order even if earlier hooks fail. Return errors.Join in invocation order for errors.Is checks; an empty/all-success stack must return nil. Do not reverse or mutate the caller’s slice."
+}

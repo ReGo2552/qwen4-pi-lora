@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0106",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "pigmentundo",
+    "multiplex-stream",
+    "backpressure",
+    "race-detector"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A pigment mixer takes add strokes. undo removes only the newest stroke of the current mixture. seal emits its signed total and forgets the strokes; an empty mixture emits nothing, while a nonempty zero mixture emits zero. At end seal the unfinished mixture. Each Lane has private state. \"/\" finishes only that lane; reopening starts fresh. EOF finishes remaining lanes in ascending lane order. The converter ignores unknown commands. Run counts consumed entries, actual sends and fully finished lanes; context cancellation interrupts either input or output. The caller owns the output channel. A shared Studio.Sample(ctx,n) waits for n strokes and atomically removes exactly that FIFO prefix. Cancellation while short must leave the entire partial mixture intact."
+}

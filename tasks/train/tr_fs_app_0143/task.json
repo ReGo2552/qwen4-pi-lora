@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0143",
+  "category": "fullstack",
+  "tags": [
+    "theatre-squares",
+    "rewind",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Theatre seat visibility. Rectangular grid of . (empty), P (person) and # (opaque aisle divider). For each row count unordered pairs of people who can see each other: two people see along their row ONLY when there are no people or dividers in between. Empty seats don't interrupt sight. Return one count per row. Remember the preceding source on each replacement. Undo restores one prior source, with a new increasing revision. Repeated undo goes farther back, not forward to the state just undone. No history is a no-op; display the returned server snapshot. In #insight show how many rows had no pairs at all, including rows consisting solely of dividers. Keep the existing API at /api/theatre-squares, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

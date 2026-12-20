@@ -1,0 +1,66 @@
+[
+  {
+    "name": "two exits",
+    "request": {
+      "height": [
+        [
+          8,
+          7,
+          0,
+          5,
+          -2
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "want": [
+      [
+        8,
+        7,
+        5,
+        5,
+        -2
+      ]
+    ]
+  },
+  {
+    "name": "diagonal alone cannot flow",
+    "request": {
+      "height": [
+        [
+          0,
+          null
+        ],
+        [
+          null,
+          -4
+        ]
+      ],
+      "outlets": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "want": [
+      [
+        0,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ]
+  }
+]

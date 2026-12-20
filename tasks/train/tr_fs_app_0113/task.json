@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0113",
+  "category": "fullstack",
+  "tags": [
+    "gauge-strips",
+    "ledger",
+    "embedded-ui",
+    "concurrent-state"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 14,
+  "timeout_sec": 180,
+  "prompt": "Repair Calibration plateaux. Input is integer readings separated by spaces. For each maximal FLAT run with readings immediately before AND after it, report its one-based start:end and kind if it is strictly above both neighbors (peak) or below both (dip). A run at either edge is not an extremum. Output start:end:kind. Each submit appends a block to the shared journal separated from a prior nonempty block by a single newline. Clear the entry field only after confirmation; calculate from the complete journal, including after reload. Display in #insight the number of readings ON peak plateaux, summing inclusive lengths, not the number of peaks. Keep the existing API at /api/gauge-strips, embedded offline UI, row order and accessible controls. Verify Go with the race detector and the JS smoke test."
+}

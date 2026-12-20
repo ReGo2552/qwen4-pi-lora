@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/copydesk.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pagecorners.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pagecorners_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/copydesk.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn Sheet{}, false\n\t}\n\tn := len(d.sheets) - 1\n\ts := d.sheets[n]\n\td.sheets = d.sheets[:n]\n\treturn s, true\n}\n",
+                "newText": "\t\treturn Sheet{}, false\n\t}\n\ts := d.sheets[0]\n\td.sheets = d.sheets[1:]\n\treturn s, true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pagecorners.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn 0, false\n\t}\n\treturn a - b + c, true\n}\n",
+                "newText": "\t\treturn 0, false\n\t}\n\treturn a - 2*b + c, true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated copydesk.go, pagecorners.go.\nBoth neighbors must establish a strict peak or a strict valley.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Pebble mandala rings</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pebble-rings.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="notebook" id="pebble-rings">
+      <header class="mast">
+        <p class="edition">Pebble mandala rings / Notebook</p>
+        <h1>Pebble mandala rings</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="pebble-rings-operations">
+          <h2 id="pebble-rings-operations">Controls</h2>
+          <form data-intent="sprinkle" class="action-card">
+            <fieldset>
+              <legend>Sprinkle</legend>
+              <label for="pebble-rings-sprinkle">Sprinkle: value</label>
+              <input id="pebble-rings-sprinkle" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="sprinkle">Sprinkle</button>
+            </fieldset>
+          </form>
+          <form data-intent="lift" class="action-card">
+            <fieldset>
+              <legend>Lift</legend>
+              <label for="pebble-rings-lift">Lift: choice</label>
+              <select name="value" id="pebble-rings-lift"><option value="inner">inner</option><option value="middle">middle</option><option value="outer">outer</option></select>
+              <button type="submit" data-command="lift">Lift</button>
+            </fieldset>
+          </form>
+          <form data-intent="refill" class="action-card">
+            <fieldset>
+              <legend>Refill</legend>
+
+              <button type="submit" data-command="refill">Refill</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="pebble-rings-reading">
+          <h2 id="pebble-rings-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Use the field label to pin the live reading.</p>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this notebook.</small>
+      </footer>
+    </main>
+  </body>
+</html>

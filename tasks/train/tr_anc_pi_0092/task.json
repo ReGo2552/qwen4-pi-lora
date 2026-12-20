@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0092",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "tile-draws",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Fix the board-game bag tally. Each row is [tile,count]; repeated rows contribute additively, zero contributes nothing. Draw two different physical tiles in order without replacement. For each requested pair of labels [a,b] return the reduced fraction [numerator,denominator] of all ordered draws spelling that pair. An absent pair, or a bag of size less than two, always gives [0,1]. Preserve query order and duplicates. Keep the JSON interface and --lines mode. See tile_draws_examples.json for examples; run python3 -B tile_draws.py."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0088",
+  "category": "go",
+  "tags": [
+    "cube_interpolant",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Repair CubeInterpolant in cube_interpolant.go. Repair the colorist’s offline .cube probe. SAMPLE r g b is followed by DOMAIN_MIN, DOMAIN_MAX, LUT_3D_SIZE (2..16), and exactly size³ RGB triples. Comments after # are ignored; all numbers must be finite. Values are enumerated with red changing fastest, then green, then blue. Normalize each sample component using its own strict domain, clamp to [0,1], and trilinearly interpolate the surrounding lattice corners. Return three components to three decimal places. Keep JSON batch processing: a rejected document must not discard the next record."
+}

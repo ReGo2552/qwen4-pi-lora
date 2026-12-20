@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fat12_extent_walk_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fat12_extent_walk_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fat12_extent_walk.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fat12_extent_walk_source.go",
+            "edits": [
+              {
+                "oldText": "\t\tif i%2 == 1 {\n\t\t\tword >>= 8\n\t\t}\n",
+                "newText": "\t\tif i%2 == 1 {\n\t\t\tword >>= 4\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "fat12_extent_walk.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif n < 0xff0 || n > 0xfff {\n\t\treturn \"\", fmt.Errorf(\"missing end marker\")\n",
+                "newText": "\t}\n\tif n < 0xff8 || n > 0xfff {\n\t\treturn \"\", fmt.Errorf(\"missing end marker\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены fat12_extent_walk_source.go и fat12_extent_walk.go.\nЦепочка корректно читает нечётные FAT12-индексы и отличает конец файла от повреждённого кластера.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

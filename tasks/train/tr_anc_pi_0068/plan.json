@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "change_board.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "trip_index.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "earliest_trip.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_change_board_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "change_board_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "trip_index.py",
+            "edits": [
+              {
+                "oldText": "    return (edges,request['from'],request['goal'],request['start'],\n            request.get('transfer',0))\n",
+                "newText": "    return (edges,request['from'],request['goal'],request['start'],\n            request['change'])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "earliest_trip.py",
+            "edits": [
+              {
+                "oldText": "        at,n,codes,station = heappop(queue)\n        key = station\n        if key in best:\n            continue\n",
+                "newText": "        at,n,codes,station = heappop(queue)\n        key = (station,at)\n        if key in best and best[key] <= (n,codes):\n            continue\n"
+              },
+              {
+                "oldText": "        for leave,land,dest,code in edges.get(station,[]):\n            if leave <= ready:\n                continue\n",
+                "newText": "        for leave,land,dest,code in edges.get(station,[]):\n            if leave < ready:\n                continue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_change_board.py test_change_board_laws.py && bash change_board-example.sh --verify 'exact transfer'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "trip_index.py: При сборке расписания берётся актуальный интервал пересадки.\nearliest_trip.py: Поиск различает времена прибытия и принимает рейс на точной границе готовности.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

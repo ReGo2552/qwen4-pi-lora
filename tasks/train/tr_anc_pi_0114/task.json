@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0114",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edits",
+    "hanoi-snapshot",
+    "batch-interface"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Восстанови кадр пошаговой головоломки с тремя стойками. Нумерация дисков от 1 (самый маленький). Каноническое кратчайшее перемещение переносит всю башню из src в dst через spare. Для каждого запрошенного целого номера завершённого хода k от 0 до 2^n−1 верни массив имён стоек для дисков от маленького к большому; вне диапазона null. До 40 дисков, нельзя воспроизводить все ходы. Не меняй публичный интерфейс JSON и режим --lines. Примеры находятся в hanoi_snapshot_examples.json, запуск: python3 -B hanoi_snapshot.py."
+}

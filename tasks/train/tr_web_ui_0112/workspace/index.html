@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Folio pull list</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="folio-pull.css">
+    <script type="module" src="folio-pull-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="desk" id="folio-pull">
+      <header class="mast">
+        <p class="edition">Folio pull list / Desk</p>
+        <h1>Folio pull list</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="folio-pull-operations">
+          <h2 id="folio-pull-operations">Controls</h2>
+          <form data-intent="pull" class="action-card">
+            <fieldset>
+              <legend>Pull</legend>
+              <label for="folio-pull-pull">Pull: choice</label>
+              <select name="value" id="folio-pull-pull"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+              <button type="submit" data-command="pull">Pull</button>
+            </fieldset>
+          </form>
+          <form data-intent="pin" class="action-card">
+            <fieldset>
+              <legend>Pin</legend>
+              <label for="folio-pull-pin">Pin: value</label>
+              <input id="folio-pull-pin" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="pin">Pin</button>
+            </fieldset>
+          </form>
+          <form data-intent="sweep" class="action-card">
+            <fieldset>
+              <legend>Sweep</legend>
+
+              <button type="submit" data-command="sweep">Sweep</button>
+            </fieldset>
+          </form>
+          <form data-intent="release" class="action-card">
+            <fieldset>
+              <legend>Release</legend>
+              <label for="folio-pull-release">Release: value</label>
+              <input id="folio-pull-release" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="release">Release</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="folio-pull-reading">
+          <h2 id="folio-pull-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Park and start a blank copy</button>
+        <button type="button" data-version="two">Exchange copies</button>
+      </aside>
+      <section data-sheet aria-label="Duplicate signatures"><h2>Duplicate signatures</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this desk.</small>
+      </footer>
+    </main>
+  </body>
+</html>

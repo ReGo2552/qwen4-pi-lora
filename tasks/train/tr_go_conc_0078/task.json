@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0078",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "ringreferral",
+    "atomic-editions",
+    "conditional-watch",
+    "race-detector"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Each reading-circle desk has at most one referral: the value at a desk number is the next desk number. For desk k wait until following links returns to k, then report that ring length. Missing links and paths entering a different ring are not answers. A desk referring to itself counts as one. Marks arrive as (key, value) pairs. Patch publishes one complete edition (last duplicate wins; empty changes nothing). ComparePatch accepts only the current revision, and Sheet must be detached. Try samples immediately. Await waits for an eligible complete edition and returns its revision with the answer; cancellation detaches the listener, even if a pre-canceled call already has a ready answer. Recheck waits for a ring, runs its assessor without blocking editors and publishes the returned mark only if no intervening edition appeared."
+}

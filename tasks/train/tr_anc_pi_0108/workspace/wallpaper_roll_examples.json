@@ -1,0 +1,146 @@
+[
+  {
+    "case": "drop alignment",
+    "input": {
+      "period": 5,
+      "phase": 2,
+      "drop": 2,
+      "heights": [
+        4,
+        4,
+        4
+      ]
+    },
+    "expected": [
+      [
+        3,
+        3,
+        3
+      ],
+      21,
+      3
+    ]
+  },
+  {
+    "case": "straight match",
+    "input": {
+      "period": 3,
+      "phase": 1,
+      "drop": 0,
+      "heights": [
+        2,
+        1
+      ]
+    },
+    "expected": [
+      [
+        2,
+        1
+      ],
+      6,
+      1
+    ]
+  },
+  {
+    "case": "empty cuts",
+    "input": {
+      "period": 4,
+      "phase": 3,
+      "drop": 2,
+      "heights": []
+    },
+    "expected": [
+      [],
+      0,
+      3
+    ]
+  },
+  {
+    "case": "check: period 3, signed drop 1",
+    "input": {
+      "phase": 2,
+      "period": 3,
+      "drop": 1,
+      "heights": [
+        3,
+        3,
+        3
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ],
+      12,
+      2
+    ]
+  },
+  {
+    "case": "check: period 3, signed drop 2",
+    "input": {
+      "phase": 2,
+      "period": 3,
+      "drop": 2,
+      "heights": [
+        3,
+        3,
+        3
+      ]
+    },
+    "expected": [
+      [
+        1,
+        2,
+        2
+      ],
+      14,
+      1
+    ]
+  },
+  {
+    "case": "check: period 5, signed drop 2",
+    "input": {
+      "phase": 4,
+      "period": 5,
+      "drop": 2,
+      "heights": [
+        5,
+        5,
+        5
+      ]
+    },
+    "expected": [
+      [
+        1,
+        2,
+        2
+      ],
+      20,
+      4
+    ]
+  },
+  {
+    "case": "check: period 7, signed drop 1",
+    "input": {
+      "phase": 6,
+      "period": 7,
+      "drop": 1,
+      "heights": [
+        7,
+        7,
+        7
+      ]
+    },
+    "expected": [
+      [
+        1,
+        1,
+        1
+      ],
+      24,
+      2
+    ]
+  }
+]

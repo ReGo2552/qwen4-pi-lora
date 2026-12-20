@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/choir_breaths.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_signal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/choir-breaths.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/choir_breaths.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif total >= h[0] {\n",
+                "newText": "\t\t\tif total > h[0] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_signal.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tfmt.Fprintf(w, \"id: %d\\nevent: preview\\ndata: %s\\n\\n\", snap.Revision, payload)\n",
+                "newText": "\t\t\tfmt.Fprintf(w, \"id: %d\\nevent: choir-breaths\\ndata: %s\\n\\n\", snap.Revision, payload)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/choir-breaths.mjs",
+            "edits": [
+              {
+                "oldText": "  return String(!rows.length||Number(rows[0])<=1?'impossible':'multiple');\n",
+                "newText": "  return String(!rows.length||Number(rows[0])===0?'impossible':Number(rows[0])===1?'unique':'multiple');\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/choir-breaths.mjs && node site/choir-breaths.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated choir_breaths.go and site/choir-breaths.mjs.\nFixed the publication path in service_signal.go.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

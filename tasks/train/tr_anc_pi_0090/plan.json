@@ -1,0 +1,108 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_shingle_diff.py",
+            "offset": 8,
+            "limit": 26
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paragraph_pairs.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "overlap_mass.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_shingle_diff_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "shingle_diff_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "paragraph_pairs.py",
+            "edits": [
+              {
+                "oldText": "previous = previous",
+                "newText": "previous = None"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "overlap_mass.py",
+            "edits": [
+              {
+                "oldText": "total = len(keys)",
+                "newText": "total = sum(max(a[k],b[k]) for k in keys)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_shingle_diff.py test_shingle_diff_laws.py && bash shingle_diff-example.sh --verify 'paragraph boundary and repeats'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "paragraph_pairs.py: Пустая строка сбрасывает предыдущий токен.\noverlap_mass.py: Размер объединения считается с кратностями, а не только по уникальным парам.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

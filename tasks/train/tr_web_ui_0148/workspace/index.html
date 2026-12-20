@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Pinwheel frame shelf</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pinwheel-frames.css">
+    <script type="module" src="pinwheel-frames-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="tray" id="pinwheel-frames">
+      <header class="mast">
+        <p class="edition">Pinwheel frame shelf / Tray</p>
+        <h1>Pinwheel frame shelf</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="pinwheel-frames-operations">
+          <h2 id="pinwheel-frames-operations">Controls</h2>
+          <form data-intent="frame" class="action-card">
+            <fieldset>
+              <legend>Frame</legend>
+              <label for="pinwheel-frames-frame">Frame: value</label>
+              <input id="pinwheel-frames-frame" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="frame">Frame</button>
+            </fieldset>
+          </form>
+          <form data-intent="repeat" class="action-card">
+            <fieldset>
+              <legend>Repeat</legend>
+              <label for="pinwheel-frames-repeat">Repeat: choice</label>
+              <select name="value" id="pinwheel-frames-repeat"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+              <button type="submit" data-command="repeat">Repeat</button>
+            </fieldset>
+          </form>
+          <form data-intent="squash" class="action-card">
+            <fieldset>
+              <legend>Squash</legend>
+
+              <button type="submit" data-command="squash">Squash</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="pinwheel-frames-reading">
+          <h2 id="pinwheel-frames-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this tray.</small>
+      </footer>
+    </main>
+  </body>
+</html>

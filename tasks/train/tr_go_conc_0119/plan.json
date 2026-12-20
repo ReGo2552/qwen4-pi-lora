@@ -1,0 +1,94 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/railguard.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/trimframe.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/trimframe_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/railguard_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/railguard.go",
+            "edits": [
+              {
+                "oldText": "\tg.mu.Lock()\n\tdefer g.mu.Unlock()\n\tif !g.held {\n\t\treturn false\n\t}\n",
+                "newText": "\tg.mu.Lock()\n\tdefer g.mu.Unlock()\n\tif !g.held || g.owner != operator {\n\t\treturn false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/trimframe.go",
+            "edits": [
+              {
+                "oldText": "\tswitch kind {\n\tcase \"begin\":\n\t\ts.from = n\n\t\ts.on = true\n\tcase \"abandon\":\n\t\ts.on = false\n",
+                "newText": "\tswitch kind {\n\tcase \"begin\":\n\t\tif !s.on {\n\t\t\ts.from = n\n\t\t\ts.on = true\n\t\t}\n\tcase \"abandon\":\n\t\ts.on = false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены railguard.go, trimframe.go.\nШирина рамки отсчитывается от первого ещё не закрытого начала.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

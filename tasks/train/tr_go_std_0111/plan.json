@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pts_unwrapper_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pts_unwrapper_source.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pts_unwrapper.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pts_unwrapper_source.go",
+            "edits": [
+              {
+                "oldText": "\t\"START\": {numeric(2, 40)},\n\t\"STAMP\": {numeric(0, 4294967295)},\n\t\"RESET\": {},\n",
+                "newText": "\t\"START\": {numeric(2, 40)},\n\t\"STAMP\": {numeric(0, 1099511627775)},\n\t\"RESET\": {},\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pts_unwrapper.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t}\n\t\t\t\tif d <= 0 {\n\t\t\t\t\td += mod\n",
+                "newText": "\t\t\t\t}\n\t\t\t\tif d < -half {\n\t\t\t\t\td += mod\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pts_unwrapper.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pts_unwrapper.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t}\n\t\t\t\tif d < 0 {\n\t\t\t\t\td += mod\n",
+                "newText": "\t\t\t\t}\n\t\t\t\tif d < -half {\n\t\t\t\t\td += mod\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены pts_unwrapper_source.go и pts_unwrapper.go.\nОбратный порядок соседних кадров не маскируется как переполнение счётчика; поддержана полная ширина временной метки.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

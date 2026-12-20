@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Сверка очередей</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/queue-audits.css">
+  <script type="module" src="/queue-audits.mjs"></script>
+</head>
+<body>
+  <header><span>Workshop / signal</span><h1>Сверка очередей</h1></header>
+  <main>
+    <form id="sheet">
+      <label for="draft">Source</label>
+      <textarea id="draft" rows="8" spellcheck="false"></textarea>
+      <div class="controls">
+        <button id="submit" type="submit">Publish</button>
+        <button type="button" id="watch">Watch</button>
+      </div>
+    </form>
+    <section aria-label="Published result">
+      <div class="head"><h2>Result</h2><output id="revision">0</output></div>
+      <pre id="source"></pre>
+      <ol id="rows"></ol>
+      <p id="status" role="status">Loading</p>
+    </section>
+  </main>
+</body>
+</html>

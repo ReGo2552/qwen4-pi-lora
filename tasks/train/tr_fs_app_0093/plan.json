@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . site",
+            "timeout": 90
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rail_ledgers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service_archive.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/site/rail-ledgers.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rail_ledgers.go",
+            "edits": [
+              {
+                "oldText": "\t\tif known {\n",
+                "newText": "\t\tif known && last != f[1] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/service_archive.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn f.history[len(f.history)-1]\n",
+                "newText": "\t\t\treturn f.history[at]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/site/rail-ledgers.mjs",
+            "edits": [
+              {
+                "oldText": "  el(\"prev\").addEventListener(\"click\",() => run(() => load({at:Math.max(0,saved.revision-1)})));\n",
+                "newText": "  el(\"prev\").addEventListener(\"click\",() => run(() => load({at:Math.max(0,frame.revision-1)})));\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check site/rail-ledgers.mjs && node site/rail-ledgers.mjs --smoke && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated rail_ledgers.go and site/rail-ledgers.mjs.\nFixed the publication path in service_archive.go.\nJS smoke checks, go vet and race-enabled Go tests passed."
+    }
+  ]
+}

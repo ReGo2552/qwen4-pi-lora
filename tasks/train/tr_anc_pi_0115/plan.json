@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; rg -n \"^def |^class \" wire_events.py coverage_book.py wave_coverage.py",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "wire_events.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "coverage_book.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_wave_coverage_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "wave_coverage_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "wire_events.py",
+            "edits": [
+              {
+                "oldText": "events.setdefault(time,value)",
+                "newText": "events[time] = value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "coverage_book.py",
+            "edits": [
+              {
+                "oldText": "rows.append([high,end-start])",
+                "newText": "rows.append([high,known])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_wave_coverage.py test_wave_coverage_laws.py && bash wave_coverage-example.sh --verify 'unknown and corrected at same tick'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "wire_events.py: The last wire change at a timestamp now wins.\ncoverage_book.py: Known time is accumulated from actual spans, excluding the unknown intervals.\nPassed the public tests and the CLI example."
+    }
+  ]
+}

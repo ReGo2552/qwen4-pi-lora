@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tool_arg_annotations.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tool_arg_annotations_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tool_arg_annotations.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tpos := set.PositionFor(c.Slash, false)\n\t\t\tif pos.Column > 2 {\n\t\t\t\tcontinue\n",
+                "newText": "\t\t\tpos := set.PositionFor(c.Slash, false)\n\t\t\tif pos.Column != 1 {\n\t\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен tool_arg_annotations.go.\nОтступ перед //go:generate больше не превращает пример в директиву. Команды не выполняются.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/edition.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/carparkhole.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/carparkhole_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/edition.go",
+            "edits": [
+              {
+                "oldText": "}\nfunc (m *Mount) install(rows []Mark) uint64 {\n\tif rows == nil {\n\t\treturn m.revision\n\t}\n",
+                "newText": "}\nfunc (m *Mount) install(rows []Mark) uint64 {\n\tif len(rows) == 0 {\n\t\treturn m.revision\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/carparkhole.go",
+            "edits": [
+              {
+                "oldText": "\tfound := false\n\tfor x, w := range v {\n\t\tif x < k || w <= 0 || v[x+4] <= 0 || v[x+1] > 0 || v[x+2] > 0 || false {\n\t\t\tcontinue\n\t\t}\n",
+                "newText": "\tfound := false\n\tfor x, w := range v {\n\t\tif x < k || w <= 0 || v[x+4] <= 0 || v[x+1] > 0 || v[x+2] > 0 || v[x+3] > 0 {\n\t\t\tcontinue\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated edition.go, carparkhole.go.\nThe sign now requires both enclosing cars and exactly three vacancies.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

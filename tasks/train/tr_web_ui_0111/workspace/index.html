@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Paper strip splice log</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="paper-loom.css">
+    <script type="module" src="paper-loom-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="ledger" id="paper-loom">
+      <header class="mast">
+        <p class="edition">Paper strip splice log / Ledger</p>
+        <h1>Paper strip splice log</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="paper-loom-operations">
+          <h2 id="paper-loom-operations">Controls</h2>
+          <form data-intent="mount" class="action-card">
+            <fieldset>
+              <legend>Mount</legend>
+              <label for="paper-loom-mount">Mount: choice</label>
+              <select name="value" id="paper-loom-mount"><option value="u">u</option><option value="v">v</option><option value="w">w</option></select>
+              <button type="submit" data-command="mount">Mount</button>
+            </fieldset>
+          </form>
+          <form data-intent="cut" class="action-card">
+            <fieldset>
+              <legend>Cut</legend>
+              <label for="paper-loom-cut">Cut: value</label>
+              <input id="paper-loom-cut" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="cut">Cut</button>
+            </fieldset>
+          </form>
+          <form data-intent="return" class="action-card">
+            <fieldset>
+              <legend>Return</legend>
+
+              <button type="submit" data-command="return">Return</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="paper-loom-reading">
+          <h2 id="paper-loom-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Undo last change</button>
+        <button type="button" data-version="two">Replay change</button>
+      </aside>
+      <section data-sheet aria-label="Strip selector"><h2>Strip selector</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

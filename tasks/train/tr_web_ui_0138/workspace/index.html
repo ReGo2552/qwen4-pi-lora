@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Pocket inversion table</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="card-pockets.css">
+    <script type="module" src="card-pockets-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="studio" id="card-pockets">
+      <header class="mast">
+        <p class="edition">Pocket inversion table / Studio</p>
+        <h1>Pocket inversion table</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="card-pockets-operations">
+          <h2 id="card-pockets-operations">Controls</h2>
+          <form data-intent="starting" class="action-card">
+            <fieldset>
+              <legend>Starting</legend>
+              <label for="card-pockets-starting">Starting: choice</label>
+              <select name="value" id="card-pockets-starting"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+              <button type="submit" data-command="starting">Starting</button>
+            </fieldset>
+          </form>
+          <form data-intent="link" class="action-card">
+            <fieldset>
+              <legend>Link</legend>
+              <label for="card-pockets-link">Link: choice</label>
+              <select name="value" id="card-pockets-link"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="end">end</option></select>
+              <button type="submit" data-command="link">Link</button>
+            </fieldset>
+          </form>
+          <form data-intent="snip" class="action-card">
+            <fieldset>
+              <legend>Snip</legend>
+
+              <button type="submit" data-command="snip">Snip</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="card-pockets-reading">
+          <h2 id="card-pockets-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Stage this reading</button>
+        <button type="button" data-version="two">Commit staged reading</button>
+      </aside>
+      <section data-sheet aria-label="Envelope entry points"><h2>Envelope entry points</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this studio.</small>
+      </footer>
+    </main>
+  </body>
+</html>

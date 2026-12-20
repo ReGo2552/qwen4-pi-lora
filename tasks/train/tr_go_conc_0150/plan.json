@@ -1,0 +1,88 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/indexcomb_job.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/indexcomb_admission.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/indexcomb_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/indexcomb_job.go",
+            "edits": [
+              {
+                "oldText": "\tn := b.Prefix\n\tfor j := b.Digits; j > a.Digits; j-- {\n\t\tn /= 100\n\t}\n\treturn a.Digits == 0 || a.Prefix == n\n",
+                "newText": "\tn := b.Prefix\n\tfor j := b.Digits; j > a.Digits; j-- {\n\t\tn /= 10\n\t}\n\treturn a.Digits == 0 || a.Prefix == n\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/indexcomb_admission.go",
+            "edits": [
+              {
+                "oldText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.File == b.File && (a.Modify != 0 || b.Modify != 0) && (begins(a, b))\n}\n",
+                "newText": "\nfunc Conflict(a, b Job) bool {\n\treturn a.File == b.File && (a.Modify != 0 || b.Modify != 0) && (begins(a, b) || begins(b, a))\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменены indexcomb_job.go, indexcomb_admission.go.\nИерархия числовых префиксов сохраняет длину и учитывает режим сверки.\nПроверки прошли: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

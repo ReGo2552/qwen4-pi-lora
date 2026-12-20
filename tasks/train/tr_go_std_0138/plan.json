@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bracket_expander_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bracket_expander.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bracket_expander.go",
+            "edits": [
+              {
+                "oldText": "\t\tif len(part) > 1 && part[0] == '0' {\n\t\t\twidth = len(m[2])\n\t\t\tbreak\n",
+                "newText": "\t\tif len(part) > 1 && part[0] == '0' {\n\t\t\twidth = max(len(m[2]), len(m[3]))\n\t\t\tbreak\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлен bracket_expander.go.\nДополнение нулями учитывает ширину обеих границ, в том числе у обратного диапазона.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0189",
+  "category": "web",
+  "tags": [
+    "mural-rails",
+    "create_component",
+    "desk"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "A scale model lift may carry at most 5 units. Pack adds a labelled paint pot written name:weight (positive integer up to five) if it fits with the rest of the open load and its name is unique in that load. Hoist archives the WHOLE open load in packing order, then clears it. Empty hoists are ignored. A name from an earlier hoist may be reused. A reading can be pinned with its label button. Pinned labels sort ahead of the others but keep live values and the original relative order in each group. Build the live component from the static shell. Connect the model and interface without changing the accessible button names."
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Twin counter bells</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="queue-bells.css">
+    <script type="module" src="queue-bells-panel.mjs"></script>
+  </head>
+  <body>
+    <main class="desk" id="queue-bells">
+      <header class="mast">
+        <p class="edition">Twin counter bells / Desk</p>
+        <h1>Twin counter bells</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="queue-bells-operations">
+          <h2 id="queue-bells-operations">Controls</h2>
+          <form data-intent="ring" class="action-card">
+            <fieldset>
+              <legend>Ring</legend>
+              <label for="queue-bells-ring">Ring: choice</label>
+              <select name="value" id="queue-bells-ring"><option value="L">L</option><option value="R">R</option></select>
+              <button type="submit" data-command="ring">Ring</button>
+            </fieldset>
+          </form>
+          <form data-intent="shot" class="action-card">
+            <fieldset>
+              <legend>Shot</legend>
+
+              <button type="submit" data-command="shot">Shot</button>
+            </fieldset>
+          </form>
+          <form data-intent="silence" class="action-card">
+            <fieldset>
+              <legend>Silence</legend>
+
+              <button type="submit" data-command="silence">Silence</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="queue-bells-reading">
+          <h2 id="queue-bells-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="versions" aria-label="Reference tools">
+        <button type="button" data-version="one">Mount a reference</button>
+        <button type="button" data-version="two">Recall reference</button>
+      </aside>
+      <section data-sheet aria-label="Bell score"><h2>Bell score</h2><div data-work></div></section>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this desk.</small>
+      </footer>
+    </main>
+  </body>
+</html>

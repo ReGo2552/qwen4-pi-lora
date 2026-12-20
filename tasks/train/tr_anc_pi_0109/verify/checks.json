@@ -1,0 +1,40 @@
+[
+  {
+    "name": "no closing disc",
+    "request": {
+      "board": [
+        ".X",
+        "X."
+      ],
+      "move": [
+        0,
+        0
+      ],
+      "side": "O"
+    },
+    "want": [
+      ".X",
+      "X."
+    ]
+  },
+  {
+    "name": "northwest diagonal",
+    "request": {
+      "board": [
+        "O..",
+        ".X.",
+        "..."
+      ],
+      "move": [
+        2,
+        2
+      ],
+      "side": "O"
+    },
+    "want": [
+      "O..",
+      ".O.",
+      "..O"
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "scope_outline.py",
+            "offset": 12,
+            "limit": 23
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "scope_events.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "binding_trace.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_scope_outline_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "scope_outline_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "scope_events.py",
+            "edits": [
+              {
+                "oldText": "parsed.append((words[0],words[1].lower()))",
+                "newText": "parsed.append((words[0],words[1]))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "binding_trace.py",
+            "edits": [
+              {
+                "oldText": "        elif cmd == 'let':\n            if not any(name in scope for scope in scopes):\n                serial += 1\n",
+                "newText": "        elif cmd == 'let':\n            if name not in scopes[-1]:\n                serial += 1\n"
+              },
+              {
+                "oldText": "        else:\n            match = next((scope[name] for scope in scopes if name in scope),None)\n            trace.append([name,match])\n",
+                "newText": "        else:\n            match = next((scope[name] for scope in reversed(scopes) if name in scope),None)\n            trace.append([name,match])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_scope_outline.py test_scope_outline_laws.py && bash scope_outline-example.sh --verify 'shadow'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "scope_events.py: Имена объявлений сохраняют регистр.\nbinding_trace.py: Вложенный блок может перекрыть имя, а use видит ближайшее объявление.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}

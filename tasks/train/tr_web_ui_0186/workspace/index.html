@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Quarter-turn polarizer bench</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="polar-chain.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="workbench" id="polar-chain">
+      <header class="mast">
+        <p class="edition">Quarter-turn polarizer bench / Workbench</p>
+        <h1>Quarter-turn polarizer bench</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="polar-chain-operations">
+          <h2 id="polar-chain-operations">Controls</h2>
+          <form data-intent="angle" class="action-card">
+            <fieldset>
+              <legend>Angle</legend>
+              <label for="polar-chain-angle">Angle: choice</label>
+              <select name="value" id="polar-chain-angle"><option value="0">0</option><option value="45">45</option><option value="90">90</option><option value="135">135</option></select>
+              <button type="submit" data-command="angle">Angle</button>
+            </fieldset>
+          </form>
+          <form data-intent="append" class="action-card">
+            <fieldset>
+              <legend>Append</legend>
+
+              <button type="submit" data-command="append">Append</button>
+            </fieldset>
+          </form>
+          <form data-intent="insert" class="action-card">
+            <fieldset>
+              <legend>Insert before</legend>
+              <label for="polar-chain-insert">Insert before: value</label>
+              <input id="polar-chain-insert" name="value" type="number" step="any" autocomplete="off">
+              <button type="submit" data-command="insert">Insert before</button>
+            </fieldset>
+          </form>
+          <form data-intent="remove" class="action-card">
+            <fieldset>
+              <legend>Remove last</legend>
+
+              <button type="submit" data-command="remove">Remove last</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="polar-chain-reading">
+          <h2 id="polar-chain-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <p class="edition" role="note">Controls remember their last entry on this device.</p>
+
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this workbench.</small>
+      </footer>
+    </main>
+  </body>
+</html>

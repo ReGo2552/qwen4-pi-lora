@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Gallery mat board offset</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="sleeve-dates.css">
+    <script type="module">document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+  </head>
+  <body>
+    <main class="ledger" id="sleeve-dates">
+      <header class="mast">
+        <p class="edition">Gallery mat board offset / Ledger</p>
+        <h1>Gallery mat board offset</h1>
+      </header>
+      <div class="columns">
+        <section class="actions" aria-labelledby="sleeve-dates-operations">
+          <h2 id="sleeve-dates-operations">Controls</h2>
+          <form data-intent="outer" class="action-card">
+            <fieldset>
+              <legend>Outer</legend>
+              <label for="sleeve-dates-outer">Outer: value</label>
+              <input id="sleeve-dates-outer" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="outer">Outer</button>
+            </fieldset>
+          </form>
+          <form data-intent="window" class="action-card">
+            <fieldset>
+              <legend>Window</legend>
+              <label for="sleeve-dates-window">Window: value</label>
+              <input id="sleeve-dates-window" name="value" type="text" step="any" autocomplete="off">
+              <button type="submit" data-command="window">Window</button>
+            </fieldset>
+          </form>
+          <form data-intent="rotate" class="action-card">
+            <fieldset>
+              <legend>Rotate window</legend>
+
+              <button type="submit" data-command="rotate">Rotate window</button>
+            </fieldset>
+          </form>
+        </section>
+        <section class="reading" aria-labelledby="sleeve-dates-reading">
+          <h2 id="sleeve-dates-reading">Current reading</h2>
+          <dl data-results aria-live="polite">
+            <dt>Component</dt>
+            <dd>Awaiting an action</dd>
+          </dl>
+        </section>
+      </div>
+      <label><input id="compact" type="checkbox"> Hide dash readings</label>
+      <footer>
+        <button type="button" data-start>Start over</button>
+        <small>Changes stay in this ledger.</small>
+      </footer>
+    </main>
+  </body>
+</html>

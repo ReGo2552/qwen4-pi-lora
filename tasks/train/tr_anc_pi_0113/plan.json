@@ -1,0 +1,100 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; jq -c '.[0] | {case,input}' page_windows_examples.json",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "window_bounds.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "visible_marks.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_page_windows_laws.py",
+            "offset": 1,
+            "limit": 54
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "page_windows_examples.json",
+            "offset": 1,
+            "limit": 42
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "window_bounds.py",
+            "edits": [
+              {
+                "oldText": "left,bottom = min(m[0],n[0]),min(m[1],n[1])",
+                "newText": "left,bottom = max(m[0],n[0]),max(m[1],n[1])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "visible_marks.py",
+            "edits": [
+              {
+                "oldText": "if l <= x <= r and b <= y <= t:",
+                "newText": "if l <= x < r and b <= y < t:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest -q test_page_windows.py test_page_windows_laws.py && bash page_windows-example.sh --verify 'cropped and reversed'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "window_bounds.py: Левая и нижняя границы вычисляются по пересечению рамок.\nvisible_marks.py: Верхняя и правая границы не включаются в область отметок.\nПубличные тесты и проверка примера через CLI прошли."
+    }
+  ]
+}
