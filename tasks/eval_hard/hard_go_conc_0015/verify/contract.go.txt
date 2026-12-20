@@ -1,0 +1,153 @@
+package editfolio_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/editfolio"
+	"runtime"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func put(t *testing.T, s *Store, k, v string) {
+	t.Helper()
+	if e := s.Update(context.Background(), 1, func(d *Draft) error { d.Put(k, v); return nil }); e != nil {
+		t.Fatal(e)
+	}
+}
+func TestReadDependenceAndRepeatableView(t *testing.T) {
+	s := New()
+	put(t, s, "source", "v1")
+	n := 0
+	e := s.Update(context.Background(), 2, func(d *Draft) error {
+		n++
+		v, _ := d.Get("source")
+		if n == 1 {
+			put(t, s, "source", "v2")
+			if still, _ := d.Get("source"); still != v {
+				t.Fatal("not a snapshot")
+			}
+		}
+		d.Put("proof", v)
+		return nil
+	})
+	v, _ := s.Read("proof")
+	if e != nil || n != 2 || v != "v2" {
+		t.Fatal(e, n, v)
+	}
+}
+func TestAbsentKeyAndBlindWriteVersion(t *testing.T) {
+	s := New()
+	e := s.Update(context.Background(), 1, func(d *Draft) error {
+		d.Put("x", "outer")
+		put(t, s, "x", "inner")
+		return s.Update(context.Background(), 1, func(r *Draft) error { r.Remove("x"); return nil })
+	})
+	if e != ErrConflict {
+		t.Fatal("missed tombstone conflict", e)
+	}
+	if _, ok := s.Read("x"); ok {
+		t.Fatal("conflicting write published")
+	}
+	calls := 0
+	e = s.Update(context.Background(), 1, func(d *Draft) error { calls++; put(t, s, "unrelated", "v"); d.Put("safe", "ok"); return nil })
+	if e != nil || calls != 1 {
+		t.Fatal(e, calls)
+	}
+}
+func TestTwoEditorsCannotWriteSkew(t *testing.T) {
+	s := New()
+	put(t, s, "a", "on")
+	put(t, s, "b", "on")
+	at := make(chan string, 2)
+	goOn := make(chan struct{})
+	r := make(chan error, 2)
+	for _, key := range []string{"a", "b"} {
+		go func(k string) {
+			r <- s.Update(context.Background(), 1, func(d *Draft) error {
+				other := "a"
+				if k == "a" {
+					other = "b"
+				}
+				_, yes := d.Get(other)
+				at <- k
+				<-goOn
+				if yes {
+					d.Remove(k)
+				}
+				return nil
+			})
+		}(key)
+	}
+	read(t, at)
+	read(t, at)
+	close(goOn)
+	e1, e2 := read(t, r), read(t, r)
+	if !((e1 == nil && e2 == ErrConflict) || (e2 == nil && e1 == ErrConflict)) {
+		t.Fatal(e1, e2)
+	}
+}
+func TestReadOwnWritesCancellationAndRollback(t *testing.T) {
+	s := New()
+	cx, cancel := context.WithCancel(context.Background())
+	e := s.Update(cx, 2, func(d *Draft) error {
+		d.Put("x", "private")
+		if v, ok := d.Get("x"); !ok || v != "private" {
+			t.Fatal(v, ok)
+		}
+		d.Remove("x")
+		if _, ok := d.Get("x"); ok {
+			t.Fatal("removed key visible")
+		}
+		d.Put("y", "private")
+		cancel()
+		return nil
+	})
+	if e != context.Canceled {
+		t.Fatal(e)
+	}
+	if _, ok := s.Read("y"); ok {
+		t.Fatal("cancelled edit leaked")
+	}
+	sent := errors.New("declined")
+	e = s.Update(context.Background(), 1, func(d *Draft) error { d.Put("z", "lost"); return sent })
+	if e != sent {
+		t.Fatal(e)
+	}
+	if _, ok := s.Read("z"); ok {
+		t.Fatal("partial callback committed")
+	}
+}

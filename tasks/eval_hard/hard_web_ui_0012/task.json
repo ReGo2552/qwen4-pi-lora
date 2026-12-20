@@ -1,0 +1,14 @@
+{
+  "id": "hard_web_ui_0012",
+  "category": "web",
+  "tags": [
+    "instant-runoff",
+    "exhausted-ballots",
+    "round-playback"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Build a round-by-round ranked-choice viewer. data.js fixes candidate registration order and ballots. In each round give one vote to the first still-active listed code per ballot, ignoring unknowns and repeats; otherwise it is exhausted. Win only with strictly more than half of NON-exhausted votes (or the only remaining candidate). If there is no winner remove the lowest count, breaking ties by eliminating the latest registration. Keep counts before removal. #counts contains rows [data-id] in registration order for still-active candidates, each with [data-votes]. #round shows a 1-based number, #exhausted the exhausted count, #event 'out:X' or 'win:X'. Buttons #prev/#next navigate boundaries with disabled states. #candidates has toggle buttons [data-candidate] whose aria-pressed means participating in the initial roster. Prevent withdrawing its final candidate by disabling that toggle but leave other candidates reversible. Rebuild the entire count and reset to round 1 on each toggle; persist only the withdrawn set, never the displayed round. Give changing #event an aria-live=polite announcement.\n\nUse offline HTML/CSS/vanilla JS only. Visible #work and #inspector panels (each at least 80 px wide and 20 px tall) sit side by side (in that order) at 1280×800 and stack in the same order at 390×844. No horizontal page overflow. All buttons must be keyboard operable."
+}

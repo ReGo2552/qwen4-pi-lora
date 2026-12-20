@@ -1,0 +1,163 @@
+package sheetpipe_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/sheetpipe"
+	"runtime"
+	"slices"
+	"strconv"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func TestBoundedLookAheadAndOrderedCommit(t *testing.T) {
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	start := make(chan int, 7)
+	ready := make(chan struct{})
+	release := make(chan struct{})
+	out := make(chan error, 1)
+	var committed []int
+	go func() {
+		out <- Run(ctx, 5, 2, func(c context.Context, i int) (string, error) {
+			start <- i
+			if i == 0 {
+				select {
+				case <-release:
+				case <-c.Done():
+					return "", c.Err()
+				}
+			}
+			if i == 1 {
+				close(ready)
+			}
+			return strconv.Itoa(i), nil
+		}, func(i int, s string) error {
+			if s != strconv.Itoa(i) {
+				return errors.New("page mismatch")
+			}
+			committed = append(committed, i)
+			return nil
+		})
+	}()
+	x, y := read(t, start), read(t, start)
+	if (x != 0 && y != 0) || (x != 1 && y != 1) {
+		t.Fatal(x, y)
+	}
+	<-ready
+	select {
+	case i := <-start:
+		t.Fatalf("admitted %d past unopened window", i)
+	case <-time.After(75 * time.Millisecond):
+	}
+	close(release)
+	if e := read(t, out); e != nil {
+		t.Fatal(e)
+	}
+	if !slices.Equal(committed, []int{0, 1, 2, 3, 4}) {
+		t.Fatal(committed)
+	}
+}
+func TestFailureIsNotChosenByCompletionOrder(t *testing.T) {
+	first, later := errors.New("earlier index"), errors.New("first to finish")
+	gate := make(chan struct{})
+	ret := make(chan error, 1)
+	go func() {
+		ret <- Run(context.Background(), 3, 3, func(ctx context.Context, i int) (string, error) {
+			switch i {
+			case 0:
+				<-gate
+				return "", first
+			case 1:
+				close(gate)
+				return "", later
+			default:
+				<-ctx.Done()
+				return "", ctx.Err()
+			}
+		}, func(int, string) error { return errors.New("unexpected emit") })
+	}()
+	if e := read(t, ret); e != first {
+		t.Fatal("wrong error", e)
+	}
+}
+func TestWriterFailureJoinsCancelledWorkers(t *testing.T) {
+	all := make(chan struct{})
+	stopping := make(chan struct{})
+	allowExit := make(chan struct{})
+	sent := errors.New("paper")
+	done := make(chan error, 1)
+	go func() {
+		done <- Run(context.Background(), 2, 2, func(ctx context.Context, i int) (string, error) {
+			if i == 0 {
+				<-all
+				return "zero", nil
+			}
+			close(all)
+			<-ctx.Done()
+			close(stopping)
+			<-allowExit
+			return "", ctx.Err()
+		}, func(int, string) error { return sent })
+	}()
+	select {
+	case <-stopping:
+	case <-time.After(time.Second):
+		t.Fatal("worker never cancelled")
+	}
+	select {
+	case <-done:
+		close(allowExit)
+		t.Fatal("returned before worker exit")
+	case <-time.After(50 * time.Millisecond):
+	}
+	close(allowExit)
+	if e := read(t, done); e != sent {
+		t.Fatal(e)
+	}
+}
+func TestNoWorkWhenCancelled(t *testing.T) {
+	ctx, off := context.WithCancel(context.Background())
+	off()
+	f := func(context.Context, int) (string, error) { t.Fatal("unexpected render"); return "", nil }
+	if e := Run(ctx, 4, 0, f, nil); e != context.Canceled {
+		t.Fatal(e)
+	}
+	if e := Run(ctx, 0, 1, nil, nil); e != nil {
+		t.Fatal(e)
+	}
+}

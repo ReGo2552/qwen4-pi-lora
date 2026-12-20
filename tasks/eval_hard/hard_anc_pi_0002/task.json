@@ -1,0 +1,16 @@
+{
+  "id": "hard_anc_pi_0002",
+  "category": "anchor",
+  "tags": [
+    "edit_existing",
+    "multifile",
+    "interval-map",
+    "source-mapping",
+    "subtitles"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Finish the half-open timeline migration in the offline caption editor. All spans are integer frame intervals [start,end), including cuts, numbered cue fragments, active cues and VTT end stamps. Normalize cuts by dropping empty spans and merging overlaps AND touching cuts, without changing input; reject negative/reversed/out-of-bounds intervals. Concatenate the resulting kept spans. AtSource/AtOutput address frames (never the terminal boundary); Boundary(t,\"left\") maps the end just after the previous kept frame, \"right\" maps the next kept start, returning false if that side does not exist. Parts and InverseParts return every nonempty intersection as original and edited spans. Project emits a separate fragment for EACH kept piece of a cue, numbers parts from 1 per cue, preserves original text/speaker, orders by output start with input order for ties, drops chapters whose exact frame was removed, and keeps stable chapter order. Never merge across a cut even when edited ranges meet. WriteVTT timestamps the exclusive output end using the existing rational clock. Preserve public signatures, CLI and JSON shape."
+}

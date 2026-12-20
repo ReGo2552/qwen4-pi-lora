@@ -1,0 +1,13 @@
+# Swatch press
+
+The initial 4x4 grid consists of dots. Valid colors: '.', 'A', 'B', 'C'. Coordinates x,y are zero-based. rect COLOR x y w h paints a positive rectangle entirely inside the board. flood x y COLOR replaces all cells of the start color connected to (x,y) by horizontal/vertical steps; repainting the same color is valid. shift y delta rotates one row right by a signed integer delta, modulo 4. A partially out-of-bounds rectangle is invalid, not clipped. Rows are 'y: pixels' in increasing y.
+
+### HTTP and replay
+Each call to Routes() produces an independent in-memory http.Handler. Listen on ADDR and serve embedded assets using embed.FS. GET /api/swatches returns {"rev":0,"rows":[…]} initially. POST /api/swatches/batch accepts a commands array of 1..16 strings. The request includes an integer base revision. An accepted batch advances the revision once. Apply commands in order but commit all or none. Malformed JSON or missing required field: 400; stale revision: 409; unknown or invalid command: 422. Success: 200 and a full snapshot. Only one concurrent writer with the same starting revision may win. No external dependencies.
+
+GET /api/swatches/events?after=N returns a finite text/event-stream. For each retained revision >N return one SSE block with its numeric id, event: snapshot and data containing *that revision's* JSON snapshot. Keep the last four. If even one revision after N was evicted, return exactly one event: reset carrying the current id and snapshot. An up-to-date cursor yields an empty stream; missing, negative, nonnumeric or future N yields 400.
+
+### Browser
+Preserve the provided HTML selectors. #draft holds one command per line (skip empty lines); #apply submits a single batch. #rows li shows the server projection; #rev displays its revision number. #search performs a case-insensitive substring filter over full rows; the aggregate summary must ignore filtering. Restore the draft and filter after reload. Success clears only the draft; #notice reads saved. On invalid input show invalid and keep the input. On a 409 show conflict, refresh the snapshot and retain the draft. Poll the journal and show external commits within four seconds; #sync also triggers a refresh. Remote updates must preserve unsaved input. At 1280px put the editor and results side by side; at 390px stack them without horizontal overflow. In #insight show filled=N islands=K. An island is a four-connected component of a single non-dot color.
+
+Object names are single ASCII tokens; a standalone hyphen is reserved. All scenario numbers and totals fit in a signed 32-bit integer.

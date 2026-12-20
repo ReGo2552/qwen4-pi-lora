@@ -1,0 +1,144 @@
+package atlasview_test
+
+import (
+	"context"
+	. "example.org/atlasview"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func TestPinnedOldViewAndEqualNames(t *testing.T) {
+	events := make(chan int, 8)
+	s := New("same", func(id int, name string) { events <- id })
+	a, _ := s.Open()
+	b, _ := s.Open()
+	if e := s.Replace("same"); e != nil {
+		t.Fatal(e)
+	}
+	c, _ := s.Open()
+	if a.Version != 1 || c.Version != 2 || b.Name != "same" {
+		t.Fatal(a, b, c)
+	}
+	a.Release()
+	if s.Stats() != 2 {
+		t.Fatal("retained generation disappeared")
+	}
+	notReady(t, events)
+	var wg sync.WaitGroup
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); b.Release() }()
+	}
+	wg.Wait()
+	if got := read(t, events); got != 1 {
+		t.Fatal(got)
+	}
+	c.Release()
+	ctx, off := context.WithTimeout(context.Background(), time.Second)
+	defer off()
+	if e := s.Close(ctx); e != nil {
+		t.Fatal(e)
+	}
+	if got := read(t, events); got != 2 {
+		t.Fatal(got)
+	}
+	notReady(t, events)
+}
+func TestCloseIncludesBlockedCleanupAndCanResume(t *testing.T) {
+	began := make(chan int, 1)
+	release := make(chan struct{})
+	var s *Shelf
+	s = New("v", func(i int, _ string) { began <- s.Stats(); <-release })
+	cc, cancel := context.WithCancel(context.Background())
+	a := make(chan error, 1)
+	go func() { a <- s.Close(cc) }()
+	if n := read(t, began); n != 1 {
+		close(release)
+		t.Fatal("callback excluded from accounting", n)
+	}
+	if _, e := s.Open(); e != ErrClosed {
+		t.Fatal(e)
+	}
+	if s.Replace("late") != ErrClosed {
+		t.Fatal("replaced sealed atlas")
+	}
+	cancel()
+	if e := read(t, a); e != context.Canceled {
+		t.Fatal(e)
+	}
+	next := make(chan error, 1)
+	go func() { next <- s.Close(context.Background()) }()
+	notReady(t, next)
+	close(release)
+	if e := read(t, next); e != nil || s.Stats() != 0 {
+		t.Fatal(e, s.Stats())
+	}
+}
+func TestCancelledCloseRetiresCurrentAfterRelease(t *testing.T) {
+	s := New("x", nil)
+	l, _ := s.Open()
+	cc, cancel := context.WithCancel(context.Background())
+	cancel()
+	if s.Close(cc) != context.Canceled {
+		t.Fatal("did not respect wait cancellation")
+	}
+	l.Release()
+	cc, cancel = context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	if e := s.Close(cc); e != nil {
+		t.Fatal(e)
+	}
+}
+func TestStillHeldWhenClosing(t *testing.T) {
+	s := New("draft", nil)
+	l, _ := s.Open()
+	ctx, cancel := context.WithTimeout(context.Background(), 70*time.Millisecond)
+	defer cancel()
+	if err := s.Close(ctx); err != context.DeadlineExceeded {
+		t.Fatal("held lease did not postpone retirement:", err)
+	}
+	if n := s.Stats(); n != 1 {
+		t.Fatal("retained versions", n)
+	}
+	l.Release()
+	done, stop := context.WithTimeout(context.Background(), time.Second)
+	defer stop()
+	if e := s.Close(done); e != nil {
+		t.Fatal(e)
+	}
+}

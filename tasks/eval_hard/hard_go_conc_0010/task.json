@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_conc_0010",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "generation-leases",
+    "retirement",
+    "drain"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Атлас переиздаётся, пока вкладки читают старые страницы. New(name, retire) создаёт версию 1. Open берёт Lease текущей версии; Replace публикует следующую (даже при том же имени) немедленно, а уже открытая Lease сохраняет Name и Version. По каждой вытесненной версии ровно один раз вызывается retire(version,name), только когда её последнюю Lease отпустили; Release идемпотентен и безопасен одновременно. Callback может вызвать Stats и блокироваться: нельзя держать общий mutex при callback. Close(ctx) необратимо запрещает Open и Replace, помечает последнюю версию вытесненной и ждёт все leases И все callbacks, включая начатые до Close; отмена ожидания не отменяет завершение. Stats возвращает число записей, которые ещё не прошли cleanup; retire может быть nil."
+}

@@ -1,0 +1,136 @@
+package scorefeed_test
+
+import (
+	"context"
+	. "example.org/scorefeed"
+	"io"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func TestIndependentEdgesAndReclaim(t *testing.T) {
+	bg := context.Background()
+	f := New(2)
+	if id, _ := f.Publish(bg, "empty"); id != 1 {
+		t.Fatal(id)
+	}
+	a := f.Subscribe()
+	b := f.Subscribe()
+	f.Publish(bg, "two")
+	f.Publish(bg, "three")
+	late := f.Subscribe()
+	for _, expected := range []int{2, 3} {
+		v, e := a.Next(bg)
+		if e != nil || v.ID != expected {
+			t.Fatal(v, e)
+		}
+	}
+	cx, cancel := context.WithCancel(bg)
+	cancel()
+	if id, e := f.Publish(cx, "never"); id != 0 || e != context.Canceled {
+		t.Fatal(id, e)
+	}
+	if s := f.Stats(); s != (Stats{Retained: 2, Readers: 3, Last: 3}) {
+		t.Fatal(s)
+	}
+	b.Drop()
+	if s := f.Stats(); s.Retained != 0 {
+		t.Fatal("unread rows still pinned", s)
+	}
+	id, _ := f.Publish(bg, "four")
+	if id != 4 {
+		t.Fatal(id)
+	}
+	f.Close()
+	for _, r := range []*Reader{a, late} {
+		v, e := r.Next(bg)
+		if e != nil || v != (Event{4, "four"}) {
+			t.Fatal(v, e)
+		}
+		if _, e = r.Next(bg); e != io.EOF {
+			t.Fatal(e)
+		}
+	}
+	if _, e := b.Next(bg); e != ErrDropped {
+		t.Fatal(e)
+	}
+}
+func TestSlowReaderAndCloseWake(t *testing.T) {
+	f := New(1)
+	bg := context.Background()
+	slow := f.Subscribe()
+	fast := f.Subscribe()
+	f.Publish(bg, "a")
+	fast.Next(bg)
+	p := make(chan error, 1)
+	go func() { _, e := f.Publish(bg, "b"); p <- e }()
+	slow.Drop()
+	if e := read(t, p); e != nil {
+		t.Fatal(e)
+	}
+	ctx, cancel := context.WithCancel(bg)
+	defer cancel()
+	block := make(chan error, 1)
+	go func() { _, e := f.Publish(ctx, "c"); block <- e }()
+	f.Close()
+	if e := read(t, block); e != ErrClosed {
+		t.Fatal(e)
+	}
+	v, e := fast.Next(bg)
+	if v.Text != "b" || e != nil {
+		t.Fatal(v, e)
+	}
+}
+func TestConcurrentPublishNoReaders(t *testing.T) {
+	f := New(2)
+	var wg sync.WaitGroup
+	for i := 0; i < 32; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, e := f.Publish(context.Background(), "x")
+			if e != nil {
+				t.Error(e)
+			}
+		}()
+	}
+	wg.Wait()
+	if got := f.Stats(); got != (Stats{Last: 32}) {
+		t.Fatal(got)
+	}
+}

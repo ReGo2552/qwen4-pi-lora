@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_conc_0015",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "optimistic-transactions",
+    "write-skew",
+    "snapshots"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Two editors update a shared folio. Update(ctx, attempts, edit) gives each callback a consistent private snapshot. Draft.Get sees its own Put/Remove, but nothing becomes visible until commit. At commit validate every key read OR written against the snapshot, including absent keys and create/remove cycles. An unrelated key must not force a retry. Conflicts rerun edit with a fresh snapshot, up to max(1,attempts) callbacks then ErrConflict; return callback errors directly and roll back all writes. Check cancellation before starting and before publishing. Callbacks run outside the store lock, and may call Store.Read or trigger another update. Concurrent readers must not observe a partially published transaction. Keep tombstone versions so an absent key cannot silently change away and back."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "hard_fs_app_0009",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "concordance",
+    "hits",
+    "retry-journal"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Repair the collaborative concordance. A correction replaces an entire document; the results must include overlapping phrases, with positions in the original sequence. Keep in-progress queries across a page reload. The initial state, API, and output formats are in CONTRACT.md. Repair the server, replay behavior and browser interface on both viewport sizes; keep the application offline."
+}

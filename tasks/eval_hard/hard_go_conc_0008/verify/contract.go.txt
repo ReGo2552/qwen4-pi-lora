@@ -1,0 +1,128 @@
+package cueboard_test
+
+import (
+	"context"
+	. "example.org/cueboard"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+type waitProbe struct {
+	context.Context
+	entered chan struct{}
+	once    sync.Once
+}
+
+func (p *waitProbe) Done() <-chan struct{} {
+	p.once.Do(func() { close(p.entered) })
+	return p.Context.Done()
+}
+func probe(c context.Context) *waitProbe { return &waitProbe{Context: c, entered: make(chan struct{})} }
+func TestEdgesAndAtomicSwap(t *testing.T) {
+	b := New()
+	b.Apply(map[string]bool{"a": true, "b": true})
+	w := b.Arm("a", "b")
+	b.Apply(nil)
+	if b.Active() != 1 {
+		t.Fatal("level-triggered wake")
+	}
+	b.Apply(map[string]bool{"a": false})
+	b.Apply(map[string]bool{"a": true, "b": false})
+	if b.Active() != 1 {
+		t.Fatal("observed transient")
+	}
+	m := b.Apply(map[string]bool{"b": true})
+	b.Apply(nil)
+	w.Stop()
+	if n, e := w.Wait(context.Background()); e != nil || n != m {
+		t.Fatal(n, e, m)
+	}
+}
+func TestBorrowedKeysAndIndependentWaits(t *testing.T) {
+	b := New()
+	keys := []string{"a", "b"}
+	w := b.Arm(keys...)
+	keys[1] = "different"
+	cc, off := context.WithCancel(context.Background())
+	ch := make(chan error, 1)
+	park := probe(cc)
+	go func() { _, e := w.Wait(park); ch <- e }()
+	select {
+	case <-park.entered:
+	case <-time.After(100 * time.Millisecond):
+	}
+	off()
+	if read(t, ch) != context.Canceled {
+		t.Fatal("cancel")
+	}
+	m := b.Apply(map[string]bool{"a": true, "b": true})
+	ctx, end := context.WithTimeout(context.Background(), time.Second)
+	defer end()
+	var wg sync.WaitGroup
+	for i := 0; i < 20; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if n, e := w.Wait(ctx); e != nil || n != m {
+				t.Error(n, e)
+			}
+		}()
+	}
+	wg.Wait()
+	if b.Active() != 0 {
+		t.Fatal(b.Active())
+	}
+}
+func TestStopAndEmptyCondition(t *testing.T) {
+	b := New()
+	w := b.Arm()
+	for i := 0; i < 4; i++ {
+		b.Apply(nil)
+	}
+	if b.Active() != 1 {
+		t.Fatal("empty condition woke")
+	}
+	w.Stop()
+	w.Stop()
+	if n, e := w.Wait(context.Background()); n != 0 || e != ErrStopped {
+		t.Fatal(n, e)
+	}
+	if b.Active() != 0 {
+		t.Fatal(b.Active())
+	}
+}

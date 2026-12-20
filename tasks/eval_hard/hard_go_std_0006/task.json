@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_std_0006",
+  "category": "go",
+  "tags": [
+    "cli",
+    "quoting",
+    "response-files",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Repair the print-cli argument compiler (Files is a virtual map, no OS files). Expand @file recursively relative to the including file; a name may be reused after it returns, but active include cycles and missing files fail. @@foo emits literal @foo once. A global -- disables both expansion and option parsing for ALL later tokens, even after returning from an included file; do not strip @ afterward. Inside a file, Unicode whitespace separates tokens. Single/double quotes concatenate with adjacent text; empty quotes produce an empty token. Backslash quotes the next rune except inside single quotes, and backslash+LF outside single quotes disappears. A # starts a line comment only at a token boundary outside quotes. Unclosed quotes or trailing escapes fail. Interpret flattened --label and --tag (separate value or =value), --clear-tags; a missing value/end marker or unknown long option fails. Preserve item/tag order; a later label replaces an earlier one. Keep Solve(Input) (Output,error), the JSON schema in types.go, and the existing batch CLI contract; see public_test.go for sample exchanges."
+}

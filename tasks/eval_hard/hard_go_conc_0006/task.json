@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_conc_0006",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "checkpoint",
+    "error-order",
+    "cancellation"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "An offline index writes independent sections in parallel. Begin returns a write receipt numbered from 1. Mark snapshots the highest admitted number, and Wait(ctx, mark) must wait for *every* write up to that mark, not writers admitted afterwards. Once settled return the first error in admission order within that prefix, even if a later error finished first. An empty prefix succeeds; marks past the current admission frontier are ErrUnknown. Cancelling one wait does not cancel writes or other waits. Finishing a receipt twice, including concurrently, has no further effect. Progress reports the highest contiguous settled number, not a count. Keep the methods usable from independent workers without spin loops."
+}

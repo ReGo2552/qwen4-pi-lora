@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_std_0015",
+  "category": "go",
+  "tags": [
+    "ranked-pairs",
+    "graph-locking",
+    "ties",
+    "edit_existing"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Fix the film festival ranked-pairs tally. Candidate strings must be unique and nonempty. A ballot has weight 1..1000 and a list of nonempty tied tiers, no unknown/duplicate names. Unlisted candidates tie with each other BELOW all listed candidates; an empty ranking abstains. For every strict pair add the weight to the preferred side. For each positive majority create a directed victory with margin=for-against; process by larger margin, then larger support (for), then lexical winner and loser. Lock a victory unless it would create ANY directed cycle; report accepted edges in locking order as winner>loser:margin. Construct the final order by repeatedly removing the lexicographically earliest currently zero-indegree candidate (including isolated candidates). Candidate declaration order and ballot order must not break ties. Return an error for an invalid ballot even if earlier votes were sufficient. Keep Solve(Input) (Output,error), the JSON schema in types.go, and the existing batch CLI contract; see public_test.go for sample exchanges."
+}

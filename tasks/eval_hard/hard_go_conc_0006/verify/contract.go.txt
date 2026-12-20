@@ -1,0 +1,111 @@
+package flushmark_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/flushmark"
+	"runtime"
+	"sync"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func wait(l *Ledger, c context.Context, mark int) chan error {
+	v := make(chan error, 1)
+	go func() { v <- l.Wait(c, mark) }()
+	return v
+}
+func TestFenceUsesSnapshotNotLatestAdmission(t *testing.T) {
+	l := New()
+	if e := l.Wait(context.Background(), 0); e != nil {
+		t.Fatal(e)
+	}
+	a := l.Begin()
+	b := l.Begin()
+	m := l.Mark()
+	c := l.Begin()
+	defer c.Finish(nil)
+	watched := wait(l, context.Background(), m)
+	b.Finish(nil)
+	if l.Progress() != 0 {
+		t.Fatal("gap not completed")
+	}
+	notReady(t, watched)
+	a.Finish(nil)
+	if e := read(t, watched); e != nil {
+		t.Fatal(e)
+	}
+	if l.Progress() != 2 {
+		t.Fatal(l.Progress())
+	}
+}
+func TestErrorBelongsToSubmittedPrefix(t *testing.T) {
+	l := New()
+	a, b, c := l.Begin(), l.Begin(), l.Begin()
+	first := errors.New("first")
+	later := errors.New("later")
+	c.Finish(later)
+	b.Finish(first)
+	a.Finish(nil)
+	for i, want := range []error{nil, nil, first, first, ErrUnknown} {
+		if got := l.Wait(context.Background(), i); got != want {
+			t.Errorf("mark %d: %v != %v", i, got, want)
+		}
+	}
+	if l.Wait(context.Background(), -1) != ErrUnknown {
+		t.Fatal("negative mark")
+	}
+}
+func TestCancellationIsPerObserver(t *testing.T) {
+	l := New()
+	r := l.Begin()
+	ctx, off := context.WithCancel(context.Background())
+	a := wait(l, ctx, 1)
+	b := wait(l, context.Background(), 1)
+	off()
+	if read(t, a) != context.Canceled {
+		t.Fatal("observer cancellation")
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); r.Finish(nil) }()
+	}
+	wg.Wait()
+	if read(t, b) != nil || l.Progress() != 1 {
+		t.Fatal("double finished")
+	}
+}

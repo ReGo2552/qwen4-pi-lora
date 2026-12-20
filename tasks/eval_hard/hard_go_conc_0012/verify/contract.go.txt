@@ -1,0 +1,137 @@
+package batchcards_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/batchcards"
+	"runtime"
+	"slices"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func TestDistinctFIFOIncludesAllWaiters(t *testing.T) {
+	q := New()
+	dead := q.Add("scratch")
+	b := q.Add("b")
+	a := q.Add("a")
+	again := q.Add("b")
+	if !dead.Cancel() || dead.Cancel() {
+		t.Fatal("cancel")
+	}
+	newScratch := q.Add("scratch")
+	if q.Pending() != 3 {
+		t.Fatal(q.Pending())
+	}
+	n, e := q.Flush(context.Background(), 2, func(_ context.Context, keys []string) (map[string]string, error) {
+		if !slices.Equal(keys, []string{"b", "a"}) {
+			t.Error(keys)
+		}
+		return map[string]string{"b": "blue"}, nil
+	})
+	if n != 2 || e != nil || q.Pending() != 1 {
+		t.Fatal(n, e, q.Pending())
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	for _, tk := range []*Ticket{b, again} {
+		if v, e := tk.Wait(ctx); v != "blue" || e != nil {
+			t.Fatal(v, e)
+		}
+	}
+	if _, e := a.Wait(ctx); e != ErrMissing {
+		t.Fatal(e)
+	}
+	if _, e := dead.Wait(ctx); e != context.Canceled {
+		t.Fatal(e)
+	}
+	if !newScratch.Cancel() {
+		t.Fatal("claimed too much")
+	}
+}
+func TestIndependentWavesAndErrors(t *testing.T) {
+	q := New()
+	a := q.Add("k")
+	enter := make(chan struct{})
+	release := make(chan struct{})
+	fin := make(chan error, 1)
+	sent := errors.New("shelf busy")
+	go func() {
+		_, e := q.Flush(context.Background(), 3, func(context.Context, []string) (map[string]string, error) { close(enter); <-release; return nil, sent })
+		fin <- e
+	}()
+	select {
+	case <-enter:
+	case <-time.After(time.Second):
+		t.Fatal("resolver not entered")
+	}
+	if a.Cancel() {
+		t.Fatal("cancelled claimed item")
+	}
+	b := q.Add("k")
+	n, e := q.Flush(context.Background(), 1, func(context.Context, []string) (map[string]string, error) { return map[string]string{"k": "new"}, nil })
+	if n != 1 || e != nil {
+		t.Fatal(n, e)
+	}
+	if v, e := b.Wait(context.Background()); v != "new" || e != nil {
+		t.Fatal(v, e)
+	}
+	close(release)
+	if read(t, fin) != sent {
+		t.Fatal("lost batch error")
+	}
+	if _, e := a.Wait(context.Background()); e != sent {
+		t.Fatal(e)
+	}
+}
+func TestPrecancelAndReadOnlyWait(t *testing.T) {
+	q := New()
+	t0 := q.Add("x")
+	ctx, off := context.WithCancel(context.Background())
+	off()
+	if _, e := t0.Wait(ctx); e != context.Canceled {
+		t.Fatal(e)
+	}
+	if n, e := q.Flush(ctx, 1, nil); n != 0 || e != context.Canceled {
+		t.Fatal(n, e)
+	}
+	if n, e := q.Flush(context.Background(), 0, nil); n != 0 || e != nil {
+		t.Fatal(n, e)
+	}
+	if q.Pending() != 1 || !t0.Cancel() {
+		t.Fatal("lost ticket")
+	}
+}

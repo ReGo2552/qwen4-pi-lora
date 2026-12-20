@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 16px;
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+#work,
+#inspector {
+  padding: 8px;
+  border: 1px solid #9faab0;
+}

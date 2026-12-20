@@ -1,0 +1,15 @@
+{
+  "id": "hard_go_std_0008",
+  "category": "go",
+  "tags": [
+    "math/big",
+    "constraint-graph",
+    "rational",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Repair the packaging-unit chart. A link L,R,F means one L equals F units of R. Units are nonempty lowercase ASCII letters. Factors are strictly positive; amounts may be negative or zero. Numbers are signed decimal integers or fractions numerator/positive-denominator (only optional minus on numerator), arbitrary precision; decimal points, whitespace and exponents are invalid. Validate ALL links, including unused components: parallel or cyclic declarations are legal only when they agree exactly, even for self-links. Each query follows links in either direction and emits a reduced rational (drop /1), or the literal unavailable for unknown/disconnected units including unknown-to-self. Reject the entire request on invalid syntax or inconsistency. Do not round to floats. Keep Solve(Input) (Output,error), the JSON schema in types.go, and the existing batch CLI contract; see public_test.go for sample exchanges."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hard_web_ui_0010",
+  "category": "web",
+  "tags": [
+    "largest-remainder",
+    "stable-ties",
+    "immutable-baseline"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Build a working allocation ledger from the shell. data.js lists category codes and initial integer weights in registration order. #budget inputs a nonnegative integer pool (initially 7); #lines holds rows [data-code] each with a weight number input, and [data-share] with the integer units assigned. On #apply, allocate the pool proportionally to weights: floors first, remaining units go one per row in descending fractional remainder; equal remainders use registration order, regardless of displayed order. Zero weights get nothing; a positive pool with all weights 0 is invalid (a 0 pool is valid). All inputs must be nonempty integers between 0 and 10000 inclusive. On invalid apply report 'invalid' in #status, keep user edits visible and do not touch the previous shares or the persisted committed state. On success save the new pool/weights, clear #status; #allocated is the sum of committed shares. #sort alternates visible order by descending committed share (ties registration order) then registration order; sorting must preserve pending inputs attached to their category. #discard reverts uncommitted inputs and clears errors. Reload returns to registration order, restoring committed values only. Include a label or accessible name on every input.\n\nUse offline HTML/CSS/vanilla JS only. Visible #work and #inspector panels (each at least 80 px wide and 20 px tall) sit side by side (in that order) at 1280×800 and stack in the same order at 390×844. No horizontal page overflow. All buttons must be keyboard operable."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hard_web_ui_0007",
+  "category": "web",
+  "tags": [
+    "ripple-edit",
+    "fixed-anchors",
+    "branching-history"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Repair the rehearsal rundown. data.js lists [id, initial duration in minutes, fixed start (minute of day) or null]. Start the first free cue at start, and each later free cue gap minutes after the previous end. A fixed cue always starts at its fixed minute; reject a change if the previous end + gap would pass its fixed start (equality is allowed). #rundown [data-cue] rows contain a number input for duration and [data-start], [data-end] displaying HH:MM; hours/minutes have two digits. Edits take effect on change (Enter must also confirm). Duration must be an integer 1..60. Edits are atomic: invalid/conflicting edits restore all displayed values and write 'invalid' or 'collision' in #notice. #slack shows total unused minutes between earliest possible and fixed starts, excluding compulsory gaps. #undo/#redo manage successful non-noop edits only, restore full schedule, disable at boundaries; a fresh edit discards redo. Reload retains applied durations but clears history. After editing restore focus to that cue's input.\n\nUse offline HTML/CSS/vanilla JS only. Visible #work and #inspector panels (each at least 80 px wide and 20 px tall) sit side by side (in that order) at 1280×800 and stack in the same order at 390×844. No horizontal page overflow. All buttons must be keyboard operable."
+}

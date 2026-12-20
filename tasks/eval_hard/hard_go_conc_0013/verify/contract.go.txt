@@ -1,0 +1,109 @@
+package panelvote_test
+
+import (
+	"context"
+	"errors"
+	. "example.org/panelvote"
+	"runtime"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+func read[T any](t *testing.T, c <-chan T) T {
+	t.Helper()
+	select {
+	case v, ok := <-c:
+		if !ok {
+			t.Fatal("channel closed before value")
+		}
+		return v
+	case <-time.After(2 * time.Second):
+		t.Fatal("deadline waiting for progress")
+		var zero T
+		return zero
+	}
+}
+func observe(t *testing.T, f func() bool) {
+	t.Helper()
+	end := time.Now().Add(2 * time.Second)
+	for !f() {
+		if time.Now().After(end) {
+			t.Fatal("state transition did not happen")
+		}
+		runtime.Gosched()
+	}
+}
+func notReady[T any](t *testing.T, c <-chan T) {
+	t.Helper()
+	select {
+	case <-c:
+		t.Fatal("completed before its prerequisite")
+	default:
+	}
+}
+
+func fixed(v string, e error) Member { return func(context.Context) (string, error) { return v, e } }
+func TestAgreementNotSuccessCount(t *testing.T) {
+	bg := context.Background()
+	if s, e := Agree(bg, 3, []Member{fixed("x", nil), fixed("y", nil), fixed("y", nil), fixed("z", nil)}); e != ErrNoAgreement || s != "" {
+		t.Fatal(s, e)
+	}
+	if s, e := Agree(bg, 2, []Member{fixed("", nil), fixed("x", errors.New("bad sample")), fixed("", nil)}); s != "" || e != nil {
+		t.Fatal(s, e)
+	}
+}
+func TestProvenImpossibilityStopsAndJoinsSlowMember(t *testing.T) {
+	entered := make(chan struct{})
+	sawStop := make(chan struct{})
+	leave := make(chan struct{})
+	slow := func(c context.Context) (string, error) {
+		close(entered)
+		<-c.Done()
+		close(sawStop)
+		<-leave
+		return "", c.Err()
+	}
+	failed := func(context.Context) (string, error) { <-entered; return "", errors.New("no reading") }
+	ret := make(chan error, 1)
+	go func() {
+		_, e := Agree(context.Background(), 3, []Member{slow, failed, failed, fixed("x", nil)})
+		ret <- e
+	}()
+	select {
+	case <-sawStop:
+	case <-time.After(time.Second):
+		close(leave)
+		t.Fatal("waited for a vote which cannot restore quorum")
+	}
+	select {
+	case <-ret:
+		close(leave)
+		t.Fatal("returned before cancellation-aware member exited")
+	case <-time.After(45 * time.Millisecond):
+	}
+	close(leave)
+	if e := read(t, ret); e != ErrNoAgreement {
+		t.Fatal(e)
+	}
+}
+func TestCallerCancellationAndInvalidPanel(t *testing.T) {
+	var calls atomic.Int32
+	f := func(c context.Context) (string, error) { calls.Add(1); <-c.Done(); return "", c.Err() }
+	ctx, cancel := context.WithCancel(context.Background())
+	for _, n := range []int{0, 2} {
+		if _, e := Agree(ctx, n, []Member{f}); e != ErrThreshold {
+			t.Fatal(e)
+		}
+	}
+	r := make(chan error, 1)
+	go func() { _, e := Agree(ctx, 1, []Member{f}); r <- e }()
+	observe(t, func() bool { return calls.Load() == 1 })
+	cancel()
+	if e := read(t, r); e != context.Canceled {
+		t.Fatal(e)
+	}
+	if _, e := Agree(ctx, 1, []Member{f}); e != context.Canceled || calls.Load() != 1 {
+		t.Fatal(e, calls.Load())
+	}
+}

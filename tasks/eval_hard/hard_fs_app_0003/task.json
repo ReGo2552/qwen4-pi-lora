@@ -1,0 +1,16 @@
+{
+  "id": "hard_fs_app_0003",
+  "category": "fullstack",
+  "tags": [
+    "go",
+    "vanilla-js",
+    "kiln",
+    "readiness",
+    "preview-journal"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Fix the shared kiln release planner. Editing dependencies must recompute every blocked job, not just immediate neighbors. Changes are rejected as a unit if they would make a release impossible. The initial state, API, and output formats are in CONTRACT.md. Repair the server, replay behavior and browser interface on both viewport sizes; keep the application offline."
+}

@@ -1,0 +1,99 @@
+// The repository runner invokes run() only on its first page. Explicitly reset the
+// origin and repeat the entire interaction (not just the overflow check) at both widths.
+export async function run(page, { targetUrl, expect }) {
+  const failures = [];
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844]
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
+    await page.goto(targetUrl, { waitUntil: 'load' });
+    const l = (s) => page.locator(s);
+    const click = (s) => l(s).click();
+    const fill = (s, v) => l(s).fill(v);
+    const press = (s, k) => l(s).press(k);
+    const txt = async (s) => (await l(s).innerText()).trim();
+    const val = (s) => l(s).inputValue();
+    const attr = (s, k) => l(s).getAttribute(k);
+    const attrs = (s, k) =>
+      l(s).evaluateAll((xs, key) => xs.map((x) => x.getAttribute(key)), k);
+    const focused = (s) => l(s).evaluate((n) => n === document.activeElement);
+    const reload = () => page.reload({ waitUntil: 'load' });
+    const eq = (a, b, msg) =>
+      expect.equal(JSON.stringify(a), JSON.stringify(b), width + ' ' + msg);
+    const ok = (yes, msg) => expect.ok(yes, width + ' ' + msg);
+    async function layout() {
+      const r = await page.evaluate(() => {
+        const rect = (id) => {
+          const e = document.getElementById(id);
+          if (!e) return null;
+          const b = e.getBoundingClientRect();
+          return [b.left, b.top, b.right, b.bottom, b.width, b.height];
+        };
+        return {
+          panels: [rect('work'), rect('inspector')],
+          width: document.documentElement.scrollWidth
+        };
+      });
+      const [a, b] = r.panels;
+      ok(
+        r.width <= width + 1 &&
+          [a, b].every(
+            (v) => v && v[4] >= 80 && v[5] >= 20 && v[0] >= -1 && v[2] <= width + 1
+          ),
+        'visible panels, no horizontal overflow'
+      );
+      ok(
+        width >= 1000
+          ? a[2] <= b[0] + 1 && Math.min(a[3], b[3]) > Math.max(a[1], b[1])
+          : a[3] <= b[1] + 1 && Math.min(a[2], b[2]) > Math.max(a[0], b[0]),
+        'panels change between adjacent and stacked'
+      );
+    }
+    try {
+      ok((await l('#tree[role=tree]').count()) === 1, 'tree component mounted');
+      await layout();
+      const s = (k) => '[role=treeitem][data-id="' + k + '"]',
+        visible = () => attrs('#tree [role=treeitem]', 'data-id');
+      eq(await visible(), ['box', 'loose'], 'collapsed roots');
+      eq(await attr('#tree', 'aria-multiselectable'), 'true', 'multi-select semantics');
+      await press(s('box'), 'ArrowRight');
+      await press(s('box'), 'ArrowRight');
+      ok(await focused(s('glass')), 'enter first child');
+      await press(s('glass'), 'ArrowRight');
+      await press(s('glass'), 'ArrowRight');
+      eq(await attr(s('a'), 'aria-level'), '3', 'nested level');
+      await press(s('a'), 'Space');
+      await press(s('a'), 'Shift+ArrowDown');
+      await press(s('b'), 'Shift+ArrowDown');
+      eq(await txt('#picked'), 'a b card', 'range visible traversal');
+      await press(s('card'), 'Shift+ArrowUp');
+      eq(await txt('#picked'), 'a b', 'range shrinks');
+      await press(s('b'), 'ArrowLeft');
+      await press(s('glass'), 'ArrowLeft');
+      eq(await visible(), ['box', 'glass', 'card', 'loose'], 'collapse nested');
+      eq(await txt('#picked'), 'a b', 'hidden picks survive collapse');
+      await press(s('glass'), 'Shift+ArrowDown');
+      eq(await txt('#picked'), 'glass card', 'hidden anchor reseeded');
+      await click(s('loose'));
+      ok(await focused(s('loose')), 'pointer sets focus');
+      eq(await txt('#picked'), 'glass card', 'pointer does not select');
+      await reload();
+      eq(await visible(), ['box', 'loose'], 'reload collapsed');
+      eq(await txt('#picked'), 'glass card', 'hidden selection persisted');
+      eq(await attrs('#tree [tabindex="0"]', 'data-id'), ['box'], 'one reset tab stop');
+      await press(s('box'), 'ArrowRight');
+      eq(await attr(s('glass'), 'aria-selected'), 'true', 'restored item aria');
+      eq(await attr(s('card'), 'aria-expanded'), null, 'leaf not expandable');
+
+      await layout();
+    } catch (e) {
+      failures.push(width + ': ' + String(e));
+    }
+  }
+  if (failures.length) throw Error(failures.join('; '));
+}

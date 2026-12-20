@@ -1,0 +1,16 @@
+{
+  "id": "hard_anc_pi_0005",
+  "category": "anchor",
+  "tags": [
+    "edit_existing",
+    "multifile",
+    "keyset-pagination",
+    "canonical-query",
+    "order-compatibility"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 20,
+  "timeout_sec": 180,
+  "prompt": "Finish the exhibit catalogue’s move from offsets to bidirectional keyset pagination. Keep Listing.search, locate, page and the JSON CLI consistent. Apply the existing normalized filters before ordering, then compare sort clauses in their declared order: string values are trim + lowercase (JS code-unit order); numbers compare numerically; null ALWAYS sorts last, even descending. Break every remaining tie by the original case-sensitive id in ascending order. page(query,{limit,after|before}) returns {items,total,next,prev}; total is the full current filtered count, not the page length. An after cursor selects strictly greater keys; before returns the last limit strictly smaller keys still in normal order. Cursor boundaries use the immutable key values captured when emitted, not an array index or a lookup of the old row: the boundary row may be deleted or edited between requests. New rows on either side obey the same comparison. Issue next/prev only if rows exist beyond the respective nonempty edge; otherwise null. A cursor can be reused with a different limit or an equivalently normalized query, but reject malformed or incompatible cursors and simultaneous before+after. Keep existing APIs, query validation, filters, snapshot/CLI shape and detached output records. No packages."
+}
