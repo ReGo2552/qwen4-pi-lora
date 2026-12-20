@@ -1,0 +1,10 @@
+{
+  "id": "go_train_example_0001",
+  "category": "go",
+  "tags": ["concurrency", "cache", "ttl", "edit_existing", "recovery_template"],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "В файле cache.go реализован in-memory TTL-кэш, но в нём есть два бага:\n1. Гонка данных при конкурентных вызовах Set/Get/Delete.\n2. Метод Get возвращает просроченную запись, если время жизни истекло ровно в момент проверки (now >= expiresAt должен считаться истёкшим).\n\nИсправь оба бага в cache.go точечным edit (не меняй сигнатуры New, Set, Get, Delete), добавь конкурентный тест и убедись, что go vet ./... и go test -race ./... проходят."
+}

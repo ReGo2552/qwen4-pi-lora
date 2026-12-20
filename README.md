@@ -8,10 +8,11 @@
 - `sandbox/` — единый Docker-образ (`golang:1.26-bookworm` + Node 22 + Playwright Chromium + `@earendil-works/pi-coding-agent@1.9.0`), общий Playwright-верификатор `verify_web.mjs` и скрипт запуска `run_pi_in_sandbox.sh`.
 - `harness/` — Go-инструменты:
   - `harness/cmd/contract-dump` — локальный OpenAI-совместимый прокси-дампер (поддерживает и живой прокси к `basalt`, и `-mock` режим без запущенной LLM).
-  - `harness/cmd/pi-eval` — валидатор задач (`validate-tasks`), валидатор траекторий (`validate-trajectories`), песочница-раннер (`run`, Docker или local) с записью всех HTTP-шагов и скрытой фазой `verify/`, агрегатор метрик (`summarize`).
-- `tasks/eval/` — holdout-eval задачи (никогда не попадают в трейн; включены 3 эталонных шаблона: `go`, `web`, `fullstack`).
-- `tasks/train/` — задачи для фабрики данных (Этап 2).
-- `prompts/` — готовые промпты для 6 сабагентов Astra 6.3 Max.
+  - `harness/cmd/pi-eval` — валидатор задач (`validate-tasks`), валидатор траекторий (`validate-trajectories`), песочница-раннер (`run`, Docker или local, `-workers`, `-resume`) с записью всех HTTP-шагов и скрытой фазой `verify/`, агрегатор метрик (`summarize`).
+  - `harness/cmd/pi-dataset` — движок Этапа 2: живой реплей `plan.json` через реальные `read`/`edit`/`write`/`bash` + `verify.sh` (`replay`) и куратор/фильтр SFT-датасета с проверкой утечек против `tasks/eval/` (`curate`).
+- `tasks/eval/` — 163 верифицированных holdout-eval задачи (никогда не попадают в трейн).
+- `tasks/train/` — обучающие задачи и `plan.json` для фабрики данных (Этап 2; эталон `go_train_example_0001`).
+- `prompts/` — готовые промпты для 6 сабагентов GPT‑6.2 Astra Max (Этап 1 и Этап 2).
 
 ## Быстрый старт (Этап 1)
 
@@ -62,9 +63,21 @@ docker build -t qwen4-pi-sandbox:latest ./sandbox
 # Убедиться, что стартовые бажные workspace проваливают verify.sh
 ./bin/pi-eval.exe run -tasks tasks/eval -verify-only
 
-# Снять бейзлайн базового Qwen4-35B-A3B в basalt (127.0.0.1:8080)
-./bin/pi-eval.exe run -tasks tasks/eval -upstream http://127.0.0.1:8080 -model qwen4-35b-a3b-nvfp4
+# Снять бейзлайн базового Qwen4-35B-A3B в basalt (127.0.0.1:8080, поддерживает -resume)
+./bin/pi-eval.exe run -tasks tasks/eval -upstream http://127.0.0.1:8080 -model qwen4-35b-a3b-nvfp4 -workers 1 -name baseline-qwen4-v1 -resume
 
 # Прогнать LoRA-адаптер поверх того же basalt (без перезагрузки модели)
-./bin/pi-eval.exe run -tasks tasks/eval -upstream http://127.0.0.1:8080 -model qwen4-35b-a3b-nvfp4 -lora go-web-v1
+./bin/pi-eval.exe run -tasks tasks/eval -upstream http://127.0.0.1:8080 -model qwen4-35b-a3b-nvfp4 -lora go-web-v1 -workers 1 -name eval-lora-v1 -resume
+```
+
+### 5. Этап 2: живой реплей `plan.json` и курация SFT-датасета
+
+```powershell
+go build -o bin/pi-dataset.exe ./harness/cmd/pi-dataset
+
+# Прогнать все tasks/train/*/plan.json через реальный Docker-sandbox и скрытый verify.sh
+./bin/pi-dataset.exe replay -tasks tasks/train -out dataset/raw/train_replay.jsonl -mode docker -workers 4
+
+# Отфильтровать, проверить 0% утечек из tasks/eval/ и собрать SFT JSONL под Qwen4
+./bin/pi-dataset.exe curate -in dataset/raw/train_replay.jsonl -out dataset/curated/sft_v1.jsonl -eval-dir tasks/eval -contract contract/pi_contract.json
 ```

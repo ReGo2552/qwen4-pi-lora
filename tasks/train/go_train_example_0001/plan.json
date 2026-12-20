@@ -1,0 +1,87 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "reasoning_content": "Read cache.go and cache_test.go to inspect types and methods.",
+      "tool_calls": [
+        { "name": "read", "arguments": { "path": "/workspace/cache.go" } },
+        { "name": "read", "arguments": { "path": "/workspace/cache_test.go" } }
+      ]
+    },
+    {
+      "reasoning_content": "Add sync.Mutex to Cache and guard Set/Get/Delete with !time.Now().Before(it.expiresAt).",
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cache.go",
+            "edits": [
+              {
+                "oldText": "type Cache struct {\n    data map[string]item\n}",
+                "newText": "type Cache struct {\n\tmu   sync.Mutex\n\tdata map[string]item\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "reasoning_content": "The edit failed because cache.go uses tabs, not spaces. Apply all three targeted edits with exact tab indentation.",
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cache.go",
+            "edits": [
+              {
+                "oldText": "import \"time\"\n\ntype item struct {",
+                "newText": "import (\n\t\"sync\"\n\t\"time\"\n)\n\ntype item struct {"
+              },
+              {
+                "oldText": "type Cache struct {\n\tdata map[string]item\n}",
+                "newText": "type Cache struct {\n\tmu   sync.Mutex\n\tdata map[string]item\n}"
+              },
+              {
+                "oldText": "func (c *Cache) Set(key, val string, ttl time.Duration) {\n\tif ttl <= 0 {\n\t\tdelete(c.data, key)\n\t\treturn\n\t}\n\tc.data[key] = item{val: val, expiresAt: time.Now().Add(ttl)}\n}\n\nfunc (c *Cache) Get(key string) (string, bool) {\n\tit, ok := c.data[key]\n\tif !ok {\n\t\treturn \"\", false\n\t}\n\tif time.Now().After(it.expiresAt) {\n\t\tdelete(c.data, key)\n\t\treturn \"\", false\n\t}\n\treturn it.val, true\n}\n\nfunc (c *Cache) Delete(key string) {\n\tdelete(c.data, key)\n}",
+                "newText": "func (c *Cache) Set(key, val string, ttl time.Duration) {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tif ttl <= 0 {\n\t\tdelete(c.data, key)\n\t\treturn\n\t}\n\tc.data[key] = item{val: val, expiresAt: time.Now().Add(ttl)}\n}\n\nfunc (c *Cache) Get(key string) (string, bool) {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tit, ok := c.data[key]\n\tif !ok {\n\t\treturn \"\", false\n\t}\n\tif !time.Now().Before(it.expiresAt) {\n\t\tdelete(c.data, key)\n\t\treturn \"\", false\n\t}\n\treturn it.val, true\n}\n\nfunc (c *Cache) Delete(key string) {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tdelete(c.data, key)\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "reasoning_content": "Add a concurrent race and expiry unit test to cache_test.go.",
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cache_test.go",
+            "edits": [
+              {
+                "oldText": "import (\n\t\"testing\"\n\t\"time\"\n)",
+                "newText": "import (\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n)"
+              },
+              {
+                "oldText": "\tif !ok || v != \"1\" {\n\t\tt.Fatalf(\"got (%q, %v), want (1, true)\", v, ok)\n\t}\n}",
+                "newText": "\tif !ok || v != \"1\" {\n\t\tt.Fatalf(\"got (%q, %v), want (1, true)\", v, ok)\n\t}\n}\n\nfunc TestConcurrentAndExpiry(t *testing.T) {\n\tc := New()\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 8; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor j := 0; j < 25; j++ {\n\t\t\t\tc.Set(\"k\", \"v\", 10*time.Millisecond)\n\t\t\t\t_, _ = c.Get(\"k\")\n\t\t\t\tc.Delete(\"k\")\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\n\tc.Set(\"exp\", \"val\", 15*time.Millisecond)\n\ttime.Sleep(25 * time.Millisecond)\n\tif _, ok := c.Get(\"exp\"); ok {\n\t\tt.Fatal(\"expected expired key to miss\")\n\t}\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "reasoning_content": "Run go vet and go test -race to verify.",
+      "tool_calls": [
+        { "name": "bash", "arguments": { "command": "go vet ./... && go test -race -count=1 ./..." } }
+      ]
+    },
+    {
+      "reasoning_content": "Tests pass under -race. Provide a concise Russian summary.",
+      "content": "Исправил `cache.go` и добавил тесты в `cache_test.go`:\n- защитил операции `Set`, `Get` и `Delete` мьютексом `sync.Mutex`;\n- заменил проверку истечения TTL на `!time.Now().Before(it.expiresAt)`, чтобы запись считалась просроченной и при `now == expiresAt`;\n- добавил `TestConcurrentAndExpiry`, проверил `go vet ./...` и `go test -race -count=1 ./...` — всё проходит."
+    }
+  ]
+}

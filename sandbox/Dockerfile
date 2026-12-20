@@ -29,6 +29,7 @@ RUN useradd -m -s /bin/bash agent \
     && chown -R agent:agent /workspace
 
 COPY verify_web.mjs /opt/sandbox/verify_web.mjs
+COPY replay_plan.mjs /opt/sandbox/replay_plan.mjs
 COPY run_pi_in_sandbox.sh /opt/sandbox/run_pi_in_sandbox.sh
 RUN chmod +x /opt/sandbox/run_pi_in_sandbox.sh
 
