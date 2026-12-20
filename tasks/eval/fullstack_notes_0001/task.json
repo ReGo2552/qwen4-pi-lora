@@ -1,0 +1,10 @@
+{
+  "id": "fullstack_notes_0001",
+  "category": "fullstack",
+  "tags": ["go", "net/http", "embed", "html", "vanilla-js", "concurrency", "edit_existing"],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 18,
+  "timeout_sec": 150,
+  "prompt": "В проекте находится небольшое Go + HTML/CSS/JS приложение заметок (main.go + static/). Нужно исправить и доработать его без внешних зависимостей:\n1. В NoteStore (main.go) есть гонка данных при конкурентных GET/POST/DELETE запросах — защити хранилище мьютексом.\n2. Добавь эндпоинт DELETE /api/notes/{id}, который удаляет заметку по ID и возвращает 204 No Content (или 404, если заметка не найдена). Не ломай GET /api/notes и POST /api/notes (JSON {title, body}).\n3. Доработай static/app.js и static/styles.css так, чтобы форма #note-form отправляла POST /api/notes и обновляла список #notes-list, каждая карточка .note-item имела кнопку .delete-note (вызывает DELETE /api/notes/{id}), и страница корректно отображалась на 390px без горизонтального переполнения.\n4. Проверь go vet ./... и go test -race ./...."
+}

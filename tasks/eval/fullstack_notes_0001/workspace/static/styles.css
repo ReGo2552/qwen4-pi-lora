@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f7fa;
+  color: #1c2430;
+}
+
+/* BUG: fixed 720px width overflows 390px mobile viewport */
+.container {
+  width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 12px;
+}
+
+.note-item {
+  background: #ffffff;
+  border: 1px solid #d9e1eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}

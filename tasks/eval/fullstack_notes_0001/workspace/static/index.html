@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quick Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Quick Notes</h1>
+    <form id="note-form" class="note-form">
+      <input id="note-title" type="text" placeholder="Заголовок" required />
+      <textarea id="note-body" rows="3" placeholder="Текст заметки..."></textarea>
+      <button type="submit">Сохранить</button>
+    </form>
+    <section id="notes-list" class="notes-list"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

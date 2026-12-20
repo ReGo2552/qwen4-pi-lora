@@ -1,0 +1,10 @@
+{
+  "id": "web_kanban_0001",
+  "category": "web",
+  "tags": ["html", "css", "vanilla-js", "responsive", "localStorage", "edit_existing"],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В папке лежит заготовка канбан-доски на чистом HTML + CSS + Vanilla JS (index.html, styles.css, app.js). Сейчас есть три проблемы:\n1. Форма #new-task-form не добавляет новую карточку в колонку todo (и не очищает input #task-title).\n2. Кнопка перемещения карточки .move-next не переводит карточку в следующую колонку (todo -> doing -> done), а состояние не сохраняется в localStorage под ключом kanban_tasks_v1.\n3. На мобильной ширине 390px сетка .board вызывает горизонтальный скролл (overflow).\n\nИсправь вёрстку и JS без внешних библиотек. Сохрани существующие селекторы: #new-task-form, #task-title, [data-column=\"todo\"], [data-column=\"doing\"], [data-column=\"done\"], .card, .move-next."
+}

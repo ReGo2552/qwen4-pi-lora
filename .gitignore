@@ -1,0 +1,26 @@
+# Binaries & build artifacts
+/bin/
+*.exe
+*.test
+*.out
+
+# Captured secrets or runtime runs
+runs/
+dataset/raw/*.jsonl
+dataset/curated/*.jsonl
+dataset/dpo/*.jsonl
+contract/captures/
+contract/clean_pi_agent/auth.json
+contract/clean_pi_agent/models-store.json
+contract/clean_pi_agent/sessions/
+
+# Node / Playwright artifacts
+node_modules/
+playwright-report/
+test-results/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

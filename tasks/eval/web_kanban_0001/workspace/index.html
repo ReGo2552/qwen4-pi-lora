@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Kanban</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Mini Kanban</h1>
+    <form id="new-task-form" class="task-form">
+      <input id="task-title" type="text" placeholder="Новая задача..." required />
+      <button type="submit">Добавить</button>
+    </form>
+  </header>
+  <main class="board">
+    <section class="column" data-column="todo">
+      <h2>To Do</h2>
+      <div class="cards"></div>
+    </section>
+    <section class="column" data-column="doing">
+      <h2>In Progress</h2>
+      <div class="cards"></div>
+    </section>
+    <section class="column" data-column="done">
+      <h2>Done</h2>
+      <div class="cards"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

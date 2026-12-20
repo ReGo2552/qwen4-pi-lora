@@ -1,0 +1,10 @@
+{
+  "id": "go_rate_limiter_0001",
+  "category": "go",
+  "tags": ["concurrency", "race", "context", "edit_existing"],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 15,
+  "timeout_sec": 120,
+  "prompt": "В файле limiter.go реализован per-key rate limiter, но в нём есть две проблемы:\n1. Гонка данных (data race) при конкурентных вызовах Allow() из разных горутин.\n2. Фоновая горутина очистки не останавливается при вызове Close() или отмене переданного контекста, что вызывает утечку горутин.\n\nИсправь оба бага в limiter.go (не ломая публичный API NewLimiter, Allow, Close), добавь unit-тесты на конкурентность и закрытие в limiter_test.go и убедись, что go vet ./... и go test -race ./... проходят без ошибок."
+}
