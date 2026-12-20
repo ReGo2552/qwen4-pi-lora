@@ -42,7 +42,7 @@
           "name": "write",
           "arguments": {
             "path": "lib/ribbon.jq",
-            "content": "def common_start($b): . as $a | ([range(0;([($a|length),($b|length)]|min))|select($a[.]!=$b[.])] | .[0] // ([($a|length),($b|length)]|min)) as $end | $a[:$end];\n"
+            "content": "def common_start($b): . as $a | ([range(0;([($a|length),($b|length)]|min))|select($a[.]!=$b[.])] | .[0] // ([($a|length),($b|length)]|min)) as $cut | $a[:$cut];\n"
           }
         }
       ]
