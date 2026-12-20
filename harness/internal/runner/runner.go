@@ -12,12 +12,20 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"qwen4-pi-lora/harness/internal/contract"
 	"qwen4-pi-lora/harness/internal/task"
 	"qwen4-pi-lora/harness/internal/trajectory"
 )
+
+var evalContainerSeq uint64
+
+func nextEvalContainerName(prefix string) string {
+	seq := atomic.AddUint64(&evalContainerSeq, 1)
+	return fmt.Sprintf("%s-%d-%d-%d", prefix, os.Getpid(), seq, time.Now().UnixNano())
+}
 
 // Options configures a benchmark / eval run.
 type Options struct {
@@ -234,7 +242,7 @@ func runAgentDocker(ctx context.Context, spec *task.Spec, workDir, taskOutDir, p
 	}
 	absPrompt, _ := filepath.Abs(promptFile)
 
-	cname := fmt.Sprintf("qwen4-agent-%d", time.Now().UnixNano())
+	cname := nextEvalContainerName("qwen4-agent")
 	args := []string{
 		"run", "--rm",
 		"--name", cname,
@@ -262,7 +270,7 @@ func runAgentDocker(ctx context.Context, spec *task.Spec, workDir, taskOutDir, p
 func runVerifyDocker(ctx context.Context, verifyDir, workDir, image string) ([]byte, int, error) {
 	absWork, _ := filepath.Abs(workDir)
 	absVerify, _ := filepath.Abs(verifyDir)
-	cname := fmt.Sprintf("qwen4-verify-%d", time.Now().UnixNano())
+	cname := nextEvalContainerName("qwen4-verify")
 	args := []string{
 		"run", "--rm",
 		"--name", cname,

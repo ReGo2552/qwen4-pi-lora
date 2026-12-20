@@ -10,12 +10,20 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"qwen4-pi-lora/harness/internal/contract"
 	"qwen4-pi-lora/harness/internal/task"
 	"qwen4-pi-lora/harness/internal/trajectory"
 )
+
+var replayContainerSeq uint64
+
+func nextReplayContainerName(prefix string) string {
+	seq := atomic.AddUint64(&replayContainerSeq, 1)
+	return fmt.Sprintf("%s-%d-%d-%d", prefix, os.Getpid(), seq, time.Now().UnixNano())
+}
 
 // ReplayOptions controls grounded execution of plan.json trajectories inside the sandbox.
 type ReplayOptions struct {
@@ -174,7 +182,7 @@ func runReplay(ctx context.Context, spec *task.Spec, planPath, wsDir, outDir str
 		return out, exitCode(err), err
 	}
 
-	cname := fmt.Sprintf("qwen4-replay-%d", time.Now().UnixNano())
+	cname := nextReplayContainerName("qwen4-replay")
 	args := []string{
 		"run", "--rm",
 		"--name", cname,
@@ -228,7 +236,7 @@ func runVerify(ctx context.Context, verifyDir, wsDir string, opts ReplayOptions)
 		return out, exitCode(err), err
 	}
 
-	cname := fmt.Sprintf("qwen4-rverify-%d", time.Now().UnixNano())
+	cname := nextReplayContainerName("qwen4-rverify")
 	args := []string{
 		"run", "--rm",
 		"--name", cname,
