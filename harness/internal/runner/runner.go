@@ -67,6 +67,7 @@ type Summary struct {
 	EditCallsTotal      int                        `json:"edit_calls_total"`
 	EditErrorsTotal     int                        `json:"edit_errors_total"`
 	EditFirstTryRate    float64                    `json:"edit_first_try_rate"`
+	WriteCallsTotal     int                        `json:"write_calls_total"`
 	ByCategory          map[string]CategorySummary `json:"by_category"`
 }
 
@@ -374,6 +375,19 @@ func reconstructMessages(turns []contract.TurnRecord) []contract.ChatMessage {
 		return nil
 	}
 	msgs := req.Messages
+	// Re-attach per-turn reasoning_content stripped by clients on subsequent turns.
+	assistantIdx := 0
+	for i := range msgs {
+		if msgs[i].Role != "assistant" {
+			continue
+		}
+		if assistantIdx < len(turns)-1 && turns[assistantIdx].Assistant != nil {
+			if msgs[i].ReasoningContent == "" && turns[assistantIdx].Assistant.ReasoningContent != "" {
+				msgs[i].ReasoningContent = turns[assistantIdx].Assistant.ReasoningContent
+			}
+		}
+		assistantIdx++
+	}
 	if last.Assistant != nil {
 		contentRaw, _ := json.Marshal(last.Assistant.Content)
 		msgs = append(msgs, contract.ChatMessage{
@@ -412,6 +426,7 @@ func Summarize(results []TaskResult) Summary {
 			totalReasoning += r.Metrics.ReasoningChars
 			s.EditCallsTotal += r.Metrics.EditCalls
 			s.EditErrorsTotal += r.Metrics.EditErrors
+			s.WriteCallsTotal += r.Metrics.ToolCallsByName["write"]
 		}
 	}
 

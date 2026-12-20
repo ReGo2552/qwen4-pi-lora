@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "captured_at": "2026-12-20T05:34:43.6247447Z",
-  "capture_mode": "mock",
+  "capture_mode": "proxy",
   "pi_version": "1.9.0",
-  "platform": "linux/amd64 (normalized from local pi 1.9.0 capture)",
+  "platform": "linux/amd64 (normalized from live basalt + pi 1.9.0 capture)",
   "endpoint_path": "/v1/chat/completions",
   "model": "qwen4-35b-a3b-nvfp4",
   "stream": true,
@@ -143,8 +143,10 @@
   "response_shape": {
     "status_code": 200,
     "content_type": "text/event-stream",
-    "has_tool_calls": false,
+    "reasoning_field": "reasoning_content",
+    "has_tool_calls": true,
     "finish_reasons": [
+      "tool_calls",
       "stop"
     ],
     "saw_usage_in_chunk": true

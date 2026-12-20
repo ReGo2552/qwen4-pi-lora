@@ -151,6 +151,7 @@ func cmdRun(args []string) error {
 	verifyOnly := fs.Bool("verify-only", false, "skip agent and only run verify.sh on starter workspace")
 	keepWorkdirs := fs.Bool("keep-workdirs", false, "keep temporary workspaces after verification")
 	workers := fs.Int("workers", 1, "number of concurrent tasks (use 1 for single-GPU basalt; 4-6 for -verify-only)")
+	resume := fs.Bool("resume", false, "resume an existing run directory, skipping task IDs already present in results.jsonl")
 	_ = fs.Parse(args)
 
 	specs, errs := task.LoadDir(*tasksDir)
@@ -202,7 +203,31 @@ func cmdRun(args []string) error {
 		KeepWorkdirs: *keepWorkdirs,
 	}
 
-	resultsFile, err := os.Create(filepath.Join(runDir, "results.jsonl"))
+	resultsPath := filepath.Join(runDir, "results.jsonl")
+	var priorResults []runner.TaskResult
+	doneIDs := map[string]bool{}
+	if *resume {
+		if existing, err := readResultsJSONL(resultsPath); err == nil {
+			for _, r := range existing {
+				doneIDs[r.TaskID] = true
+			}
+			priorResults = existing
+			fmt.Printf("Resuming %s: %d task(s) already completed\n", runDir, len(priorResults))
+		}
+	}
+
+	var pending []*task.Spec
+	for _, s := range filtered {
+		if !doneIDs[s.ID] {
+			pending = append(pending, s)
+		}
+	}
+
+	openFlags := os.O_CREATE | os.O_WRONLY | os.O_TRUNC
+	if *resume && len(priorResults) > 0 {
+		openFlags = os.O_CREATE | os.O_WRONLY | os.O_APPEND
+	}
+	resultsFile, err := os.OpenFile(resultsPath, openFlags, 0o644)
 	if err != nil {
 		return err
 	}
@@ -213,33 +238,34 @@ func cmdRun(args []string) error {
 	if numWorkers < 1 {
 		numWorkers = 1
 	}
-	if numWorkers > len(filtered) {
-		numWorkers = len(filtered)
+	if numWorkers > len(pending) && len(pending) > 0 {
+		numWorkers = len(pending)
 	}
 
-	results := make([]runner.TaskResult, len(filtered))
+	newResults := make([]runner.TaskResult, len(pending))
 	ctx := context.Background()
 	type job struct {
 		idx  int
 		spec *task.Spec
 	}
-	jobs := make(chan job, len(filtered))
-	for i, spec := range filtered {
+	jobs := make(chan job, len(pending))
+	for i, spec := range pending {
 		jobs <- job{idx: i, spec: spec}
 	}
 	close(jobs)
 
 	var outMu sync.Mutex
-	var completed int
+	completed := len(priorResults)
+	totalExpected := len(priorResults) + len(pending)
 	var wg sync.WaitGroup
-	for w := 0; w < numWorkers; w++ {
+	for w := 0; w < numWorkers && len(pending) > 0; w++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			for j := range jobs {
 				res := runner.RunTask(ctx, j.spec, opts)
 				outMu.Lock()
-				results[j.idx] = res
+				newResults[j.idx] = res
 				_ = enc.Encode(res)
 				completed++
 				status := "FAIL"
@@ -247,7 +273,7 @@ func cmdRun(args []string) error {
 					status = "PASS"
 				}
 				fmt.Printf("[%d/%d] %s (%s/%s): %s (turns=%d, comp_tok=%d, agent=%dms, verify=%dms)\n",
-					completed, len(filtered), j.spec.ID, j.spec.Category, j.spec.Difficulty,
+					completed, totalExpected, j.spec.ID, j.spec.Category, j.spec.Difficulty,
 					status, res.Turns, res.CompletionTokens, res.AgentDurationMs, res.VerifyDurationMs)
 				outMu.Unlock()
 			}
@@ -255,7 +281,8 @@ func cmdRun(args []string) error {
 	}
 	wg.Wait()
 
-	summary := runner.Summarize(results)
+	allResults := append(priorResults, newResults...)
+	summary := runner.Summarize(allResults)
 	sumBytes, _ := json.MarshalIndent(summary, "", "  ")
 	_ = os.WriteFile(filepath.Join(runDir, "summary.json"), append(sumBytes, '\n'), 0o644)
 
@@ -272,9 +299,18 @@ func cmdSummarize(args []string) error {
 		return fmt.Errorf("-file is required")
 	}
 
-	f, err := os.Open(*file)
+	results, err := readResultsJSONL(*file)
 	if err != nil {
 		return err
+	}
+	printSummary(runner.Summarize(results))
+	return nil
+}
+
+func readResultsJSONL(path string) ([]runner.TaskResult, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
 	}
 	defer f.Close()
 
@@ -288,15 +324,14 @@ func cmdSummarize(args []string) error {
 		}
 		var r runner.TaskResult
 		if err := json.Unmarshal([]byte(line), &r); err != nil {
-			return err
+			return nil, err
 		}
 		results = append(results, r)
 	}
 	if err := sc.Err(); err != nil {
-		return err
+		return nil, err
 	}
-	printSummary(runner.Summarize(results))
-	return nil
+	return results, nil
 }
 
 func printSummary(s runner.Summary) {
@@ -305,7 +340,7 @@ func printSummary(s runner.Summary) {
 	fmt.Printf("Avg turns:          %.2f\n", s.AvgTurns)
 	fmt.Printf("Avg comp tokens:    %.1f\n", s.AvgCompletionTokens)
 	fmt.Printf("Avg reasoning ch:   %.1f\n", s.AvgReasoningChars)
-	fmt.Printf("Edit 1st-try rate:  %.1f%% (%d calls, %d errors)\n", s.EditFirstTryRate*100, s.EditCallsTotal, s.EditErrorsTotal)
+	fmt.Printf("Edit 1st-try rate:  %.1f%% (%d edit calls, %d errors; %d write calls)\n", s.EditFirstTryRate*100, s.EditCallsTotal, s.EditErrorsTotal, s.WriteCallsTotal)
 
 	cats := make([]string, 0, len(s.ByCategory))
 	for k := range s.ByCategory {
