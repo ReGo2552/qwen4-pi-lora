@@ -1,0 +1,38 @@
+{
+  "name": "qwen4-pi-dense-r16",
+  "base_model": "Qwen/Qwen4-35B-A3B",
+  "load_in_4bit": true,
+  "ple_device": "cpu",
+  "fp32_router": true,
+  "use_autohalo": true,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "use_rslora": false,
+    "target_modules": [
+      "self_attn.q_proj",
+      "self_attn.k_proj",
+      "self_attn.v_proj",
+      "self_attn.o_proj",
+      "linear_attn.out_proj",
+      "mlp.shared_expert.down_proj"
+    ],
+    "target_parameters": null
+  },
+  "training": {
+    "max_seq_len": 16384,
+    "epochs": 2,
+    "learning_rate": 1.0e-4,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "per_device_batch_size": 1,
+    "grad_accum_steps": 16,
+    "lr_scheduler": "cosine",
+    "max_grad_norm": 1.0,
+    "optim": "paged_adamw_8bit",
+    "save_steps": 100,
+    "logging_steps": 5,
+    "seed": 42
+  }
+}
