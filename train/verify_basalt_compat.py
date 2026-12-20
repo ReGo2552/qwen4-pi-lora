@@ -172,9 +172,23 @@ def normalize_adapter(src_dir: Path, dst_dir: Path, dtype: str = "keep") -> dict
     dst_dir.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((src_dir / "adapter_config.json").read_text(encoding="utf-8"))
 
-    # Ensure target_modules is a JSON list
+    # Ensure target_modules is a JSON list and normalize any text-only `model.layers.` paths
     if isinstance(cfg.get("target_modules"), str):
         raise ValueError("Cannot auto-convert regex target_modules; pass explicit list in training config.")
+    if isinstance(cfg.get("target_modules"), list):
+        cfg["target_modules"] = [
+            m.replace("model.layers.", "model.language_model.layers.", 1)
+            if isinstance(m, str) and m.startswith("model.layers.")
+            else m
+            for m in cfg["target_modules"]
+        ]
+    if isinstance(cfg.get("target_parameters"), list):
+        cfg["target_parameters"] = [
+            m.replace("model.layers.", "model.language_model.layers.", 1)
+            if isinstance(m, str) and m.startswith("model.layers.")
+            else m
+            for m in cfg["target_parameters"]
+        ]
 
     tensors = load_file(str(src_dir / "adapter_model.safetensors"), device="cpu")
     out_tensors: dict[str, torch.Tensor] = {}

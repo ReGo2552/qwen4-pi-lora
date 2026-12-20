@@ -62,6 +62,7 @@ def main() -> int:
     ap.add_argument("--data", type=Path, required=True, help="Contrastive pairs JSONL (dataset/dpo/pairs.jsonl)")
     ap.add_argument("--output", type=Path, default=Path("outputs/simpo_v1"))
     ap.add_argument("--mask-empty-think", action="store_true")
+    ap.add_argument("--reasoning-effort", choices=["xhigh", "high", "low", "off"], default="high")
     ap.add_argument("--export-dtype", choices=["bf16", "fp16", "fp32"], default="bf16")
     args = ap.parse_args()
 
@@ -95,12 +96,14 @@ def main() -> int:
             tokenizer=tokenizer,
             max_seq_len=max_len,
             mask_empty_think=args.mask_empty_think,
+            reasoning_effort=args.reasoning_effort,
         )
         rejected = tokenize_sft_example(
             {"messages": row["rejected_messages"], "tools": tools},
             tokenizer=tokenizer,
             max_seq_len=max_len,
             mask_empty_think=args.mask_empty_think,
+            reasoning_effort=args.reasoning_effort,
         )
         if any(x != IGNORE_INDEX for x in chosen["labels"]) and any(x != IGNORE_INDEX for x in rejected["labels"]):
             pairs.append((chosen, rejected))
@@ -138,7 +141,14 @@ def main() -> int:
 
     for ep in range(epochs):
         rng.shuffle(pairs)
-        for chosen, rejected in pairs:
+        micro = 0
+        running_loss = 0.0
+        running_margin = 0.0
+        for idx, (chosen, rejected) in enumerate(pairs):
+            is_last_in_epoch = idx == len(pairs) - 1
+            remaining_in_epoch = len(pairs) - (idx - (micro % grad_accum))
+            effective_accum = min(grad_accum, remaining_in_epoch)
+
             c_ids = torch.tensor([chosen["input_ids"]], dtype=torch.long, device=device)
             c_mask = torch.tensor([chosen["attention_mask"]], dtype=torch.long, device=device)
             c_lbl = torch.tensor([chosen["labels"]], dtype=torch.long, device=device)
@@ -157,28 +167,28 @@ def main() -> int:
                 margin = c_lp - r_lp
                 simpo_loss = -F.logsigmoid(beta * (margin - gamma_ratio)).mean()
                 nll_loss = -c_lp.mean()
-                loss = (simpo_loss + sft_weight * nll_loss) / grad_accum
+                loss = (simpo_loss + sft_weight * nll_loss) / effective_accum
 
             loss.backward()
-            running_loss += float(loss.item() * grad_accum)
+            running_loss += float(loss.item() * effective_accum)
             running_margin += float(margin.mean().item())
             micro += 1
 
-            if micro % grad_accum == 0:
+            if micro % grad_accum == 0 or is_last_in_epoch:
                 torch.nn.utils.clip_grad_norm_(trainable_params, float(scfg.get("max_grad_norm", 1.0)))
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad()
                 global_step += 1
 
-                if global_step % int(scfg.get("logging_steps", 5)) == 0:
+                if global_step % int(scfg.get("logging_steps", 5)) == 0 or is_last_in_epoch:
                     log.info(
                         "epoch=%d step=%d/%d loss=%.4f margin=%.4f lr=%.2e",
                         ep + 1,
                         global_step,
                         total_opt_steps,
-                        running_loss / grad_accum,
-                        running_margin / grad_accum,
+                        running_loss / effective_accum,
+                        running_margin / effective_accum,
                         scheduler.get_last_lr()[0],
                     )
                 running_loss = 0.0

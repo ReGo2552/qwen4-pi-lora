@@ -70,6 +70,7 @@ class AssistantOnlyDataset:
         tokenizer: Any,
         max_seq_len: int,
         mask_empty_think: bool,
+        reasoning_effort: str | None = "high",
     ):
         self.items: list[dict[str, list[int]]] = []
         skipped_empty = 0
@@ -79,6 +80,7 @@ class AssistantOnlyDataset:
                 tokenizer=tokenizer,
                 max_seq_len=max_seq_len,
                 mask_empty_think=mask_empty_think,
+                reasoning_effort=reasoning_effort,
             )
             if any(lbl != IGNORE_INDEX for lbl in ex["labels"]):
                 self.items.append(ex)
@@ -117,7 +119,12 @@ class PadCollator:
         }
 
 
-def inspect_sample(sample: dict[str, Any], cfg: dict[str, Any], mask_empty_think: bool) -> None:
+def inspect_sample(
+    sample: dict[str, Any],
+    cfg: dict[str, Any],
+    mask_empty_think: bool,
+    reasoning_effort: str | None = "high",
+) -> None:
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(cfg["base_model"], trust_remote_code=True)
@@ -126,6 +133,7 @@ def inspect_sample(sample: dict[str, Any], cfg: dict[str, Any], mask_empty_think
         tokenizer=tok,
         max_seq_len=int(cfg["training"]["max_seq_len"]),
         mask_empty_think=mask_empty_think,
+        reasoning_effort=reasoning_effort,
     )
     stats = summarize_mask(ex["input_ids"], ex["labels"])
     print("Mask summary:", json.dumps(stats, indent=2))
@@ -160,7 +168,13 @@ def main() -> int:
     ap.add_argument(
         "--mask-empty-think",
         action="store_true",
-        help="Mask `<think>\\n\\n</think>\\n` placeholders on action-only turns without reasoning_content",
+        help="Mask empty `<think></think>` closing tokens on action-only turns without reasoning_content",
+    )
+    ap.add_argument(
+        "--reasoning-effort",
+        choices=["xhigh", "high", "low", "off"],
+        default="high",
+        help="Qwen4ChatEncoder reasoning_effort level (default: high, matching basalt runtime)",
     )
     ap.add_argument("--inspect-sample", type=int, default=-1, help="Inspect mask for sample index N and exit")
     ap.add_argument("--export-dtype", choices=["bf16", "fp16", "fp32"], default="bf16")
@@ -176,7 +190,12 @@ def main() -> int:
         raise ValueError("No training samples loaded.")
 
     if args.inspect_sample >= 0:
-        inspect_sample(samples[args.inspect_sample], cfg, mask_empty_think=args.mask_empty_think)
+        inspect_sample(
+            samples[args.inspect_sample],
+            cfg,
+            mask_empty_think=args.mask_empty_think,
+            reasoning_effort=args.reasoning_effort,
+        )
         return 0
 
     random.Random(int(tcfg.get("seed", 42))).shuffle(samples)
@@ -188,12 +207,19 @@ def main() -> int:
     log.info("Model loaded: %s", meta)
     model = attach_basalt_lora(model, cfg)
 
-    log.info("Tokenizing %d samples (max_seq_len=%d, mask_empty_think=%s)...", len(samples), tcfg["max_seq_len"], args.mask_empty_think)
+    log.info(
+        "Tokenizing %d samples (max_seq_len=%d, mask_empty_think=%s, reasoning_effort=%s)...",
+        len(samples),
+        tcfg["max_seq_len"],
+        args.mask_empty_think,
+        args.reasoning_effort,
+    )
     train_ds = AssistantOnlyDataset(
         samples=samples,
         tokenizer=tokenizer,
         max_seq_len=int(tcfg["max_seq_len"]),
         mask_empty_think=args.mask_empty_think,
+        reasoning_effort=args.reasoning_effort,
     )
     if len(train_ds) == 0:
         raise ValueError("Dataset has 0 usable examples after tokenization.")
