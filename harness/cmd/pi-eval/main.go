@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"qwen4-pi-lora/harness/internal/contract"
@@ -149,6 +150,7 @@ func cmdRun(args []string) error {
 	runName := fs.String("name", "", "run folder name (default timestamp)")
 	verifyOnly := fs.Bool("verify-only", false, "skip agent and only run verify.sh on starter workspace")
 	keepWorkdirs := fs.Bool("keep-workdirs", false, "keep temporary workspaces after verification")
+	workers := fs.Int("workers", 1, "number of concurrent tasks (use 1 for single-GPU basalt; 4-6 for -verify-only)")
 	_ = fs.Parse(args)
 
 	specs, errs := task.LoadDir(*tasksDir)
@@ -207,21 +209,51 @@ func cmdRun(args []string) error {
 	defer resultsFile.Close()
 	enc := json.NewEncoder(resultsFile)
 
-	var results []runner.TaskResult
-	ctx := context.Background()
-	for i, spec := range filtered {
-		fmt.Printf("[%d/%d] Running %s (%s/%s)... ", i+1, len(filtered), spec.ID, spec.Category, spec.Difficulty)
-		res := runner.RunTask(ctx, spec, opts)
-		results = append(results, res)
-		_ = enc.Encode(res)
-
-		status := "FAIL"
-		if res.Passed {
-			status = "PASS"
-		}
-		fmt.Printf("%s (turns=%d, comp_tok=%d, agent=%dms, verify=%dms)\n",
-			status, res.Turns, res.CompletionTokens, res.AgentDurationMs, res.VerifyDurationMs)
+	numWorkers := *workers
+	if numWorkers < 1 {
+		numWorkers = 1
 	}
+	if numWorkers > len(filtered) {
+		numWorkers = len(filtered)
+	}
+
+	results := make([]runner.TaskResult, len(filtered))
+	ctx := context.Background()
+	type job struct {
+		idx  int
+		spec *task.Spec
+	}
+	jobs := make(chan job, len(filtered))
+	for i, spec := range filtered {
+		jobs <- job{idx: i, spec: spec}
+	}
+	close(jobs)
+
+	var outMu sync.Mutex
+	var completed int
+	var wg sync.WaitGroup
+	for w := 0; w < numWorkers; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for j := range jobs {
+				res := runner.RunTask(ctx, j.spec, opts)
+				outMu.Lock()
+				results[j.idx] = res
+				_ = enc.Encode(res)
+				completed++
+				status := "FAIL"
+				if res.Passed {
+					status = "PASS"
+				}
+				fmt.Printf("[%d/%d] %s (%s/%s): %s (turns=%d, comp_tok=%d, agent=%dms, verify=%dms)\n",
+					completed, len(filtered), j.spec.ID, j.spec.Category, j.spec.Difficulty,
+					status, res.Turns, res.CompletionTokens, res.AgentDurationMs, res.VerifyDurationMs)
+				outMu.Unlock()
+			}
+		}()
+	}
+	wg.Wait()
 
 	summary := runner.Summarize(results)
 	sumBytes, _ := json.MarshalIndent(summary, "", "  ")

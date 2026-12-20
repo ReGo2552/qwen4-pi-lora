@@ -2,8 +2,11 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",

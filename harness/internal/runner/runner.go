@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -327,12 +328,37 @@ func runAgentLocal(ctx context.Context, spec *task.Spec, workDir, taskOutDir, pr
 
 func runVerifyLocal(ctx context.Context, verifyDir, workDir string) ([]byte, int, error) {
 	absVerify, _ := filepath.Abs(verifyDir)
+	absWork, _ := filepath.Abs(workDir)
 	script := filepath.Join(absVerify, "verify.sh")
-	cmd := exec.CommandContext(ctx, "bash", script)
+	bashBin := findLocalBash()
+	if runtime.GOOS == "windows" {
+		absVerify = filepath.ToSlash(absVerify)
+		absWork = filepath.ToSlash(absWork)
+		script = filepath.ToSlash(script)
+	}
+	cmd := exec.CommandContext(ctx, bashBin, script)
 	cmd.Dir = workDir
-	cmd.Env = append(os.Environ(), "VERIFY_DIR="+absVerify, "WORKSPACE_DIR="+workDir)
+	cmd.Env = append(os.Environ(),
+		"VERIFY_DIR="+absVerify,
+		"WORKSPACE_DIR="+absWork,
+	)
 	out, err := cmd.CombinedOutput()
 	return out, exitCode(err), err
+}
+
+func findLocalBash() string {
+	if runtime.GOOS == "windows" {
+		candidates := []string{
+			`C:\Program Files\Git\bin\bash.exe`,
+			`C:\Program Files\Git\usr\bin\bash.exe`,
+		}
+		for _, c := range candidates {
+			if st, err := os.Stat(c); err == nil && !st.IsDir() {
+				return c
+			}
+		}
+	}
+	return "bash"
 }
 
 func reconstructMessages(turns []contract.TurnRecord) []contract.ChatMessage {
