@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/corner-tiles.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/corner-tiles.js",
+            "edits": [
+              {
+                "oldText": "  for(let y=0;y<=4;y++)for(let x=0;x<4;x++){",
+                "newText": "  for(let y=0;y<=4;y++)for(let x=0;x<=4;x++){"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check corner-tiles.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `corner-tiles.js` для «Notched tiles».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

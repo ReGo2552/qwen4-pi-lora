@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0003",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "tables",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "A mechanical counter has wheels of different sizes. digits and bases run from most to least significant, with valid digits and bases >=2. Apply the signed integer delta, wrapping the whole register including underflow. Return the new digits at the original width; carry and borrow must cross every wheel. Keep the CLI stdin mode, the --batch importer and the named export run compatible."
+}

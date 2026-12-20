@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0019",
+  "category": "go",
+  "tags": [
+    "roman_press",
+    "canonical-notation",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A bookbinder needs canonical Roman numerals (uppercase I,V,X,L,C,D,M only). Accept exactly the standard subtractive notation for 1..3999 and emit the decimal page number. Reject forms such as IIII, IC, and repeated subtractive groups. Do not silently normalize invalid lettering. Repair roman_press.go without changing the existing CLI. Keep FolioNumber and the public tests."
+}

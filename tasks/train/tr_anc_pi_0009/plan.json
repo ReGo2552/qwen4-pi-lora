@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' mat-crop.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mat-crop.mjs",
+            "offset": 22,
+            "limit": 6
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mat-crop.mjs",
+            "edits": [
+              {
+                "oldText": "const k = Math.min(Math.round(width/rw),Math.round(height/rh));",
+                "newText": "const k = Math.min(Math.floor(width/rw),Math.floor(height/rh));"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check mat-crop.mjs && node --check cli.mjs && node sample.test.mjs && node cli.mjs --sample mat-crop",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил команду `mat-crop` в `mat-crop.mjs`.\nИнтерфейс остальных команд не менялся.\nСинтаксис и `node sample.test.mjs` проверены."
+    }
+  ]
+}

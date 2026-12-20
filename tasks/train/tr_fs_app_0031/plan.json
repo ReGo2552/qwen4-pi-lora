@@ -1,0 +1,95 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sunlit_bench.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sunlit_bench.go",
+            "edits": [
+              {
+                "oldText": "\t\tif sum >= best {\n",
+                "newText": "\t\tif sum > best {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const ticket = revision++;",
+                "newText": "const ticket = ++revision;"
+              },
+              {
+                "oldText": "document.querySelector(\"#pins\").replaceChildren(item);",
+                "newText": "document.querySelector(\"#pins\").append(item);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: sunlit_bench.go обрабатывает данные для «Солнечный подоконник».\nui/desk.js показывает последний ответ /api/sunlit-bench.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

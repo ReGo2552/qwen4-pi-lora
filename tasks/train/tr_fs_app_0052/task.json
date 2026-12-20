@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0052",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "new_feature",
+    "cube-display",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Перекат кубика». Кубик изначально подписан: верх T, низ B, север N, юг S, запад W, восток E. Каждая команда N/S/E/W — перекат на соседнюю клетку: прежний верх оказывается на указанной стороне. Печатай верх после каждой команды без разделителей; остальные символы не дают шага.\n\nGET /api/cube-display. Query parameter source; JSON response {preview:string}. Форма #work, поле #cube-display-source, результат #cube-display-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"NNNN\" → \"SBNT\". Сохрани оболочку; добавь cube_display.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Флажок #line-mode включает отдельный список #line-view: по одному li на строку результата, включая пустую; в выключенном состоянии список пуст."
+}

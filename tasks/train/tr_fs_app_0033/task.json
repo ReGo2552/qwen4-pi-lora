@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0033",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "toggle-galton",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Toggle pegboard. The first number is how many balls (0..100) to drop. The second line gives 1..8 levels as consecutive lines of L/R pegs, row widths 1,2,... . Each ball starts at column 0: a peg routes L to the same column, R to the next, then flips for the next ball. Report ball counts for all exit bins. Malformed boards or counts read invalid.\n\nPOST /api/toggle-galton. JSON request {paper:string}; JSON response {result:string}. Submit #work with #toggle-galton-source; replace #toggle-galton-result with the entire new server result on every run. Example: \"4\\nL\\nLL\" → \"1 2 1\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Ctrl+Enter in the source field submits the same request as the button without inserting a newline."
+}

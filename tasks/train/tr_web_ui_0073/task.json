@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0073",
+  "category": "web",
+  "tags": [
+    "journal",
+    "tie-break",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Model one table-tennis game up to eleven with a lead of at least two. Red or Blue awards one point unless a winner has already been declared; later clicks must leave the score frozen. New starts at 0:0. Show “red:blue / playing”, or the winning colour in lowercase instead of playing. Preserve the controls and sample reset; fix the existing local project."
+}

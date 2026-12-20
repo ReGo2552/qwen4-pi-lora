@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ink-cure.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ink-cure.js",
+            "edits": [
+              {
+                "oldText": "   if(op==='coat' && left<=1){coats++;left=2;}",
+                "newText": "   if(op==='coat' && left>0){coats++;left=2;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ink-cure.js",
+            "edits": [
+              {
+                "oldText": "   if(op==='coat' && left>0){coats++;left=2;}",
+                "newText": "   if(op==='coat' && left===0){coats++;left=2;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ink-cure.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `ink-cure.js` for Drying rack.\nKept the browser panel and sample reset intact.\nBoth scripts pass `node --check`; `node smoke.cjs` passes."
+    }
+  ]
+}

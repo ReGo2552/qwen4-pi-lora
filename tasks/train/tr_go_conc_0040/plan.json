@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dryrelease.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/acceptance_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dryrelease.go",
+            "edits": [
+              {
+                "oldText": "\t\tif r.Due < n {\n",
+                "newText": "\t\tif r.Due <= n {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `dryrelease.go`.\nГотовность включает текущую смену независимо от положения в очереди.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

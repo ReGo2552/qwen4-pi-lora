@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/splicestop.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/acceptance_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/splicestop.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tfor j := 0; j < i; j++ {\n",
+                "newText": "\t\t\tfor j := 0; j <= i; j++ {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `splicestop.go`.\nРазделитель входит в выдачу закрытой пачки.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0046",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "scratch-lifetime",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A drawing pad lends one scratch byte slice to an annotator callback; callers may queue with a context. Release and clear it on normal return, error and panic. Preserve the callback error or panic; the next user must see zeros. Preserve the API and check for races and blocked goroutines."
+}

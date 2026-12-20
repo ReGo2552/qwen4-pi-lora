@@ -1,0 +1,65 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/BRIEF.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/idlers.js",
+            "content": "'use strict';\n\n// Standalone model, shared by the browser and the local sample check.\nfunction calculate(source, setting) {\n  const driver=Number(source),follower=Number(setting);\n  if([driver,follower].some(n=>!Number.isInteger(n)||n<3||n>200))return 'invalid';\n  const rpm=-120*driver/follower;\n  return rpm.toFixed(1)+' rpm';\n}\n\nif (typeof module !== 'undefined') module.exports = { calculate };\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script>window.calculate = () => \"not connected\";</script>",
+                "newText": "<script defer src=\"idlers.js\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check idlers.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `idlers.js` для «Gear demonstrator».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

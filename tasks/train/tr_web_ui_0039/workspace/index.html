@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Gallery spiral</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="spiral-reader.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Tile instrument</p>
+      <h1>Gallery spiral</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Walk spiral</h2>
+        <form>
+          <fieldset><legend>Tagged cards</legend><div id="board" aria-label="Tagged cards"></div></fieldset>
+        <label>forward / reverse<input id="setting" value="forward"></label>
+        <div class="controls"><button type="submit">Walk spiral</button><button type="reset">Clear board</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Visit numbers</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Gallery spiral: <code>none</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

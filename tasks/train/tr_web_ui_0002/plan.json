@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/warp-pick.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/warp-pick.js",
+            "edits": [
+              {
+                "oldText": "  const active = new Set(raised.slice(0, 1));",
+                "newText": "  const active = new Set(raised);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check warp-pick.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `warp-pick.js` для «Weaver’s shed».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0033",
+  "category": "web",
+  "tags": [
+    "board",
+    "paper-maze",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Count paths from A1 to D4 on the four-by-four paper by moving right and down only. Active cells are blocked, including either endpoint. In “diag” mode a down-right diagonal is also permitted; in “plain” mode it is not. Count routes, not reachable squares; unknown mode prints “invalid”. Preserve the controls and sample reset; fix the existing local project."
+}

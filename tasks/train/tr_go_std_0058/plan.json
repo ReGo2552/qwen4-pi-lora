@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_endpoint.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_endpoint_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "preview_endpoint.go",
+            "edits": [
+              {
+                "oldText": "\t\thost, port, e := net.SplitHostPort(strings.Trim(v, \"[]\"))\n",
+                "newText": "\t\thost, port, e := net.SplitHostPort(v)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "EndpointCards: preview_endpoint.go обновлён.\nСохранить скобки IPv6 до вызова SplitHostPort.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

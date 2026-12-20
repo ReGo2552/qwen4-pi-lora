@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0036",
+  "category": "go",
+  "tags": [
+    "ascii85_tail",
+    "encoding-ascii85",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "The spooler’s plain ASCII85 samples omit the optional Adobe delimiters and may contain z or whitespace. Convert their decoded bytes to lowercase hexadecimal, including a final 2..4-character partial group. Reject invalid data; do not pad the last group to four bytes in the output. Repair ascii85_tail.go without changing the existing CLI. Keep SpoolHex and the public tests."
+}

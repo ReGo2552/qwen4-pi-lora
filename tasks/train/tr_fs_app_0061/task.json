@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0061",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "tuning-fork",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Стробоскоп для камертона». Две положительные частоты f и d (Гц): f — частота колебаний метки, d — число кадров в секунду. Определи видимую знаковую частоту: вычитай или прибавляй d, пока ответ не окажется в интервале (−d/2, d/2]; ровно половину выбирай положительной. Выведи целое число, при ошибке формата invalid.\n\nGET /api/tuning-fork. Query parameter trace; finite text/event-stream: event line with JSON {result:string} per output line, then complete. Форма #work, поле #tuning-fork-source, результат #tuning-fork-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"15 10\" → \"5\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Кнопка #clip сохраняет текущий результат новым li в #pins; прежние заметки и повторные нажатия не теряются."
+}

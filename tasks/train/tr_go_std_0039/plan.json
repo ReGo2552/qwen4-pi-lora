@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "record_separator.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "record_separator_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "record_separator.go",
+            "edits": [
+              {
+                "oldText": "\tif len(chunks) > 1 {\n",
+                "newText": "\tif p[len(p)-1] == 0x1e {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated SeparatedSizes in record_separator.go.\nDrop only the terminator-created suffix, not an unterminated record.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

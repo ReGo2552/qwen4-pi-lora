@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0023",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "touch-cell",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Embossed dot card. A cell has two columns: dots 1,2,3 down the left and 4,5,6 down the right. Mark the digits present in the input with #, absent ones with ., and draw three two-character lines. Ignore non-digits, 0,7..9 and repeated dots.\n\nPOST /api/touch-cell. JSON request {sheet:string}; JSON response {answer:string}. Submit #work with #touch-cell-source; replace #touch-cell-result with the entire new server result on every run. Example: \"145\" → \"##\\n.#\\n..\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. The #save-text button downloads the latest response verbatim in UTF-8 as touch-cell.txt, without a trailing newline."
+}

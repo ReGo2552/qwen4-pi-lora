@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0030",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "jq-filter",
+    "bash",
+    "local-records"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "A local label printer needs the shortest distinguishing abbreviation of every distinct lower-case name in the list. Append a literal dot terminator to each name before comparing prefixes: when one whole name starts another, the terminator can be part of its abbreviation. The result is a list of strings in input order. A singleton uses its first letter; names are nonempty and contain no dots. Keep `bash shortest-mark.sh` as the entry point; --lines must handle consecutive JSON values independently."
+}

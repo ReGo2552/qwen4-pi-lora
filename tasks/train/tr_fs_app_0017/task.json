@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0017",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "edit_existing",
+    "sightline-rank",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Parade sight lines. People stand in a line. Each person looks right and counts everyone up to and including the first person at least as tall as themselves, or everyone remaining if nobody blocks the view. Given heights as nonnegative integers, output counts in line order separated by spaces. Equal heights block; the last person sees nobody.\n\nGET /api/sightline-rank. Query parameter paper; JSON response {preview:string}. Submit #work with #sightline-rank-source; replace #sightline-rank-result with the entire new server result on every run. Example: \"4 2 2 5\" → \"3 1 1 0\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax."
+}

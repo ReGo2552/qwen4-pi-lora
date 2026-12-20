@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pantry_cookie.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pantry_cookie_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pantry_cookie.go",
+            "edits": [
+              {
+                "oldText": "    http.SetCookie(w, &http.Cookie{Name: \"tone\", Value: tone, Path: \"/\", MaxAge: 86400, SameSite: http.SameSiteLaxMode})\n",
+                "newText": "\thttp.SetCookie(w, &http.Cookie{Name: \"tone\", Value: tone, Path: \"/notes\", MaxAge: 86400, SameSite: http.SameSiteLaxMode})\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pantry_cookie.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pantry_cookie.go",
+            "edits": [
+              {
+                "oldText": "\thttp.SetCookie(w, &http.Cookie{Name: \"tone\", Value: tone, Path: \"/\", MaxAge: 86400, SameSite: http.SameSiteLaxMode})\n",
+                "newText": "\thttp.SetCookie(w, &http.Cookie{Name: \"tone\", Value: tone, Path: \"/notes\", MaxAge: 86400, SameSite: http.SameSiteLaxMode})\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ThemeCookie: pantry_cookie.go обновлён.\nОграничить cookie оформления областью /notes.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

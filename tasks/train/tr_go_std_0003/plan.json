@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pilot_fader.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pilot_fader_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pilot_fader.go",
+            "edits": [
+              {
+                "oldText": "\ttenths := (v * 1000) / 255\n",
+                "newText": "\ttenths := (v*1000 + 127) / 255\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated FaderLabel in pilot_fader.go.\nRound once in integer tenths before formatting.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/press_sheets.go",
+            "content": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\ntype pageSpec struct {\n\tRef  string `json:\"ref\"`\n\tKind string `json:\"kind\"`\n}\n\nfunc init() {\n\tmount = func(m *http.ServeMux) {\n\t\tm.HandleFunc(\"GET /api/print-preview\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\ted := r.URL.Query().Get(\"edition\")\n\t\t\tvar pages []pageSpec\n\t\t\tswitch ed {\n\t\t\tcase \"A\":\n\t\t\t\tpages = []pageSpec{{\"G3\", \"gloss\"}, {\"M1\", \"matte\"}, {\"G1\", \"gloss\"}}\n\t\t\tcase \"B\":\n\t\t\t\tpages = []pageSpec{{\"M4\", \"matte\"}, {\"G2\", \"gloss\"}}\n\t\t\tdefault:\n\t\t\t\thttp.Error(w, \"unknown edition\", 400)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\t\tjson.NewEncoder(w).Encode(map[string][]pageSpec{\"pages\": pages})\n\t\t})\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const edition=document.querySelector(\"#edition\"), filter=document.querySelector(\"#filter\");\nconst view=document.querySelector(\"#screen ol\"), sheets=document.querySelector(\"#paper ol\");\nlet pages=[], generation=0;\nfunction fill(list, rows) {\n  list.replaceChildren(...rows.map(p=>{const el=document.createElement(\"li\");el.textContent=p.ref;return el}));\n}\nfunction render() {\n  fill(view,pages.filter(p=>filter.value===\"all\"||p.kind===filter.value));\n  fill(sheets,pages);\n}\nasync function load() {\n  const turn=++generation;\n  const r=await fetch(\"/api/print-preview?\"+new URLSearchParams({edition:edition.value}));\n  if(!r.ok)return;\n  const dto=await r.json();if(turn!==generation)return;\n  pages=dto.pages;\n  render();\n}\nedition.addEventListener(\"change\",load);filter.addEventListener(\"change\",render);\nwindow.addEventListener(\"beforeprint\",()=>document.body.classList.add(\"proofing\"));\nwindow.addEventListener(\"afterprint\",()=>document.body.classList.remove(\"proofing\"));\nload();\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: press_sheets.go и ui/desk.js реализуют контракт «Экран каталога и листы печати».\nПечать показывает все листы в порядке тиража; при возврате на экран выбранный фильтр сохраняется.\nПроверены node --check, go vet и тест Go с -race."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0079",
+  "category": "go",
+  "tags": [
+    "weighted_pivot",
+    "weighted-median",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A scale reader receives integer samples as value:weight, separated by whitespace. Weight is a positive integer; total weight and each absolute value must be at most one million. Return the lower weighted median: the first value in ascending order whose cumulative weight reaches at least half the total. Ties on an even total select the lower sample; an empty input or invalid value is an error. Repair weighted_pivot.go without changing the existing CLI. Keep WeightedPivot and the public tests."
+}

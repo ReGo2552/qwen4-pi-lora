@@ -1,0 +1,107 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; head -n 8 -- 'sample document.txt'",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.sh"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review.mjs",
+            "offset": 22,
+            "limit": 22
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "make-order-only.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "make-order-only-fields.mjs",
+            "content": "export function decode(source) {\n  const result={normal:[],orderOnly:[]};\n  let group='normal', word='', protectedPart=false;\n  const flush=()=>{\n    if (word==='|' && !protectedPart) group='orderOnly';\n    else if (word.length) result[group].push(word);\n    word=''; protectedPart=false;\n  };\n  for (let i=0;i<source.length;i++) {\n    const c=source[i];\n    if (c==='\\\\' && i+1<source.length) {word+=source[++i];protectedPart=true;continue;}\n    if (c==='#') break;\n    if (/\\s/.test(c)) {flush();continue;}\n    word+=c;\n  }\n  flush();\n  return result;\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "make-order-only.mjs",
+            "edits": [
+              {
+                "oldText": "const [a,b='']=source.split('|'); return {normal:a.trim().split(/\\s+/).filter(Boolean),orderOnly:b.trim().split(/\\s+/).filter(Boolean)};",
+                "newText": "return decode(source);"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "make-order-only.mjs",
+            "edits": [
+              {
+                "oldText": "// Optional field decoder.",
+                "newText": "import { decode } from './make-order-only-fields.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n inspect.sh && node --check make-order-only.mjs && node public.test.mjs && bash inspect.sh -- 'sample document.txt'",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated the `make-order-only` parser in `make-order-only.mjs`.\n`node public.test.mjs` passed.\n`inspect.sh` processed the sample file."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0049",
+  "category": "go",
+  "tags": [
+    "go_build_tags",
+    "go-build-constraint",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A Go documentation mirror opens exactly the source file At in fs.FS. Read its leading //go:build expression, if any, before the package clause; evaluate it with the comma-separated enabled tags in Key. Output included or skipped. Blank lines and ordinary leading comments are allowed. A malformed or repeated //go:build line is an error. Tags not listed are false. Repair go_build_tags.go without changing the existing CLI. Keep MirrorBuild and the public tests."
+}

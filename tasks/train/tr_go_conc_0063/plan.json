@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/claytrials_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/claytrials.go",
+            "content": "package claytrials\n\nimport (\n\t\"slices\"\n\t\"sync\"\n)\n\nfunc init() { scoreTrials = scoreIsolated }\n\nfunc scoreIsolated(shape []int, tests []Trial) []int {\n\tscores := make([]int, len(tests))\n\tvar wg sync.WaitGroup\n\tfor i, test := range tests {\n\t\twg.Add(1)\n\t\tgo func(j int, run Trial) { defer wg.Done(); private := slices.Clone(shape); scores[j] = run(private) }(i, test)\n\t}\n\twg.Wait()\n\treturn scores\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Changed `claytrials.go`.\nEach trial runs on a private shape and records its score at its own index.\nChecks passed: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

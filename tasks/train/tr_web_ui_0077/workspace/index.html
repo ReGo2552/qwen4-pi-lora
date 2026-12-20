@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Exposure desk</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="camera-ev.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Exposure desk</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Meter exposure</h2>
+        <form>
+          <label>Aperture number<input id="dial-a" aria-label="Aperture number" type="number" step="any" value="1"></label>
+        <label>Shutter (ms)<input id="dial-b" aria-label="Shutter (ms)" type="number" step="any" value="1000"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Meter exposure</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Exposure value</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Exposure desk: <code>0.00 EV</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

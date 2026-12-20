@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serpentine_tile.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serpentine_tile_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "serpentine_tile.go",
+            "edits": [
+              {
+                "oldText": "\tif row%2 == 0 {\n",
+                "newText": "\tif row%2 == 1 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "TilePosition: serpentine_tile.go обновлён.\nРазвернуть координату только в нечётной строке.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

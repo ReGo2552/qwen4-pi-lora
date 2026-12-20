@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0027",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "edit_existing",
+    "vowel-lamp",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Vowel lamp strip. Each ASCII word lights one lamp for each contiguous group of a,e,i,o,u in the word, case-insensitive. Other characters, including y and punctuation, separate groups. Report a space-separated count per whitespace-delimited word. No words means no output.\n\nGET /api/vowel-lamp. Query parameter entry; JSON response {caption:string}. Submit #work with #vowel-lamp-source; replace #vowel-lamp-result with the entire new server result on every run. Example: \"sea quiet sky\" → \"1 1 0\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Ctrl+Enter in the source field submits the same request as the button without inserting a newline."
+}

@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/bikeshuffle_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/bikeshuffle.go",
+            "content": "package bikeshuffle\n\nfunc init() { exchangeStands = exchangePair }\n\nfunc exchangePair(a *Row, i, j int) bool {\n\tif i < 0 || j < 0 || i >= len(a.slots) || j >= len(a.slots) {\n\t\treturn false\n\t}\n\tif i == j {\n\t\treturn true\n\t}\n\tlo, hi := min(i, j), max(i, j)\n\tl, r := &a.slots[lo], &a.slots[hi]\n\tl.mu.Lock()\n\tdefer l.mu.Unlock()\n\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tl.label, r.label = r.label, l.label\n\treturn true\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `bikeshuffle.go`.\nОбмен берёт замки в порядке индексов, а совпадающий индекс обрабатывается без повторной блокировки.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

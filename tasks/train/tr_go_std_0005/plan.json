@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tone_word_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "tone_word.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { convertNoteNumber = NoteNumberRecord }\n\nfunc NoteNumberRecord(input string) (string, error) {\n\n\ts := strings.TrimSpace(input)\n\tif len(s) < 2 || len(s) > 3 {\n\t\treturn \"\", fmt.Errorf(\"bad note\")\n\t}\n\tbase, ok := map[byte]int{'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}[s[0]]\n\tif !ok {\n\t\treturn \"\", fmt.Errorf(\"bad pitch\")\n\t}\n\toct := s[len(s)-1]\n\tif oct < '0' || oct > '8' {\n\t\treturn \"\", fmt.Errorf(\"bad octave\")\n\t}\n\tif len(s) == 3 {\n\t\tswitch s[1] {\n\t\tcase '#':\n\t\t\tbase++\n\t\tcase 'b':\n\t\t\tbase--\n\t\tdefault:\n\t\t\treturn \"\", fmt.Errorf(\"bad accidental\")\n\t\t}\n\t}\n\treturn strconv.Itoa(12*(int(oct-'0')+1) + base), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "NoteNumber: tone_word.go обновлён.\nЗарегистрировать преобразователь нот и учесть переход между октавами.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

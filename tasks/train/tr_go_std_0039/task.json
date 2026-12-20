@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0039",
+  "category": "go",
+  "tags": [
+    "record_separator",
+    "record-framing",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A measurement tape uses ASCII record separator (0x1e), not LF. Output the lengths in bytes of records separated by commas, keeping empty interior records. A final separator ends the last record without creating an extra one; blank input has no records. Newlines and multibyte text belong to the payload. Repair record_separator.go without changing the existing CLI. Keep SeparatedSizes and the public tests."
+}

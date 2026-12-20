@@ -1,0 +1,121 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/line_game.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/line_game.go",
+            "edits": [
+              {
+                "oldText": "    score(a[0][0], a[1][1], a[2][2])\n\tscore(a[0][0], a[1][1], a[2][2])\n",
+                "newText": "\tscore(a[0][0], a[1][1], a[2][2])\n\tscore(a[0][2], a[1][1], a[2][0])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/line_game.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/line_game.go",
+            "edits": [
+              {
+                "oldText": "\tscore(a[0][0], a[1][1], a[2][2])\n\tscore(a[0][0], a[1][1], a[2][2])\n",
+                "newText": "\tscore(a[0][0], a[1][1], a[2][2])\n\tscore(a[0][2], a[1][1], a[2][0])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const ticket = revision++;",
+                "newText": "const ticket = ++revision;"
+              },
+              {
+                "oldText": "document.querySelector(\"#pins\").replaceChildren(item);",
+                "newText": "document.querySelector(\"#pins\").append(item);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: line_game.go обрабатывает данные для «Линии на игровом поле».\nui/desk.js показывает последний ответ /api/line-game.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

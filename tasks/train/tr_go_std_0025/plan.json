@@ -1,0 +1,85 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mora_meter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "mora_meter.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { convertKeyDuration = KeyDurationRecord }\n\nfunc KeyDurationRecord(input string) (string, error) {\n\n\tif input == \"\" {\n\t\treturn \"0\", nil\n\t}\n\twords := strings.Split(input, \"/\")\n\tticks := 0\n\tfor i, w := range words {\n\t\tif w == \"\" {\n\t\t\treturn \"\", fmt.Errorf(\"empty bar\")\n\t\t}\n\t\tif i > 0 {\n\t\t\tticks += 3\n\t\t}\n\t\tfor j, c := range w {\n\t\t\tif j > 0 {\n\t\t\t\tticks++\n\t\t\t}\n\t\t\tswitch c {\n\t\t\tcase '.':\n\t\t\t\tticks++\n\t\t\tcase '-':\n\t\t\t\tticks += 3\n\t\t\tdefault:\n\t\t\t\treturn \"\", fmt.Errorf(\"bad mark\")\n\t\t\t}\n\t\t}\n\t}\n\treturn strconv.Itoa(ticks), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mora_meter.go",
+            "edits": [
+              {
+                "oldText": "\t\tif i > 0 {\n\t\t\tticks += 3\n",
+                "newText": "\t\tif i > 0 {\n\t\t\tticks += 7\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "KeyDuration: mora_meter.go обновлён.\nРазделить интервалы внутри такта и между тактами.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0070",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "model-carts",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Tabletop cart meeting. Read four integers: position and velocity of cart A, then position and velocity of cart B, on an unlimited straight track. Report the earliest nonnegative whole tick when positions match, or never. Equal starting positions match at tick 0. A meeting between integer ticks does not count. Invalid input returns invalid.\n\nPOST /api/model-carts. JSON request {reading:string}; JSON response {summary:string}. Submit #work with #model-carts-source; replace #model-carts-result with the entire new server result on every run. Example: \"0 3 5 1\" → \"never\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. When #line-mode is checked, #line-view has one li per result line including empty lines; when unchecked it is empty."
+}

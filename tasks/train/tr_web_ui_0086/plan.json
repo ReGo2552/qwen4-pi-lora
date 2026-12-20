@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/frame-label.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/frame-label.js",
+            "edits": [
+              {
+                "oldText": "  return [Math.floor(mins/60),mins,sec%60,n%rate].map(a=>String(a).padStart(2,'0')).join(':');",
+                "newText": "  return [Math.floor(mins/60),mins%60,sec%60,n%rate].map(a=>String(a).padStart(2,'0')).join(':');"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check frame-label.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `frame-label.js` for Frame counter.\nKept the browser panel and sample reset intact.\nBoth scripts pass `node --check`; `node smoke.cjs` passes."
+    }
+  ]
+}

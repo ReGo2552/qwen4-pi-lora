@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/stereo_meter.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = stereoMeter }\nfunc stereoMeter(source string) string {\n\tl, r := 0, 0\n\tfor _, s := range linesOf(source) {\n\t\tv := numbers(s)\n\t\tif len(v) != 2 || len(strings.Fields(s)) != 2 {\n\t\t\tcontinue\n\t\t}\n\t\tl += v[0] * v[0]\n\t\tr += v[1] * v[1]\n\t}\n\tif l > r {\n\t\treturn fmt.Sprintf(\"left:%d\", l-r)\n\t}\n\tif r > l {\n\t\treturn fmt.Sprintf(\"right:%d\", r-l)\n\t}\n\treturn \"center:0\"\n}\n\nfunc numbers(text string) []int {\n\tvals := []int{}\n\tfor _, s := range strings.Fields(text) {\n\t\tn, err := strconv.Atoi(s)\n\t\tif err == nil {\n\t\t\tvals = append(vals, n)\n\t\t}\n\t}\n\treturn vals\n}\n\nfunc linesOf(text string) []string {\n\ttext = strings.TrimSpace(text)\n\tif text == \"\" {\n\t\treturn nil\n\t}\n\treturn strings.Split(strings.ReplaceAll(text, \"\\r\\n\", \"\\n\"), \"\\n\")\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"stereo-meter-source\");\nconst output = document.getElementById(\"stereo-meter-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nfunction ask(text) {\n  const params = new URLSearchParams({sample: text});\n  return new Promise((resolve,reject) => {\n    const stream = new EventSource(\"/api/stereo-meter\" + \"?\" + params);\n    const lines = [];\n    stream.addEventListener(\"line\", event => {\n      lines.push(JSON.parse(event.data).summary);\n    });\n    stream.addEventListener(\"complete\", () => {\n      stream.close();\n      resolve(lines.join(\"\\n\"));\n    });\n    stream.onerror = () => {\n      stream.close();\n      reject(new Error(\"Stream ended before completion\"));\n    };\n  });\n}\n\ndocument.querySelector(\"#sample-button\").addEventListener(\"click\", () => {\n  input.value = \"-3 2\\n0 1\";\n  input.focus();\n});\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: stereo_meter.go обрабатывает данные для «Баланс стереопары».\nui/desk.js показывает последний ответ /api/stereo-meter.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

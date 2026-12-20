@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "goroutine_header_counts_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "goroutine_header_counts.go",
+            "content": "package main\n\nimport (\n\t\"bufio\"\n\t\"bytes\"\n\t\"fmt\"\n\t\"io\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc wireProfileStates(raw string) ([]byte, error) { return []byte(raw), nil }\nfunc applyProfileStatesStream(src io.Reader, dst io.Writer) error {\n\n\ts := bufio.NewScanner(src)\n\ts.Buffer(make([]byte, 1024), 1<<20)\n\tstates := map[string]int{}\n\tids := map[uint64]bool{}\n\tfor s.Scan() {\n\t\tline := strings.TrimSuffix(s.Text(), \"\\r\")\n\t\tif !strings.HasPrefix(line, \"goroutine \") {\n\t\t\tcontinue\n\t\t}\n\t\tbody := strings.TrimPrefix(line, \"goroutine \")\n\t\tid, tail, ok := strings.Cut(body, \" [\")\n\t\tif !ok || !strings.HasSuffix(tail, \"]:\") {\n\t\t\treturn fmt.Errorf(\"invalid profile header\")\n\t\t}\n\t\tif id == \"\" || strings.Trim(id, \"0123456789\") != \"\" {\n\t\t\treturn fmt.Errorf(\"invalid id\")\n\t\t}\n\t\tn, e := strconv.ParseUint(id, 10, 64)\n\t\tif e != nil || n == 0 || ids[n] {\n\t\t\treturn fmt.Errorf(\"invalid or duplicate id\")\n\t\t}\n\t\tids[n] = true\n\t\tdetails := strings.TrimSuffix(tail, \"]:\")\n\t\tstate, _, _ := strings.Cut(details, \",\")\n\t\tstate = strings.TrimSpace(state)\n\t\tif state == \"\" || strings.ContainsAny(state, \"[]\") {\n\t\t\treturn fmt.Errorf(\"missing state\")\n\t\t}\n\t\tstates[state]++\n\t}\n\tif e := s.Err(); e != nil {\n\t\treturn e\n\t}\n\tnames := make([]string, 0, len(states))\n\tfor k := range states {\n\t\tnames = append(names, k)\n\t}\n\tsort.Strings(names)\n\tfor i, key := range names {\n\t\tnames[i] = key + \"=\" + strconv.Itoa(states[key])\n\t}\n\t_, e := io.WriteString(dst, strings.Join(names, \"\\n\"))\n\treturn e\n}\nfunc init() {\n\tstreamProfileStates = applyProfileStatesStream\n\tconvertProfileStates = ProfileStatesRecord\n}\n\nfunc ProfileStatesRecord(input string) (string, error) {\n\n\traw, err := wireProfileStates(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertProfileStates(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ProfileStates: goroutine_header_counts.go обновлён.\nОтделить состояние от диагностических деталей перед группировкой заголовков.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

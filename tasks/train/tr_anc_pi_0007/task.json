@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0007",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "rack",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "In the rehearsal CLI, ascending chord inversion reorders note names without raising their register. Given a nonempty set of distinct note numbers within one octave and inversions >=0, sort once, repeatedly move the lowest note up exactly 12 semitones, and return the final note numbers in ascending order. Inversions beyond the chord length keep climbing. Keep the CLI stdin mode, the --batch importer and the named export run compatible."
+}

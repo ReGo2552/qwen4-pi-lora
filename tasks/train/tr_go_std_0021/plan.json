@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "base_negative.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "base_negative_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "base_negative.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tr += 2\n",
+                "newText": "\t\t\tr += 2\n\t\t\tv++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "TokenRadix: base_negative.go обновлён.\nКомпенсировать частное при отрицательном остатке.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

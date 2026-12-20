@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/dropped_glyph.go",
+            "content": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = droppedGlyph }\nfunc droppedGlyph(source string) string {\n\tp := strings.SplitN(strings.ReplaceAll(source, \"\\r\\n\", \"\\n\"), \"\\n\", 2)\n\tif len(p) != 2 {\n\t\treturn \"none\"\n\t}\n\ta, b := []rune(p[0]), []rune(p[1])\n\tif len(a) != len(b)+1 {\n\t\treturn \"none\"\n\t}\n\tfor i := range a {\n\t\tif string(a[:i])+string(a[i+1:]) == string(b) {\n\t\t\treturn strconv.Itoa(i + 1)\n\t\t}\n\t}\n\treturn \"none\"\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"dropped-glyph-source\");\nconst output = document.getElementById(\"dropped-glyph-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const response = await fetch(\"/api/dropped-glyph\", {\n    method: \"POST\",\n    headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({source: text})\n  });\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.summary;\n}\n\nconst lineSwitch = document.querySelector(\"#line-mode\");\nfunction paintLines() {\n  const list = document.querySelector(\"#line-view\");\n  list.replaceChildren();\n  if (!lineSwitch.checked) return;\n  for (const text of output.textContent.split(\"\\n\")) {\n    const row = document.createElement(\"li\");\n    row.textContent = text;\n    list.append(row);\n  }\n}\nlineSwitch.addEventListener(\"change\", paintLines);\ndocument.addEventListener(\"calculated\", paintLines);\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: dropped_glyph.go обрабатывает данные для «Потерянная литера».\nui/desk.js показывает последний ответ /api/dropped-glyph.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/loom-floats.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/loom-floats.js",
+            "edits": [
+              {
+                "oldText": "   if(len>=best && len>0){best=len;start=i-len+2;}",
+                "newText": "   if(len>best){best=len;start=i-len+2;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check loom-floats.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `loom-floats.js` for Warp float inspector.\nKept the browser panel and sample reset intact.\nBoth scripts pass `node --check`; `node smoke.cjs` passes."
+    }
+  ]
+}

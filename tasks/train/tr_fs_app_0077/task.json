@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0077",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "edit_existing",
+    "case-opening",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Flight case opening. Read five positive integers: dimensions a,b,c of a rigid box and width,height of a rectangular opening. Try each box face, with optional quarter-turn in the opening; choose the smallest face area that fits, allowing exact dimensions. Print that integer, or none if no face fits. Nonpositive dimensions or malformed input return invalid.\n\nGET /api/case-opening. Query parameter trace; JSON response {summary:string}. Submit #work with #case-opening-source; replace #case-opening-result with the entire new server result on every run. Example: \"2 5 9 5 2\" → \"10\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. The #save-text button downloads the latest response verbatim in UTF-8 as case-opening.txt, without a trailing newline."
+}

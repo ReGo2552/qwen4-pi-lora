@@ -1,0 +1,97 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label_reorder.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/label_reorder.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\treturn a[i].ID < a[j].ID\n",
+                "newText": "\t\t}\n\t\treturn a[i].Title < a[j].Title\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "if (active) select.selectedIndex=0;",
+                "newText": "if (active) select.value=active;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: label_reorder.go и ui/desk.js реализуют контракт «Отбор печатных образцов».\nПосле переименования карточка остаётся выбранной по ID, даже если изменилось её место в списке или названия совпали.\nПроверены node --check, go vet и тест Go с -race."
+    }
+  ]
+}

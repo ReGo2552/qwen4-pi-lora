@@ -1,0 +1,107 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; git --version",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "fixture.mjs",
+            "offset": 5,
+            "limit": 10
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review-trailers.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "query.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "review-trailers-value.mjs",
+            "content": "export function decode(line) {\n  const m=/<([^<>\\s]+@[^<>\\s]+)>\\s*$/.exec(line);\n  return m ? m[1].toLowerCase() : null;\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "review-trailers.mjs",
+            "edits": [
+              {
+                "oldText": "const value=line.split(':').slice(1).join(':').trim().toLowerCase();",
+                "newText": "const value=decode(line);"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "review-trailers.mjs",
+            "edits": [
+              {
+                "oldText": "// Value adapter hook.",
+                "newText": "import {decode} from './review-trailers-value.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check review-trailers.mjs && node --check inspect.mjs && node public.test.mjs",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил запрос отчёта в `review-trailers.mjs`.\nЗапустил `node --check` и `node public.test.mjs`.\nПроверка на одноразовом репозитории прошла."
+    }
+  ]
+}

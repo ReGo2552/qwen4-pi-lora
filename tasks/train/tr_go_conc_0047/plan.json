@@ -1,0 +1,62 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/atlaspass.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/atlaspass_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/atlaspass.go",
+            "edits": [
+              {
+                "oldText": "\t\t\terr := consume(p)\n",
+                "newText": "\t\t\terr := consume(p)\n\t\t\tclosing := p.Close()\n"
+              },
+              {
+                "oldText": "\t\t\tclosing := p.Close()\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `atlaspass.go`.\nПринятая вкладка теперь закрывается и на ошибке обработки, с сохранением исходной ошибки.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

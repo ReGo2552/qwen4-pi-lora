@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "proof_redirect.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "proof_redirect_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "proof_redirect.go",
+            "edits": [
+              {
+                "oldText": "\tw.Header().Set(\"Location\", \"/proof?title=\"+url.PathEscape(title))\n",
+                "newText": "\tw.Header().Set(\"Location\", \"/proof?title=\"+url.QueryEscape(title))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated ProofRedirect in proof_redirect.go.\nEncode the title as a query value rather than a path segment.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

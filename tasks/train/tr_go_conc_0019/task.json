@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0019",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "inflight-tasterack",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Taste temporarily removes the current liquid for sampling. While the cup is at the tasting desk Pour can add fresh liquid. The callback reports the amount returned, clamped to the amount sampled; returned and fresh liquid must both remain. Inspect reports available, in test, returned. Keep the device callback outside the lock and preserve the signatures in register.go. Exercise the overlap with -race."
+}

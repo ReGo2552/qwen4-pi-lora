@@ -1,0 +1,132 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' pedal-monitor.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pedal-monitor.mjs",
+            "offset": 21,
+            "limit": 15
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pedal-monitor.mjs",
+            "offset": 1,
+            "limit": 4
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pedal-monitor.mjs",
+            "edits": [
+              {
+                "oldText": "if(kind==='pedal') { pedal=value; if (!pedal) { down.clear(); held.clear(); } }",
+                "newText": "if (kind==='pedal') { pedal=value; if (!pedal) revise(down,held); }"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pedal-monitor.mjs",
+            "offset": 21,
+            "limit": 14
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "pedal-monitor-rule.mjs",
+            "content": "export function revise(down,held) {\n  held.clear();\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pedal-monitor.mjs",
+            "edits": [
+              {
+                "oldText": "if (kind==='pedal') { pedal=value; if (!pedal) { down.clear(); held.clear(); } }",
+                "newText": "if (kind==='pedal') { pedal=value; if (!pedal) revise(down,held); }"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pedal-monitor.mjs",
+            "edits": [
+              {
+                "oldText": "// Extension point for the format-specific rule.",
+                "newText": "import { revise } from './pedal-monitor-rule.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check pedal-monitor.mjs && node --check cli.mjs && node --check pedal-monitor-rule.mjs && node sample.test.mjs && node cli.mjs --sample pedal-monitor",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил команду `pedal-monitor` в `pedal-monitor.mjs`.\nИнтерфейс остальных команд не менялся.\nСинтаксис и `node sample.test.mjs` проверены."
+    }
+  ]
+}

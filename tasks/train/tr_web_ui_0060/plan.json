@@ -1,0 +1,65 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/BRIEF.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/overtype-carriage.js",
+            "content": "'use strict';\n\n// Standalone model, shared by the browser and the local sample check.\nfunction calculate(source, setting) {\n  let chars=[],cursor=0,over=false;\n  for(const [op,v] of source){\n   if(op==='mode')over=!over;\n   if(op==='move'&&/^-?\\d+$/.test(v))cursor=Math.max(0,Math.min(chars.length,Number(v)));\n   if(op==='type'){const add=Array.from(v);chars.splice(cursor,over?add.length:0,...add);cursor+=add.length;}\n  }\n  return chars.slice(0,cursor).join('')+'|'+chars.slice(cursor).join('')+' '+(over?'over':'insert');\n}\n\nif (typeof module !== 'undefined') module.exports = { calculate };\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script>window.calculate = () => \"not connected\";</script>",
+                "newText": "<script defer src=\"overtype-carriage.js\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check overtype-carriage.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `overtype-carriage.js` для «Typewriter carriage».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

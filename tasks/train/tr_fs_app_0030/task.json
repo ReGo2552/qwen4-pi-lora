@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0030",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "speech-echo",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Speech echo marks. Replace a run of two or more identical consecutive punctuation marks ! or ? by exactly one mark followed by (count), e.g. !! → !(2). Runs use one mark type, never merge ! with ?, and one mark stays unchanged. Other text, including newlines, passes through.\n\nPOST /api/speech-echo. JSON request {reading:string}; JSON response {answer:string}. Submit #work with #speech-echo-source; replace #speech-echo-result with the entire new server result on every run. Example: \"yes!!??!\" → \"yes!(2)?(2)!\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. In #measure show the number of Unicode code points in the latest full response, including line breaks."
+}

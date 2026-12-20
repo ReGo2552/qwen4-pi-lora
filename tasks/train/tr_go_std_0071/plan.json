@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ruler_ends.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ruler_ends_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ruler_ends.go",
+            "edits": [
+              {
+                "oldText": "\t\tout = append(out, strconv.Itoa(end))\n",
+                "newText": "\t\tout = append(out, strconv.Itoa(end-last))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "RuleSegments: ruler_ends.go обновлён.\nВычислить длину следующего сегмента от предыдущего конца.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

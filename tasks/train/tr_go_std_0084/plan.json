@@ -1,0 +1,68 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "coverage_weight_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "coverage_weight.go",
+            "content": "package main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"io\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc wireCoveredStatements(raw string) ([]byte, error) { return []byte(raw), nil }\nfunc applyCoveredStatementsStream(src io.Reader, dst io.Writer) error {\n\n\tb, e := io.ReadAll(src)\n\tif e != nil {\n\t\treturn e\n\t}\n\tlines := strings.Split(string(b), \"\\n\")\n\tswitch strings.TrimSpace(lines[0]) {\n\tcase \"mode: set\", \"mode: count\", \"mode: atomic\":\n\tdefault:\n\t\treturn fmt.Errorf(\"bad profile mode\")\n\t}\n\tvar covered, total int64\n\tfor _, line := range lines[1:] {\n\t\tfields := strings.Fields(line)\n\t\tif len(fields) == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tif len(fields) != 3 || !strings.Contains(fields[0], \":\") {\n\t\t\treturn fmt.Errorf(\"bad coverage row\")\n\t\t}\n\t\tstm, e := strconv.ParseInt(fields[1], 10, 64)\n\t\thits, f := strconv.ParseInt(fields[2], 10, 64)\n\t\tif e != nil || f != nil || stm < 0 || hits < 0 || stm > 1000000 || hits > 1000000 {\n\t\t\treturn fmt.Errorf(\"invalid counts\")\n\t\t}\n\t\ttotal += stm\n\t\tif hits > 0 {\n\t\t\tcovered += stm\n\t\t}\n\t}\n\t_, e = fmt.Fprintf(dst, \"%d/%d\", covered, total)\n\treturn e\n}\nfunc init() {\n\tstreamCoveredStatements = applyCoveredStatementsStream\n\tconvertCoveredStatements = CoveredStatementsRecord\n}\n\nfunc CoveredStatementsRecord(input string) (string, error) {\n\n\traw, err := wireCoveredStatements(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertCoveredStatements(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "CoveredStatements: coverage_weight.go обновлён.\nСложить число операторов покрытых блоков, а не срабатывания счётчика.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

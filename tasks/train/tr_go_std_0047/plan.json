@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bundle_listing.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bundle_listing_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bundle_listing.go",
+            "edits": [
+              {
+                "oldText": "\t\tdata, e := fs.ReadFile(disk, path.Join(\".\", rel))\n",
+                "newText": "\t\tdata, e := fs.ReadFile(disk, path.Join(path.Dir(at), rel))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ContentsPage: bundle_listing.go обновлён.\nИскать главы относительно файла оглавления.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

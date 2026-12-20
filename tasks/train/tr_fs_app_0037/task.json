@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0037",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "edit_existing",
+    "harmonic-bars",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Harmonic bar labels. Given integers in 1..100, list exactly those distinct bar numbers in ascending order that have no smaller distinct supplied number dividing them evenly. Duplicates are not smaller. Ignore numbers outside 1..100 and malformed tokens. Empty output is allowed.\n\nGET /api/harmonic-bars. Query parameter trace; JSON response {answer:string}. Submit #work with #harmonic-bars-source; replace #harmonic-bars-result with the entire new server result on every run. Example: \"8 4 6 3 4\" → \"3 4\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax. Each click on #clip appends a copy of the current output to #pins as a new li; keep earlier pins, including repeated ones."
+}

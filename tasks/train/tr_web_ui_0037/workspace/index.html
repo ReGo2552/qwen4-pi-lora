@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Inspection loupe</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="quadrant-finder.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Tile instrument</p>
+      <h1>Inspection loupe</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Place loupe</h2>
+        <form>
+          <fieldset><legend>Detected specks</legend><div id="board" aria-label="Detected specks"></div></fieldset>
+        <label>Count in lens<input id="setting" value="2"></label>
+        <div class="controls"><button type="submit">Place loupe</button><button type="reset">Clear board</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Lens positions</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Inspection loupe: <code>none</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

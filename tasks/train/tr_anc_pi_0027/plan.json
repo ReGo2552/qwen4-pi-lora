@@ -1,0 +1,70 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "palette-first.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "palette-first.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "palette-first.jq",
+            "edits": [
+              {
+                "oldText": "if index($c)==null then .+[$c] | sort else . end",
+                "newText": "if index($c)==null then .+[$c] else . end"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n palette-first.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `palette-first.jq`.\nThe stdin and file modes remain available in `palette-first.sh`.\n`bash examples.sh` passed."
+    }
+  ]
+}

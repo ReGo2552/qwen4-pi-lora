@@ -1,0 +1,68 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample_options_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "sample_options.go",
+            "content": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n)\n\ntype specimenExchange struct {\n\tMethod   string\n\tPath     string\n\tHeaders  map[string][]string\n\tBody     string\n\tInspect  []string\n\tTrailers []string\n}\n\nfunc ServeRouteOptions(w http.ResponseWriter, r *http.Request) {\n\n\tvar methods []string\n\tswitch r.URL.Path {\n\tcase \"/mix\":\n\t\tmethods = []string{\"GET\", \"POST\", \"OPTIONS\"}\n\tcase \"/ink\":\n\t\tmethods = []string{\"GET\", \"OPTIONS\"}\n\tdefault:\n\t\tw.WriteHeader(404)\n\t\treturn\n\t}\n\tif r.Method == \"OPTIONS\" {\n\t\tw.Header().Set(\"Allow\", strings.Join(methods, \", \"))\n\t\tw.WriteHeader(204)\n\t\treturn\n\t}\n\tfor _, m := range methods {\n\t\tif r.Method == m {\n\t\t\tio.WriteString(w, strings.TrimPrefix(r.URL.Path, \"/\"))\n\t\t\treturn\n\t\t}\n\t}\n\tw.Header().Set(\"Allow\", strings.Join(methods, \", \"))\n\tw.WriteHeader(405)\n}\nfunc init() { convertRouteOptions = RouteOptionsRecord }\n\nfunc RouteOptionsRecord(input string) (string, error) {\n\n\tvar ex specimenExchange\n\tif err := json.Unmarshal([]byte(input), &ex); err != nil {\n\t\treturn \"\", err\n\t}\n\tmethod := ex.Method\n\tif method == \"\" {\n\t\tmethod = \"GET\"\n\t}\n\ttarget := ex.Path\n\tif target == \"\" {\n\t\ttarget = \"/\"\n\t}\n\treq, err := http.NewRequest(method, target, strings.NewReader(ex.Body))\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tfor k, vs := range ex.Headers {\n\t\tfor _, v := range vs {\n\t\t\treq.Header.Add(k, v)\n\t\t}\n\t}\n\trec := httptest.NewRecorder()\n\tServeRouteOptions(rec, req)\n\tresponse := rec.Result()\n\tdefer response.Body.Close()\n\tdata, err := io.ReadAll(response.Body)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar rep strings.Builder\n\tfmt.Fprint(&rep, response.StatusCode)\n\tfor _, h := range ex.Inspect {\n\t\tfmt.Fprint(&rep, \"|\", strings.Join(response.Header.Values(h), \";\"))\n\t}\n\tfor _, h := range ex.Trailers {\n\t\tfmt.Fprint(&rep, \"|\", strings.Join(response.Trailer.Values(h), \";\"))\n\t}\n\tfmt.Fprint(&rep, \"|\", string(data))\n\treturn rep.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "RouteOptions: sample_options.go обновлён.\nВывести список методов конкретного ресурса для OPTIONS и 405.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

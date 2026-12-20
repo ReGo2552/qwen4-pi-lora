@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_method_list_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "go_method_list.go",
+            "content": "package main\n\nimport (\n\t\"bytes\"\n\t\"go/ast\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"io\"\n\t\"strings\"\n)\n\nfunc wireExportedMethods(raw string) ([]byte, error) { return []byte(raw), nil }\nfunc applyExportedMethodsStream(src io.Reader, dst io.Writer) error {\n\n\tp, e := io.ReadAll(src)\n\tif e != nil {\n\t\treturn e\n\t}\n\tf, e := parser.ParseFile(token.NewFileSet(), \"sample.go\", p, 0)\n\tif e != nil {\n\t\treturn e\n\t}\n\tvar names []string\n\tfor _, d := range f.Decls {\n\t\tm, ok := d.(*ast.FuncDecl)\n\t\tif !ok || m.Recv == nil || !m.Name.IsExported() {\n\t\t\tcontinue\n\t\t}\n\t\tnames = append(names, m.Name.Name)\n\t}\n\t_, e = io.WriteString(dst, strings.Join(names, \",\"))\n\treturn e\n}\nfunc init() {\n\tstreamExportedMethods = applyExportedMethodsStream\n\tconvertExportedMethods = ExportedMethodsRecord\n}\n\nfunc ExportedMethodsRecord(input string) (string, error) {\n\n\traw, err := wireExportedMethods(input)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tvar dst bytes.Buffer\n\tif err := ConvertExportedMethods(bytes.NewReader(raw), &dst); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn dst.String(), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ExportedMethods: go_method_list.go обновлён.\nФильтровать объявления функций по наличию получателя.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

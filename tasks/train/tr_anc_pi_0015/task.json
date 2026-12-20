@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0015",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "plate",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Вывеска для фестиваля распределяет characters из letters по rails горизонтальным строкам. Путь маркера идёт 0,1,...,rails−1,rails−2,...,1,0,1... без повтора краёв. Верни массив текстов по строкам сверху вниз (даже пустые). При одной строке весь текст остаётся в ней. Один символ Unicode занимает одну позицию. Сохрани запуск через stdin, импорт --batch и именованный экспорт run."
+}

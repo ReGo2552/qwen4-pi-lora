@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' pass-the-token.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pass-the-token.mjs",
+            "offset": 54,
+            "limit": 11
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pass-the-token.mjs",
+            "edits": [
+              {
+                "oldText": "i = (i + skip) % seats.length;",
+                "newText": "i = (i + skip - 1) % seats.length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check pass-the-token.mjs && node --check cli.mjs && node sample.test.mjs && node cli.mjs --sample pass-the-token",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил команду `pass-the-token` в `pass-the-token.mjs`.\nИнтерфейс остальных команд не менялся.\nСинтаксис и `node sample.test.mjs` проверены."
+    }
+  ]
+}

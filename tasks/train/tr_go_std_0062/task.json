@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0062",
+  "category": "go",
+  "tags": [
+    "label_lzw",
+    "lzw-bit-order",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Исторический ленточный принтер сохраняет текст в одном потоке LZW: MSB-first, ширина алфавита 8, стандартные коды Clear/EOF. В CLI данные приходят в base64. Верни распакованные байты, соблюдая ошибку повреждённого или незавершённого потока и контракт io.Writer. Исправь label_lzw.go, сохранив интерфейс командной строки. Публичная функция: LabelLZW."
+}

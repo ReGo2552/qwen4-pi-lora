@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0043",
+  "category": "go",
+  "tags": [
+    "zlib_swatches",
+    "zlib-dictionary",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A catalog stores zlib-compressed notes with the fixed preset dictionary “catalog swatch linen cobalt ivory graphite”. The CLI envelope is base64. Decode both ordinary zlib members and members declaring that dictionary; reject a stream declaring a different dictionary or ending before its checksum. Return the original note. Repair zlib_swatches.go without changing the existing CLI. Keep SwatchInflate and the public tests."
+}

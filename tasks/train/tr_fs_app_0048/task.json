@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0048",
+  "category": "fullstack",
+  "tags": [
+    "margin-patch",
+    "browser_integration",
+    "http",
+    "new_feature"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Черновик и соседняя карточка». GET /api/working-note отдаёт встроенный через go:embed файл notes/working.txt дословно, включая начальные пробелы, пустые строки и последний LF (Content-Type: text/plain; charset=utf-8). Установи его в редактируемое textarea#draft один раз при загрузке. Соседняя карточка показывает состояние GET /api/margin: JSON {\"revision\":0,\"note\":\"ожидает сверки\"}. POST /api/margin/advance увеличивает revision на 1 и возвращает {\"revision\":N,\"note\":\"проверка N\"}, не возвращая черновик. Кнопка #advance обновляет только #margin-data текстом «N: note». При любом числе обновлений не пересоздавай textarea и не меняй введённый текст, выделение или прокрутку. Перезагрузка заново открывает исходный образец, а состояние карточки сохраняется на сервере. Добавь файлы margin_patch.go (init назначает mount) и ui/desk.js к имеющейся оболочке. Используй только Go stdlib и обычный JS; проверь синтаксис JS и Go под -race."
+}

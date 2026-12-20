@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "plank_cuts.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "plank_cuts_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "plank_cuts.go",
+            "edits": [
+              {
+                "oldText": "\t\tif i >= 0 {\n",
+                "newText": "\t\tif i > 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated Offcut in plank_cuts.go.\nCharge a kerf only between neighboring cuts.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

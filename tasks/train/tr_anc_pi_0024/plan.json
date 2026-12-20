@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' peg-judge.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "peg-judge.mjs",
+            "offset": 29,
+            "limit": 11
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "peg-judge.mjs",
+            "offset": 1,
+            "limit": 4
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "peg-judge-rule.mjs",
+            "content": "export function revise(left,right) {\n  const counts = new Map();\n  for (const value of left) counts.set(value,(counts.get(value) ?? 0)+1);\n  let near=0;\n  for (const value of right) {\n    if ((counts.get(value) ?? 0) === 0) continue;\n    near++; counts.set(value, counts.get(value)-1);\n  }\n  return near;\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "peg-judge.mjs",
+            "edits": [
+              {
+                "oldText": "const near = pending.filter(v=>rest.includes(v)).length;",
+                "newText": "const near = revise(rest,pending);"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "peg-judge.mjs",
+            "edits": [
+              {
+                "oldText": "// Extension point for the format-specific rule.",
+                "newText": "import { revise } from './peg-judge-rule.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check peg-judge.mjs && node --check cli.mjs && node --check peg-judge-rule.mjs && node sample.test.mjs && node cli.mjs --sample peg-judge",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил команду `peg-judge` в `peg-judge.mjs`.\nИнтерфейс остальных команд не менялся.\nСинтаксис и `node sample.test.mjs` проверены."
+    }
+  ]
+}

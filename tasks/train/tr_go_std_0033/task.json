@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0033",
+  "category": "go",
+  "tags": [
+    "map_scale",
+    "http-content-location",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A map thumbnail handler has two explicit representations: /map.svg returns svg and /map.txt returns txt. For GET /map, read the query scale, default 1, allow only 1,2,4. The fallback /map returns a canonical Content-Location /map.svg?scale=N and body svg:N; the explicit routes use their own suffix. Unknown routes are 404, invalid scale is 400 and neither sets Content-Location. Repair map_scale.go without changing the existing CLI. Keep SheetLocation and the public tests."
+}

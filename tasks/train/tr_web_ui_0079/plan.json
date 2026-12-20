@@ -1,0 +1,74 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/alt-projection.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/alt-projection.js",
+            "edits": [
+              {
+                "oldText": "return { alternative: null, message: 'Decorative', locked: true };",
+                "newText": "return { alternative: '', message: 'Decorative', locked: true };"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/panel.js",
+            "edits": [
+              {
+                "oldText": "  if (role.value === 'decorative') field.value = '';\n  render();\n});\ndocument.getElementById('restore')",
+                "newText": "  render();\n});\ndocument.getElementById('restore')"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check alt-projection.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed decorative versus missing alternatives in alt-projection.js.\nSwitching roles in panel.js now keeps the draft intact.\nBoth scripts pass node --check; node smoke.cjs passes."
+    }
+  ]
+}

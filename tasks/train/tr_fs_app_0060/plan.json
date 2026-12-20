@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/local_proof_image.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc init() {\n\tmount = func(m *http.ServeMux) {\n\t\tm.HandleFunc(\"GET /api/card.svg\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tpalette := map[string]string{\"lake\": \"#29888b\", \"plum\": \"#7d4561\"}\n\t\t\tcolor, ok := palette[r.URL.Query().Get(\"tone\")]\n\t\t\tif !ok {\n\t\t\t\thttp.Error(w, \"tone\", 400)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tw.Header().Set(\"Content-Type\", \"image/svg+xml\")\n\t\t\tfmt.Fprintf(w, \"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"24\\\" height=\\\"14\\\"><rect width=\\\"24\\\" height=\\\"14\\\" fill=\\\"%s\\\"/></svg>\", color)\n\t\t})\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const tone=document.querySelector(\"#tone\"), img=document.querySelector(\"#proof\");\nconst render=document.querySelector(\"#render\");\nlet live=null;\nrender.addEventListener(\"click\",async()=>{\n  render.disabled=true;\n  try {\n    const response=await fetch(\"/api/card.svg?\"+new URLSearchParams({tone:tone.value}));\n    if(!response.ok)return;\n    const updated=URL.createObjectURL(await response.blob());\n    const previous=live;\n    img.src=updated;\n    try{await img.decode()} catch(error){URL.revokeObjectURL(updated);throw error}\n    live=updated;\n    if(previous) URL.revokeObjectURL(previous);\n  } finally {render.disabled=false}\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated local_proof_image.go and ui/desk.js for Blob preview card.\nThe old Blob URL is revoked only after the replacement image loads; the new URL stays usable.\nChecked JavaScript syntax, go vet, and race-enabled tests."
+    }
+  ]
+}

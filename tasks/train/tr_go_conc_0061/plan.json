@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/frametwin_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/frametwin.go",
+            "content": "package frametwin\n\nimport (\n\t\"context\"\n)\n\nfunc init() { previewStream = previewLookahead }\n\nfunc previewLookahead(ctx context.Context, in <-chan int) <-chan Twin {\n\tout := make(chan Twin)\n\tgo func() {\n\t\tdefer close(out)\n\t\tvar last int\n\t\thave := false\n\t\tsend := func(v Twin) bool {\n\t\t\tselect {\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn false\n\t\t\tcase out <- v:\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t\tfor {\n\t\t\tselect {\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn\n\t\t\tcase v, ok := <-in:\n\t\t\t\tif !ok {\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tif have && !send(Twin{last, v, true}) {\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tlast = v\n\t\t\t\thave = true\n\t\t\t}\n\t\t}\n\t}()\n\treturn out\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/frametwin.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tif !ok {\n",
+                "newText": "\t\t\t\tif !ok {\n\t\t\t\t\tif have {\n\t\t\t\t\t\tsend(Twin{Here: last})\n\t\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `frametwin.go`.\nПоследняя метка публикуется отдельной записью, даже если у неё нет следующего кадра.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

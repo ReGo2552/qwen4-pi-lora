@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0037",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Decode a plain overstrike line printer log. A printable Unicode code point replaces the current column and advances it; a backspace moves one column left without dropping the existing glyph, stopping at zero. Carriage returns in this export delimit lines, like LF or CRLF. Return the visible lines, excluding the trailing empty line caused by a final newline only. Keep `bash inspect.sh` working both on stdin and on multiple file arguments, including names with spaces."
+}

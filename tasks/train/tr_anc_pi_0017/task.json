@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0017",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "tables",
+    "batch-cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "The offline ten-pin scoresheet advances too far after a strike. rolls contains one complete legal game including tenth-frame bonus rolls. Return ten cumulative scores; a strike looks ahead two rolls, a spare one, and bonus rolls never create an eleventh frame. Keep the CLI stdin mode, the --batch importer and the named export run compatible."
+}

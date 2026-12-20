@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cabinet_index_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "cabinet_index.go",
+            "content": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io/fs\"\n\t\"path\"\n\t\"strings\"\n\t\"testing/fstest\"\n)\n\ntype boardFiles struct {\n\tFiles map[string]string\n\tAt    string\n\tKey   string\n}\n\nfunc InspectCabinetHelp(disk fs.FS, at, key string) (string, error) {\n\n\tif !fs.ValidPath(at) || !fs.ValidPath(key) || key == \".\" || strings.Contains(key, \"/\") {\n\t\treturn \"\", fmt.Errorf(\"invalid shelf\")\n\t}\n\tv, e := fs.ReadFile(disk, path.Join(at, key, \"index.txt\"))\n\tif e == nil {\n\t\treturn string(v), nil\n\t}\n\tif !errors.Is(e, fs.ErrNotExist) {\n\t\treturn \"\", e\n\t}\n\tb, e := fs.ReadFile(disk, path.Join(at, \"index.txt\"))\n\treturn string(b), e\n}\nfunc init() { convertCabinetHelp = CabinetHelpRecord }\n\nfunc CabinetHelpRecord(input string) (string, error) {\n\n\tvar test boardFiles\n\tif err := json.Unmarshal([]byte(input), &test); err != nil {\n\t\treturn \"\", err\n\t}\n\tdisk := fstest.MapFS{}\n\tfor name, value := range test.Files {\n\t\tif !fs.ValidPath(name) || name == \".\" {\n\t\t\treturn \"\", fmt.Errorf(\"invalid file name %q\", name)\n\t\t}\n\t\tdisk[name] = &fstest.MapFile{Data: []byte(value)}\n\t}\n\treturn InspectCabinetHelp(disk, test.At, test.Key)\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "CabinetHelp: cabinet_index.go обновлён.\nОтличить пустую справку и ошибку чтения от отсутствующего файла.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

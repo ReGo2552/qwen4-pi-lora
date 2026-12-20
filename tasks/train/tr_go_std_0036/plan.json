@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ascii85_tail.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ascii85_tail_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ascii85_tail.go",
+            "edits": [
+              {
+                "oldText": "\tn, _, err := ascii85.Decode(plain, data, false)\n",
+                "newText": "\tn, _, err := ascii85.Decode(plain, data, true)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated SpoolHex in ascii85_tail.go.\nFlush the last encoding group without inventing output bytes.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

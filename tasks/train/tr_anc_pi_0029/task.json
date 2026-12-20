@@ -1,0 +1,14 @@
+{
+  "id": "tr_anc_pi_0029",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "jq-filter",
+    "bash",
+    "local-records"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Справочник мастерской расшифровывает четыре цветные полосы резистора учебного набора. Вход — массив полос: две первые — цифры black,brown,red,orange,yellow,green,blue,violet,grey,white (0..9), третья — одноимённая степень десяти, кроме gold=−1 и silver=−2. Выход {centiohm,tolerance}: номинал в сотых долях ома и допуск последней gold=5 или silver=10 процентов. Никаких измерений железа не требуется. Оставь точкой входа `bash bands-reader.sh`. В режиме --lines значения JSON обрабатываются независимо."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0050",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "git-read-only",
+    "offline-fixture",
+    "multi-file",
+    "cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "For every requested path report the effective local Git attribute named by attr, as [{path,value}] in input order including duplicates. Keep Git’s literal statuses set, unset and unspecified distinct from assigned strings such as matte. Use normal working-tree attribute inheritance and support spaces and tabs in a file name; do not parse .gitattributes by hand. The public CLI is node inspect.mjs REPO with one JSON object on stdin. The report must be read-only; run tests only in disposable local fixtures."
+}

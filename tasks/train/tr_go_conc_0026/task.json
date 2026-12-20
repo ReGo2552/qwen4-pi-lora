@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0026",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "inflight-cupboardpin",
+    "race-detector",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A cold cabinet can pin one profile while automatic selection queries the thermometer. Pinned profiles override automatic results. Count completed requests even when their suggestions are not applied; report effective profile, pin (-1 for none), request count. Keep the device callback outside the lock and preserve the signatures in register.go. Exercise the overlap with -race."
+}

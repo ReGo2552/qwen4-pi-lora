@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_delta.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_delta_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tile_delta.go",
+            "edits": [
+              {
+                "oldText": "\t\tif len(a) != len(b) && !bytes.Equal(a, b) {\n",
+                "newText": "\t\tif !bytes.Equal(a, b) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ChangedTiles: tile_delta.go обновлён.\nСравнить содержимое плиток даже при одинаковом размере.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

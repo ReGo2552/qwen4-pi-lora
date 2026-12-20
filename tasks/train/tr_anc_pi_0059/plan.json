@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; head -n 8 -- 'sample document.txt'",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.sh"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review.mjs",
+            "offset": 22,
+            "limit": 22
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "logical-edges.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "logical-edges.mjs",
+            "edits": [
+              {
+                "oldText": "const top=is, bottom=ie;",
+                "newText": "const top=normal?is:ie, bottom=normal?ie:is;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n inspect.sh && node --check logical-edges.mjs && node public.test.mjs && bash inspect.sh -- 'sample document.txt'",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил разбор формата в `logical-edges.mjs`.\n`node public.test.mjs` прошёл.\n`inspect.sh` обработал пример из файла."
+    }
+  ]
+}

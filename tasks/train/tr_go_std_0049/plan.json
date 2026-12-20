@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_build_tags.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_build_tags_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "go_build_tags.go",
+            "edits": [
+              {
+                "oldText": "    if expr != nil && !expr.Eval(func(tag string) bool { return !enabled[tag] }) {\n",
+                "newText": "\tif expr != nil && !expr.Eval(func(tag string) bool { return enabled[tag] }) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "go_build_tags.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "go_build_tags.go",
+            "edits": [
+              {
+                "oldText": "\tif expr != nil && !expr.Eval(func(tag string) bool { return !enabled[tag] }) {\n",
+                "newText": "\tif expr != nil && !expr.Eval(func(tag string) bool { return enabled[tag] }) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated MirrorBuild in go_build_tags.go.\nEvaluate the parsed build expression with the explicitly enabled tags.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

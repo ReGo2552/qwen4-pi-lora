@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "zlib_swatches.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "zlib_swatches_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "zlib_swatches.go",
+            "edits": [
+              {
+                "oldText": "    r, e := zlib.NewReaderDict(src, d[:len(d)-1])\n",
+                "newText": "\tr, e := zlib.NewReaderDict(src, d)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "zlib_swatches.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "zlib_swatches.go",
+            "edits": [
+              {
+                "oldText": "\tr, e := zlib.NewReaderDict(src, d[:len(d)-1])\n",
+                "newText": "\tr, e := zlib.NewReaderDict(src, d)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated SwatchInflate in zlib_swatches.go.\nUse the exact dictionary agreed by the producer and consumer.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/patternwheel_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/patternwheel.go",
+            "content": "package patternwheel\n\nimport (\n\t\"slices\"\n)\n\nfunc init() { makeWheel = newWheel; takeLabel = takeContinuous }\n\nfunc newWheel(colors []string) *Wheel { return &Wheel{colors: slices.Clone(colors)} }\nfunc takeContinuous(w *Wheel, n int) []string {\n\tw.mu.Lock()\n\tdefer w.mu.Unlock()\n\tif n <= 0 || len(w.colors) == 0 {\n\t\treturn nil\n\t}\n\tout := make([]string, n)\n\tfor i := range out {\n\t\tout[i] = w.colors[w.pos]\n\t\tw.pos = (w.pos + 1) % len(w.colors)\n\t}\n\treturn out\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `patternwheel.go`.\nПалитра копируется при создании, а каждый ярлык получает цельный блок поворотов.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

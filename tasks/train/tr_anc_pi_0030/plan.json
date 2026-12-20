@@ -1,0 +1,70 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "shortest-mark.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "shortest-mark.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "shortest-mark.jq",
+            "edits": [
+              {
+                "oldText": "$n[:([($n|length)-1,$overlap+1]|min)]",
+                "newText": "$n[:($overlap+1)]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n shortest-mark.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `shortest-mark.jq`.\nThe stdin and file modes remain available in `shortest-mark.sh`.\n`bash examples.sh` passed."
+    }
+  ]
+}

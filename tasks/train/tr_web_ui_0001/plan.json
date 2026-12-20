@@ -1,0 +1,78 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proof-swap.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/proof-swap.js",
+            "edits": [
+              {
+                "oldText": "\n\treturn j>i && a[i]===b[j] && a[j]===b[i] ? (i+1)+'↔'+(j+1) : 'different';\n",
+                "newText": "  return j===i+1 && a[i]===b[j] && a[j]===b[i] ? (i+1)+'↔'+(j+1) : 'different';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proof-swap.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/proof-swap.js",
+            "edits": [
+              {
+                "oldText": "  return j>i && a[i]===b[j] && a[j]===b[i] ? (i+1)+'↔'+(j+1) : 'different';",
+                "newText": "  return j===i+1 && a[i]===b[j] && a[j]===b[i] ? (i+1)+'↔'+(j+1) : 'different';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check proof-swap.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `proof-swap.js` для «Transposed sorts».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}

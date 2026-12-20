@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0016",
+  "category": "web",
+  "tags": [
+    "sheet",
+    "seam-allowance",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "A costume cutter marks a rectangular cloth panel in whole millimetres. Enter width x height and the four signed allowances left,top,right,bottom. Expand each edge independently; output finished width x height without spaces. Bad notation or a nonpositive starting/finished side yields “invalid”. Build the missing browser module from scratch; the interface contract is in BRIEF.md."
+}

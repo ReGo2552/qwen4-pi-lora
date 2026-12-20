@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "csv_record_meter.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "csv_record_meter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "csv_record_meter.go",
+            "edits": [
+              {
+                "oldText": "\t\toffsets = append(offsets, strconv.FormatInt(r.InputOffset()-1, 10))\n",
+                "newText": "\t\toffsets = append(offsets, strconv.FormatInt(r.InputOffset(), 10))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "RecordOffsets: csv_record_meter.go обновлён.\nВыводить позицию первого байта после полной CSV-записи.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

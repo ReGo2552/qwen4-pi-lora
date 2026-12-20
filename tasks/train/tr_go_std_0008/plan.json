@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "knit_marks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "knit_marks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "knit_marks.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif depth < 0 {\n",
+                "newText": "\t}\n\tif depth != 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "MarkerDepth: knit_marks.go обновлён.\nПроверить незакрытые маркеры после последнего символа.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

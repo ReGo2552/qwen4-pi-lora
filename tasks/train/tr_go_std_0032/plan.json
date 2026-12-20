@@ -1,0 +1,53 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "media_profile.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "media_profile_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "media_profile.go",
+            "edits": [
+              {
+                "oldText": "\tif err != nil || kind != \"application/vnd.paint+json\" || strings.Contains(r.Header.Get(\"Content-Type\"), \";\") {\n",
+                "newText": "\tif err != nil || kind != \"application/vnd.paint+json\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "PaintMedia: media_profile.go обновлён.\nСопоставить тип, разобранный стандартной библиотекой, отдельно от параметров.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

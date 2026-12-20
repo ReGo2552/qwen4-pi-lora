@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0035",
+  "category": "fullstack",
+  "tags": [
+    "submitter-slip",
+    "browser_integration",
+    "http",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Два режима типографской формы». Отправляется POST /api/slip с URL-encoded полями label и intent. intent=proof лишь показывает пробу, не потребляя номер; JSON {\"label\":строка,\"kind\":\"proof\",\"number\":0}. intent=issue выдаёт очередной номер начиная с 1 и kind=\"issue\". В HTML это две кнопки submit одного #slip с одинаковым name=intent. Отправляй именно значение нажатой кнопки и исходную строку label, не теряя пробелов или +. В #record покажи «kind:номер:метка». Проба между двумя выдачами не увеличивает счётчик. Не меняй интерфейсы опубликованной формы и API. Нужны работающий Go net/http и обычный JS без внешних зависимостей; проверь синтаксис и Go под -race."
+}

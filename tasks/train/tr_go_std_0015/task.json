@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0015",
+  "category": "go",
+  "tags": [
+    "print_receipt",
+    "http-prefer",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "В симуляторе принтера POST создаёт квитанцию со статусом 201 и Location /jobs/7. Обработай RFC-предпочтение return=minimal: его имя и значение нечувствительны к регистру, директивы разделены запятой и могут лежать в разных полях Prefer. При minimal верни пустое тело и Preference-Applied: return=minimal, иначе тело job 7. Другой метод даёт 405 и Allow: POST. Добавь недостающий конвертер в print_receipt.go: точка регистрации уже есть в приложении. Публичная функция: JobReceipt."
+}

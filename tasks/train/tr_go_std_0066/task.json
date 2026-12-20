@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0066",
+  "category": "go",
+  "tags": [
+    "float_telemetry",
+    "binary-float32",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A bench instrument stores little-endian IEEE-754 float32 samples (base64 envelope on the CLI). Ignore NaNs, reject either infinity or a trailing partial sample, and emit the number of finite samples followed by their minimum, formatted with strconv precision for a float32: count:min. With no finite sample emit 0:-. Repair float_telemetry.go without changing the existing CLI. Keep FiniteMin and the public tests."
+}

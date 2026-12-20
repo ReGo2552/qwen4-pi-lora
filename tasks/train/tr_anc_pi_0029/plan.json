@@ -1,0 +1,70 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; ls -1 lib",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bands-reader.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bands-reader.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "examples.sh"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "bands-reader.jq",
+            "edits": [
+              {
+                "oldText": "if $c==\"gold\" then 1 elif $c==\"silver\" then 2",
+                "newText": "if $c==\"gold\" then -1 elif $c==\"silver\" then -2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n bands-reader.sh && bash -n lib/command.sh && bash -n examples.sh && bash examples.sh",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил преобразование в `bands-reader.jq`.\nЧтение stdin и файлов в `bands-reader.sh` осталось прежним.\n`bash examples.sh` прошёл."
+    }
+  ]
+}

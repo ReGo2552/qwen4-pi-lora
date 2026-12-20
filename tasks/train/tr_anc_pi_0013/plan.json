@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' hex-compass.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hex-compass.mjs",
+            "offset": 55,
+            "limit": 7
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hex-compass.mjs",
+            "edits": [
+              {
+                "oldText": "const count = Math.abs(turns) % 6;",
+                "newText": "const count = ((turns % 6) + 6) % 6;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check hex-compass.mjs && node --check cli.mjs && node sample.test.mjs && node cli.mjs --sample hex-compass",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `hex-compass.mjs` for `hex-compass`.\nThe other workbench commands retain their existing contract.\nSyntax checks and `node sample.test.mjs` passed."
+    }
+  ]
+}

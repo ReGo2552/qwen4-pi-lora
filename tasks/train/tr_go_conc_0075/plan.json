@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sampleballot_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/sampleballot.go",
+            "content": "package sampleballot\n\nimport (\n\t\"context\"\n)\n\nfunc init() { pollBoard = countBallots }\n\nfunc countBallots(ctx context.Context, images []int, board chan<- Card) (int, error) {\n\taccepted := 0\n\tfor _, img := range images {\n\t\tif ctx.Err() != nil {\n\t\t\treturn accepted, ctx.Err()\n\t\t}\n\t\treply := make(chan bool, 1)\n\t\tselect {\n\t\tcase board <- Card{img, reply}:\n\t\tcase <-ctx.Done():\n\t\t\treturn accepted, ctx.Err()\n\t\t}\n\t\tselect {\n\t\tcase v, ok := <-reply:\n\t\t\tif !ok || v {\n\t\t\t\taccepted++\n\t\t\t}\n\t\tcase <-ctx.Done():\n\t\t\treturn accepted, ctx.Err()\n\t\t}\n\t}\n\treturn accepted, nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sampleballot.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif !ok || v {\n",
+                "newText": "\t\t\tif ok && v {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `sampleballot.go`.\nЗакрытый без ответа бюллетень считается отказом; счётчик меняется только при явном true.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0008",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "new_feature",
+    "stone-skips",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Прыжки по камням». Вход: неотрицательные целые; каждое число задаёт наибольшую длину прыжка вперёд с данной позиции. Старт на первом камне. Найди минимум прыжков до последнего, none если путь невозможен или список пуст; единственный камень требует 0 прыжков.\n\nPOST /api/stone-skips. JSON request {sample:string}; JSON response {view:string}. Форма #work, поле #stone-skips-source, результат #stone-skips-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"2 3 1 1 4\" → \"2\". Сохрани оболочку; добавь stone_skips.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

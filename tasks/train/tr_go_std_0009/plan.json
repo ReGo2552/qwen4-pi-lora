@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "blend_steps.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "blend_steps_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "blend_steps.go",
+            "edits": [
+              {
+                "oldText": "\t\tv := (first*(d-i) + last*i) / d\n",
+                "newText": "\t\tv := (first*(d-i) + last*i + d/2) / d\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated PaintRamp in blend_steps.go.\nRound the weighted position rather than truncating it.\nVerified with go vet and race-enabled tests (10s timeout)."
+    }
+  ]
+}

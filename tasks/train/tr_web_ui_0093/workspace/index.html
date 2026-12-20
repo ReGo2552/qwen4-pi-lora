@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Acetate overlays</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="acetate-overlays.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Measurement studio</p>
+      <h1>Acetate overlays</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Stack acetate</h2>
+        <form>
+          <label>Sheet A blocked %<input id="dial-a" aria-label="Sheet A blocked %" type="number" step="any" value="0"></label>
+        <label>Sheet B blocked %<input id="dial-b" aria-label="Sheet B blocked %" type="number" step="any" value="20"></label>
+        <div class="controls"><button id="step-down" type="button" aria-label="Decrease first dial">−1</button><button id="step-up" type="button" aria-label="Increase first dial">+1</button><button type="submit">Stack acetate</button><button type="reset">Home</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Pair attenuation</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Acetate overlays: <code>20.0% blocked</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

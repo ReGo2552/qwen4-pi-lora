@@ -1,0 +1,96 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; head -n 8 -- 'sample document.txt'",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inspect.sh"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "review.mjs",
+            "offset": 22,
+            "limit": 22
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "overstrike.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "source.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "public.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "overstrike.mjs",
+            "edits": [
+              {
+                "oldText": "if (c==='\\b') { cells.pop(); x=cells.length; continue; }",
+                "newText": "if (c==='\\b') { x=Math.max(0,x-1); continue; }"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "source.mjs",
+            "edits": [
+              {
+                "oldText": "return clean.split('\\n');",
+                "newText": "return clean.split(/\\r\\n|\\n|\\r/);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "bash -n inspect.sh && node --check overstrike.mjs && node public.test.mjs && bash inspect.sh -- 'sample document.txt'",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated the `overstrike` parser in `overstrike.mjs`.\n`node public.test.mjs` passed.\n`inspect.sh` processed the sample file."
+    }
+  ]
+}

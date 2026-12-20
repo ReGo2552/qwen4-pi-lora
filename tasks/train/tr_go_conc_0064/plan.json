@@ -1,0 +1,47 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/contract.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/turnletter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/turnletter.go",
+            "content": "package turnletter\n\nimport (\n\t\"slices\"\n\t\"sync\"\n)\n\nfunc init() { runColumns = applyLanes }\n\nfunc applyLanes(seed []int, commands []Command) []int {\n\tout := slices.Clone(seed)\n\tlanes := make([][]func(int) int, len(out))\n\tfor _, c := range commands {\n\t\tif c.Col >= 0 && c.Col < len(out) {\n\t\t\tlanes[c.Col] = append(lanes[c.Col], c.Transform)\n\t\t}\n\t}\n\tvar wg sync.WaitGroup\n\tfor i, rs := range lanes {\n\t\tif len(rs) == 0 {\n\t\t\tcontinue\n\t\t}\n\t\twg.Add(1)\n\t\tgo func(col int, fs []func(int) int) {\n\t\t\tdefer wg.Done()\n\t\t\tfor _, f := range fs {\n\t\t\t\tout[col] = f(out[col])\n\t\t\t}\n\t\t}(i, rs)\n\t}\n\twg.Wait()\n\treturn out\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Изменён файл `turnletter.go`.\nДля каждой колонки запущена отдельная последовательность преобразований исходной копии.\nПроверки прошли: `go vet ./...`, `go test -race -timeout 10s -count=1 ./...`."
+    }
+  ]
+}

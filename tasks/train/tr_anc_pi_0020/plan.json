@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' lamp-fade.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lamp-fade.mjs",
+            "offset": 55,
+            "limit": 8
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lamp-fade.mjs",
+            "offset": 1,
+            "limit": 4
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "lamp-fade-rule.mjs",
+            "content": "export function revise(left,right,index,steps) {\n  return Math.round((left * (steps-index) + right * index) / steps);\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lamp-fade.mjs",
+            "edits": [
+              {
+                "oldText": "answer.push(Math.round(left[i]*(steps-index)/steps) + Math.round(right[i]*index/steps));",
+                "newText": "answer.push(revise(left[i],right[i],index,steps));"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lamp-fade.mjs",
+            "edits": [
+              {
+                "oldText": "// Extension point for the format-specific rule.",
+                "newText": "import { revise } from './lamp-fade-rule.mjs';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check lamp-fade.mjs && node --check cli.mjs && node --check lamp-fade-rule.mjs && node sample.test.mjs && node cli.mjs --sample lamp-fade",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `lamp-fade.mjs` for `lamp-fade`.\nThe other workbench commands retain their existing contract.\nSyntax checks and `node sample.test.mjs` passed."
+    }
+  ]
+}

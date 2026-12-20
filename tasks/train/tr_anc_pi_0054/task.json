@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0054",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "git-read-only",
+    "offline-fixture",
+    "multi-file",
+    "cli"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "Инвентаризатор читает только локальный .gitmodules. Верни [{name,path}] по порядку объявления path, пропуская прочие ключи. Полное имя подсекции может содержать точки, а path пробелы. Нельзя обращаться к URL, выполнять git submodule update или менять конфиг. Для отсутствующего файла верни []. Команда node inspect.mjs REPO получает JSON через stdin. Отчёт только читает репозиторий; тесты запускай лишь на одноразовых локальных копиях."
+}

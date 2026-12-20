@@ -1,0 +1,79 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tar_caption.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tar_caption_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tar_caption.go",
+            "edits": [
+              {
+                "oldText": "        if !seen {\n            data = b\n        }\n",
+                "newText": "\t\tdata = b\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tar_caption.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tar_caption.go",
+            "edits": [
+              {
+                "oldText": "\t\tif !seen {\n\t\t\tdata = b\n\t\t}\n",
+                "newText": "\t\tdata = b\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "LatestCaption: tar_caption.go обновлён.\nУчесть последнюю обычную версию подписи, оставив ссылки без обработки.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

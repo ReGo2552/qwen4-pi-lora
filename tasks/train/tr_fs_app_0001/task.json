@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0001",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "leaf-press",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Ростки на прозрачной бумаге». Первая строка содержит число поколений 0..5, вторая — непустой узор из A и B. Выведи начальный узор и по строке после каждого одновременного переписывания: A становится AB, B становится A. Неверный формат даёт invalid.\n\nGET /api/leaf-press. Query parameter paper; finite text/event-stream: event line with JSON {view:string} per output line, then complete. Форма #work, поле #leaf-press-source, результат #leaf-press-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"2\\nA\" → \"A\\nAB\\nABA\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

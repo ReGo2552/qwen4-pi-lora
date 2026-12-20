@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0042",
+  "category": "go",
+  "tags": [
+    "binary_varints",
+    "encoding-binary-varint",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Счётчик температуры пишет упакованную последовательность знаковых Go varint (binary.PutVarint), в CLI вводится base64. Прочитай все независимые значения и верни десятичные числа через точку с запятой. EOF до следующего числа — нормальное завершение, в середине числа — ошибка; пустая запись допустима. Исправь binary_varints.go, сохранив интерфейс командной строки. Публичная функция: SignedMeter."
+}

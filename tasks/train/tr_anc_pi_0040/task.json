@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0040",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "local-cli",
+    "format-parser",
+    "multi-file",
+    "new-module"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "An offline disc inventory lists TRACK <number> and indented INDEX <number> MM:SS:FF records. Only INDEX 01 marks the program start; INDEX 00 is a pregap. Return [track,startFrame] in encounter order, with exactly 75 frames per second. Ignore records before the first track or with other index numbers. MM, SS and FF contain decimal digits. Keep `bash inspect.sh` working both on stdin and on multiple file arguments, including names with spaces. Put the decoded field rule in disc-index-fields.mjs."
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Gallery mirrors</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="mirror-gallery.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Tile instrument</p>
+      <h1>Gallery mirrors</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Send ray</h2>
+        <form>
+          <fieldset><legend>Slash mirrors</legend><div id="board" aria-label="Slash mirrors"></div></fieldset>
+        <label>Entry row<input id="setting" value="1"></label>
+        <div class="controls"><button type="submit">Send ray</button><button type="reset">Clear board</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">First exit</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Gallery mirrors: <code>E1:0</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

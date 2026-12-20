@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0067",
+  "category": "go",
+  "tags": [
+    "gob_console",
+    "encoding-gob",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Файл настройки пульта содержит независимые записи gob {Name string; N int; Lit bool}, в CLI — base64. Выведи каждую как Name:N:on/off с переводом строки между записями. Нулевые поля отсутствуют на проводе, но в новой записи не должны наследоваться из предыдущей. Некорректный gob — ошибка; пустой поток допустим. Исправь gob_console.go, сохранив интерфейс командной строки. Публичная функция: ConsoleGob."
+}

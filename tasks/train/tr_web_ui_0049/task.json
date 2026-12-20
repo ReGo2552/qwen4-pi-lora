@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0049",
+  "category": "web",
+  "tags": [
+    "board",
+    "mirror-gallery",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Each marked tile contains one slash mirror; launch a ray east into the row in the lower field (1..4). At a slash it turns east→north or north→east. Report the first exit as N1..N4 (column) or E1..E4 (row), followed by a colon and the number of mirrors hit. Do not count unmarked cells as hits. Reject bad rows with “invalid”. Preserve the controls and sample reset; fix the existing local project."
+}

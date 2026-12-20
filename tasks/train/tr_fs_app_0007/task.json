@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0007",
+  "category": "fullstack",
+  "tags": [
+    "json-get",
+    "edit_existing",
+    "shadow-box",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Repair Shadow box. An elevation is a rectangular ASCII grid of digits (0..9) viewed from the left. For each row, report the column numbers, starting at 1, whose height strictly exceeds every earlier height in the row; height zero is below the sight line. Join columns with spaces, one row of output per input row. A row with nothing visible reads none. Malformed or empty grid reads invalid.\n\nGET /api/shadow-box. Query parameter sheet; JSON response {summary:string}. Submit #work with #shadow-box-source; replace #shadow-box-result with the entire new server result on every run. Example: \"0223\\n1000\" → \"2 4\\n1\". Preserve existing interfaces. Stay dependency-free; check Go under the race detector and validate the JS syntax."
+}

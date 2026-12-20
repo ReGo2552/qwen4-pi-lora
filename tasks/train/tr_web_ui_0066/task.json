@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0066",
+  "category": "web",
+  "tags": [
+    "journal",
+    "reserve-shape",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "The current tile is I with future sequence L,O,T,S repeated cyclically. Hold may be used once until Drop: an empty pocket stores the current tile and draws the next, otherwise it swaps. Drop records the current tile then draws the next and unlocks hold. Show current/pocket (or -)/landed sequence (or -). Preserve the controls and sample reset; fix the existing local project."
+}

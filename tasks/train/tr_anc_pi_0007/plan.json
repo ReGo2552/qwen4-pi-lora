@@ -1,0 +1,73 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1; grep -n -E 'function run|const book' chord-lift.mjs",
+            "timeout": 55
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cli.mjs",
+            "limit": 24
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "chord-lift.mjs",
+            "offset": 4,
+            "limit": 9
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample.test.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "chord-lift.mjs",
+            "edits": [
+              {
+                "oldText": "voice.push(bass);",
+                "newText": "voice.push(bass + 12);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check chord-lift.mjs && node --check cli.mjs && node sample.test.mjs && node cli.mjs --sample chord-lift",
+            "timeout": 55
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated `chord-lift.mjs` for `chord-lift`.\nThe other workbench commands retain their existing contract.\nSyntax checks and `node sample.test.mjs` passed."
+    }
+  ]
+}

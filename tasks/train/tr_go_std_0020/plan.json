@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "seating_planes_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "seating_planes.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc init() { convertFreeBench = FreeBenchRecord }\n\nfunc FreeBenchRecord(input string) (string, error) {\n\n\trows := strings.Split(input, \"\\n\")\n\tw := len(rows[0])\n\tif w == 0 {\n\t\treturn \"\", fmt.Errorf(\"empty layout\")\n\t}\n\tbr, bc, best := 0, 0, 0\n\tfor r, line := range rows {\n\t\tif len(line) != w {\n\t\t\treturn \"\", fmt.Errorf(\"ragged layout\")\n\t\t}\n\t\tstart := 0\n\t\tfor c := 0; c <= w; c++ {\n\t\t\tif c < w && line[c] == '.' {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif c < w && line[c] != '#' {\n\t\t\t\treturn \"\", fmt.Errorf(\"invalid seat\")\n\t\t\t}\n\t\t\tif c-start > best {\n\t\t\t\tbr, bc, best = r, start, c-start\n\t\t\t}\n\t\t\tstart = c + 1\n\t\t}\n\t}\n\tif best == 0 {\n\t\treturn \"-\", nil\n\t}\n\treturn fmt.Sprintf(\"%d,%d:%d\", br, bc, best), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "FreeBench: seating_planes.go обновлён.\nЗавершить последний отрезок строки без фиктивного кресла.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

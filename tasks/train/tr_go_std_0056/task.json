@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0056",
+  "category": "go",
+  "tags": [
+    "png_contact",
+    "image-png-config",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A contact sheet inspector reads the dimensions of a PNG header (base64 on the CLI). Return width x height with no spaces, followed by landscape, portrait, or square separated by one space. Inspect the header with image/png rather than decoding pixel contents; non-PNG and incomplete headers are errors. Repair png_contact.go without changing the existing CLI. Keep PosterShape and the public tests."
+}

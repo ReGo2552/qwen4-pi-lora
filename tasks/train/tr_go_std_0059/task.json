@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0059",
+  "category": "go",
+  "tags": [
+    "flat_json_keys",
+    "json-token-stream",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A plotter reads one JSON object. Report its top-level keys, sorted and comma-separated. A repeated top-level name is an error even when the values match or the name uses an equivalent JSON escape; duplicate keys inside nested values are outside this tool’s scope. Reject trailing JSON values. Repair flat_json_keys.go without changing the existing CLI. Keep PlotKeys and the public tests."
+}

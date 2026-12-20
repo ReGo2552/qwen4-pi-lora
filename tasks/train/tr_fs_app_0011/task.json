@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0011",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "sand-cast",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Отливка рельефа». Одномерный разрез состоит из колонок единичной ширины. Между ними задерживается вода, за краями она стекает. По неотрицательным целым высотам через пробел выдай суммарный объём после заполнения всех внутренних впадин. Менее трёх колонок дают 0.\n\nGET /api/sand-cast. Query parameter entry; finite text/event-stream: event line with JSON {rendered:string} per output line, then complete. Форма #work, поле #sand-cast-source, результат #sand-cast-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"3 0 1 0 2\" → \"5\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0005",
+  "category": "fullstack",
+  "tags": [
+    "json-post",
+    "edit_existing",
+    "seam-finger",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Стыки кругового лоскута». Сверху смотрим на кольцо меток. Один символ Unicode соответствует одному сектору; пробелы по краям не являются секторами. Выведи число соседств разных цветов, обязательно учитывая стык конца с началом. Пустое и одноцветное кольца дают 0.\n\nPOST /api/seam-finger. JSON request {trace:string}; JSON response {result:string}. Форма #work, поле #seam-finger-source, результат #seam-finger-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"AAABB\" → \"2\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

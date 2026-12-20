@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/paired_proof.go",
+            "content": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"io\"\n\t\"net/http\"\n)\n\ntype proof struct {\n\tTitle string `json:\"title\"`\n\tText  string `json:\"text\"`\n\tBytes int    `json:\"bytes\"`\n}\n\nfunc init() {\n\tmount = func(m *http.ServeMux) {\n\t\tm.HandleFunc(\"POST /api/proof\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tmr, e := r.MultipartReader()\n\t\t\tif e != nil {\n\t\t\t\thttp.Error(w, \"multipart required\", 400)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tvar title string\n\t\t\tvar appendix []byte\n\t\t\thave := false\n\t\t\tfor {\n\t\t\t\tp, e := mr.NextPart()\n\t\t\t\tif e == io.EOF {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tif e != nil {\n\t\t\t\t\thttp.Error(w, \"bad part\", 400)\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tv, e := io.ReadAll(p)\n\t\t\t\tif e != nil {\n\t\t\t\t\thttp.Error(w, \"read part\", 400)\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tswitch p.FormName() {\n\t\t\t\tcase \"summary\":\n\t\t\t\t\tvar meta struct{ Title string }\n\t\t\t\t\tif json.Unmarshal(v, &meta) != nil {\n\t\t\t\t\t\thttp.Error(w, \"bad metadata\", 400)\n\t\t\t\t\t\treturn\n\t\t\t\t\t}\n\t\t\t\t\ttitle = meta.Title\n\t\t\t\tcase \"appendix\":\n\t\t\t\t\tappendix = v\n\t\t\t\t\thave = true\n\t\t\t\t}\n\t\t\t}\n\t\t\tif title == \"\" || !have {\n\t\t\t\thttp.Error(w, \"two parts required\", 400)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\t\tjson.NewEncoder(w).Encode(proof{title, string(appendix), len(appendix)})\n\t\t})\n\t}\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form=document.querySelector(\"#proof\");\nconst titleField=document.querySelector(\"#title\"), fileField=document.querySelector(\"#file\");\nconst receipt=document.querySelector(\"#receipt\");\nform.addEventListener(\"submit\",async event=>{\n  event.preventDefault();\n  const file=fileField.files[0]; if(!file) return;\n  const title=titleField.value;\n  const original=await file.text();\n  const appendix=title+\"\\n\"+original;\n  const fields=new FormData();\n  fields.append(\"summary\",new Blob([JSON.stringify({title})],{type:\"application/json\"}),\"summary.json\");\n  fields.append(\"appendix\",new Blob([appendix],{type:\"text/plain;charset=utf-8\"}),\"leaf.txt\");\n  const response=await fetch(\"/api/proof\",{method:\"POST\",body:fields});\n  if(!response.ok){receipt.textContent=\"Не удалось собрать лист\";return;}\n  const v=await response.json();\n  receipt.textContent=v.title+\" [\"+v.bytes+\"]\\n\"+v.text;\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: paired_proof.go и ui/desk.js реализуют контракт «Пробный лист с приложением».\nПосле чтения файла форма отправляет две части multipart, а квитанция считает байты UTF-8 приложения.\nПроверены node --check, go vet и тест Go с -race."
+    }
+  ]
+}

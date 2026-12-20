@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0099",
+  "category": "web",
+  "tags": [
+    "dial",
+    "vernier-notebook",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Read a metric vernier with twenty subdivisions per millimetre. The first signed integer dial is the floor reading (the tick immediately to the left of the cursor); the second is the coincident division 0..19. Add the positive fractional correction even for a negative floor. Format exactly two decimals and “ mm”; reject blanks, nonintegers and divisions outside the scale. Preserve the controls and sample reset; fix the existing local project. The −1 and +1 buttons step only the first dial by one and refresh the reading without moving the second dial."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0053",
+  "category": "go",
+  "tags": [
+    "fixture_overlay",
+    "fs-first-line",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "A caption renderer assembles preview labels from a JSON array in the index At. Each entry is a relative filename into directory Key; read at most the first UTF-8 line of each file, discard a UTF-8 BOM only at the very start, and remove a single CR before LF. Leave internal BOM characters and spaces alone. Emit labels in index order separated by a vertical bar; missing files or invalid JSON are errors. Repair fixture_overlay.go without changing the existing CLI. Keep FirstCaption and the public tests."
+}

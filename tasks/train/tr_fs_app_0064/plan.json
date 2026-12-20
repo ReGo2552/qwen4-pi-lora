@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ink_cartridge.go",
+            "content": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = inkCartridge }\nfunc inkCartridge(source string) string {\n\ts := strings.ReplaceAll(source, \"\\r\\n\", \"\\n\")\n\tp := strings.SplitN(s, \"\\n\", 2)\n\tif len(p) != 2 {\n\t\treturn \"invalid\"\n\t}\n\tv := numbers(p[0])\n\tif len(v) != 3 || len(strings.Fields(p[0])) != 3 || v[0] < 0 || v[1] < 0 || v[2] < 0 {\n\t\treturn \"invalid\"\n\t}\n\tvar out strings.Builder\n\tr, b := v[1], v[2]\n\tfor _, c := range p[1] {\n\t\tif out.Len() >= v[0] {\n\t\t\tbreak\n\t\t}\n\t\tif c == 'R' && r > 0 {\n\t\t\tr--\n\t\t\tout.WriteRune(c)\n\t\t} else if c == 'B' && b > 0 {\n\t\t\tb--\n\t\t\tout.WriteRune(c)\n\t\t}\n\t}\n\treturn out.String()\n}\n\nfunc numbers(text string) []int {\n\tvals := []int{}\n\tfor _, s := range strings.Fields(text) {\n\t\tn, err := strconv.Atoi(s)\n\t\tif err == nil {\n\t\t\tvals = append(vals, n)\n\t\t}\n\t}\n\treturn vals\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"ink-cartridge-source\");\nconst output = document.getElementById(\"ink-cartridge-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nasync function ask(text) {\n  const params = new URLSearchParams({sample: text});\n  const response = await fetch(\"/api/ink-cartridge\" + \"?\" + params);\n  if (!response.ok) throw new Error(\"Request failed: \" + response.status);\n  const packet = await response.json();\n  return packet.view;\n}\n\nconst lineSwitch = document.querySelector(\"#line-mode\");\nfunction paintLines() {\n  const list = document.querySelector(\"#line-view\");\n  list.replaceChildren();\n  if (!lineSwitch.checked) return;\n  for (const text of output.textContent.split(\"\\n\")) {\n    const row = document.createElement(\"li\");\n    row.textContent = text;\n    list.append(row);\n  }\n}\nlineSwitch.addEventListener(\"change\", paintLines);\ndocument.addEventListener(\"calculated\", paintLines);\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: ink_cartridge.go обрабатывает данные для «Колба миксера».\nui/desk.js показывает последний ответ /api/ink-cartridge.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

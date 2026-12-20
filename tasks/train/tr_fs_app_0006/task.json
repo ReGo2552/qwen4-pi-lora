@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0006",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "melt-ladder",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Термопринтер свечей». Вход — высоты свечей, целые 0..60 через пробел. Каждую минуту все положительные высоты уменьшаются на 1. Выводи только минуты, в которые гаснет хотя бы одна свеча, по возрастанию, строками «минута:количество погасших». Изначальные нули в журнал не попадают; иных данных в задаче нет.\n\nGET /api/melt-ladder. Query parameter reading; finite text/event-stream: event line with JSON {caption:string} per output line, then complete. Форма #work, поле #melt-ladder-source, результат #melt-ladder-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"2 1 2\" → \"1:1\\n2:2\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

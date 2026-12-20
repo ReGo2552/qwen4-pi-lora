@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0071",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "acetate-stack",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Слои прозрачного макета». Первая строка — целая точка x y. Каждая дальнейшая строка «имя x0 y0 x1 y1» задаёт новый цветной прямоугольник поверх предыдущих, левая/нижняя граница включены, правая/верхняя исключены. Выведи имя верхнего слоя над точкой или paper. Строки с плохими координатами и пустые прямоугольники пропускай; неверная точка даёт invalid.\n\nGET /api/acetate-stack. Query parameter sheet; finite text/event-stream: event line with JSON {view:string} per output line, then complete. Форма #work, поле #acetate-stack-source, результат #acetate-stack-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"2 2\\nblue 0 0 5 5\\nred 0 0 2 2\" → \"blue\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Кнопка #save-text скачивает последний ответ дословно в UTF-8 в файл acetate-stack.txt без добавочного перевода строки."
+}

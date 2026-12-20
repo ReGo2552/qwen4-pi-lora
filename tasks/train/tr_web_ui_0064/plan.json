@@ -1,0 +1,65 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/BRIEF.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/caption-session.js",
+            "content": "'use strict';\nfunction createCaptionSession(){\n  const entries=[];\n  let composing=false;\n  return {\n    begin(){composing=true;},\n    end(){composing=false;},\n    mayPublish(nativeFlag){return !composing && !nativeFlag;},\n    publish(draft){\n      const text=draft.trim();\n      if(composing || !text)return false;\n      entries.push(text);\n      return true;\n    },\n    snapshot(){return {composing,entries:[...entries]};}\n  };\n}\nif(typeof module!=='undefined')module.exports={createCaptionSession};\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/index.html",
+            "edits": [
+              {
+                "oldText": "<script>window.createCaptionSession=()=>({begin(){},end(){},mayPublish(){return false;},publish(){return false;},snapshot(){return {composing:false,entries:[]};}});</script>",
+                "newText": "<script defer src=\"caption-session.js\"></script>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check caption-session.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Добавил caption-session.js и подключил его в index.html.\nКомпозиция отделена от публикации, а Shift+Enter остаётся переводом строки.\nОба скрипта прошли node --check, публичный тест с диакритикой прошёл."
+    }
+  ]
+}

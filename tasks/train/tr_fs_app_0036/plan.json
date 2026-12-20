@@ -1,0 +1,75 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/bubble_clusters.go",
+            "content": "package main\n\nimport (\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { runQuery = bubbleClusters }\nfunc bubbleClusters(source string) string {\n\trows := linesOf(source)\n\tif len(rows) == 0 {\n\t\treturn \"invalid\"\n\t}\n\tw := len(rows[0])\n\th := len(rows)\n\tfor _, row := range rows {\n\t\tif len(row) != w || strings.Trim(row, \".o\") != \"\" {\n\t\t\treturn \"invalid\"\n\t\t}\n\t}\n\tseen := make([]bool, w*h)\n\tcount := 0\n\tfor i := 0; i < w*h; i++ {\n\t\tif rows[i/w][i%w] != 'o' || seen[i] {\n\t\t\tcontinue\n\t\t}\n\t\tcount++\n\t\tq := []int{i}\n\t\tseen[i] = true\n\t\tfor len(q) > 0 {\n\t\t\tp := q[0]\n\t\t\tq = q[1:]\n\t\t\tfor _, d := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {\n\t\t\t\tx, y := p%w+d[0], p/w+d[1]\n\t\t\t\tif x >= 0 && x < w && y >= 0 && y < h && !seen[y*w+x] && rows[y][x] == 'o' {\n\t\t\t\t\tseen[y*w+x] = true\n\t\t\t\t\tq = append(q, y*w+x)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn strconv.Itoa(count)\n}\n\nfunc linesOf(text string) []string {\n\ttext = strings.TrimSpace(text)\n\tif text == \"\" {\n\t\treturn nil\n\t}\n\treturn strings.Split(strings.ReplaceAll(text, \"\\r\\n\", \"\\n\"), \"\\n\")\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "content": "const form = document.querySelector(\"#work\");\nconst input = document.getElementById(\"bubble-clusters-source\");\nconst output = document.getElementById(\"bubble-clusters-result\");\nconst statusLine = document.querySelector(\"#status\");\nlet revision = 0;\n\nfunction ask(text) {\n  const params = new URLSearchParams({source: text});\n  return new Promise((resolve,reject) => {\n    const stream = new EventSource(\"/api/bubble-clusters\" + \"?\" + params);\n    const lines = [];\n    stream.addEventListener(\"line\", event => {\n      lines.push(JSON.parse(event.data).view);\n    });\n    stream.addEventListener(\"complete\", () => {\n      stream.close();\n      resolve(lines.join(\"\\n\"));\n    });\n    stream.onerror = () => {\n      stream.close();\n      reject(new Error(\"Stream ended before completion\"));\n    };\n  });\n}\n\ndocument.addEventListener(\"calculated\", event => {\n  document.getElementById(\"measure\").value = String(Array.from(event.detail).length);\n});\n\nform.addEventListener(\"reset\", () => {\n  revision++;\n  output.textContent = \"\";\n  statusLine.textContent = \"Ready\";\n});\n\nform.addEventListener(\"submit\", async event => {\n  event.preventDefault();\n  const ticket = ++revision;\n  statusLine.textContent = \"Working\";\n  try {\n    const value = await ask(input.value);\n    if (ticket !== revision) return;\n    output.textContent = value;\n    document.dispatchEvent(new CustomEvent(\"calculated\", {detail:value}));\n    statusLine.textContent = \"Done\";\n  } catch (error) {\n    if (ticket !== revision) return;\n    output.textContent = \"\";\n    statusLine.textContent = String(error);\n  }\n});\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: bubble_clusters.go обрабатывает данные для «Пузырьки в плёнке».\nui/desk.js показывает последний ответ /api/bubble-clusters.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

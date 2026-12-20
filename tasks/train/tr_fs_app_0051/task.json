@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0051",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "edit_existing",
+    "angle-clock",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Исправь приложение «Угломер часового диска». По времени в формате HH:MM (часы 00..23, минуты 00..59) найди меньший угол между часовой и минутной стрелками. Часовая движется непрерывно. Печатай градусы всегда с одним знаком после точки, без единицы измерения. Ошибка формата возвращает invalid.\n\nGET /api/angle-clock. Query parameter entry; finite text/event-stream: event line with JSON {answer:string} per output line, then complete. Форма #work, поле #angle-clock-source, результат #angle-clock-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"03:30\" → \"75.0\". Сохрани интерфейсы существующего проекта. Без внешних зависимостей; проверь Go под -race и синтаксис JS. Ctrl+Enter в поле запускает тот же запрос, что и кнопка, без вставки перевода строки."
+}

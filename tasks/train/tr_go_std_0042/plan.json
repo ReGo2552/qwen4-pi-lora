@@ -1,0 +1,63 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "binary_varints.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "binary_varints_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "binary_varints.go",
+            "edits": [
+              {
+                "oldText": "\t\tif errors.Is(e, io.EOF) || errors.Is(e, io.ErrUnexpectedEOF) {\n",
+                "newText": "\t\tif errors.Is(e, io.EOF) {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "SignedMeter: binary_varints.go обновлён.\nОтличить чистый EOF от конца внутри varint.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

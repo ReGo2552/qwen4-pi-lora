@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0039",
+  "category": "web",
+  "tags": [
+    "board",
+    "spiral-reader",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Traverse the grid along a clockwise inward spiral, starting at A1 toward B1. Return the one-based visit positions of marked cards in traversal order, separated by commas. With “reverse”, walk the same path backwards and renumber from one. With “forward”, use the original order; no cards means “none”. Preserve the controls and sample reset; fix the existing local project."
+}

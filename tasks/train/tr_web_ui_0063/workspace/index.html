@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Two-rod abacus</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="bead-abacus.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Action notebook</p>
+      <h1>Two-rod abacus</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Move beads</h2>
+        <form>
+          <label>Argument<input id="entry" autocomplete="off"></label>
+        <div class="controls" id="commands"></div>
+        <h2>Action log</h2><ol id="trail"></ol>
+        <button type="reset">Start over</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Two-rod abacus status</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Two-rod abacus: <code>00 ones</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

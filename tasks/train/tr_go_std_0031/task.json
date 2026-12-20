@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0031",
+  "category": "go",
+  "tags": [
+    "pantry_cookie",
+    "http-cookies",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Кулинарный блокнот меняет оформление методом POST с телом light или dark, предварительно обрезая пробелы. Верни 204 и cookie tone со значением темы, Path=/notes, Max-Age=86400, SameSite=Lax. Неизвестная тема даёт 422, другой метод 405; при любом отказе cookie отсутствует. Исправь pantry_cookie.go, сохранив интерфейс командной строки. Публичная функция: ThemeCookie."
+}

@@ -1,0 +1,99 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/segment_plaque.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/segment_plaque.go",
+            "edits": [
+              {
+                "oldText": "\t\"strings\"\n",
+                "newText": ""
+              },
+              {
+                "oldText": "\treturn fmt.Sprintf(\"%d:%d\", len(strings.TrimSpace(source)), n)\n",
+                "newText": "\treturn fmt.Sprintf(\"%d:%d\", len(source), n)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "const ticket = revision + 1;",
+                "newText": "const ticket = ++revision;"
+              },
+              {
+                "oldText": "new Blob([input.value]",
+                "newText": "new Blob([output.textContent]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Implemented Seven-segment plaque in segment_plaque.go.\nui/desk.js displays the latest response from /api/segment-plaque.\nChecked JavaScript syntax, go vet, and the race-enabled Go test."
+    }
+  ]
+}

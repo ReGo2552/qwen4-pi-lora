@@ -1,0 +1,58 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "extension.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reel_leader_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "reel_leader.go",
+            "content": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc init() { convertReelMarks = ReelMarksRecord }\n\nfunc ReelMarksRecord(input string) (string, error) {\n\n\tif input == \"\" {\n\t\treturn \"\", nil\n\t}\n\tframes := strings.Split(input, \"|\")\n\tcounts := make([]string, 0, len(frames))\n\tfor i, frame := range frames {\n\t\tif len(frame) != 4 {\n\t\t\treturn \"\", fmt.Errorf(\"frame %d: expected four marks\", i+1)\n\t\t}\n\t\tsum := 0\n\t\tfor _, r := range frame {\n\t\t\tif r == ':' {\n\t\t\t\tsum++\n\t\t\t} else if r != '.' {\n\t\t\t\treturn \"\", fmt.Errorf(\"bad perforation\")\n\t\t\t}\n\t\t}\n\t\tcounts = append(counts, strconv.Itoa(sum))\n\t}\n\treturn strings.Join(counts, \",\"), nil\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "ReelMarks: reel_leader.go обновлён.\nДобавить конвертер четырёхпозиционных меток и отклонять неполные кадры.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

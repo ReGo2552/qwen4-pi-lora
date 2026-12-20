@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0065",
+  "category": "go",
+  "tags": [
+    "palette_over",
+    "image-draw-over",
+    "new_module"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "В предпросмотре пикселя вход — JSON с fg из четырёх целых RGBA 0..255 (не умножены на alpha) и bg из трёх RGB. Наложи fg поверх непрозрачного фона средствами image/draw, выведи строчные #rrggbb. Прозрачный источник должен оставлять фон, полностью непрозрачный — заменять его. Добавь недостающий конвертер в palette_over.go: точка регистрации уже есть в приложении. Публичная функция: SwatchOver."
+}

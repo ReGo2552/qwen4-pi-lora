@@ -1,0 +1,84 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "page_gutter.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "page_gutter_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "page_gutter.go",
+            "edits": [
+              {
+                "oldText": "\t\thi = w - g\n",
+                "newText": "\t\tlo = g\n"
+              },
+              {
+                "oldText": "\t\tlo = g\n",
+                "newText": "\t\thi = w\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "page_gutter.go",
+            "edits": [
+              {
+                "oldText": "\t\thi = w\n",
+                "newText": "\t\thi = w - g\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "PrintGutter: page_gutter.go обновлён.\nВыбрать внутреннюю сторону листа по чётности номера.\nПроверено: go vet и go test -race с таймаутом 10 с."
+    }
+  ]
+}

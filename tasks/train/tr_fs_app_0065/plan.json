@@ -1,0 +1,121 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/main.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/example_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rosette_peaks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ui/desk.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rosette_peaks.go",
+            "edits": [
+              {
+                "oldText": "    \tif x >= v[(i+n-1)%n] && x >= v[(i+1)%n] {\n",
+                "newText": "\t\tif x > v[(i+n-1)%n] && x > v[(i+1)%n] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rosette_peaks.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rosette_peaks.go",
+            "edits": [
+              {
+                "oldText": "\t\tif x >= v[(i+n-1)%n] && x >= v[(i+1)%n] {\n",
+                "newText": "\t\tif x > v[(i+n-1)%n] && x > v[(i+1)%n] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/ui/desk.js",
+            "edits": [
+              {
+                "oldText": "output.textContent += value;",
+                "newText": "output.textContent = value;"
+              },
+              {
+                "oldText": "new Blob([input.value]",
+                "newText": "new Blob([output.textContent]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/desk.js && go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 90
+          }
+        }
+      ]
+    },
+    {
+      "content": "Готово: rosette_peaks.go обрабатывает данные для «Рельеф розетки».\nui/desk.js показывает последний ответ /api/rosette-peaks.\nПроверены синтаксис JS, go vet и тест Go с -race."
+    }
+  ]
+}

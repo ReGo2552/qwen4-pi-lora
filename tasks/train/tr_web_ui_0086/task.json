@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0086",
+  "category": "web",
+  "tags": [
+    "dial",
+    "frame-label",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Convert a zero-based nonnegative frame index and an integer rate 1..60 to an unbounded non-drop timecode HH:MM:SS:FF. All fields are at least two digits. Frames start at 00 and roll to seconds exactly when the rate is reached. Reject missing or fractional values with “invalid”. Preserve the controls and sample reset; fix the existing local project. The −1 and +1 buttons step only the first dial by one and refresh the reading without moving the second dial."
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Gauge swatch</title>
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="knitting-gauge.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Paper workshop</p>
+      <h1>Gauge swatch</h1>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Size panel</h2>
+        <form>
+          <label>Swatch sts/cm<textarea id="source" name="source" spellcheck="false">20/10</textarea></label>
+        <label>Width/repeat<input id="setting" name="setting" value="10/4"></label>
+        <div class="controls"><button type="submit">Size panel</button><button type="reset">Sample</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Cast-on count</h2>
+        <output id="result" aria-live="polite"></output>
+        <details>
+          <summary>Example</summary>
+          <p>Gauge swatch: <code>20 sts</code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "tr_anc_pi_0004",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "surgical-edit",
+    "tables",
+    "batch-cli",
+    "new-module",
+    "multi-file"
+  ],
+  "max_turns": 15,
+  "timeout_sec": 90,
+  "prompt": "В настольном драфте участники выбирают по очереди туда и обратно. Номер pick начинается с единицы; на границе раундов крайняя команда выбирает два раза подряд. Верни имя команды для непустого массива teams. Не удаляй одноимённых участников. Сохрани запуск через stdin, импорт --batch и именованный экспорт run. Вынеси новое правило в snake-draw-rule.mjs."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0034",
+  "category": "go",
+  "tags": [
+    "channel_patch",
+    "http-json-field",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Обработчик панорамы принимает PATCH с JSON-объектом вида {\"left\":0,\"right\":8}. Отсутствующее либо null-значение оставляет заводскую величину 5, явный 0 сохраняется. Обе величины должны быть 0..10. Ответ «left/right», 400 при невалидном JSON/типе, 422 при выходе за диапазон, 405 на ином методе. Исправь channel_patch.go, сохранив интерфейс командной строки. Публичная функция: PanChannel."
+}

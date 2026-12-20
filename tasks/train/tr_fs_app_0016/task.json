@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0016",
+  "category": "fullstack",
+  "tags": [
+    "sse",
+    "new_feature",
+    "handpan-cycle",
+    "responsive"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Добавь модуль «Рисунок ударов». Два положительных целых a и b задают дорожки ручной перкуссии. Нарисуй один общий цикл начиная с такта 0 до первого положительного совместного удара, не включая его. На обоих ударах X, только a — A, только b — B, иначе точка. Диапазон a,b от 1 до 20; иные данные дают invalid.\n\nGET /api/handpan-cycle. Query parameter sample; finite text/event-stream: event line with JSON {answer:string} per output line, then complete. Форма #work, поле #handpan-cycle-source, результат #handpan-cycle-result. При каждом запуске покажи полный новый ответ сервера вместо предыдущего. Пример: \"2 3\" → \"X.ABA.\". Сохрани оболочку; добавь handpan_cycle.go (зарегистрируй runQuery) и ui/desk.js. Без внешних зависимостей; проверь Go под -race и синтаксис JS."
+}

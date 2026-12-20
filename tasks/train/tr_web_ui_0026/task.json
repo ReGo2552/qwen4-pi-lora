@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0026",
+  "category": "web",
+  "tags": [
+    "board",
+    "window-light",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 120,
+  "prompt": "Place screens on the 4×4 plan. Type an origin A1–D4 and count the unblocked squares a straight cross of light reaches before the first screen or edge, excluding the origin. A screen at the origin returns “covered”; a bad coordinate returns “invalid”. Recalculate when a tile toggles. Preserve the controls and sample reset; fix the existing local project."
+}

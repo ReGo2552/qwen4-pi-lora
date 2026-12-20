@@ -1,0 +1,68 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/galley-range.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/galley-range.js",
+            "edits": [
+              {
+                "oldText": "text.replace(marked,'['+marked+']')",
+                "newText": "text.slice(0,start)+'['+marked+']'+text.slice(end)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/panel.js",
+            "edits": [
+              {
+                "oldText": "text.setSelectionRange(result.end,result.end);",
+                "newText": "text.setSelectionRange(result.start,result.end);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check galley-range.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил galley-range.js: скобки вставляются по границам выбранного фрагмента.\nВ panel.js восстановил фокус и выделение внутри скобок.\nОба скрипта прошли node --check, публичные примеры прошли."
+    }
+  ]
+}

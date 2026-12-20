@@ -1,0 +1,78 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quadrant-finder.js"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quadrant-finder.js",
+            "edits": [
+              {
+                "oldText": "\n\tconst base=y*4+x,amount=[0,1,4,4].filter(d=>on.has(base+d)).length;\n",
+                "newText": "   const base=y*4+x,amount=[0,1,4,5].filter(d=>on.has(base+d)).length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quadrant-finder.js"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quadrant-finder.js",
+            "edits": [
+              {
+                "oldText": "   const base=y*4+x,amount=[0,1,4,4].filter(d=>on.has(base+d)).length;",
+                "newText": "   const base=y*4+x,amount=[0,1,4,5].filter(d=>on.has(base+d)).length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check quadrant-finder.js && node --check panel.js && node smoke.cjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Обновил `quadrant-finder.js` для «Inspection loupe».\nПанель и сброс к исходному примеру сохранены.\nПроверил синтаксис и запустил `node smoke.cjs`: пример прошёл."
+    }
+  ]
+}
