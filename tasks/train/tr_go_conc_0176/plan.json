@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_reedstamp.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t}\n\t\tif len(racks) > 1 || slices.Equal(before, state) {\n\t\t\treturn state, nil\n\t\t}\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tif slices.Equal(before, state) {\n\t\t\treturn state, nil\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_reedstamp.go",
+            "edits": [
+              {
+                "oldText": "func match(a, b, k, n int) bool {\n\thi, lo := a/4, a%4\n\treturn b/4 == (hi+lo+k)%4 && b%4 == (abs(hi-lo)+k)%4\n}\n",
+                "newText": "func match(a, b, k, n int) bool {\n\thi, lo := a/4, a%4\n\treturn b/4 == (hi+lo+k)%4 && b%4 == (abs(hi-lo)+n)%4\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены resolve.go, relation_reedstamp.go.\nДиспетчер распространяет сужения до неподвижной точки; направленные ограничения сверены на примерах.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

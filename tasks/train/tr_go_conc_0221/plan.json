@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/foldframe_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/foldframe_motion.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\tcase 2:\n\t\tif (z >= d) && (z > 0) {\n\t\t\treturn State{x, y, (z - 1)}, true\n\t\t}\n",
+                "newText": "\t\t}\n\tcase 2:\n\t\tif z > d {\n\t\t\treturn State{x, y, (z - 1)}, true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\tidle := true\n\t\tfor _, n := range g[v] {\n\t\t\tif n > 0 {\n\t\t\t\tidle = false\n\t\t\t}\n",
+                "newText": "\t\tidle := true\n\t\tfor _, n := range g[v] {\n\t\t\tif n >= 0 {\n\t\t\t\tidle = false\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены foldframe_motion.go, query.go.\nКарта переходов и результат параллельного обхода сверены на контрольных состояниях.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

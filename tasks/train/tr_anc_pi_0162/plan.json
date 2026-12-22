@@ -1,0 +1,130 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-pattern-loop-tape.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "effect_bytes.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tracker_clock.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_pattern_loop_tape.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pattern_loop_tape_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "effect_bytes.mjs",
+            "edits": [
+              {
+                "oldText": "    const type=number===null?\"note\":number===0?\"note\":\"loop\"; // previous label",
+                "newText": "    const type=number===null?\"note\":number===0?\"start\":\"loop\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "effect_bytes.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "effect_bytes.mjs",
+            "edits": [
+              {
+                "oldText": "    const type=number===null?\"note\":number===0?\"note\":\"loop\";",
+                "newText": "    const type=number===null?\"note\":number===0?\"start\":\"loop\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tracker_clock.mjs",
+            "edits": [
+              {
+                "oldText": "      const left=remaining.get(row)||event.count;",
+                "newText": "      const left=remaining.has(row)?remaining.get(row):event.count;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check effect_bytes.mjs && node --check tracker_clock.mjs && node --check pattern_loop_tape.mjs && sh smoke-pattern-loop-tape.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "effect_bytes.mjs: E60 now marks its own playback row as the loop origin.\ntracker_clock.mjs: An exhausted end counter no longer restarts itself.\nThe smoke suite and catalog replay passed."
+    }
+  ]
+}

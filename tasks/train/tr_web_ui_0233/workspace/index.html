@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./margin-bands.css">
+  <title>Схлопывание полей</title>
+</head>
+<body>
+  <main id="margin-bands">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / margin-bands</span>
+        <h1>Схлопывание полей</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В CSS-стенде пробельные токены с числами — последовательные вертикальные поля, символ | разрывает цепочку. В каждой непустой цепочке сверни все поля в сумму наибольшего положительного и самого отрицательного, отсутствующую сторону считай нулём. Пустая цепочка не добавляет измерение. Перемещай перо от заданной линии на свёрнутое поле, умноженное на коэффициент, покажи координату после каждого участка.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Поля signed, разделитель барьеров</label>
+          <textarea id="one" rows="2" spellcheck="false">4 8 -3 -1 | -2 -5</textarea>
+          <label for="two">Линия и коэффициент</label>
+          <textarea id="two" rows="2" spellcheck="false">10 2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Append / Recall / Discard</h2><div id="feature" data-module="margin-bands-journal.mjs"><button type="button" data-do="add">Append</button>
+<select aria-label="Journal index" data-entries></select>
+<button type="button" data-do="recall">Recall</button>
+<button type="button" data-do="discard">Discard</button></div></section>
+    <footer><span>Схлопывание полей</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./margin-bands-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_intaglio_pulls_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_intaglio_pulls.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_two_per_lane.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_intaglio_pulls.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/intaglio-pulls.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-intaglio-pulls.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_intaglio_pulls.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcells[i] = portion\n",
+                "newText": "\t\t\tcells[i] = remaining - portion\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-intaglio-pulls.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!xs.length)return 0; const top=Math.max(...xs); return xs.filter(x=>x<top).length;\n",
+                "newText": "  if(!xs.length)return 0; const top=Math.max(...xs); return xs.filter(x=>x===top).length;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/intaglio-pulls.mjs && node --check ui/visual-intaglio-pulls.mjs && node ui/intaglio-pulls.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_intaglio_pulls.go.\nВ visual-intaglio-pulls.mjs скорректировал показатель «Summit ties».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

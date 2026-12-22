@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/word-walk-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/word-walk-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/word-walk-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/word-walk-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/word-walk-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/word-walk-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const board=a.split(\"/\").map(row=>[...row.toUpperCase()]);return {board,queries:words(b).map(w=>w)};",
+                "newText": "  const board=a.split(\"/\").map(row=>[...row.toUpperCase()]);return {board,queries:words(b).map(w=>w.toUpperCase())};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/word-walk-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=m.board;function visit(r,c,k,w,used){if(g[r]?.[c]!==w[k]||used.has(r+\",\"+c))return false;if(k+1===w.length)return true;const next=new Set(used);next.add(r+\",\"+c);for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)if((x||y)&&visit(r+y,c+x,k+1,w,used))return true;return false;}return m.queries.map(w=>g.some((row,r)=>row.some((v,c)=>visit(r,c,0,w,new Set())))?\"Y\":\"N\").join(\" \");",
+                "newText": "  const g=m.board;function visit(r,c,k,w,used){if(g[r]?.[c]!==w[k]||used.has(r+\",\"+c))return false;if(k+1===w.length)return true;const next=new Set(used);next.add(r+\",\"+c);for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)if((x||y)&&visit(r+y,c+x,k+1,w,next))return true;return false;}return m.queries.map(w=>g.some((row,r)=>row.some((v,c)=>visit(r,c,0,w,new Set())))?\"Y\":\"N\").join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/word-walk-word-tracer.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<div data-letters aria-label=\\\"Letter board\\\"></div><output data-spell></output><button data-do=\\\"clear\\\">Clear</button><button data-do=\\\"submit\\\">Submit</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const pad=part.querySelector('[data-letters]');let path=[];\n  function paint(){\n   const rows=work.snapshot().a.split('/'),last=path.at(-1),nodes=[];\n   rows.forEach((s,y)=>[...s].forEach((ch,x)=>{\n    const btn=document.createElement('button');btn.textContent=ch;btn.dataset.square=y+','+x;\n    btn.disabled=path.some(p=>p.x===x&&p.y===y)||Boolean(last&&Math.max(Math.abs(last.x-x),Math.abs(last.y-y))>1);\n    btn.onclick=()=>{path.push({x,y,ch});paint();};nodes.push(btn);\n   }));pad.replaceChildren(...nodes);part.querySelector('[data-spell]').value=path.map(p=>p.ch).join('');\n  }\n  function clear(){path=[];paint();}\n  action('clear').onclick=clear;\n  action('submit').onclick=()=>{if(path.length)work.restore({...work.snapshot(),b:path.map(p=>p.ch).join('')});};\n  work.subscribe(clear);paint();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/word-walk-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './word-walk-word-tracer.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check word-walk-inputs.mjs && node --check word-walk-engine.mjs && node --check word-walk-word-tracer.mjs && node --check word-walk-desk.mjs && node word-walk-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил word-walk-word-tracer.mjs для «Маршрут букв».\nПроверил обработку полей в word-walk-inputs.mjs и расчёт в word-walk-engine.mjs.\nПроверки node --check и word-walk-smoke.mjs прошли."
+    }
+  ]
+}

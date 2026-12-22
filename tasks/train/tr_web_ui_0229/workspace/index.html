@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./sprouts-gaps.css">
+  <title>Соседство точек на контуре</title>
+</head>
+<body>
+  <main id="sprouts-gaps">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / sprouts-gaps</span>
+        <h1>Соседство точек на контуре</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Для схемы колец выдай на каждый запрос число НЕСКВОЗНЫХ промежуточных бусин на кратчайшей дуге между любыми вхождениями двух меток. Когда метки одинаковы, ищи два различных вхождения. Соседи дают 0, отсутствующая пара — дефис. Концы списка соприкасаются.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Круговой список меток</label>
+          <textarea id="one" rows="2" spellcheck="false">A B C D E</textarea>
+          <label for="two">Запросы A:B</label>
+          <textarea id="two" rows="2" spellcheck="false">A:E A:C A:A</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <figure id="projection"><figcaption>Диаграмма</figcaption><svg viewBox="0 0 360 152" role="group" aria-label="Диаграмма"></svg><output aria-live="polite"></output></figure>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Open / Accept / Cancel</h2><div id="feature" data-module="sprouts-gaps-transaction.mjs"></div></section>
+    <footer><span>Соседство точек на контуре</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./sprouts-gaps-desk.mjs"></script>
+</body>
+</html>

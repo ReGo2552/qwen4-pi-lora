@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./cloud-ceiling.css">
+  <title>Cloud ceiling strip</title>
+</head>
+<body>
+  <main id="cloud-ceiling">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / cloud-ceiling</span>
+        <h1>Cloud ceiling strip</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Show the lowest ceiling among BKN, OVC or VV layers with a numeric height above the station. Other sky amounts, missing heights (///) and a clear sky do not create a ceiling. Parse the three-digit layer height as hundreds of feet, including 000. Output height AGL and elevation MSL separated by a slash, or none.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Layers type:height in hundreds of feet</label>
+          <textarea id="one" rows="2" spellcheck="false">OVC:100 FEW:004 BKN:020</textarea>
+          <label for="two">Station elevation in feet</label>
+          <textarea id="two" rows="2" spellcheck="false">640</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <figure id="projection"><figcaption>Diagram</figcaption><svg viewBox="0 0 360 152" role="group" aria-label="Diagram"></svg><output aria-live="polite"></output></figure>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Imprint / Compare</h2><div id="feature" data-module="cloud-ceiling-clipboard.mjs"><button data-do="imprint">Imprint</button><button data-do="check">Compare</button>
+<output data-match aria-label="Comparison result"></output><details><summary>Source</summary><pre data-source></pre></details></div></section>
+    <footer><span>Cloud ceiling strip</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./cloud-ceiling-desk.mjs"></script>
+</body>
+</html>

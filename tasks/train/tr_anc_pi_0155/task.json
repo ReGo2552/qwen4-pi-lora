@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0155",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "export-trace",
+    "jq",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Replay a *declarative* module export manifest; do not import user code. bind/hide update a name’s presence. An explicit set list, append or extend changes the stored __all__ (append/extend create an empty list if no explicit list exists). drop_all removes only the explicit manifest. If __all__ exists, preserve its ordered names including duplicates and unresolved names, and report missing per occurrence. Otherwise export bound names not starting with underscore in lexical order. Return {names,missing}. Keep the public CLI in using-export-trace.md."
+}

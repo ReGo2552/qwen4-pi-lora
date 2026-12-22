@@ -1,0 +1,326 @@
+[
+  {
+    "label": "circle-fixture-opening",
+    "input": {
+      "players": [
+        "F",
+        "C",
+        "D",
+        "B",
+        "H",
+        "E",
+        "G",
+        "A"
+      ],
+      "rounds": [
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["F", "A"], ["C", "G"], ["D", "E"], ["B", "H"]],
+        "bye": null
+      },
+      {
+        "pairs": [["F", "G"], ["A", "E"], ["C", "H"], ["D", "B"]],
+        "bye": null
+      },
+      {
+        "pairs": [["F", "B"], ["H", "D"], ["E", "C"], ["G", "A"]],
+        "bye": null
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-duet",
+    "input": {
+      "players": [
+        "B",
+        "E",
+        "D",
+        "C",
+        "A"
+      ],
+      "rounds": [
+        1,
+        2,
+        2
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["E", "A"], ["D", "C"]],
+        "bye": "B"
+      },
+      {
+        "pairs": [["B", "A"], ["E", "D"]],
+        "bye": "C"
+      },
+      {
+        "pairs": [["B", "A"], ["E", "D"]],
+        "bye": "C"
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-third-pass",
+    "input": {
+      "players": [
+        "E",
+        "G",
+        "I",
+        "F",
+        "D",
+        "C",
+        "A",
+        "B",
+        "H"
+      ],
+      "rounds": [
+        1,
+        2,
+        4
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["G", "H"], ["I", "B"], ["F", "A"], ["D", "C"]],
+        "bye": "E"
+      },
+      {
+        "pairs": [["E", "H"], ["G", "A"], ["I", "C"], ["F", "D"]],
+        "bye": "B"
+      },
+      {
+        "pairs": [["E", "A"], ["B", "C"], ["H", "D"], ["G", "I"]],
+        "bye": "F"
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-revised",
+    "input": {
+      "players": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "B",
+        "F"
+      ],
+      "rounds": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["A", "F"], ["C", "B"], ["D", "E"]],
+        "bye": null
+      },
+      {
+        "pairs": [["A", "B"], ["F", "E"], ["C", "D"]],
+        "bye": null
+      },
+      {
+        "pairs": [["A", "F"], ["C", "B"], ["D", "E"]],
+        "bye": null
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-page-five",
+    "input": {
+      "players": [
+        "B",
+        "A",
+        "C"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["A", "C"]],
+        "bye": "B"
+      },
+      {
+        "pairs": [["B", "C"]],
+        "bye": "A"
+      },
+      {
+        "pairs": [["B", "A"]],
+        "bye": "C"
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-margin",
+    "input": {
+      "players": [
+        "F",
+        "D",
+        "C",
+        "E",
+        "A",
+        "G",
+        "B"
+      ],
+      "rounds": [
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["D", "B"], ["C", "G"], ["E", "A"]],
+        "bye": "F"
+      },
+      {
+        "pairs": [["F", "B"], ["D", "A"], ["C", "E"]],
+        "bye": "G"
+      },
+      {
+        "pairs": [["F", "E"], ["A", "C"], ["G", "D"]],
+        "bye": "B"
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-second-proof",
+    "input": {
+      "players": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "rounds": [
+        1,
+        2,
+        2
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["A", "C"], ["D", "B"]],
+        "bye": null
+      },
+      {
+        "pairs": [["A", "B"], ["C", "D"]],
+        "bye": null
+      },
+      {
+        "pairs": [["A", "B"], ["C", "D"]],
+        "bye": null
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-countercase",
+    "input": {
+      "players": [
+        "A",
+        "G",
+        "H",
+        "D",
+        "C",
+        "F",
+        "E",
+        "B"
+      ],
+      "rounds": [
+        1,
+        2,
+        4
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["A", "B"], ["G", "E"], ["H", "F"], ["D", "C"]],
+        "bye": null
+      },
+      {
+        "pairs": [["A", "E"], ["B", "F"], ["G", "C"], ["H", "D"]],
+        "bye": null
+      },
+      {
+        "pairs": [["A", "C"], ["F", "D"], ["E", "H"], ["B", "G"]],
+        "bye": null
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-return",
+    "input": {
+      "players": [
+        "E",
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "rounds": [
+        1,
+        2,
+        1
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["D", "B"], ["A", "C"]],
+        "bye": "E"
+      },
+      {
+        "pairs": [["E", "B"], ["D", "A"]],
+        "bye": "C"
+      },
+      {
+        "pairs": [["D", "B"], ["A", "C"]],
+        "bye": "E"
+      }
+    ]
+  },
+  {
+    "label": "circle-fixture-corner",
+    "input": {
+      "players": [
+        "F",
+        "B",
+        "I",
+        "H",
+        "C",
+        "D",
+        "G",
+        "A",
+        "E"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "expected": [
+      {
+        "pairs": [["B", "E"], ["I", "A"], ["H", "G"], ["C", "D"]],
+        "bye": "F"
+      },
+      {
+        "pairs": [["F", "E"], ["B", "G"], ["I", "D"], ["H", "C"]],
+        "bye": "A"
+      },
+      {
+        "pairs": [["F", "A"], ["E", "G"], ["B", "C"], ["I", "H"]],
+        "bye": "D"
+      }
+    ]
+  }
+]

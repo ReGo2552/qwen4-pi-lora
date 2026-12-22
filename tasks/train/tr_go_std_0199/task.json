@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0199",
+  "category": "go",
+  "tags": [
+    "committed_frames",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair a page-snapshot viewer for an already-decoded SQLite-style WAL stream. Base is the committed array of nonempty page labels; Frames each name a 1-based Page, a replacement Value and CommitSize (0 means not a commit). The last write to a page within a transaction wins. A positive CommitSize commits pending frames and resizes the snapshot, dropping pages beyond the new end. Holes created by growth get \"-\". Never expose the uncommitted tail. Return the final committed labels joined by commas. Enforce page and commit sizes <=8192, no zero page and no empty or comma-containing labels."
+}

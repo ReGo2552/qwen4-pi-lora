@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-serial-calendar.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "minute_rollover.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sheet_epoch.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_serial_calendar.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serial_calendar_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "minute_rollover.mjs",
+            "edits": [
+              {
+                "oldText": "    if(minutes===1440){minutes=0;}",
+                "newText": "    if(minutes===1440){day+=1;minutes=0;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sheet_epoch.mjs",
+            "edits": [
+              {
+                "oldText": "    if(system===1900 && d===60)date=\"1900-03-01\";",
+                "newText": "    if(system===1900 && d===60)date=\"1900-02-29\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check minute_rollover.mjs && node --check sheet_epoch.mjs && node --check serial_calendar.mjs && sh smoke-serial-calendar.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "minute_rollover.mjs carries a rounded midnight into the next serial day.\nsheet_epoch.mjs keeps the fictitious leap day out of the 1904 calendar.\nThe Node syntax checks and serial-calendar smoke tests passed."
+    }
+  ]
+}

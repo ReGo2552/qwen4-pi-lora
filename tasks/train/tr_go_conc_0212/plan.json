@@ -1,0 +1,128 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/chimerun_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/chimerun_motion.go",
+            "edits": [
+              {
+                "oldText": "    case 1:\n\t\tif x < 3 {\n\t\t\treturn State{(x + 1), (((y + z) + d) % 4), z}, true\n\t\t}\n\tcase 2:\n",
+                "newText": "\tcase 1:\n\t\tif x < 3 {\n\t\t\treturn State{(x + 1), ((y + z) % 4), z}, true\n\t\t}\n\tcase 2:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/chimerun_motion.go",
+            "edits": [
+              {
+                "oldText": "\tcase 1:\n\t\tif x < 3 {\n\t\t\treturn State{(x + 1), (((y + z) + d) % 4), z}, true\n\t\t}\n\tcase 2:\n",
+                "newText": "\tcase 1:\n\t\tif x < 3 {\n\t\t\treturn State{(x + 1), ((y + z) % 4), z}, true\n\t\t}\n\tcase 2:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor _, items := range batch {\n\t\t\tfor _, v := range items {\n\t\t\t\tnext[v.to] = (v.weight) % 97\n\t\t\t}\n\t\t}\n",
+                "newText": "\t\tfor _, items := range batch {\n\t\t\tfor _, v := range items {\n\t\t\t\tnext[v.to] = (next[v.to] + v.weight) % 97\n\t\t\t}\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены chimerun_motion.go, query.go.\nКарта переходов и результат параллельного обхода сверены на контрольных состояниях.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

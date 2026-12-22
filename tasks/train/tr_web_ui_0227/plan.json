@@ -1,0 +1,157 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window-plot.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/pente-window-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pente-window-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const [raw,side]=words(b);return {strip:[...a.trim()],n:Number(raw)+1,side};",
+                "newText": "  const [raw,side]=words(b);return {strip:[...a.trim()],n:Number(raw),side};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pente-window-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const hints=new Set();for(let start=0;start+m.n<=m.strip.length;start++){const span=m.strip.slice(start,start+m.n),k=span.indexOf(\".\");if(k>=0&&span.includes(m.side))hints.add(start+k);}return [...hints].sort((a,b)=>a-b).join(\",\")||\"-\";",
+                "newText": "  const hints=new Set();for(let start=0;start+m.n<=m.strip.length;start++){const span=m.strip.slice(start,start+m.n),k=span.indexOf(\".\");if(k>=0&&span.filter(c=>c===m.side).length===m.n-1)hints.add(start+k);}return [...hints].sort((a,b)=>a-b).join(\",\")||\"-\";"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pente-window-plot.mjs",
+            "edits": [
+              {
+                "oldText": "  const [width,side]=words(b),k=+width,counts=new Map();for(let i=0;i+k<=a.length;i++){const sample=a.slice(i,i+k);if(sample.includes(\".\")&&[...sample].filter(c=>c===side).length===k-1){const x=i+sample.indexOf(\".\");counts.set(x,1);}}return [...counts].sort((a,b)=>a[0]-b[0]).map(([x,y])=>[x,y,side]);",
+                "newText": "  const [width,side]=words(b),k=+width,counts=new Map();for(let i=0;i+k<=a.length;i++){const sample=a.slice(i,i+k);if(sample.includes(\".\")&&[...sample].filter(c=>c===side).length===k-1){const x=i+sample.indexOf(\".\");counts.set(x,1+(counts.get(x)||0));}}return [...counts].sort((a,b)=>a[0]-b[0]).map(([x,y])=>[x,y,side]);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/pente-window-shelf.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<select data-pocket aria-label=\\\"Pocket\\\"><option>L</option><option>R</option></select>\\n<button type=\\\"button\\\" data-do=\\\"store\\\">Store</button>\\n<button type=\\\"button\\\" data-do=\\\"restore\\\">Restore</button>\\n<output aria-live=\\\"polite\\\" data-feedback></output>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const menu=part.querySelector('[data-pocket]');\n  const feedback=part.querySelector('[data-feedback]');\n  const prefix='pente-window.sample.';\n  action('store').onclick=()=>{\n    const snapshot=work.snapshot();\n    localStorage.setItem(prefix+menu.value,JSON.stringify(snapshot));\n    feedback.value='Stored '+menu.value;\n  };\n  action('restore').onclick=()=>{\n    const raw=localStorage.getItem(prefix+menu.value);\n    if (!raw) { feedback.value='Empty'; return; }\n    try {\n      const saved=JSON.parse(raw);\n      if(typeof saved.a==='string' && typeof saved.b==='string') {\n        work.restore(saved);\n        feedback.value='Restored '+menu.value;\n      }\n    } catch { feedback.value='Unavailable'; }\n  };\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/pente-window-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './pente-window-shelf.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check pente-window-inputs.mjs && node --check pente-window-engine.mjs && node --check pente-window-plot.mjs && node --check pente-window-shelf.mjs && node --check pente-window-desk.mjs && node pente-window-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил pente-window-shelf.mjs для «Ряд с пропуском».\nПроверил обработку полей в pente-window-inputs.mjs и расчёт в pente-window-engine.mjs.\nПроверки node --check и pente-window-smoke.mjs прошли."
+    }
+  ]
+}

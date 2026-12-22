@@ -1,0 +1,132 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "argument_uses_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_argument_uses_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_argument_uses.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_argument_uses.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_argument_uses.go",
+            "edits": [
+              {
+                "oldText": "\tif ok && *i < len(s) && s[*i] == '$' {\n\t\t(*i)++\n\t\tif n < 1 || n >= 999 {\n\t\t\treturn 0, fmt.Errorf(\"bad index\")\n\t\t}\n",
+                "newText": "\tif ok && *i < len(s) && s[*i] == '$' {\n\t\t(*i)++\n\t\tif n < 1 || n > 999 {\n\t\t\treturn 0, fmt.Errorf(\"bad index\")\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_argument_uses.go",
+            "edits": [
+              {
+                "oldText": "\t\tif p == 0 {\n\t\t\tm = 2\n\t\t\tnext++\n\t\t\tp = next\n\t\t}\n\t\tif mode != 0 && m != mode {\n",
+                "newText": "\t\tif p == 0 {\n\t\t\tm = 2\n\t\t\tp = next\n\t\t\tnext++\n\t\t}\n\t\tif mode != 0 && m != mode {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "manifest_scan.go",
+            "edits": [
+              {
+                "oldText": "\t\"io/fs\"\n\t\"sort\"\n\t\"strings\"\n)\n\n",
+                "newText": "\t\"io/fs\"\n\t\"sort\"\n)\n\n"
+              },
+              {
+                "oldText": "\t\t\tcontinue\n\t\t}\n\t\tif strings.Count(entry.Output, \",\") == strings.Count(signature, \",\") {\n\t\t\tpaths = append(paths, entry.Relative)\n\t\t}\n",
+                "newText": "\t\t\tcontinue\n\t\t}\n\t\tif entry.Output == signature {\n\t\t\tpaths = append(paths, entry.Relative)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_argument_uses.go, analyze_argument_uses.go, manifest_scan.go.\nВосстановлены порядок потребления ширины и точности и граница позиционного индекса. Проверка совместимости перевода теперь сравнивает тип каждого аргумента, а не только их число.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' territory_proof-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "territory_proof.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vacated_goban.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "empty_ownership.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_territory_proof_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_territory_proof_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_territory_proof_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "territory_proof_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "vacated_goban.py",
+            "edits": [
+              {
+                "oldText": "            todo.extend(q for q in neighbours(*p) if q in removed and board[q[0]][q[1]] == color)",
+                "newText": "            todo.extend(q for q in neighbours(*p) if board[q[0]][q[1]] == color)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "empty_ownership.py",
+            "edits": [
+              {
+                "oldText": "                if border:",
+                "newText": "                if len(border) == 1:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_territory_proof_*.py\" -q && sh review-territory-proof.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "vacated_goban.py: Удаление представителя охватывает исходную цепочку целиком.\nempty_ownership.py: Спорная пустая область не пополняет счёт ни одного цвета.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

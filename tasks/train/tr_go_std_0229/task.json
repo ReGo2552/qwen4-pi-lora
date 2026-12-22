@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0229",
+  "category": "go",
+  "tags": [
+    "numeric_typmod",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the PostgreSQL numeric type modifier decoder in an offline schema printer. Each line contains a signed decimal int32 typmod. -1 denotes unconstrained numeric. Otherwise subtract the 4-byte varlena header: precision is the upper 16 bits, scale the signed low 11 bits (sign extend bit 10), bits 11..15 must be zero. Support precision 1..1000 and scale -1000..1000, even when scale exceeds precision. Return numeric or numeric(precision,scale) per line. Reject unknown negative values and malformed/reserved fields."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0226",
+  "category": "fullstack",
+  "tags": [
+    "coasting-hub",
+    "local-rewind",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Freewheel drive sensor. A model bicycle wheel has a freewheel. Start with zero wheel speed. For each adjacent pair drive,drag (whole revolutions per test tick), first lose drag from the previous speed, clamping at zero. A faster pedal drive engages; a slower drive cannot brake the wheel. The resulting wheel speed is the revolutions travelled this tick. Sum the revolutions; discard incomplete pairs. Remove latest deletes the most recent row for the selected label, not necessarily the last row in the journal. An unknown label changes nothing. The \"Middle card\" readout must show the lower median of readings, and zero when empty. Keep labels, tickets, the embedded page and endpoint /desk/coasting-hub. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

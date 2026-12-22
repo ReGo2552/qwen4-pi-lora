@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0209",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "offline-replication",
+    "idempotent-packets",
+    "seamthread"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the offline replica for tagged clips on a seam. On a lane, kind 0 appends Value, 1 removes only its first occurrence, 2 reverses the lane, 3 is inert. In the final lane count strict inversions: pairs in which the left value is greater. Event identity is (Writer,No); readout order is (Beat,Writer,No). Identical retries are idempotent. Conflicting payloads under one ID inside or across packets reject the entire Absorb. Report and Events must see coherent snapshots during concurrent exchange. "
+}

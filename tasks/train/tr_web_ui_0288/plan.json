@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const panels=words(a).map(s=>s.split(\":\"));return {panels,ops:words(b).map(s=>s.split(\":\")).filter(([,id])=>true)};",
+                "newText": "  const panels=words(a).map(s=>s.split(\":\"));return {panels,ops:words(b).map(s=>s.split(\":\")).filter(([,id])=>panels.some(([k])=>k===id))};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const opened=new Set(),groups=new Map(m.panels);for(const [op,id] of m.ops){if(op===\"close\"||(op===\"toggle\"&&opened.has(id))){opened.delete(id);continue;}const bank=groups.get(id);if(true)for(const peer of opened)if(peer!==id&&groups.get(peer)===bank)opened.delete(peer);opened.add(id);}return [...opened].sort((a,b)=>m.panels.findIndex(([k])=>k===a)-m.panels.findIndex(([k])=>k===b)).join(\" \")||\"-\";",
+                "newText": "  const opened=new Set(),groups=new Map(m.panels);for(const [op,id] of m.ops){if(op===\"close\"||(op===\"toggle\"&&opened.has(id))){opened.delete(id);continue;}const bank=groups.get(id);if(bank!==\"-\")for(const peer of opened)if(peer!==id&&groups.get(peer)===bank)opened.delete(peer);opened.add(id);}return [...opened].sort((a,b)=>m.panels.findIndex(([k])=>k===a)-m.panels.findIndex(([k])=>k===b)).join(\" \")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-disclosure-live.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<div data-panels></div>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const host=part.querySelector('[data-panels]');\n  function render(){const s=work.snapshot(),open=new Set(s.answer==='-'?[]:s.answer.split(' '));const panels=s.a.trim().split(/\\s+/).map(v=>v.split(':'));\n   host.replaceChildren(...panels.map(([key,g])=>{const d=document.createElement('details'),summary=document.createElement('summary');d.dataset.panel=key;if(g!=='-')d.name='disclosure-banks.'+g;\n   d.open=open.has(key);summary.textContent=key;summary.onclick=e=>{e.preventDefault();const step=(open.has(key)?'close:':'open:')+key;work.restore({...s,b:(s.b+' '+step).trim()});};\n   d.append(summary,document.createTextNode(g==='-'?'independent':g));return d;}));}\n  work.subscribe(render);render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/disclosure-banks-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './disclosure-banks-disclosure-live.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check disclosure-banks-inputs.mjs && node --check disclosure-banks-engine.mjs && node --check disclosure-banks-disclosure-live.mjs && node --check disclosure-banks-desk.mjs && node disclosure-banks-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Connected disclosure-banks-disclosure-live.mjs for Exclusive disclosure banks.\nChecked input handling in disclosure-banks-inputs.mjs and calculation in disclosure-banks-engine.mjs.\nThe syntax checks and disclosure-banks-smoke.mjs passed."
+    }
+  ]
+}

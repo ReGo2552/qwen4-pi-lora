@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/header-scope-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/header-scope-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/header-scope-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/header-scope-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/header-scope-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/header-scope-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const defs=words(a).map(s=>{const [scope,id,keys]=s.split(\":\");return {scope,id,keys:keys.split(\",\")};});const query=words(b).map(s=>{const split=s.indexOf(\">\"),cell=(split<0?s:s.slice(0,split)).split(\"/\");return {cell,manual:split<0?null:s.slice(split+1).split(\",\").filter(Boolean)};});return {defs,query};",
+                "newText": "  const defs=words(a).map(s=>{const [scope,id,keys]=s.split(\":\");return {scope,id,keys:keys.split(\",\")};});const query=words(b).map(s=>{const split=s.indexOf(\">\"),cell=(split<0?s:s.slice(0,split)).split(\"/\");return {cell,manual:split<0?null:Array.from(new Set(s.slice(split+1).split(\",\").filter(Boolean)))};});return {defs,query};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/header-scope-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const known=new Set(m.defs.map(x=>x.id));return m.query.map(({cell:[r,c],manual})=>{const ids=manual!==null?manual.filter(id=>known.has(id)):m.defs.filter(h=>h.keys.includes(h.scope===\"r\"?r:c)).map(h=>h.id);return ids.join(\"+\")||\"-\";}).join(\" \");",
+                "newText": "  const known=new Set(m.defs.map(x=>x.id));return m.query.map(({cell:[r,c],manual})=>{const ids=manual!==null?manual.filter(id=>known.has(id)):m.defs.filter(h=>h.keys.includes(h.scope===\"r\"||h.scope===\"rg\"?r:c)).map(h=>h.id);return ids.join(\"+\")||\"-\";}).join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/header-scope-header-inspector.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<div data-table style=\\\"max-width:100%;overflow:auto\\\"></div><button data-do=\\\"all\\\">Все ячейки</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const host=part.querySelector('[data-table]'),scopes={r:'row',rg:'rowgroup',c:'col',cg:'colgroup'};\n  function paint(){\n   const s=work.snapshot(),table=document.createElement('table'),head=table.createTHead(),labels=head.insertRow(),body=table.createTBody();\n   const caption=table.createCaption();caption.textContent='Связи заголовков';\n   for(const entry of s.a.trim().split(/\\s+/).filter(Boolean)){\n    const [scope,id,keys]=entry.split(':'),th=document.createElement('th');th.id=id;th.scope=scopes[scope];th.textContent=id;th.title=keys;labels.append(th);\n   }\n   const answer=s.answer.split(' ');\n   for(const [i,raw] of s.b.trim().split(/\\s+/).filter(Boolean).entries()){\n    const row=body.insertRow(),td=row.insertCell(),btn=document.createElement('button');\n    td.setAttribute('headers',answer[i]==='-'?'':answer[i].split('+').join(' '));\n    btn.textContent=raw;btn.onclick=()=>work.restore({...s,b:raw});td.append(btn);\n   }\n   host.replaceChildren(table);\n  }\n  action('all').onclick=()=>work.restore(work.samples[0]);work.subscribe(paint);paint();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/header-scope-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './header-scope-header-inspector.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check header-scope-inputs.mjs && node --check header-scope-engine.mjs && node --check header-scope-header-inspector.mjs && node --check header-scope-desk.mjs && node header-scope-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил header-scope-header-inspector.mjs для «Заголовки доступной таблицы».\nПроверил обработку полей в header-scope-inputs.mjs и расчёт в header-scope-engine.mjs.\nПроверки node --check и header-scope-smoke.mjs прошли."
+    }
+  ]
+}

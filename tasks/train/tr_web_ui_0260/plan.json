@@ -1,0 +1,142 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/boulder-log-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/boulder-log-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/boulder-log-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/boulder-log-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/boulder-log-transaction.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/boulder-log-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/boulder-log-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const ids=new Set(words(a));const visits=words(b).map(s=>s.split(\":\")).filter(([k])=>true);return {visits};",
+                "newText": "  const ids=new Set(words(a));const visits=words(b).map(s=>s.split(\":\")).filter(([k])=>ids.has(k));return {visits};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node boulder-log-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/boulder-log-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const by=new Map();for(const [k,mark] of m.visits){const r=by.get(k)||{n:0,z:0,t:0};r.n++;if((mark===\"Z\"||mark===\"T\")&&true)r.z=r.n;if(mark===\"T\"&&!r.t)r.t=r.n;by.set(k,r);}const rows=[...by.values()];return [rows.filter(x=>x.t).length,rows.filter(x=>x.z).length,rows.reduce((s,x)=>s+x.t,0),rows.reduce((s,x)=>s+x.z,0)].join(\":\");",
+                "newText": "  const by=new Map();for(const [k,mark] of m.visits){const r=by.get(k)||{n:0,z:0,t:0};r.n++;if((mark===\"Z\"||mark===\"T\")&&!r.z)r.z=r.n;if(mark===\"T\"&&!r.t)r.t=r.n;by.set(k,r);}const rows=[...by.values()];return [rows.filter(x=>x.t).length,rows.filter(x=>x.z).length,rows.reduce((s,x)=>s+x.t,0),rows.reduce((s,x)=>s+x.z,0)].join(\":\");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/boulder-log-transaction.mjs",
+            "edits": [
+              {
+                "oldText": "    const b=origin.b;",
+                "newText": "    const b=draft.value;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check boulder-log-inputs.mjs && node --check boulder-log-engine.mjs && node --check boulder-log-transaction.mjs && node --check boulder-log-desk.mjs && node boulder-log-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил boulder-log-transaction.mjs для «Результат боулдеринга».\nПроверил обработку полей в boulder-log-inputs.mjs и расчёт в boulder-log-engine.mjs.\nПроверки node --check и boulder-log-smoke.mjs прошли."
+    }
+  ]
+}

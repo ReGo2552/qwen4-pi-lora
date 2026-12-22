@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/filmshoe_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/filmshoe_motion.go",
+            "edits": [
+              {
+                "oldText": "\tcase 3:\n\t\tif z < 3 {\n\t\t\treturn State{x, ((x + z) % 4), (z + 1)}, true\n\t\t}\n\t}\n",
+                "newText": "\tcase 3:\n\t\tif z < 3 {\n\t\t\treturn State{x, ((x + y) % 4), (z + 1)}, true\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tp := front[i]\n\t\t\tvar children []path\n\t\t\tfor op := 3; op >= 0; op-- {\n\t\t\t\tv := g[p.node][op]\n\t\t\t\tif v < 0 {\n",
+                "newText": "\t\t\tp := front[i]\n\t\t\tvar children []path\n\t\t\tfor op := 0; op < 4; op++ {\n\t\t\t\tv := g[p.node][op]\n\t\t\t\tif v < 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed filmshoe_motion.go, query.go.\nThe motion card and parallel search report now agree with the recorded bench cases.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

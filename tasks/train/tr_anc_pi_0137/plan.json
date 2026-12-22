@@ -1,0 +1,139 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' dart_grading-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dart_grading.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dart_intervals.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inverse_hem.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dart_grading_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dart_grading_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dart_grading_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dart_grading_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "dart_intervals.py",
+            "edits": [
+              {
+                "oldText": "        folded.append((a,b,a+used))",
+                "newText": "        folded.append((a,b,a-used))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -c 'from dart_grading import dart_grading as run; from test_dart_grading_cases import BOOK; row=BOOK[0]; assert run(row[\"input\"]) == row[\"expected\"], row[\"label\"]'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inverse_hem.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "inverse_hem.py",
+            "edits": [
+              {
+                "oldText": "                inverse.append([a,a])",
+                "newText": "                inverse.append([a,b])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_dart_grading_*.py\" -q && sh review-dart-grading.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "dart_intervals.py: Положение шва вычисляется после удаления предыдущих вытачек.\ninverse_hem.py: Точный запрос по шву возвращает весь отрезок исходной ткани.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

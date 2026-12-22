@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./boulder-log.css">
+  <title>Результат боулдеринга</title>
+</head>
+<body>
+  <main id="boulder-log">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / boulder-log</span>
+        <h1>Результат боулдеринга</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Для каждой трассы журнал содержит попытки: - не достиг зоны, Z достиг зоны, T достиг топа и автоматически зоны. Отдельно запоминай номера первых успешных попыток зоны и топа (с 1). Чужие ID пропускай. Выведи для списка трасс topCount:zoneCount:sumTopAttempts:sumZoneAttempts. Не прибавляй попытки не взятых отметок.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Трассы по порядку</label>
+          <textarea id="one" rows="2" spellcheck="false">a b</textarea>
+          <label for="two">Журнал id:Z/T/-</label>
+          <textarea id="two" rows="2" spellcheck="false">a:- a:Z b:T a:T</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Open / Accept / Cancel</h2><div id="feature" data-module="boulder-log-transaction.mjs"><button type="button" data-do="open">Open draft</button>
+<dialog data-dialog><label>Second parameter<input data-stage></label>
+<div><button type="button" data-do="accept">Accept</button>
+<button type="button" data-do="cancel">Cancel</button></div></dialog></div></section>
+    <footer><span>Результат боулдеринга</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./boulder-log-desk.mjs"></script>
+</body>
+</html>

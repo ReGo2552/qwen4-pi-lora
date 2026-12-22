@@ -1,0 +1,275 @@
+[
+  {
+    "label": "oware_relay-6",
+    "input": {
+      "pits": [3, 5, 5, 5, 6, 1, 1, 0, 0, 0, 0, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [3, 5, 5, 5, 6, 0, 2, 0, 0, 0, 0, 0],
+      "taken": 0,
+      "last": 6
+    }
+  },
+  {
+    "label": "oware_relay-7",
+    "input": {
+      "pits": [1, 1, 2, 0, 2, 3, 1, 3, 22, 5, 6, 0],
+      "actor": 1,
+      "pit": 8
+    },
+    "expected": {
+      "pits": [3, 3, 4, 2, 4, 5, 3, 5, 0, 7, 8, 2],
+      "taken": 0,
+      "last": 7
+    }
+  },
+  {
+    "label": "oware_relay-4",
+    "input": {
+      "pits": [2, 5, 5, 1, 3, 3, 2, 2, 1, 0, 2, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [2, 5, 5, 1, 3, 0, 0, 0, 0, 0, 2, 0],
+      "taken": 8,
+      "last": 8
+    }
+  },
+  {
+    "label": "oware_relay-14",
+    "input": {
+      "pits": [0, 1, 2, 0, 0, 1, 2, 0, 0, 0, 0, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [0, 1, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0],
+      "taken": 0,
+      "last": 6
+    }
+  },
+  {
+    "label": "oware_relay-15",
+    "input": {
+      "pits": [1, 4, 6, 2, 2, 13, 3, 1, 0, 0, 2, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [2, 5, 7, 3, 3, 0, 5, 0, 1, 1, 3, 1],
+      "taken": 3,
+      "last": 7
+    }
+  },
+  {
+    "label": "oware_relay-8",
+    "input": {
+      "pits": [1, 2, 1, 0, 3, 0, 1, 3, 3, 6, 3, 3],
+      "actor": 1,
+      "pit": 11
+    },
+    "expected": {
+      "pits": [0, 0, 0, 0, 3, 0, 1, 3, 3, 6, 3, 0],
+      "taken": 7,
+      "last": 2
+    }
+  },
+  {
+    "label": "oware_relay-22",
+    "input": {
+      "pits": [2, 0, 0, 0, 0, 0, 4, 1, 5, 3, 2, 1],
+      "actor": 1,
+      "pit": 11
+    },
+    "expected": {
+      "pits": [3, 0, 0, 0, 0, 0, 4, 1, 5, 3, 2, 0],
+      "taken": 0,
+      "last": 0
+    }
+  },
+  {
+    "label": "oware_relay-23",
+    "input": {
+      "pits": [1, 6, 26, 3, 4, 1, 2, 0, 2, 2, 1, 0],
+      "actor": 0,
+      "pit": 2
+    },
+    "expected": {
+      "pits": [3, 8, 0, 6, 7, 4, 5, 2, 4, 4, 3, 2],
+      "taken": 0,
+      "last": 6
+    }
+  },
+  {
+    "label": "oware_relay-12",
+    "input": {
+      "pits": [2, 1, 1, 0, 1, 0, 3, 1, 2, 4, 0, 3],
+      "actor": 1,
+      "pit": 11
+    },
+    "expected": {
+      "pits": [0, 0, 0, 0, 1, 0, 3, 1, 2, 4, 0, 0],
+      "taken": 7,
+      "last": 2
+    }
+  },
+  {
+    "label": "oware_relay-30",
+    "input": {
+      "pits": [1, 0, 0, 0, 0, 0, 3, 3, 0, 5, 6, 1],
+      "actor": 1,
+      "pit": 11
+    },
+    "expected": {
+      "pits": [2, 0, 0, 0, 0, 0, 3, 3, 0, 5, 6, 0],
+      "taken": 0,
+      "last": 0
+    }
+  },
+  {
+    "label": "oware_relay-31",
+    "input": {
+      "pits": [3, 3, 2, 2, 3, 3, 23, 2, 2, 4, 0, 1],
+      "actor": 1,
+      "pit": 6
+    },
+    "expected": {
+      "pits": [5, 5, 4, 4, 5, 5, 0, 5, 4, 6, 2, 3],
+      "taken": 0,
+      "last": 7
+    }
+  },
+  {
+    "label": "oware_relay-16",
+    "input": {
+      "pits": [1, 2, 2, 0, 2, 0, 4, 3, 0, 0, 5, 3],
+      "actor": 1,
+      "pit": 11
+    },
+    "expected": {
+      "pits": [0, 0, 0, 0, 2, 0, 4, 3, 0, 0, 5, 0],
+      "taken": 8,
+      "last": 2
+    }
+  },
+  {
+    "label": "oware_relay-38",
+    "input": {
+      "pits": [4, 2, 3, 3, 4, 1, 2, 0, 0, 0, 0, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [4, 2, 3, 3, 4, 0, 3, 0, 0, 0, 0, 0],
+      "taken": 0,
+      "last": 6
+    }
+  },
+  {
+    "label": "oware_relay-39",
+    "input": {
+      "pits": [0, 2, 3, 1, 0, 3, 0, 5, 26, 3, 1, 0],
+      "actor": 1,
+      "pit": 8
+    },
+    "expected": {
+      "pits": [0, 4, 5, 3, 2, 5, 2, 7, 0, 6, 4, 3],
+      "taken": 3,
+      "last": 0
+    }
+  },
+  {
+    "label": "oware_relay-20",
+    "input": {
+      "pits": [2, 3, 1, 4, 0, 3, 1, 1, 1, 0, 3, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [2, 3, 1, 4, 0, 0, 0, 0, 0, 0, 3, 0],
+      "taken": 6,
+      "last": 8
+    }
+  },
+  {
+    "label": "oware_relay-46",
+    "input": {
+      "pits": [6, 2, 4, 5, 1, 1, 2, 0, 0, 0, 0, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [6, 2, 4, 5, 1, 0, 3, 0, 0, 0, 0, 0],
+      "taken": 0,
+      "last": 6
+    }
+  },
+  {
+    "label": "oware_relay-47",
+    "input": {
+      "pits": [4, 4, 2, 2, 4, 21, 2, 0, 0, 0, 2, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [6, 6, 4, 4, 5, 0, 4, 2, 2, 2, 4, 2],
+      "taken": 0,
+      "last": 3
+    }
+  },
+  {
+    "label": "oware_relay-24",
+    "input": {
+      "pits": [2, 4, 1, 5, 5, 3, 1, 1, 1, 0, 2, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [2, 4, 1, 5, 5, 0, 0, 0, 0, 0, 2, 0],
+      "taken": 6,
+      "last": 8
+    }
+  },
+  {
+    "label": "edge-proof-167-1",
+    "input": {
+      "pits": [0, 0, 0, 0, 0, 3, 1, 1, 1, 0, 0, 0],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0],
+      "taken": 0,
+      "last": 8
+    }
+  },
+  {
+    "label": "edge-proof-167-2",
+    "input": {
+      "pits": [0, 0, 0, 0, 0, 3, 1, 1, 1, 0, 0, 4],
+      "actor": 0,
+      "pit": 5
+    },
+    "expected": {
+      "pits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4],
+      "taken": 6,
+      "last": 8
+    }
+  },
+  {
+    "label": "edge-proof-167-3",
+    "input": {
+      "pits": [12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "actor": 0,
+      "pit": 0
+    },
+    "expected": {
+      "pits": [0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      "taken": 0,
+      "last": 1
+    }
+  }
+]

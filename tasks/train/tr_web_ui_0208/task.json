@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0208",
+  "category": "web",
+  "tags": [
+    "scroll-snap",
+    "repair_ui",
+    "bookmark"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Repair the scroll-snap alignment preview, not smooth scrolling. For each card compute the scroll offset that aligns start, centre or end with the viewport after removing both scroll-padding insets. Clamp the offset to the actual scrollable range. Card positions are content coordinates. Show one decimal per offset. Use a URL fragment for the chosen reference specimen, not its draft text. Reference links, a manual hash change and Back must all load the correct sample."
+}

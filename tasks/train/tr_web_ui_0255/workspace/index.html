@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./rotation-slip.css">
+  <title>Volleyball rotation slip</title>
+</head>
+<body>
+  <main id="rotation-slip">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / rotation-slip</span>
+        <h1>Volleyball rotation slip</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Track our six court positions. A service win while our team is already serving does not rotate. When our team wins a rally while receiving, rotate so the player in position 2 moves to position 1, each following player advances and the old server moves to position 6. The initial server and every rally winner are OUR or AWAY. Report the player in position 1 after every rally.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">On-court players in positions 1..6</label>
+          <textarea id="one" rows="2" spellcheck="false">A B C D E F</textarea>
+          <label for="two">Initial server and rally winners</label>
+          <textarea id="two" rows="2" spellcheck="false">AWAY OUR OUR AWAY OUR</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Imprint / Compare</h2><div id="feature" data-module="rotation-slip-clipboard.mjs"><button data-do="imprint">Imprint</button><button data-do="check">Compare</button>
+<output data-match aria-label="Comparison result"></output><details><summary>Source</summary><pre data-source></pre></details></div></section>
+    <footer><span>Volleyball rotation slip</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./rotation-slip-desk.mjs"></script>
+</body>
+</html>

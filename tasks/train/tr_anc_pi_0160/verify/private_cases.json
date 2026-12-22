@@ -1,0 +1,235 @@
+[
+  {
+    "label": "compose_buffer-2",
+    "input": {
+      "table": [["c", "Xc"], ["cd", "XY"], ["cdc", "long"], ["dc", "YX"], ["z", "Z"]],
+      "stream": ["c", "d", "c", "c"],
+      "timeout": "#"
+    },
+    "expected": [
+      "long",
+      "Xc"
+    ]
+  },
+  {
+    "label": "compose_buffer-6",
+    "input": {
+      "table": [["b", "Xb"], ["bd", "XY"], ["bdb", "long"], ["db", "YX"], ["z", "Z"]],
+      "stream": ["b", "#", "d"],
+      "timeout": "#"
+    },
+    "expected": [
+      "Xb",
+      "d"
+    ]
+  },
+  {
+    "label": "compose_buffer-7",
+    "input": {
+      "table": [["c", "Xc"], ["cd", "XY"], ["cdc", "long"], ["dc", "YX"], ["z", "Z"]],
+      "stream": ["c", "d", "d", "c"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "YX"
+    ]
+  },
+  {
+    "label": "compose_buffer-8",
+    "input": {
+      "table": [["a", "Xa"], ["ad", "XY"], ["ada", "long"], ["da", "YX"], ["z", "Z"]],
+      "stream": ["a", "d", "a", "a"],
+      "timeout": "#"
+    },
+    "expected": [
+      "long",
+      "Xa"
+    ]
+  },
+  {
+    "label": "compose_buffer-19",
+    "input": {
+      "table": [["b", "Xb"], ["bc", "XY"], ["bcb", "long"], ["cb", "YX"], ["z", "Z"]],
+      "stream": ["b", "#", "c"],
+      "timeout": "#"
+    },
+    "expected": [
+      "Xb",
+      "c"
+    ]
+  },
+  {
+    "label": "compose_buffer-10",
+    "input": {
+      "table": [["d", "Xd"], ["da", "XY"], ["dad", "long"], ["ad", "YX"], ["z", "Z"]],
+      "stream": ["d", "a", "a", "d"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "YX"
+    ]
+  },
+  {
+    "label": "compose_buffer-18",
+    "input": {
+      "table": [["a", "Xa"], ["ac", "XY"], ["aca", "long"], ["ca", "YX"], ["z", "Z"]],
+      "stream": ["a", "c", "a", "a"],
+      "timeout": "#"
+    },
+    "expected": [
+      "long",
+      "Xa"
+    ]
+  },
+  {
+    "label": "compose_buffer-29",
+    "input": {
+      "table": [["c", "Xc"], ["cb", "XY"], ["cbc", "long"], ["bc", "YX"], ["z", "Z"]],
+      "stream": ["c", "#", "b"],
+      "timeout": "#"
+    },
+    "expected": [
+      "Xc",
+      "b"
+    ]
+  },
+  {
+    "label": "compose_buffer-12",
+    "input": {
+      "table": [["b", "Xb"], ["bc", "XY"], ["bcb", "long"], ["cb", "YX"], ["z", "Z"]],
+      "stream": ["b", "c", "c", "b"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "YX"
+    ]
+  },
+  {
+    "label": "compose_buffer-22",
+    "input": {
+      "table": [["b", "Xb"], ["bd", "XY"], ["bdb", "long"], ["db", "YX"], ["z", "Z"]],
+      "stream": ["b", "d", "b", "b"],
+      "timeout": "#"
+    },
+    "expected": [
+      "long",
+      "Xb"
+    ]
+  },
+  {
+    "label": "compose_buffer-40",
+    "input": {
+      "table": [["b", "Xb"], ["ba", "XY"], ["bab", "long"], ["ab", "YX"], ["z", "Z"]],
+      "stream": ["b", "#", "a"],
+      "timeout": "#"
+    },
+    "expected": [
+      "Xb",
+      "a"
+    ]
+  },
+  {
+    "label": "compose_buffer-14",
+    "input": {
+      "table": [["d", "Xd"], ["dc", "XY"], ["dcd", "long"], ["cd", "YX"], ["z", "Z"]],
+      "stream": ["d", "c", "c", "d"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "YX"
+    ]
+  },
+  {
+    "label": "compose_buffer-28",
+    "input": {
+      "table": [["a", "Xa"], ["ab", "XY"], ["aba", "long"], ["ba", "YX"], ["z", "Z"]],
+      "stream": ["z", "a", "b", "#", "a", "b", "a"],
+      "timeout": "#"
+    },
+    "expected": [
+      "Z",
+      "XY",
+      "long"
+    ]
+  },
+  {
+    "label": "compose_buffer-21",
+    "input": {
+      "table": [["c", "Xc"], ["cb", "XY"], ["cbc", "long"], ["bc", "YX"], ["z", "Z"]],
+      "stream": ["c", "b", "t", "b", "c"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "t",
+      "YX"
+    ]
+  },
+  {
+    "label": "compose_buffer-33",
+    "input": {
+      "table": [["c", "Xc"], ["cb", "XY"], ["cbc", "long"], ["bc", "YX"], ["z", "Z"]],
+      "stream": ["z", "c", "b", "#", "c", "b", "a"],
+      "timeout": "#"
+    },
+    "expected": [
+      "Z",
+      "XY",
+      "XY",
+      "a"
+    ]
+  },
+  {
+    "label": "compose_buffer-24",
+    "input": {
+      "table": [["b", "Xb"], ["bd", "XY"], ["bdb", "long"], ["db", "YX"], ["z", "Z"]],
+      "stream": ["b", "d", "d", "b"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "YX"
+    ]
+  },
+  {
+    "label": "compose_buffer-41",
+    "input": {
+      "table": [["d", "Xd"], ["db", "XY"], ["dbd", "long"], ["bd", "YX"], ["z", "Z"]],
+      "stream": ["d", "b", "d", "d"],
+      "timeout": "#"
+    },
+    "expected": [
+      "long",
+      "Xd"
+    ]
+  },
+  {
+    "label": "compose_buffer-31",
+    "input": {
+      "table": [["a", "Xa"], ["ac", "XY"], ["aca", "long"], ["ca", "YX"], ["z", "Z"]],
+      "stream": ["a", "c", "c", "a"],
+      "timeout": "#"
+    },
+    "expected": [
+      "XY",
+      "YX"
+    ]
+  },
+  {
+    "label": "edge-proof-160-1",
+    "input": {
+      "table": [["a", "A"], ["abc", "X"], ["b", "B"]],
+      "stream": ["a", "b", "#", "a", "b", "c"],
+      "timeout": "#"
+    },
+    "expected": [
+      "A",
+      "B",
+      "X"
+    ]
+  }
+]

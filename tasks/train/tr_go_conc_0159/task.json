@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0159",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "halo-exchange",
+    "phase-barrier",
+    "spiralribbon-stencil",
+    "spiralribbon"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix cyclic colour takeover on a light panel. Phases form 0..3 cyclically. Advance only when at least 1+Guide%4 of the eight neighbours carry the next phase; interpret every input modulo four. Boundary rule: both axes wrap. Develop(ctx,Raster,ticks,lanes,hook) assigns min(Height,max(lanes,1)) nonempty row bands per tick. Run one hook per band in parallel and join the whole tick before sampling the next. On a hook error cancel the other lanes, join them and return the original cause, never a partial image. Return independent planes even for zero ticks; verify irregular strip sizes with -race."
+}

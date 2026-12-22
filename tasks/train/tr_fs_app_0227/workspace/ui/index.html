@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/zone-rules.css">
+  <script type="module" src="/zone-rules.mjs"></script>
+  <title>Сигналы контрольной карты</title>
+</head>
+<body>
+  <header class="mast">
+    <p>Observation journal · zone-rules</p>
+    <h1>Сигналы контрольной карты</h1>
+  </header>
+  <main>
+    <section class="workpad" aria-labelledby="sample-header">
+      <h2 id="sample-header">Capture</h2>
+      <form id="editor">
+        <label for="label">Label</label>
+        <input id="label" name="label" maxlength="64" required value="A">
+        <label for="source">Input</label>
+        <textarea id="source" name="source" rows="5" spellcheck="false">10 2 15 10 5</textarea>
+        <div class="buttons">
+          <button type="submit">Capture</button>
+          <button type="button" id="command">Try without saving</button>
+        </div>
+      </form>
+      <output id="message" aria-live="polite">Starting</output>
+    </section>
+    <section class="report" aria-labelledby="report-header">
+      <h2 id="report-header">Journal</h2>
+      <dl>
+        <div><dt>Revision</dt><dd id="version"></dd></div>
+        <div><dt>Positive variation</dt><dd id="measure"></dd></div>
+        <div><dt>Rows</dt><dd id="count"></dd></div>
+      </dl>
+      <ol id="observations" aria-label="Saved observations"></ol>
+      <div class="details"><h3>Selected input</h3><pre id="detail"></pre></div>
+      <output id="note"></output>
+    </section>
+  </main>
+</body>
+</html>

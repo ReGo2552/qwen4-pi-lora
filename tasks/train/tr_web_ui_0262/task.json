@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0262",
+  "category": "web",
+  "tags": [
+    "hinge-ruler",
+    "repair_ui",
+    "clipboard"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Project panel coordinates for a foldable screen. Left pane occupies [0,left); its right boundary is the start of the unaddressable hinge. Right pane coordinates restart at zero after the hinge. Print Lk, Rk, hinge or outside for every integer column. A zero-width hinge has no cells. Keep an imprint of a result, including the pair of input strings. Compare calculated result values, not object identity; recomputing the same specimen must display equal."
+}

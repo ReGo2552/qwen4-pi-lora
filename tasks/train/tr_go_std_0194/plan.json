@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tag_slices_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_tag_slices_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_tag_slices.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_tag_slices.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_tag_slices.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tneg := strings.HasPrefix(item, \"!\")\n\t\t\tif neg {\n\t\t\t\titem = strings.TrimSpace(item)\n\t\t\t}\n\t\t\tif item == \"\" {\n",
+                "newText": "\t\t\tneg := strings.HasPrefix(item, \"!\")\n\t\t\tif neg {\n\t\t\t\titem = item[1:]\n\t\t\t}\n\t\t\tif item == \"\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_tag_slices.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tif strings.HasPrefix(s, \"// tag::\") {\n\t\t\t\tactive[key] = 1\n\t\t\t} else {\n\t\t\t\tif active[key] == 0 {\n",
+                "newText": "\t\t\t}\n\t\t\tif strings.HasPrefix(s, \"// tag::\") {\n\t\t\t\tactive[key]++\n\t\t\t} else {\n\t\t\t\tif active[key] == 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_tag_slices.go, analyze_tag_slices.go.\nИсправлены отрицательные селекторы и глубина повторного вложения одноимённых областей.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

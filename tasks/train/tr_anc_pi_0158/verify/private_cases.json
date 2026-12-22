@@ -1,0 +1,247 @@
+[
+  {
+    "label": "stage_mode_index-2",
+    "input": {
+      "listing": "120000 obj021 1\ttabs\tone\u0000100755 obj002 2\tlib/a\u0000100644 obj030 0\tmoved\u0000120000 obj001 1\tlib/a\u0000100755 obj022 2\ttabs\tone\u0000100755 obj010 0\tsheet 4\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2], "selected": ["obj001", "link"]},
+      {"path": "moved", "stages": [0], "selected": ["obj030", "file"]},
+      {"path": "sheet 4", "stages": [0], "selected": ["obj010", "exec"]},
+      {"path": "tabs\tone", "stages": [1, 2], "selected": ["obj021", "link"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-17",
+    "input": {
+      "listing": "100644 obj221 1\ttabs\tone\u0000120000 obj203 3\tlib/a\u0000120000 obj223 3\ttabs\tone\u0000120000 obj210 0\tsheet 4\u0000120000 obj202 2\tlib/a\u0000160000 obj222 2\ttabs\tone\u0000100755 obj230 0\tmoved\u0000160000 obj201 1\tlib/a\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj202", "link"]},
+      {"path": "moved", "stages": [0], "selected": ["obj230", "exec"]},
+      {"path": "sheet 4", "stages": [0], "selected": ["obj210", "link"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj222", "gitlink"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-5",
+    "input": {
+      "listing": "120000 obj722 2\ttabs\tone\u0000160000 obj730 0\tmoved\u0000160000 obj721 1\ttabs\tone\u0000100755 obj710 0\tsheet 3\u0000100644 obj701 1\tlib/a\u0000120000 obj723 3\ttabs\tone\u0000160000 obj702 2\tlib/a\u0000120000 obj703 3\tlib/a\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj701", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj730", "gitlink"]},
+      {"path": "sheet 3", "stages": [0], "selected": ["obj710", "exec"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj721", "gitlink"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-23",
+    "input": {
+      "listing": "100755 obj503 3\tlib/a\u0000100644 obj523 3\ttabs\tone\u0000120000 obj522 2\ttabs\tone\u0000120000 obj530 0\tmoved\u0000120000 obj510 0\tsheet 2\u0000100755 obj501 1\tlib/a\u0000160000 obj502 2\tlib/a\u0000160000 obj521 1\ttabs\tone\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj502", "gitlink"]},
+      {"path": "moved", "stages": [0], "selected": ["obj530", "link"]},
+      {"path": "sheet 2", "stages": [0], "selected": ["obj510", "link"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj522", "link"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-7",
+    "input": {
+      "listing": "100755 obj823 3\ttabs\tone\u0000120000 obj830 0\tmoved\u0000120000 obj821 1\ttabs\tone\u0000100755 obj822 2\ttabs\tone\u0000100755 obj801 1\tlib/a\u0000120000 obj810 0\tsheet 4\u0000100644 obj803 3\tlib/a\u0000160000 obj802 2\tlib/a\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj803", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj830", "link"]},
+      {"path": "sheet 4", "stages": [0], "selected": ["obj810", "link"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj823", "exec"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-25",
+    "input": {
+      "listing": "100755 obj621 1\ttabs\tone\u0000100644 obj623 3\ttabs\tone\u0000120000 obj622 2\ttabs\tone\u0000120000 obj602 2\tlib/a\u0000100755 obj603 3\tlib/a\u0000160000 obj601 1\tlib/a\u0000160000 obj610 0\tsheet 3\u0000100755 obj630 0\tmoved\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj602", "link"]},
+      {"path": "moved", "stages": [0], "selected": ["obj630", "exec"]},
+      {"path": "sheet 3", "stages": [0], "selected": ["obj610", "gitlink"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj622", "link"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-9",
+    "input": {
+      "listing": "120000 obj903 3\tlib/a\u0000100755 obj930 0\tmoved\u0000100644 obj922 2\ttabs\tone\u0000100644 obj921 1\ttabs\tone\u0000120000 obj902 2\tlib/a\u0000120000 obj923 3\ttabs\tone\u0000100755 obj910 0\tsheet 0\u0000120000 obj901 1\tlib/a\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj903", "link"]},
+      {"path": "moved", "stages": [0], "selected": ["obj930", "exec"]},
+      {"path": "sheet 0", "stages": [0], "selected": ["obj910", "exec"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj923", "link"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-28",
+    "input": {
+      "listing": "100644 obj201 1\tlib/a\u0000160000 obj221 1\ttabs\tone\u0000160000 obj230 0\tmoved\u0000160000 obj210 0\tsheet 2\u0000120000 obj222 2\ttabs\tone\u0000100755 obj202 2\tlib/a\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2], "selected": ["obj202", "exec"]},
+      {"path": "moved", "stages": [0], "selected": ["obj230", "gitlink"]},
+      {"path": "sheet 2", "stages": [0], "selected": ["obj210", "gitlink"]},
+      {"path": "tabs\tone", "stages": [1, 2], "selected": ["obj222", "link"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-11",
+    "input": {
+      "listing": "100644 obj1003 3\tlib/a\u0000100644 obj1021 1\ttabs\tone\u0000100644 obj1023 3\ttabs\tone\u0000100755 obj1022 2\ttabs\tone\u0000100644 obj1010 0\tsheet 1\u0000100644 obj1001 1\tlib/a\u0000120000 obj1002 2\tlib/a\u0000120000 obj1030 0\tmoved\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj1003", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj1030", "link"]},
+      {"path": "sheet 1", "stages": [0], "selected": ["obj1010", "file"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj1023", "file"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-32",
+    "input": {
+      "listing": "100644 obj430 0\tmoved\u0000160000 obj421 1\ttabs\tone\u0000100644 obj410 0\tsheet 4\u0000100644 obj422 2\ttabs\tone\u0000120000 obj401 1\tlib/a\u0000100644 obj402 2\tlib/a\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2], "selected": ["obj402", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj430", "file"]},
+      {"path": "sheet 4", "stages": [0], "selected": ["obj410", "file"]},
+      {"path": "tabs\tone", "stages": [1, 2], "selected": ["obj422", "file"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-13",
+    "input": {
+      "listing": "100755 obj022 2\ttabs\tone\u0000100644 obj002 2\tlib/a\u0000100644 obj030 0\tmoved\u0000100755 obj010 0\tsheet 2\u0000100755 obj023 3\ttabs\tone\u0000100644 obj001 1\tlib/a\u0000100755 obj021 1\ttabs\tone\u0000100755 obj003 3\tlib/a\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj001", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj030", "file"]},
+      {"path": "sheet 2", "stages": [0], "selected": ["obj010", "exec"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj021", "exec"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-36",
+    "input": {
+      "listing": "100755 obj601 1\tlib/a\u0000160000 obj610 0\tsheet 1\u0000160000 obj602 2\tlib/a\u0000160000 obj622 2\ttabs\tone\u0000100755 obj630 0\tmoved\u0000120000 obj621 1\ttabs\tone\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2], "selected": ["obj602", "gitlink"]},
+      {"path": "moved", "stages": [0], "selected": ["obj630", "exec"]},
+      {"path": "sheet 1", "stages": [0], "selected": ["obj610", "gitlink"]},
+      {"path": "tabs\tone", "stages": [1, 2], "selected": ["obj622", "gitlink"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-15",
+    "input": {
+      "listing": "120000 obj110 0\tsheet 3\u0000100755 obj123 3\ttabs\tone\u0000100644 obj130 0\tmoved\u0000160000 obj122 2\ttabs\tone\u0000100755 obj101 1\tlib/a\u0000100644 obj121 1\ttabs\tone\u0000120000 obj103 3\tlib/a\u0000120000 obj102 2\tlib/a\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj103", "link"]},
+      {"path": "moved", "stages": [0], "selected": ["obj130", "file"]},
+      {"path": "sheet 3", "stages": [0], "selected": ["obj110", "link"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj123", "exec"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-43",
+    "input": {
+      "listing": "120000 obj430 0\tmoved\u0000100644 obj421 1\ttabs\tone\u0000120000 obj401 1\tlib/a\u0000100644 obj423 3\ttabs\tone\u0000100755 obj410 0\tsheet 2\u0000100644 obj403 3\tlib/a\u0000100755 obj422 2\ttabs\tone\u0000160000 obj402 2\tlib/a\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj402", "gitlink"]},
+      {"path": "moved", "stages": [0], "selected": ["obj430", "link"]},
+      {"path": "sheet 2", "stages": [0], "selected": ["obj410", "exec"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj422", "exec"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-19",
+    "input": {
+      "listing": "100644 obj301 1\tlib/a\u0000160000 obj321 1\ttabs\tone\u0000100755 obj323 3\ttabs\tone\u0000100644 obj330 0\tmoved\u0000100755 obj310 0\tsheet 0\u0000120000 obj302 2\tlib/a\u0000100755 obj322 2\ttabs\tone\u0000160000 obj303 3\tlib/a\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj301", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj330", "file"]},
+      {"path": "sheet 0", "stages": [0], "selected": ["obj310", "exec"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj321", "gitlink"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-46",
+    "input": {
+      "listing": "160000 obj021 1\ttabs\tone\u0000100755 obj002 2\tlib/a\u0000160000 obj030 0\tmoved\u0000160000 obj010 0\tsheet 1\u0000160000 obj022 2\ttabs\tone\u0000120000 obj001 1\tlib/a\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2], "selected": ["obj002", "exec"]},
+      {"path": "moved", "stages": [0], "selected": ["obj030", "gitlink"]},
+      {"path": "sheet 1", "stages": [0], "selected": ["obj010", "gitlink"]},
+      {"path": "tabs\tone", "stages": [1, 2], "selected": ["obj022", "gitlink"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-21",
+    "input": {
+      "listing": "120000 obj403 3\tlib/a\u0000160000 obj422 2\ttabs\tone\u0000100644 obj410 0\tsheet 1\u0000100644 obj421 1\ttabs\tone\u0000160000 obj430 0\tmoved\u0000100755 obj423 3\ttabs\tone\u0000100755 obj402 2\tlib/a\u0000100644 obj401 1\tlib/a\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2, 3], "selected": ["obj401", "file"]},
+      {"path": "moved", "stages": [0], "selected": ["obj430", "gitlink"]},
+      {"path": "sheet 1", "stages": [0], "selected": ["obj410", "file"]},
+      {"path": "tabs\tone", "stages": [1, 2, 3], "selected": ["obj421", "file"]}
+    ]
+  },
+  {
+    "label": "stage_mode_index-60",
+    "input": {
+      "listing": "120000 obj730 0\tmoved\u0000160000 obj722 2\ttabs\tone\u0000120000 obj721 1\ttabs\tone\u0000160000 obj710 0\tsheet 3\u0000100755 obj702 2\tlib/a\u0000100755 obj701 1\tlib/a\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "lib/a", "stages": [1, 2], "selected": ["obj702", "exec"]},
+      {"path": "moved", "stages": [0], "selected": ["obj730", "link"]},
+      {"path": "sheet 3", "stages": [0], "selected": ["obj710", "gitlink"]},
+      {"path": "tabs\tone", "stages": [1, 2], "selected": ["obj722", "gitlink"]}
+    ]
+  },
+  {
+    "label": "edge-proof-158-1",
+    "input": {
+      "listing": "100644 9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a 1\talpha\tproof\u0000120000 5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e 3\talpha\tproof\u0000100755 0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c 0\tbeta\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {"path": "alpha\tproof", "stages": [1, 3], "selected": null},
+      {"path": "beta", "stages": [0], "selected": ["0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c", "exec"]}
+    ]
+  }
+]

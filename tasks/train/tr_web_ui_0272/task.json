@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0272",
+  "category": "web",
+  "tags": [
+    "meter-bands",
+    "build_component",
+    "meter-probes"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Implement a meter lab: clamp each value to [min,max]. Its zone is low for value < low, high for value > high, otherwise middle (boundaries included). The optimum has the same zone rule. Report good in the optimum zone, bad ONLY if the low and high zones are opposite, and warn otherwise. Bounds satisfy min ≤ low ≤ high ≤ max. For each probe show clampedValue:class. Build one native meter and a visible class label per probe. Its min, max, low, high and optimum must reflect the five input bounds. An Inspect button beside each meter keeps only that original probe; Reset restores the first specimen. Build the missing meter-bands-meter-probes.mjs component for the empty section and connect it."
+}

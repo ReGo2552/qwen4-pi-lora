@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0218",
+  "category": "go",
+  "tags": [
+    "literal_mime_part",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь LiteralMimePart: архивный просмотрщик должен показывать байты тела MIME-части до декодирования transfer-encoding и само значение заголовка. Первая строка содержит boundary, остальное — multipart; первую часть с Content-ID: <document> верни как «encoding|hex», сравнивая ID точно после снятия пробелов вокруг. Игнорируй другие части. Не превращай =41 в A и сохрани изначальный порядок. Отсутствие нужной части или повреждённый поток — ошибка."
+}

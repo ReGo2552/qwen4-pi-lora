@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0176",
+  "category": "fullstack",
+  "tags": [
+    "lattice-interior",
+    "stamp-copy",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Lattice exhibit mount. Read boundary vertices of a simple lattice polygon in order as x y pairs. Count integer grid points strictly inside it. The closing edge is implicit. Use the actual number of lattice segments on each edge (including sloping edges), not just the vertex count. Clockwise input is allowed; fewer than three vertices gives zero. Duplicate last appends a copy of the most recent reading for the selected label under a new ticket, even if other labels were captured later. Do nothing for an absent label. The \"Ascending strip\" readout must show the length of the longest contiguous nondecreasing run in intake order. Keep labels, tickets, the embedded page and endpoint /desk/lattice-interior. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

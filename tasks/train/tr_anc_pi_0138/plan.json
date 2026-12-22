@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' ephemeris_strip-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ephemeris_strip.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ordered_epochs.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hermite_arc.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ephemeris_strip_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ephemeris_strip_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ephemeris_strip_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ephemeris_strip_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ordered_epochs.py",
+            "edits": [
+              {
+                "oldText": "    return [(t,*at[t]) for t in sorted(at,reverse=True)],request[\"t\"]",
+                "newText": "    return [(t,*at[t]) for t in sorted(at)],request[\"t\"]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hermite_arc.py",
+            "edits": [
+              {
+                "oldText": "            value=((2*u**3-3*u**2+1)*p+(u**3-2*u**2+u)*m",
+                "newText": "            value=((2*u**3-3*u**2+1)*p+(u**3-2*u**2+u)*span*m"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_ephemeris_strip_*.py\" -q && sh review-ephemeris-strip.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "ordered_epochs.py: Сегменты архива строятся в хронологическом порядке.\nhermite_arc.py: Касательная переведена из скорости за такт в масштаб сегмента.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

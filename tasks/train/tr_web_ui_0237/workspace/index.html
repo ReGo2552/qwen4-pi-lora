@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./focus-fallback.css">
+  <title>Вложенные окна</title>
+</head>
+<body>
+  <main id="focus-fallback">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / focus-fallback</span>
+        <h1>Вложенные окна</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Симулятор стека модальных окон хранит фокус до каждого open. Событие open:key переводит фокус на key и запоминает прежний; close без окна ничего не делает. При close возвращай именно прежнюю кнопку, если она доступна, иначе первую доступную в порядке исходного списка, а если нет — дефис. hide/show меняют доступность, но сами не переводят фокус. Покажи фокус после каждого close.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Начальный фокус и доступные кнопки</label>
+          <textarea id="one" rows="2" spellcheck="false">a a b c</textarea>
+          <label for="two">События open:target close hide:key show:key</label>
+          <textarea id="two" rows="2" spellcheck="false">open:b open:c close close</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Specimen listbox</h2><div id="feature" data-module="focus-fallback-navigator.mjs"><div data-keys role="listbox" aria-label="Specimen picker"></div></div></section>
+    <footer><span>Вложенные окна</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./focus-fallback-desk.mjs"></script>
+</body>
+</html>

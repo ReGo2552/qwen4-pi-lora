@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "desktop_fields_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "desktop_fields.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "desktop_fields.go",
+            "edits": [
+              {
+                "oldText": "\t\tswitch a {\n\t\tcase \"%F\":\n\t\t\tout = append(out, strings.Join(d.Files, \" \"))\n\t\tcase \"%f\":\n\t\t\tif len(d.Files) > 0 {\n",
+                "newText": "\t\tswitch a {\n\t\tcase \"%F\":\n\t\t\tout = append(out, d.Files...)\n\t\tcase \"%f\":\n\t\t\tif len(d.Files) > 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: desktop_fields.go.\nОдин файл с пробелами остаётся одним аргументом, а %F не объединяет файлы в строку.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

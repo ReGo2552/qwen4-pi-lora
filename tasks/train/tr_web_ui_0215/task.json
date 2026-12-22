@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0215",
+  "category": "web",
+  "tags": [
+    "pickup-marks",
+    "repair_ui",
+    "bookmark"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "A score starts with a pickup called bar zero, then regular bars numbered from one. Given integral beat offsets, report bar:beat with beats counted from one. Negative positions are outside the score and must read dash. If pickup length is zero, position zero is already bar 1 beat 1. Keep input order. Use a URL fragment for the chosen reference specimen, not its draft text. Reference links, a manual hash change and Back must all load the correct sample."
+}

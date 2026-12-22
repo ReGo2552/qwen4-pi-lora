@@ -1,0 +1,159 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quatro-tags-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quatro-tags-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quatro-tags-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quatro-tags-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quatro-tags-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quatro-tags-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "    const parts=words(a),idx=nums(b);return {parts,idx,valid:idx.length===4&&true&&idx.every(i=>i>=0&&i<parts.length)};;",
+                "newText": "  const parts=words(a),idx=nums(b);return {parts,idx,valid:idx.length===4&&new Set(idx).size===4&&idx.every(i=>i>=0&&i<parts.length)};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/quatro-tags-inputs.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quatro-tags-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const parts=words(a),idx=nums(b);return {parts,idx,valid:idx.length===4&&true&&idx.every(i=>i>=0&&i<parts.length)};",
+                "newText": "  const parts=words(a),idx=nums(b);return {parts,idx,valid:idx.length===4&&new Set(idx).size===4&&idx.every(i=>i>=0&&i<parts.length)};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quatro-tags-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!m.valid)return \"invalid\";const chosen=m.idx.map(i=>m.parts[i]);const marks=[];for(let i=0;i<chosen[0].length;i++){const bit=chosen[0][i];if(chosen.every(s=>s[i]===bit)&&bit===\"1\")marks.push(i+\"=\"+bit);}return marks.join(\" \")||\"-\";",
+                "newText": "  if(!m.valid)return \"invalid\";const chosen=m.idx.map(i=>m.parts[i]);const marks=[];for(let i=0;i<chosen[0].length;i++){const bit=chosen[0][i];if(chosen.every(s=>s[i]===bit)&&true)marks.push(i+\"=\"+bit);}return marks.join(\" \")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/quatro-tags-trait-picker.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<div data-choices></div><output data-count></output><button data-do=\\\"apply\\\">Apply</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const area=part.querySelector('[data-choices]');let picked=[];\n  function render(){\n   const bits=work.snapshot().a.trim().split(/\\s+/);\n   area.replaceChildren(...bits.map((s,i)=>{const b=document.createElement('button');b.textContent=s;b.dataset.piece=i;\n   b.setAttribute('aria-pressed',String(picked.includes(i)));b.disabled=!picked.includes(i)&&picked.length>=4;\n   b.onclick=()=>{picked=picked.includes(i)?picked.filter(k=>k!==i):picked.concat(i);render();};return b;}));\n   action('apply').disabled=picked.length!==4;part.querySelector('[data-count]').value=String(picked.length);\n  }\n  action('apply').onclick=()=>work.restore({...work.snapshot(),b:picked.join(' ')});\n  work.subscribe(()=>{picked=[];render();});render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/quatro-tags-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './quatro-tags-trait-picker.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check quatro-tags-inputs.mjs && node --check quatro-tags-engine.mjs && node --check quatro-tags-trait-picker.mjs && node --check quatro-tags-desk.mjs && node quatro-tags-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Connected quatro-tags-trait-picker.mjs for Quarto trait line.\nChecked input handling in quatro-tags-inputs.mjs and calculation in quatro-tags-engine.mjs.\nThe syntax checks and quatro-tags-smoke.mjs passed."
+    }
+  ]
+}

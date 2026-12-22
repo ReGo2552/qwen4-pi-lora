@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "phrase_collation_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "phrase_collation.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "phrase_collation.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn x < y\n\t\t\t}\n\t\t\tif len(u) != len(v) {\n\t\t\t\treturn len(u) < len(v)\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n",
+                "newText": "\t\t\t\treturn x < y\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: phrase_collation.go.\nВедущие нули больше не нарушают сравнение суффиксов или стабильность равных записей.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+[
+  {
+    "label": "editor_layers-2",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "txt", "props": {"eol": "native", "tab": "3"}}]},
+        {"root": 0, "sections": [{"ext": "txt", "props": {"eol": "unset", "indent": "0"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.txt",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "0",
+        "tab": "3",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "0",
+        "tab": "3",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-1",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "js", "props": {"eol": "native", "tab": "8"}}]},
+        {"root": 0, "sections": [{"ext": "js", "props": {"eol": "unset", "indent": "7"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.js",
+        "sheet.md",
+        "file.txt",
+        "archive.py"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "7",
+        "case": "old",
+        "tab": "8"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "plain"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-8",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "py", "props": {"eol": "native", "tab": "0"}}]},
+        {"root": 0, "sections": [{"ext": "py", "props": {"eol": "unset", "indent": "6"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.py",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "6",
+        "tab": "0"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "2",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-4",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "js", "props": {"eol": "native", "tab": "2"}}]},
+        {"root": 0, "sections": [{"ext": "js", "props": {"eol": "unset", "indent": "2"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.js",
+        "sheet.md",
+        "file.txt",
+        "archive.py"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "2",
+        "case": "old",
+        "tab": "2"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "plain"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-14",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "py", "props": {"eol": "native", "tab": "6"}}]},
+        {"root": 0, "sections": [{"ext": "py", "props": {"eol": "unset", "indent": "4"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.py",
+        "sheet.md",
+        "file.txt",
+        "archive.py"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "4",
+        "tab": "6"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "2",
+        "case": "plain"
+      },
+      {
+        "indent": "4",
+        "tab": "6"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-7",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "py", "props": {"eol": "native", "tab": "5"}}]},
+        {"root": 0, "sections": [{"ext": "py", "props": {"eol": "unset", "indent": "5"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.py",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "5",
+        "case": "old",
+        "tab": "5"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "plain"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-20",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "js", "props": {"eol": "native", "tab": "3"}}]},
+        {"root": 0, "sections": [{"ext": "js", "props": {"eol": "unset", "indent": "2"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.js",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "2",
+        "tab": "3"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "2",
+        "case": "plain"
+      },
+      {
+        "indent": "2",
+        "tab": "3"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-10",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "py", "props": {"eol": "native", "tab": "8"}}]},
+        {"root": 0, "sections": [{"ext": "py", "props": {"eol": "unset", "indent": "0"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.py",
+        "sheet.md",
+        "file.txt",
+        "archive.py"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "0",
+        "case": "old",
+        "tab": "8"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "plain"
+      },
+      {
+        "indent": "0",
+        "case": "old",
+        "tab": "8"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-26",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "txt", "props": {"eol": "native", "tab": "0"}}]},
+        {"root": 0, "sections": [{"ext": "txt", "props": {"eol": "unset", "indent": "0"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.txt",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "0",
+        "tab": "0",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "0",
+        "tab": "0",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-13",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "py", "props": {"eol": "native", "tab": "2"}}]},
+        {"root": 0, "sections": [{"ext": "py", "props": {"eol": "unset", "indent": "3"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.py",
+        "sheet.md",
+        "file.txt",
+        "archive.py"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "3",
+        "case": "old",
+        "tab": "2"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "plain"
+      },
+      {
+        "indent": "3",
+        "case": "old",
+        "tab": "2"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-32",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "js", "props": {"eol": "native", "tab": "6"}}]},
+        {"root": 0, "sections": [{"ext": "js", "props": {"eol": "unset", "indent": "6"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.js",
+        "sheet.md",
+        "file.txt",
+        "archive.py"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "6",
+        "tab": "6"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "2",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-16",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "txt", "props": {"eol": "native", "tab": "5"}}]},
+        {"root": 0, "sections": [{"ext": "txt", "props": {"eol": "unset", "indent": "6"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.txt",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "6",
+        "case": "plain",
+        "tab": "5"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "6",
+        "case": "plain",
+        "tab": "5"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-38",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": true, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "txt", "props": {"eol": "native", "tab": "3"}}]},
+        {"root": 0, "sections": [{"ext": "txt", "props": {"eol": "unset", "indent": "4"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.txt",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "4",
+        "tab": "3",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      },
+      {
+        "indent": "4",
+        "tab": "3",
+        "case": "plain"
+      },
+      {
+        "indent": "2"
+      }
+    ]
+  },
+  {
+    "label": "editor_layers-19",
+    "input": {
+      "directories": [
+        {"root": 1, "sections": [{"ext": "*", "props": {"indent": "4", "eol": "LF", "case": "old"}}]},
+        {"root": false, "sections": [{"ext": "*", "props": {"indent": "2"}}, {"ext": "py", "props": {"eol": "native", "tab": "8"}}]},
+        {"root": 0, "sections": [{"ext": "py", "props": {"eol": "unset", "indent": "1"}}, {"ext": "txt", "props": {"case": "plain"}}]}
+      ],
+      "files": [
+        "sample.py",
+        "sheet.md",
+        "file.txt",
+        "archive.js"
+      ]
+    },
+    "expected": [
+      {
+        "indent": "1",
+        "case": "old",
+        "tab": "8"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "plain"
+      },
+      {
+        "indent": "2",
+        "eol": "LF",
+        "case": "old"
+      }
+    ]
+  }
+]

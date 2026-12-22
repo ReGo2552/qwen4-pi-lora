@@ -1,0 +1,150 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/plate.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/window.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/develop.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/wirepulse_rule.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scopeticks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tiles_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proofs_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scopeticks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/develop.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tworkers.WaitPrevious()\n\treturn ctx.Err()\n}\n",
+                "newText": "\t}\n\tworkers.Wait()\n\treturn context.Cause(phase)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/develop.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tworkers.Wait()\n\treturn ctx.Err()\n}\n",
+                "newText": "\t}\n\tworkers.Wait()\n\treturn context.Cause(phase)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/wirepulse_rule.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t}\n\t\tif h == 2 {\n\t\t\treturn 2\n\t\t}\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tif h == 1 || h == 2 {\n\t\t\treturn 2\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/scopeticks.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tfor _, label := range group {\n\t\t\t\tif sent[label] {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tsent[label] = true\n",
+                "newText": "\t\t\tfor _, label := range group {\n\t\t\t\tif sent[label] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tsent[label] = true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed develop.go, wirepulse_rule.go, scopeticks.go.\nTile ownership, the phase barrier and local transfers now match the proof frames.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

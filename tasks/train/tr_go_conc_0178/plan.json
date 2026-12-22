@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_milelatch.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\tbefore := append([]uint16(nil), state...)\n\t\terr := parallel(ctx, lanes, len(b.Links)*16, func(c context.Context, job int) error {\n\t\t\tid, candidate := job/16, (job%16)&14\n\t\t\te := b.Links[id]\n\t\t\tif candidate == 0 {\n",
+                "newText": "\t\tbefore := append([]uint16(nil), state...)\n\t\terr := parallel(ctx, lanes, len(b.Links)*16, func(c context.Context, job int) error {\n\t\t\tid, candidate := job/16, job%16\n\t\t\te := b.Links[id]\n\t\t\tif candidate == 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_milelatch.go",
+            "edits": [
+              {
+                "oldText": "func match(a, b, k, n int) bool {\n\tlength := (b - a + 16) % 16\n\treturn (k-a+16)%16 <= length && (n-a+16)%16 >= length\n}\n",
+                "newText": "func match(a, b, k, n int) bool {\n\tlength := (b - a + 16) % 16\n\treturn (k-a+16)%16 < length && (n-a+16)%16 >= length\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены resolve.go, relation_milelatch.go.\nДиспетчер распространяет сужения до неподвижной точки; направленные ограничения сверены на примерах.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

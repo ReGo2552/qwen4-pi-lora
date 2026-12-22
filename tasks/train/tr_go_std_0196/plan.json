@@ -1,0 +1,123 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "alternative_links_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_alternative_links_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_alternative_links.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_alternative_links.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_alternative_links.go",
+            "edits": [
+              {
+                "oldText": "\tvar out document\n\tfor _, line := range strings.Split(raw, \"\\n\") {\n\t\tline = strings.TrimRight(line, \" \\t\")\n\t\tif line == \"\" || line[0] == '#' {\n\t\t\tcontinue\n",
+                "newText": "\tvar out document\n\tfor _, line := range strings.Split(raw, \"\\n\") {\n\t\tline = strings.TrimSpace(line)\n\t\tif line == \"\" || line[0] == '#' {\n\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_alternative_links.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tmode = \"auto\"\n\t\t\t\tfor k, v := range pool {\n\t\t\t\t\tif choice == \"\" || v.priority > pool[choice].priority || (v.priority == pool[choice].priority && k > choice) {\n\t\t\t\t\t\tchoice = k\n\t\t\t\t\t}\n",
+                "newText": "\t\t\t\tmode = \"auto\"\n\t\t\t\tfor k, v := range pool {\n\t\t\t\t\tif choice == \"\" || v.priority > pool[choice].priority || (v.priority == pool[choice].priority && k < choice) {\n\t\t\t\t\t\tchoice = k\n\t\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_alternative_links.go, analyze_alternative_links.go.\nManual selection survives upgrades, while automatic tie-breaking is independent of installation order.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

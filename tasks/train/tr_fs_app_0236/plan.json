@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_stage_merge_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_stage_merge.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_event_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_stage_merge.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/stage-merge.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-stage-merge.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_stage_merge.go",
+            "edits": [
+              {
+                "oldText": "\t\tlevels[name] = n\n\t\tlast = name\n",
+                "newText": "\t\tif levels[name] != n {\n\t\t\tlevels[name] = n\n\t\t\tlast = name\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-stage-merge.mjs",
+            "edits": [
+              {
+                "oldText": "  let walk=0; for(let i=1;i<xs.length;i++)walk+=xs[i]-xs[i-1];return walk;\n",
+                "newText": "  let walk=0; for(let i=1;i<xs.length;i++)walk+=Math.abs(xs[i]-xs[i-1]);return walk;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/stage-merge.mjs && node --check ui/visual-stage-merge.mjs && node ui/stage-merge.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the reading in calibrate_stage_merge.go.\nvisual-stage-merge.mjs reports the corrected travel.\nGo vet, race tests and the JS smoke test passed."
+    }
+  ]
+}

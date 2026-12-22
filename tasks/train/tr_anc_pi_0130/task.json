@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0130",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "numstat-shelves",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Читалка локального git diff --numstat -z принимает уже переданный текст records с NUL как разделителем, не путь к репозиторию. Обычная запись A<TAB>D<TAB>path; при пустом поле path следующие две NUL-строки — старое и новое имя. В имени возможна табуляция. Для переименования относить additions и один files к новому каталогу, deletions к старому. Бинарная запись -/- добавляет один binary и ноль строк. Группировка по первым depth НЕпустым каталогам без basename, при отсутствии — «.». Возвращай словарь с additions/deletions/files/binary, не теряя отдельный каталог источника. Сохрани пакетный интерфейс и существующие отчёты CLI из numstat_shelves-contract.md."
+}

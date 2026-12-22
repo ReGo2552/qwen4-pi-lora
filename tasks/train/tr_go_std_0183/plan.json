@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dsc_page_index_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_dsc_page_index_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_dsc_page_index.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_dsc_page_index.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_dsc_page_index.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn nil, fmt.Errorf(\"unexpected end\")\n\t\t\t}\n\t\t\tdepth = 0\n\t\t\tcontinue\n\t\t}\n",
+                "newText": "\t\t\t\treturn nil, fmt.Errorf(\"unexpected end\")\n\t\t\t}\n\t\t\tdepth--\n\t\t\tcontinue\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_dsc_page_index.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tn, err := strconv.Atoi(e.v)\n\t\t\tif err != nil || n < 0 || decl >= 0 || trailer || atEnd {\n\t\t\t\treturn \"\", fmt.Errorf(\"bad count\")\n\t\t\t}\n",
+                "newText": "\t\t\t}\n\t\t\tn, err := strconv.Atoi(e.v)\n\t\t\tif err != nil || n < 0 || decl >= 0 || trailer != atEnd {\n\t\t\t\treturn \"\", fmt.Errorf(\"bad count\")\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_dsc_page_index.go, analyze_dsc_page_index.go.\nИсправлено закрытие вложенных DSC-документов и получение счётчика из трейлера.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

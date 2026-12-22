@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0227",
+  "category": "go",
+  "tags": [
+    "paged_directory",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix DirectoryPages for a portable read-only fs.FS browser. Open the given subdirectory once and repeatedly ReadDir(n) on that same fs.ReadDirFile. Return entry names per page, sorted in this fixture by MapFS, joined with commas and / between pages. Handle any entries returned together with io.EOF and never append a ghost page for EOF. The JSON input supplies Files, Dir and positive Page; reject invalid paths, page sizes outside 1..64, and attempts to open a regular file as a directory."
+}

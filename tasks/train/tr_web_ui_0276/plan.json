@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/falling-four-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/falling-four-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/falling-four-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/falling-four-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/falling-four-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/falling-four-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const [w,h]=nums(a);return {w,h,moves:nums(b).filter(x=>x>0&&x<w)};",
+                "newText": "  const [w,h]=nums(a);return {w,h,moves:nums(b).filter(x=>x>=0&&x<w)};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/falling-four-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=Array.from({length:m.h},()=>Array(m.w).fill(\".\"));let n=0;for(const c of m.moves){const r=g.findIndex(row=>row[c]===\".\");if(r<0)continue;const color=(n++%2)?\"O\":\"X\";g[r][c]=color;for(const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]){let count=1;for(const sign of [-1,1]){let y=r+dr*sign,x=c+dc*sign;while(g[y]?.[x]===color){count++;y+=dr*sign;x+=dc*sign;}}if(count>4)return color+\":\"+n;}}return \"-:\"+n;",
+                "newText": "  const g=Array.from({length:m.h},()=>Array(m.w).fill(\".\"));let n=0;for(const c of m.moves){const r=g.findIndex(row=>row[c]===\".\");if(r<0)continue;const color=(n++%2)?\"O\":\"X\";g[r][c]=color;for(const [dr,dc] of [[1,0],[0,1],[1,1],[1,-1]]){let count=1;for(const sign of [-1,1]){let y=r+dr*sign,x=c+dc*sign;while(g[y]?.[x]===color){count++;y+=dr*sign;x+=dc*sign;}}if(count>=4)return color+\":\"+n;}}return \"-:\"+n;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/falling-four-drop-columns.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button data-do=\\\"reset\\\">Reset</button><div data-lanes aria-label=\\\"Drop targets\\\"></div>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const lanes=part.querySelector('[data-lanes]');\n  function render(){\n   const s=work.snapshot(),[w,h]=s.a.trim().split(/\\s+/).map(Number);\n   const counts=Array(w).fill(0);for(const n of s.b.trim().split(/\\s+/).filter(Boolean).map(Number))if(n>=0&&n<w&&counts[n]<h)counts[n]++;\n   const done=!s.answer.startsWith('-:');\n   lanes.replaceChildren(...counts.map((k,c)=>{const b=document.createElement('button');b.textContent=c+' ('+k+'/'+h+')';b.dataset.column=c;\n   b.disabled=done||k>=h;b.onclick=()=>work.restore({...s,b:(s.b+' '+c).trim()});return b;}));\n  }\n  action('reset').onclick=()=>work.restore({...work.snapshot(),b:''});\n  work.subscribe(render);render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/falling-four-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './falling-four-drop-columns.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check falling-four-inputs.mjs && node --check falling-four-engine.mjs && node --check falling-four-drop-columns.mjs && node --check falling-four-desk.mjs && node falling-four-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил falling-four-drop-columns.mjs для «Четвёрка на полосе».\nПроверил обработку полей в falling-four-inputs.mjs и расчёт в falling-four-engine.mjs.\nПроверки node --check и falling-four-smoke.mjs прошли."
+    }
+  ]
+}

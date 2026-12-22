@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_coasting_hub_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_coasting_hub.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_local_rewind.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_coasting_hub.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/coasting-hub.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-coasting-hub.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_coasting_hub.go",
+            "edits": [
+              {
+                "oldText": "\t\twheel = max(0, max(drive, wheel)-drag)\n",
+                "newText": "\t\twheel = max(drive, max(0, wheel-drag))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-coasting-hub.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!xs.length)return 0;const sorted=xs.slice().sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)];\n",
+                "newText": "  if(!xs.length)return 0;const sorted=xs.slice().sort((a,b)=>a-b);return sorted[Math.floor((sorted.length-1)/2)];\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/coasting-hub.mjs && node --check ui/visual-coasting-hub.mjs && node ui/coasting-hub.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the reading in calibrate_coasting_hub.go.\nvisual-coasting-hub.mjs reports the corrected middle card.\nGo vet, race tests and the JS smoke test passed."
+    }
+  ]
+}

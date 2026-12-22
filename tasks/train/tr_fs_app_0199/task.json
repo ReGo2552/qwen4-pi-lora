@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0199",
+  "category": "fullstack",
+  "tags": [
+    "allan-clock",
+    "paired-offset",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Studio clock stability. First integer sets a positive averaging stride m. Remaining numbers are signed time offsets of a studio sample clock at equally separated instants. Compute the unnormalised Allan numerator: for EVERY overlapping k with k+2m in range, square x[k+2m] - 2*x[k+m] + x[k] and sum. Do not stride the starting indices by m. Return zero if no triple is long enough. Compare ends returns the most recent minus the first value FOR THE SELECTED LABEL in note; fewer than two yields 0. No row or revision changes. The \"Longest plateau\" readout must show the longest consecutive equal-value run in intake order. Keep labels, tickets, the embedded page and endpoint /desk/allan-clock. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./pitch-brackets.css">
+  <title>Наследники скобки CSS</title>
+</head>
+<body>
+  <main id="pitch-brackets">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / pitch-brackets</span>
+        <h1>Наследники скобки CSS</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В полиграфическом макете пары кавычек задаются через пробел как лево:право. open печатает открывающий знак текущей глубины и увеличивает глубину. close уменьшает глубину (не ниже нуля) и печатает соответствующий правый знак; при нулевой глубине ничего не печатает. no-open и no-close меняют только глубину, reset обнуляет. Для глубин сверх числа пар повторяй последнюю.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Отступы quote-depth</label>
+          <textarea id="one" rows="2" spellcheck="false">A:a B:b</textarea>
+          <label for="two">Команды open close no-open no-close reset</label>
+          <textarea id="two" rows="2" spellcheck="false">open no-open reset close open</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Quotation keys</h2><div id="feature" data-module="pitch-brackets-quote-pad.mjs"></div></section>
+    <footer><span>Наследники скобки CSS</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./pitch-brackets-desk.mjs"></script>
+</body>
+</html>

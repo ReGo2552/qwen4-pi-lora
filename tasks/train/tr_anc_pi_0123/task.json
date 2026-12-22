@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0123",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "lifting-pyramid",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "The audio editor exports a multilevel reversible integer lifting pyramid. Split evens from odds at each level. Predict each odd from floor of the mean of neighbouring evens, reflecting by repeating the nearest even at an edge. Update each even by floor((left_detail+right_detail+2)/4), again repeating edge details. Stop at a singleton or requested levels. Return coarse samples plus detail bands in reconstruction order (coarsest first); never clip negative coefficients. Fix the edge handling and the order used to build the catalog. The batch API and existing CLI reports in lifting_pyramid-contract.md must remain compatible. The --interleave view lays out the transform in the original sample-index lattice: at each scale detail coefficients occupy odd offsets, and the final lowpass occupies the remaining slots. Do not concatenate the bands."
+}

@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' apparatus_reader-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "apparatus_reader.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "witness_nodes.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mixed_content.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_apparatus_reader_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_apparatus_reader_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "apparatus_reader_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "witness_nodes.py",
+            "edits": [
+              {
+                "oldText": "            if local(child)==\"rdg\" and \"#\"+witness == child.get(\"wit\",\"\"):",
+                "newText": "            if local(child)==\"rdg\" and \"#\"+witness in child.get(\"wit\",\"\").split():"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -c 'from apparatus_reader import apparatus_reader as run; from test_apparatus_reader_cases import BOOK; row=BOOK[0]; assert run(row[\"input\"]) == row[\"expected\"], row[\"label\"]'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mixed_content.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mixed_content.py",
+            "edits": [
+              {
+                "oldText": "            pieces.append(\"\")",
+                "newText": "            pieces.append(child.tail or \"\")"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_apparatus_reader_*.py\" -q && sh review-apparatus-reader.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "witness_nodes.py: Чтение ищется по отдельной сигле списка свидетелей.\nmixed_content.py: Хвостовой текст не теряется после выбранного или пропущенного элемента.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

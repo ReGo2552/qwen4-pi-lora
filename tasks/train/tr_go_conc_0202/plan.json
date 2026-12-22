@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/collarstyles_report.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transport.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transport_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/collarstyles_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tjPrevious:= e.Lane\n\t\t\tif len(v) > 0 {\n\t\t\t\tj = v[0]\n\t\t\t}\n\t\t\tout[j] += e.Value\n",
+                "newText": "\t\t\tj := e.Lane\n\t\t\tif len(v) > 0 {\n\t\t\t\tj = v[len(v)-1]\n\t\t\t}\n\t\t\tout[j] += e.Value\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/collarstyles_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tj := e.Lane\n\t\t\tif len(v) > 0 {\n\t\t\t\tj = v[0]\n\t\t\t}\n\t\t\tout[j] += e.Value\n",
+                "newText": "\t\t\tj := e.Lane\n\t\t\tif len(v) > 0 {\n\t\t\t\tj = v[len(v)-1]\n\t\t\t}\n\t\t\tout[j] += e.Value\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/transport.go",
+            "edits": [
+              {
+                "oldText": "\tdefer right.mu.Unlock()\n\tfor key, e := range left.records {\n\t\tif peer, ok := right.records[key]; ok && e.Key() != peer.Key() {\n\t\t\treturn ErrCollision\n\t\t}\n",
+                "newText": "\tdefer right.mu.Unlock()\n\tfor key, e := range left.records {\n\t\tif peer, ok := right.records[key]; ok && e != peer {\n\t\t\treturn ErrCollision\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены collarstyles_report.go, transport.go.\nВосстановлены согласованное слияние записей и расчёт отчёта по событиям.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

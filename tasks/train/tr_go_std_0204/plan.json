@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "activation_spans_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_activation_spans_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_activation_spans.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_activation_spans.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_activation_spans.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tn, e := strconv.Atoi(f[0])\n\t\tif e != nil || n < 0 || n <= prev {\n\t\t\treturn nil, fmt.Errorf(\"nonmonotonic tick\")\n\t\t}\n",
+                "newText": "\t\t}\n\t\tn, e := strconv.Atoi(f[0])\n\t\tif e != nil || n < 0 || n < prev {\n\t\t\treturn nil, fmt.Errorf(\"nonmonotonic tick\")\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_activation_spans.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn \"\", fmt.Errorf(\"empty lifeline %s\", e.id)\n\t\t\t}\n\t\t\ti := s[0]\n\t\t\tspans[i].stop = e.tick\n\t\t\tstack[e.id] = s[:len(s)-1]\n",
+                "newText": "\t\t\t\treturn \"\", fmt.Errorf(\"empty lifeline %s\", e.id)\n\t\t\t}\n\t\t\ti := s[len(s)-1]\n\t\t\tspans[i].stop = e.tick\n\t\t\tstack[e.id] = s[:len(s)-1]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_activation_spans.go, analyze_activation_spans.go.\nРазрешены совпадающие временные метки, вложенные активации закрываются по LIFO.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

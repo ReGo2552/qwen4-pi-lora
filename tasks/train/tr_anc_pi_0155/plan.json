@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-export-trace.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "binding_events.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "star_names.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_export_trace.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "export_trace_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "binding_events.jq",
+            "edits": [
+              {
+                "oldText": "   elif $op[0]==\"extend\" then .all=$op[1]",
+                "newText": "   elif $op[0]==\"extend\" then .all=(.all // [])+$op[1]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "star_names.jq",
+            "edits": [
+              {
+                "oldText": " .bound as $bound | (if .all!=null then (.all|unique)\n  else [$bound|keys[]|select(startswith(\"_\")|not)] end) as $names",
+                "newText": " .bound as $bound | (if .all!=null then .all\n  else [$bound|keys[]|select(startswith(\"_\")|not)] end) as $names"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-export-trace.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "binding_events.jq: Extending an explicit manifest preserves existing entries.\nstar_names.jq: The exported manifest retains its original order, duplicates and unresolved names.\nThe smoke suite and catalog replay passed."
+    }
+  ]
+}

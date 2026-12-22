@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0232",
+  "category": "go",
+  "tags": [
+    "tag_extent",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the ID3 tag-span reader used by a local audio catalogue. The argument is the hex encoding of the ten-byte header only (not the audio file). Recognize ID3 major version 3/4, reject 0xff revision and any high bit in a size byte. Size is four synchsafe bytes, most significant first, and excludes the ten-byte header. In v2.4 a footer flag 0x10 adds ten more bytes; in v2.3 that flag is invalid. Return the decimal offset of the audio after the tag. Validate reserved flag bits for each version."
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./sight-bearings.css">
+  <title>Квадрантные азимуты</title>
+</head>
+<body>
+  <main id="sight-bearings">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / sight-bearings</span>
+        <h1>Квадрантные азимуты</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Панель геологического планшета показывает квадрантный пеленг одного вектора. Нулевой вектор даёт undefined для всех запросов. Азимут считай по часовой стрелке от north; вычитай поворот карты в градусах и нормализуй. Для осей печатай N/E/S/W. Иначе выводи как N30E, S30W и т.п. с углом до ближайшего целого, измеренным от ближней северной или южной оси. Тестовые углы после округления не пересекают осей.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Вектор сетки north east</label>
+          <textarea id="one" rows="2" spellcheck="false">1 0</textarea>
+          <label for="two">Углы поворота карты</label>
+          <textarea id="two" rows="2" spellcheck="false">0 20 90 180</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <figure id="projection"><figcaption>Диаграмма</figcaption><svg viewBox="0 0 360 152" role="group" aria-label="Диаграмма"></svg><output aria-live="polite"></output></figure>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Open / Accept / Cancel</h2><div id="feature" data-module="sight-bearings-transaction.mjs"><button type="button" data-do="open">Open draft</button>
+<dialog data-dialog><label>Second parameter<input data-stage></label>
+<div><button type="button" data-do="accept">Accept</button>
+<button type="button" data-do="cancel">Cancel</button></div></dialog></div></section>
+    <footer><span>Квадрантные азимуты</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./sight-bearings-desk.mjs"></script>
+</body>
+</html>

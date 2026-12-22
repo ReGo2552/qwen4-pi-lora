@@ -1,0 +1,310 @@
+[
+  {
+    "label": "hinted-hand-private-opening",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 1], ["R", 3, 3], ["B", 1, 1], ["B", 2, 3], ["B", 3, 2]],
+      "size": 3,
+      "hints": [["color", "B", [2]], ["rank", 2, [0, 1]], ["rank", 1, [2]]]
+    },
+    "expected": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-duet",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 2], ["R", 3, 2], ["B", 1, 3], ["B", 2, 1], ["B", 3, 3], ["Y", 1, 1], ["Y", 2, 1], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "Y", [2, 3]], ["rank", 2, [0, 1, 2, 3]], ["rank", 2, [0, 1, 2, 3]]]
+    },
+    "expected": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-third-pass",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 3], ["R", 3, 2], ["B", 1, 2], ["B", 2, 3], ["B", 3, 3], ["Y", 1, 1], ["Y", 2, 3], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "Y", [2]], ["rank", 3, [3]], ["rank", 1, [1, 2]]]
+    },
+    "expected": [
+      [["B", 2], ["R", 2]],
+      [["B", 1], ["R", 1]],
+      [["Y", 1]],
+      [["B", 3], ["R", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-revised",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 2], ["R", 3, 1], ["B", 1, 3], ["B", 2, 2], ["B", 3, 2]],
+      "size": 3,
+      "hints": [["color", "R", [0]], ["rank", 3, [0, 1, 2]], ["rank", 3, [0, 1, 2]]]
+    },
+    "expected": [
+      [["R", 3]],
+      [["B", 3]],
+      [["B", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-page-five",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 1], ["R", 3, 2], ["B", 1, 3], ["B", 2, 2], ["B", 3, 2]],
+      "size": 3,
+      "hints": [["color", "R", [0, 1, 2]], ["rank", 3, [0, 1]], ["rank", 1, [2]]]
+    },
+    "expected": [
+      [["R", 3]],
+      [["R", 3]],
+      [["R", 1]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-margin",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 2], ["R", 3, 3], ["B", 1, 3], ["B", 2, 1], ["B", 3, 1]],
+      "size": 3,
+      "hints": [["color", "R", [2]], ["rank", 3, [0, 1]], ["rank", 3, [0, 1]]]
+    },
+    "expected": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-second-proof",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 2], ["R", 3, 1], ["B", 1, 1], ["B", 2, 3], ["B", 3, 3], ["Y", 1, 2], ["Y", 2, 1], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "R", [0, 1, 2, 3]], ["rank", 2, [3]], ["rank", 3, [0, 1]]]
+    },
+    "expected": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-countercase",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 2], ["R", 3, 1], ["B", 1, 2], ["B", 2, 3], ["B", 3, 1]],
+      "size": 3,
+      "hints": [["color", "R", [2]], ["rank", 2, [0]], ["rank", 1, [1, 2]]]
+    },
+    "expected": [
+      [["B", 2]],
+      [["B", 1]],
+      [["R", 1]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-return",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 2], ["R", 3, 1], ["B", 1, 1], ["B", 2, 3], ["B", 3, 2], ["Y", 1, 2], ["Y", 2, 1], ["Y", 3, 1]],
+      "size": 4,
+      "hints": [["color", "B", [0, 1, 3]], ["rank", 1, [1, 2]], ["rank", 1, [1, 2]]]
+    },
+    "expected": [
+      [["B", 2], ["B", 3]],
+      [["B", 1]],
+      [["R", 1], ["Y", 1]],
+      [["B", 2], ["B", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-corner",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 2], ["R", 3, 1], ["B", 1, 2], ["B", 2, 3], ["B", 3, 1]],
+      "size": 3,
+      "hints": [["color", "R", [0, 1, 2]], ["rank", 2, [0, 2]], ["rank", 1, [1]]]
+    },
+    "expected": [
+      [["R", 2]],
+      [["R", 1]],
+      [["R", 2]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-archive",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 3], ["R", 3, 1], ["B", 1, 1], ["B", 2, 3], ["B", 3, 1]],
+      "size": 3,
+      "hints": [["color", "B", [2]], ["rank", 3, [0, 1]], ["rank", 3, [0, 1]]]
+    },
+    "expected": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-transposed",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 3], ["R", 3, 2], ["B", 1, 2], ["B", 2, 1], ["B", 3, 1], ["Y", 1, 2], ["Y", 2, 3], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "B", [1, 2]], ["rank", 2, [0, 1, 2]], ["rank", 2, [0, 1, 2]]]
+    },
+    "expected": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-wide",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 2], ["R", 3, 2], ["B", 1, 2], ["B", 2, 1], ["B", 3, 3], ["Y", 1, 3], ["Y", 2, 1], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "B", [0, 1]], ["rank", 1, [0, 2]], ["rank", 1, [0, 2]]]
+    },
+    "expected": [
+      [["B", 1]],
+      [["B", 2], ["B", 3]],
+      [["R", 1], ["Y", 1]],
+      [["R", 2], ["R", 3], ["Y", 2], ["Y", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-insert",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 3], ["R", 3, 3], ["B", 1, 1], ["B", 2, 1], ["B", 3, 3]],
+      "size": 3,
+      "hints": [["color", "B", [1, 2]], ["rank", 1, [0, 1]], ["rank", 2, [2]]]
+    },
+    "expected": [
+      [["R", 1]],
+      [["B", 1]],
+      [["B", 2]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-narrow",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 1], ["R", 3, 3], ["B", 1, 2], ["B", 2, 1], ["B", 3, 3]],
+      "size": 3,
+      "hints": [["color", "R", [0, 1, 2]], ["rank", 3, [1, 2]], ["rank", 2, [0]]]
+    },
+    "expected": [
+      [["R", 2]],
+      [["R", 3]],
+      [["R", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-followup",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 1], ["R", 3, 3], ["B", 1, 3], ["B", 2, 3], ["B", 3, 1]],
+      "size": 3,
+      "hints": [["color", "R", [1, 2]], ["rank", 2, [1, 2]], ["rank", 2, [1, 2]]]
+    },
+    "expected": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-backward",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 1], ["R", 3, 3], ["B", 1, 1], ["B", 2, 1], ["B", 3, 2], ["Y", 1, 1], ["Y", 2, 3], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "Y", [1]], ["rank", 3, [1, 2]], ["rank", 3, [1, 2]]]
+    },
+    "expected": [
+      [["B", 1], ["B", 2], ["R", 1], ["R", 2]],
+      [["Y", 3]],
+      [["B", 3], ["R", 3]],
+      [["B", 1], ["B", 2], ["R", 1], ["R", 2]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-second-copy",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 1], ["R", 3, 3], ["B", 1, 2], ["B", 2, 3], ["B", 3, 1], ["Y", 1, 3], ["Y", 2, 3], ["Y", 3, 3]],
+      "size": 4,
+      "hints": [["color", "B", [1, 2, 3]], ["rank", 2, [0, 1, 2, 3]], ["rank", 2, [0, 1, 2, 3]]]
+    },
+    "expected": [
+      [["R", 2], ["Y", 2]],
+      [["B", 2]],
+      [["B", 2]],
+      [["B", 2]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-alternate",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 1], ["R", 3, 2], ["B", 1, 3], ["B", 2, 3], ["B", 3, 2]],
+      "size": 3,
+      "hints": [["color", "B", [0, 1, 2]], ["rank", 1, [1, 2]], ["rank", 3, [0]]]
+    },
+    "expected": [
+      [["B", 3]],
+      [["B", 1]],
+      [["B", 1]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-extended",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 2], ["R", 3, 2], ["B", 1, 3], ["B", 2, 1], ["B", 3, 1], ["Y", 1, 1], ["Y", 2, 2], ["Y", 3, 2]],
+      "size": 4,
+      "hints": [["color", "R", [0, 1, 2, 3]], ["rank", 1, [1, 2]], ["rank", 1, [1, 2]]]
+    },
+    "expected": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "label": "hinted-hand-private-recheck",
+    "input": {
+      "stock": [["R", 1, 1], ["R", 2, 2], ["R", 3, 3], ["B", 1, 3], ["B", 2, 2], ["B", 3, 3]],
+      "size": 3,
+      "hints": [["color", "B", [0, 1, 2]], ["rank", 1, [0, 1]], ["rank", 1, [0, 1]]]
+    },
+    "expected": [
+      [["B", 1]],
+      [["B", 1]],
+      [["B", 2], ["B", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-paired",
+    "input": {
+      "stock": [["R", 1, 3], ["R", 2, 3], ["R", 3, 1], ["B", 1, 2], ["B", 2, 3], ["B", 3, 1]],
+      "size": 3,
+      "hints": [["color", "B", [0, 1]], ["rank", 3, [0, 2]], ["rank", 2, [1]]]
+    },
+    "expected": [
+      [["B", 3]],
+      [["B", 2]],
+      [["R", 3]]
+    ]
+  },
+  {
+    "label": "hinted-hand-private-review",
+    "input": {
+      "stock": [["R", 1, 2], ["R", 2, 3], ["R", 3, 3], ["B", 1, 2], ["B", 2, 1], ["B", 3, 3]],
+      "size": 3,
+      "hints": [["color", "R", [0, 1, 2]], ["rank", 3, [2]], ["rank", 1, [0, 1]]]
+    },
+    "expected": [
+      [["R", 1]],
+      [["R", 1]],
+      [["R", 3]]
+    ]
+  }
+]

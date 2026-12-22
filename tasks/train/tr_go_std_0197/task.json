@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0197",
+  "category": "go",
+  "tags": [
+    "repeated_column",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Почини распаковку одной колонной LIST с optional list и optional element. Входные JSON Levels: тройки [repetition,definition,value]. Repetition=0 начинает новую строку, 1 продолжает прежний непустой список. Definition=0 обозначает null-список, 1 пустой список, 2 элемент null, 3 целое значение. Значение для def<3 обязано быть 0. Продолжение до первой строки либо после null/empty списка недопустимо; в продолжении def должен быть 2 или 3. Верни JSON-массив строк, сохрани различие null, [], [null] и [0]."
+}

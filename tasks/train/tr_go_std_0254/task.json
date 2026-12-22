@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0254",
+  "category": "go",
+  "tags": [
+    "buffered_suffix",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair an offline stream switch. Its header is one JSON object with Kind; the very next byte after the object belongs to a verbatim payload (even whitespace). Decode the header with json.Decoder from a potentially non-seekable input, then return a reader which replays every remaining byte, including bytes already buffered by the decoder. Validate nonempty Kind. The driver accepts text directly and renders Kind|hex-tail. Never try to parse a second JSON value."
+}

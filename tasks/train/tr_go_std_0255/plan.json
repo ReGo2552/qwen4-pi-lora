@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "printer_attributes_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "printer_attributes.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "printer_attributes.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t}\n\t\tif (!found || result != \"missing\") && strings.EqualFold(string(k), key) {\n\t\t\tfound = true\n\t\t\tif has {\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tif !found && strings.EqualFold(string(k), key) {\n\t\t\tfound = true\n\t\t\tif has {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: printer_attributes.go.\nСохраняются первое появление ключа и различие между флагом и пустым значением.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

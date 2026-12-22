@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0292",
+  "category": "web",
+  "tags": [
+    "keypad-words",
+    "repair_ui",
+    "stages"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Look up full-length ASCII words on a telephone keypad (abc=2, def=3, ghi=4, jkl=5, mno=6, pqrs=7, tuv=8, wxyz=9). Question mark matches ONE digit. Show matches by descending frequency; tied scores retain input order. Return the original spelling, comma-separated, or dash. Matching ignores case. Stamp evaluated states onto a revision chain. Back/Forward are non-destructive, but stamping after Back must drop the abandoned forward branch."
+}

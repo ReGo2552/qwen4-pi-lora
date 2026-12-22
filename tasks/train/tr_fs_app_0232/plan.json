@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_pinball_gates_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_pinball_gates.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_two_per_lane.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_pinball_gates.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/pinball-gates.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-pinball-gates.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_pinball_gates.go",
+            "edits": [
+              {
+                "oldText": "\t\tif g[p] == '<' {\n\t\t\tg[p] = '<'\n",
+                "newText": "\t\tif g[p] == '<' {\n\t\t\tg[p] = '>'\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_two_per_lane.go",
+            "edits": [
+              {
+                "oldText": "\tpositions := []int{}\n\tfor i, old := range s.rows {\n\t\tif old.Source == raw {\n\t\t\tpositions = append(positions, i)\n\t\t}\n\t}\n",
+                "newText": "\tpositions := s.matches(label)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-pinball-gates.mjs",
+            "edits": [
+              {
+                "oldText": "  const [s,start]=source.trim().split(/\\s+/),g=[...s];let p=Number(start);for(let n=0;n<v&&p>=0&&p<g.length;n++){const dir=g[p];g[p]=dir==='<'?'>':'<';p+=dir==='<'?1:-1}return (p<0?'left':'right')+' after '+v;\n",
+                "newText": "  const [s,start]=source.trim().split(/\\s+/),g=[...s];let p=Number(start);for(let n=0;n<v&&p>=0&&p<g.length;n++){const dir=g[p];g[p]=dir==='<'?'>':'<';p+=dir==='<'?-1:1}return (p<0?'left':'right')+' after '+v;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/pinball-gates.mjs && node --check ui/visual-pinball-gates.mjs && node ui/pinball-gates.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_pinball_gates.go.\nОбновил book_two_per_lane.go и представление «Exit side» в visual-pinball-gates.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

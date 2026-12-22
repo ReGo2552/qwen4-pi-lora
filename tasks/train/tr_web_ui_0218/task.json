@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0218",
+  "category": "web",
+  "tags": [
+    "handed-fan",
+    "build_component",
+    "comparison"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Repair a stage cue fan. A cue is a signed slot number: negative addresses the left hand and positive the right. Zero is a rest. Read pairs of hand capacities L:R in cycle, one pair for each cue including rests. Report Lk or Rk if the slot is available, rest for zero and miss otherwise. Pin a comparison specimen. Evaluating a new working sample must not change the pin. Swap exchanges the pinned and evaluated samples and restores their inputs. Build the missing handed-fan-comparison.mjs component for the empty section and connect it."
+}

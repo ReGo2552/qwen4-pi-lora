@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-mark-tangents.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "distinct_segments.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "marker_bearings.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_mark_tangents.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mark_tangents_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "distinct_segments.jq",
+            "edits": [
+              {
+                "oldText": "   ([range(0;$i)|. as $j|select($p[$j]!=$p[$i])]|first) as $b",
+                "newText": "   ([range(0;$i)|. as $j|select($p[$j]!=$p[$i])]|last) as $b"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "marker_bearings.jq",
+            "edits": [
+              {
+                "oldText": "    | ($u+$v)/2 end) as $deg",
+                "newText": "    | $u+$turn/2 end) as $deg"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-mark-tangents.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "distinct_segments.jq: Касательная сзади берётся по ближайшему ненулевому отрезку.\nmarker_bearings.jq: Внутренний маркер делит короткую, а не произвольную дугу.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

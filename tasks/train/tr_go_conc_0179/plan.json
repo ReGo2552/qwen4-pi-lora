@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_cardaperture.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tif valid != 0 {\n\t\t\t\t\tleft |= 1 << a\n\t\t\t\t\tright = valid\n\t\t\t\t}\n\t\t\t}\n",
+                "newText": "\t\t\t\tif valid != 0 {\n\t\t\t\t\tleft |= 1 << a\n\t\t\t\t\tright |= valid\n\t\t\t\t}\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_cardaperture.go",
+            "edits": [
+              {
+                "oldText": "\tdx := abs((a & 3) - (b & 3))\n\tdy := abs(a/4 - b/4)\n\treturn max(dx, dy) == k%7 && (n%2 == 0 || b/4 > a/4)\n}\n",
+                "newText": "\tdx := abs((a & 3) - (b & 3))\n\tdy := abs(a/4 - b/4)\n\treturn dx+dy == k%7 && (n%2 == 0 || b/4 > a/4)\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены resolve.go, relation_cardaperture.go.\nДиспетчер распространяет сужения до неподвижной точки; направленные ограничения сверены на примерах.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

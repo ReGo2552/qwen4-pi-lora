@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paged_directory_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paged_directory.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "paged_directory.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tnames = append(names, d.Name())\n\t\t}\n\t\tif len(ents) == n {\n\t\t\tpages = append(pages, strings.Join(names, \",\"))\n\t\t}\n",
+                "newText": "\t\t\tnames = append(names, d.Name())\n\t\t}\n\t\tif len(ents) > 0 {\n\t\t\tpages = append(pages, strings.Join(names, \",\"))\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated paged_directory.go.\nA last partial ReadDir page is emitted even when it arrives with EOF.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

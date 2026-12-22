@@ -1,0 +1,157 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-plot.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const beads=words(a),queries=words(b).map(s=>s.split(\":\"));return {n:beads.length,by:beads.reduce((v,k,i)=>{if(!v.has(k))v.set(k,[]);v.get(k).push(i);return v;},new Map()),queries:queries.map(([x,y])=>[x,x])};",
+                "newText": "  const beads=words(a),queries=words(b).map(s=>s.split(\":\"));return {n:beads.length,by:beads.reduce((v,k,i)=>{if(!v.has(k))v.set(k,[]);v.get(k).push(i);return v;},new Map()),queries:queries.map(([x,y])=>[x,y])};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.queries.map(([x,y])=>{let best=Infinity;for(const i of m.by.get(x)||[])for(const j of m.by.get(y)||[])if(i!==j){const gap=Math.abs(i-j);best=Math.min(best,gap-1);}return Number.isFinite(best)?String(best):\"-\";}).join(\" \");",
+                "newText": "  return m.queries.map(([x,y])=>{let best=Infinity;for(const i of m.by.get(x)||[])for(const j of m.by.get(y)||[])if(i!==j){const gap=Math.abs(i-j);best=Math.min(best,Math.min(gap,m.n-gap)-1);}return Number.isFinite(best)?String(best):\"-\";}).join(\" \");"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-plot.mjs",
+            "edits": [
+              {
+                "oldText": "  const beads=words(a),target=words(b)[0].split(\":\")[1],hits=beads.flatMap((p,i)=>p===target?[i]:[]);if(!hits.length)return [];return beads.map((p,i)=>[i,Math.min(...hits.map(j=>{const d=Math.abs(i-j);return d;})),p]);",
+                "newText": "  const beads=words(a),target=words(b)[0].split(\":\")[1],hits=beads.flatMap((p,i)=>p===target?[i]:[]);if(!hits.length)return [];return beads.map((p,i)=>[i,Math.min(...hits.map(j=>{const d=Math.abs(i-j);return Math.min(d,beads.length-d);})),p]);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-transaction.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button type=\\\"button\\\" data-do=\\\"open\\\">Open draft</button>\\n<dialog data-dialog><label>Second parameter<input data-stage></label>\\n<div><button type=\\\"button\\\" data-do=\\\"accept\\\">Accept</button>\\n<button type=\\\"button\\\" data-do=\\\"cancel\\\">Cancel</button></div></dialog>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const dialog=part.querySelector('dialog'), draft=part.querySelector('[data-stage]');\n  let origin=null;\n  action('open').onclick=()=>{\n    origin=work.snapshot();\n    draft.value=origin.b;\n    dialog.showModal();\n    draft.focus();\n    draft.select();\n  };\n  action('cancel').onclick=()=>dialog.close('cancel');\n  action('accept').onclick=()=>{\n    const b=draft.value;\n    work.restore({...origin,b});\n    dialog.close('applied');\n  };\n  dialog.addEventListener('close',()=>action('open').focus());\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sprouts-gaps-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './sprouts-gaps-transaction.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check sprouts-gaps-inputs.mjs && node --check sprouts-gaps-engine.mjs && node --check sprouts-gaps-plot.mjs && node --check sprouts-gaps-transaction.mjs && node --check sprouts-gaps-desk.mjs && node sprouts-gaps-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил sprouts-gaps-transaction.mjs для «Соседство точек на контуре».\nПроверил обработку полей в sprouts-gaps-inputs.mjs и расчёт в sprouts-gaps-engine.mjs.\nПроверки node --check и sprouts-gaps-smoke.mjs прошли."
+    }
+  ]
+}

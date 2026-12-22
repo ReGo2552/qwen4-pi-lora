@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0278",
+  "category": "web",
+  "tags": [
+    "knight-path",
+    "build_component",
+    "jump-pad"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Inspect the prefix of a knight tour on an empty rectangular board. The starting cell counts if it is in bounds. Later cells require an L move, cannot repeat any earlier accepted cell, and must stay in bounds. Stop at the FIRST invalid step rather than skipping it. Return acceptedCount:last or 0:-. Add a clickable board. Start at 0,0 begins a new log, then enable only unvisited legal knight destinations from the last cell. A click appends its coordinate to the log. Build the missing knight-path-jump-pad.mjs component for the empty section and connect it."
+}

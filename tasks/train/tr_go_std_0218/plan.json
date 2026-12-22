@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "literal_mime_part_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "literal_mime_part.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "literal_mime_part.go",
+            "edits": [
+              {
+                "oldText": "\tmr := multipart.NewReader(strings.NewReader(payload), boundary)\n\tfor {\n\t\tp, e := mr.NextPart()\n\t\tif e != nil {\n\t\t\tif e == io.EOF {\n",
+                "newText": "\tmr := multipart.NewReader(strings.NewReader(payload), boundary)\n\tfor {\n\t\tp, e := mr.NextRawPart()\n\t\tif e != nil {\n\t\t\tif e == io.EOF {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: literal_mime_part.go.\nДля предпросмотра сохранены исходное quoted-printable представление и соответствующий заголовок.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

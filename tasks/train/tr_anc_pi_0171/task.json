@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0171",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "author-aliases",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Из переданных fixtures mailmap и списка commits собери краткую ведомость авторов, не читая настоящих пользовательских адресов и не меняя Git. Правило old=[имя|null,email], new=[имя|null,email]; email сравнивай без регистра, имя точно. Предпочитай точное правило по имени+email общему правилу email, при равенстве — последнее. Преобразование одношаговое; null в новом имени сохраняет исходное. Сгруппируй по канонической [имя,email] (email в нижнем регистре), верни [имя,email,сколько] по убыванию числа, затем по имени и адресу. Сохрани пакетный интерфейс и существующие отчёты CLI из author_aliases-contract.md."
+}

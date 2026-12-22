@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0201",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "offline-replication",
+    "idempotent-packets",
+    "sightturn"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the offline replica for viewfinder quadrant sweeps. Kind 0 sets the writer’s opening quadrant, replacing any previous one; kind 1 consumes it and adds Value to the forward-turn bin (end-start modulo four). Ignore incomplete sweeps. Event identity is (Writer,No); readout order is (Beat,Writer,No). Identical retries are idempotent. Conflicting payloads under one ID inside or across packets reject the entire Absorb. Report and Events must see coherent snapshots during concurrent exchange. History.At(cut) caches the report for Beat<=cut. A backfill invalidates all affected cutoffs but no earlier ones. Stats counts actual reconstructions; duplicate delivery invalidates nothing."
+}

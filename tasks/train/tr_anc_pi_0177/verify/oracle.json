@@ -1,0 +1,298 @@
+[
+  {
+    "label": "apparatus-reader-private-opening",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> blue</rdg><rdg wit=\"#B\">branch</rdg></app>. Right 0</p>",
+      "witnesses": ["B", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left branch. Right 0",
+      "Left shade copper blue. Right 0",
+      "Left branch. Right 0",
+      "Left base. Right 0"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-duet",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 4</p>",
+      "witnesses": ["A", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade gray teal? Right 4",
+      "Left shade copper teal? Right 4",
+      "Left branch? Right 4",
+      "Left base? Right 4"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-third-pass",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 8</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base! Right 8",
+      "Left shade copper teal! Right 8",
+      "Left branch! Right 8",
+      "Left base! Right 8"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-revised",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 3</p>",
+      "witnesses": ["A", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade gray teal? Right 3",
+      "Left shade copper teal? Right 3",
+      "Left branch? Right 3",
+      "Left base? Right 3"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-page-five",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 7</p>",
+      "witnesses": ["C", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade copper teal! Right 7",
+      "Left shade copper teal! Right 7",
+      "Left branch! Right 7",
+      "Left base! Right 7"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-margin",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> green</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 2</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base! Right 2",
+      "Left shade copper green! Right 2",
+      "Left branch! Right 2",
+      "Left base! Right 2"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-second-proof",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> green</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 6</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base! Right 6",
+      "Left shade copper green! Right 6",
+      "Left branch! Right 6",
+      "Left base! Right 6"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-countercase",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> blue</rdg><rdg wit=\"#B\">branch</rdg></app>. Right 5</p>",
+      "witnesses": ["B", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left branch. Right 5",
+      "Left shade copper blue. Right 5",
+      "Left branch. Right 5",
+      "Left base. Right 5"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-return",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> amber</rdg><rdg wit=\"#B\">branch</rdg></app>. Right 0</p>",
+      "witnesses": ["A", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade gray amber. Right 0",
+      "Left shade copper amber. Right 0",
+      "Left branch. Right 0",
+      "Left base. Right 0"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-corner",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> green</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 4</p>",
+      "witnesses": ["B", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left branch? Right 4",
+      "Left shade copper green? Right 4",
+      "Left branch? Right 4",
+      "Left base? Right 4"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-archive",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> amber</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 8</p>",
+      "witnesses": ["C", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade copper amber? Right 8",
+      "Left shade copper amber? Right 8",
+      "Left branch? Right 8",
+      "Left base? Right 8"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-transposed",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 3</p>",
+      "witnesses": ["A", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade gray teal! Right 3",
+      "Left shade copper teal! Right 3",
+      "Left branch! Right 3",
+      "Left base! Right 3"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-wide",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>. Right 7</p>",
+      "witnesses": ["B", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left branch. Right 7",
+      "Left shade copper teal. Right 7",
+      "Left branch. Right 7",
+      "Left base. Right 7"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-insert",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>. Right 2</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base. Right 2",
+      "Left shade copper teal. Right 2",
+      "Left branch. Right 2",
+      "Left base. Right 2"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-narrow",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 6</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base? Right 6",
+      "Left shade copper teal? Right 6",
+      "Left branch? Right 6",
+      "Left base? Right 6"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-followup",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> blue</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 1</p>",
+      "witnesses": ["C", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade copper blue! Right 1",
+      "Left shade copper blue! Right 1",
+      "Left branch! Right 1",
+      "Left base! Right 1"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-backward",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> blue</rdg><rdg wit=\"#B\">branch</rdg></app>! Right 5</p>",
+      "witnesses": ["C", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade copper blue! Right 5",
+      "Left shade copper blue! Right 5",
+      "Left branch! Right 5",
+      "Left base! Right 5"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-second-copy",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> green</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 0</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base? Right 0",
+      "Left shade copper green? Right 0",
+      "Left branch? Right 0",
+      "Left base? Right 0"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-alternate",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> teal</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 4</p>",
+      "witnesses": ["C", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade copper teal? Right 4",
+      "Left shade copper teal? Right 4",
+      "Left branch? Right 4",
+      "Left base? Right 4"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-extended",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> green</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 8</p>",
+      "witnesses": ["D", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left base? Right 8",
+      "Left shade copper green? Right 8",
+      "Left branch? Right 8",
+      "Left base? Right 8"
+    ]
+  },
+  {
+    "label": "apparatus-reader-private-recheck",
+    "input": {
+      "fragment": "<p xmlns=\"urn:teitoy\">Left <app><lem>base</lem><rdg wit=\"#A #C\">shade <app><lem>gray</lem><rdg wit=\"#C\">copper</rdg></app><note type=\"editorial\">internal</note> amber</rdg><rdg wit=\"#B\">branch</rdg></app>? Right 3</p>",
+      "witnesses": ["C", "C", "B", "Z"]
+    },
+    "expected": [
+      "Left shade copper amber? Right 3",
+      "Left shade copper amber? Right 3",
+      "Left branch? Right 3",
+      "Left base? Right 3"
+    ]
+  },
+  {
+    "label": "edge-proof-177-1",
+    "input": {
+      "fragment": "<p>A<app><lem>L</lem><rdg wit=\"#A #AB\">P<note type=\"editorial\">x</note>Q</rdg></app>/end</p>",
+      "witnesses": ["B", "A", "AB"]
+    },
+    "expected": [
+      "AL/end",
+      "APQ/end",
+      "APQ/end"
+    ]
+  },
+  {
+    "label": "edge-proof-177-2",
+    "input": {
+      "fragment": "<p><app><rdg wit=\"#C\">only</rdg></app>!</p>",
+      "witnesses": ["A", "C"]
+    },
+    "expected": [
+      "!",
+      "only!"
+    ]
+  }
+]

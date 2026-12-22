@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0146",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "heap-proof",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Repair the reachability report for a toy interpreter’s heap snapshot. objects maps each existing ID to its ordinary strong outgoing IDs. Roots and strong links retain existing targets transitively; weak slots [owner,slot,target] never retain anything. An ephemeron [table,key,value] retains its existing value only if both table and key are already live. Reconsider all ephemerons and the new strong reachability until nothing changes, without bootstrapping cycles from dead keys. Return sorted live IDs and cleared slots [owner,slot] in input order for live owners whose non-null target is not live. An already empty weak slot does not count. The batch API and existing CLI reports in heap_proof-contract.md must remain compatible."
+}

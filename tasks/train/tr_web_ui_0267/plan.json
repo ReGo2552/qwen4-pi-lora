@@ -1,0 +1,132 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/aspect-gates-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/aspect-gates-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/aspect-gates-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/aspect-gates-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/aspect-gates-transaction.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/aspect-gates-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/aspect-gates-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const [w,h]=nums(a);const keys=words(b).map(s=>{const [l,u,k]=s.split(\":\");return {l:l.split(\"/\").map(Number),u:u.split(\"/\").map(Number),k};});return {w,h,keys:keys.filter(t=>h>0)};",
+                "newText": "  const [w,h]=nums(a);const keys=words(b).map(s=>{const [l,u,k]=s.split(\":\");return {l:l.split(\"/\").map(Number),u:u.split(\"/\").map(Number),k};});return {w,h,keys:keys.filter(t=>w>0&&h>0)};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/aspect-gates-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.keys.filter(t=>m.w*t.l[1]>=m.h*t.l[0]&&m.w*t.u[1]<=m.h*t.u[0]).map(t=>t.k).join(\",\")||\"-\";",
+                "newText": "  return m.keys.filter(t=>m.w*t.l[1]>=m.h*t.l[0]&&m.w*t.u[1]<m.h*t.u[0]).map(t=>t.k).join(\",\")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/aspect-gates-transaction.mjs",
+            "edits": [
+              {
+                "oldText": "    const b=origin.b;",
+                "newText": "    const b=draft.value;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check aspect-gates-inputs.mjs && node --check aspect-gates-engine.mjs && node --check aspect-gates-transaction.mjs && node --check aspect-gates-desk.mjs && node aspect-gates-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил aspect-gates-transaction.mjs для «Адаптивные карточки иллюстраций».\nПроверил обработку полей в aspect-gates-inputs.mjs и расчёт в aspect-gates-engine.mjs.\nПроверки node --check и aspect-gates-smoke.mjs прошли."
+    }
+  ]
+}

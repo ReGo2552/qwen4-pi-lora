@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/duetalign_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/duetalign_motion.go",
+            "edits": [
+              {
+                "oldText": "\tcase 0:\n\t\tif true {\n\t\t\treturn State{(x / 2), y, z}, true\n\t\t}\n\tcase 1:\n",
+                "newText": "\tcase 0:\n\t\tif true {\n\t\t\treturn State{(x % 2), y, z}, true\n\t\t}\n\tcase 1:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcontinue\n\t\t}\n\t\tclock := l + r\n\t\tif clock < best {\n\t\t\tbest = clock\n",
+                "newText": "\t\t\tcontinue\n\t\t}\n\t\tclock := max(l, r)\n\t\tif clock < best {\n\t\t\tbest = clock\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены duetalign_motion.go, query.go.\nКарта переходов и результат параллельного обхода сверены на контрольных состояниях.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

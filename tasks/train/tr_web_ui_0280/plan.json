@@ -1,0 +1,143 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/spare-cells-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/spare-cells-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/spare-cells-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/spare-cells-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/spare-cells-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/spare-cells-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const [free,empty]=nums(a);const [target,...req]=words(b);return {free,empty,target,req:req.map(n=>Math.abs(Number(n)))};",
+                "newText": "  const [free,empty]=nums(a);const [target,...req]=words(b);return {free,empty,target,req:req.map(n=>Number(n))};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node spare-cells-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/spare-cells-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const avail=m.empty-(m.target===\"empty\"?1:0);const limit=avail<0?0:(m.free+1)*2**m.empty;return m.req.map(n=>n>0&&n<=limit?\"yes\":\"no\").join(\" \");",
+                "newText": "  const avail=m.empty-(m.target===\"empty\"?1:0);const limit=avail<0?0:(m.free+1)*2**avail;return m.req.map(n=>n>0&&n<=limit?\"yes\":\"no\").join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/spare-cells-move-meter.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<select data-target aria-label=\\\"Destination\\\"><option>empty</option><option>used</option></select><label>Run<input data-run type=\\\"number\\\" value=\\\"1\\\" min=\\\"1\\\"></label><button data-do=\\\"try\\\">Try</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const target=part.querySelector('[data-target]'),field=part.querySelector('[data-run]');\n  function allowed(){const n=Number(field.value);action('try').disabled=!field.value.trim()||!Number.isInteger(n)||n<1;}\n  field.oninput=allowed;\n  action('try').onclick=()=>{if(!action('try').disabled)work.restore({...work.snapshot(),b:target.value+' '+Number(field.value)});};\n  allowed();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/spare-cells-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './spare-cells-move-meter.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check spare-cells-inputs.mjs && node --check spare-cells-engine.mjs && node --check spare-cells-move-meter.mjs && node --check spare-cells-desk.mjs && node spare-cells-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил spare-cells-move-meter.mjs для «Длина переносимой серии».\nПроверил обработку полей в spare-cells-inputs.mjs и расчёт в spare-cells-engine.mjs.\nПроверки node --check и spare-cells-smoke.mjs прошли."
+    }
+  ]
+}

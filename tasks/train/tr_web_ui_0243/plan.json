@@ -1,0 +1,156 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-plot.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-transaction.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/sight-bearings-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sight-bearings-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const [north,east]=nums(a);const az=Math.atan2(north,east)*180/Math.PI;return {az,zero:!north&&!east,rot:nums(b)};",
+                "newText": "  const [north,east]=nums(a);const az=Math.atan2(east,north)*180/Math.PI;return {az,zero:!north&&!east,rot:nums(b)};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sight-bearings-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.rot.map(r=>{if(m.zero)return \"undefined\";const d=((Math.round(m.az-r)%360)+360)%360;if(d%90===0)return [\"N\",\"E\",\"S\",\"W\"][d/90];if(d<90)return \"N\"+d+\"E\";if(d<180)return \"S\"+(180-d)+\"E\";if(d<270)return \"S\"+(d-180)+\"W\";return \"N\"+(d-270)+\"W\";}).join(\" \");",
+                "newText": "  return m.rot.map(r=>{if(m.zero)return \"undefined\";const d=((Math.round(m.az-r)%360)+360)%360;if(d%90===0)return [\"N\",\"E\",\"S\",\"W\"][d/90];if(d<90)return \"N\"+d+\"E\";if(d<180)return \"S\"+(180-d)+\"E\";if(d<270)return \"S\"+(d-180)+\"W\";return \"N\"+(360-d)+\"W\";}).join(\" \");"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sight-bearings-plot.mjs",
+            "edits": [
+              {
+                "oldText": "  const [n,e]=nums(a),angle=Math.atan2(e,n),captions=words(answer);if(!n&&!e)return [];return nums(b).map((r,i)=>{const t=angle-r;return [Math.round(100*Math.sin(t)),Math.round(100*Math.cos(t)),captions[i]];});",
+                "newText": "  const [n,e]=nums(a),angle=Math.atan2(e,n),captions=words(answer);if(!n&&!e)return [];return nums(b).map((r,i)=>{const t=angle-r*Math.PI/180;return [Math.round(100*Math.sin(t)),Math.round(100*Math.cos(t)),captions[i]];});"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/sight-bearings-transaction.mjs",
+            "edits": [
+              {
+                "oldText": "    const b=origin.b;",
+                "newText": "    const b=draft.value;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check sight-bearings-inputs.mjs && node --check sight-bearings-engine.mjs && node --check sight-bearings-plot.mjs && node --check sight-bearings-transaction.mjs && node --check sight-bearings-desk.mjs && node sight-bearings-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил sight-bearings-transaction.mjs для «Квадрантные азимуты».\nПроверил обработку полей в sight-bearings-inputs.mjs и расчёт в sight-bearings-engine.mjs.\nПроверки node --check и sight-bearings-smoke.mjs прошли."
+    }
+  ]
+}

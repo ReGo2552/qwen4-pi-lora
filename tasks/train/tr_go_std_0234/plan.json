@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "speaker_slots_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "speaker_slots.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "speaker_slots.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif mask&(1<<i) != 0 {\n\t\t\t\tslot++\n\t\t\t\tslots[name] = i + 1\n\t\t\t}\n\t\t}\n",
+                "newText": "\t\t\tif mask&(1<<i) != 0 {\n\t\t\t\tslot++\n\t\t\t\tslots[name] = slot\n\t\t\t}\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: speaker_slots.go.\nПозиции теперь сопоставляются плотным индексам фактически присутствующих каналов.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

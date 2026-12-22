@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0189",
+  "category": "fullstack",
+  "tags": [
+    "ridge-saddle",
+    "dry-run",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Ridge connection level. A hiking profile lists heights of adjacent samples. First come two 0-based lookout indices, then the heights. A dry ridge walk joining the lookouts exists at level h only when EVERY sample between them, including both lookouts, is at least h. Return the highest usable level. A route may be read in either direction and endpoints may coincide; invalid indices yield -1. Try without saving calculates the current reading into note but must not mutate rows, the revision, or the next GET. Normal captures persist. The \"Excess\" readout must show the total positive excess above the earliest surviving reading. Keep labels, tickets, the embedded page and endpoint /desk/ridge-saddle. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

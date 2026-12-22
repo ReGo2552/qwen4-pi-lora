@@ -1,0 +1,139 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' trailer_tail-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "trailer_tail.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "terminal_paragraph.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "folded_values.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_trailer_tail_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_trailer_tail_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "trailer_tail_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "terminal_paragraph.py",
+            "edits": [
+              {
+                "oldText": "            fields[-1][1] = line.strip()",
+                "newText": "            fields[-1][1]+=\" \"+line.strip()"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "terminal_paragraph.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "terminal_paragraph.py",
+            "edits": [
+              {
+                "oldText": "            fields[-1][1]=line.strip()",
+                "newText": "            fields[-1][1]+=\" \"+line.strip()"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "folded_values.py",
+            "edits": [
+              {
+                "oldText": "    return [[value for token,value in fields if token==key.lower()][:1] for key in keys]",
+                "newText": "    return [[value for token,value in fields if token==key.lower()] for key in keys]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_trailer_tail_*.py\" -q && sh review-trailer-tail.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "terminal_paragraph.py: Indented continuations extend their preceding terminal trailer.\nfolded_values.py: All values of repeated keys survive the lookup.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

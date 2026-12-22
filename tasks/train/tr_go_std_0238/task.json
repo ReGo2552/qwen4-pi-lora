@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0238",
+  "category": "go",
+  "tags": [
+    "flv_tag_clock",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Почини просмотрщик кадров FLV. Дана hex-последовательность тегов БЕЗ заголовка и начального PreviousTagSize0. Тег: тип 8/9/18, DataSize 24-bit BE, timestamp low24 BE, timestamp high8, 3 нулевых stream-ID, тело и PreviousTagSize BE32 (=11+DataSize). Верни для каждого тип@timestamp+size через запятую. Время беззнаковое 32-битное; не теряй старший байт и проверяй корректность всех хвостов."
+}

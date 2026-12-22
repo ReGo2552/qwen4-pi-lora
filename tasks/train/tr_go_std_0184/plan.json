@@ -1,0 +1,116 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inline_catalog_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_inline_catalog_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_inline_catalog.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_inline_catalog.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_inline_catalog.go",
+            "edits": [
+              {
+                "oldText": "\t\tu := unit{id: v.ID, src: a}\n\t\tif v.Tgt != nil {\n\t\t\tu.has = v.Tgt.Raw != \"\"\n\t\t\tu.tgt, e = parseFragment(v.Tgt.Raw)\n\t\t\tif e != nil {\n",
+                "newText": "\t\tu := unit{id: v.ID, src: a}\n\t\tif v.Tgt != nil {\n\t\t\tu.has = true\n\t\t\tu.tgt, e = parseFragment(v.Tgt.Raw)\n\t\t\tif e != nil {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_inline_catalog.go",
+            "edits": [
+              {
+                "oldText": "import (\n\t\"fmt\"\n\t\"strings\"\n)\n",
+                "newText": "import (\n\t\"fmt\"\n\t\"maps\"\n\t\"strings\"\n)\n"
+              },
+              {
+                "oldText": "\t\tbody := u.src.text\n\t\tif u.has {\n\t\t\tif len(u.src.marks) != len(u.tgt.marks) {\n\t\t\t\treturn \"\", fmt.Errorf(\"unit %s: placeholder mismatch\", u.id)\n\t\t\t}\n",
+                "newText": "\t\tbody := u.src.text\n\t\tif u.has {\n\t\t\tif !maps.Equal(u.src.marks, u.tgt.marks) {\n\t\t\t\treturn \"\", fmt.Errorf(\"unit %s: placeholder mismatch\", u.id)\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_inline_catalog.go, analyze_inline_catalog.go.\nПустой перевод отличается от отсутствующего, а плейсхолдеры сверяются с учётом кратности.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

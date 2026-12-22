@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0165",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "halo-exchange",
+    "phase-barrier",
+    "glosschess-stencil",
+    "glosschess"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix red-black gloss relaxation. Only update cells with even (row+column+tick). Take the median of centre and the two vertical neighbours for odd Guide, horizontal for even Guide. Boundary rule: clamp to the nearest edge. Develop(ctx,Raster,ticks,lanes,hook) assigns min(Height,max(lanes,1)) nonempty row bands per tick. Run one hook per band in parallel and join the whole tick before sampling the next. On a hook error cancel the other lanes, join them and return the original cause, never a partial image. Return independent planes even for zero ticks; verify irregular strip sizes with -race."
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "drop_labels_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_drop_labels_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_drop_labels.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_drop_labels.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_drop_labels.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\th, minu, sec, ff := x[0], x[1], x[2], x[3]\n\t\t\tif h > 23 || minu > 59 || sec > 59 || ff > 29 || sec == 0 && ff < 2 && minu != 0 {\n\t\t\t\treturn nil, fmt.Errorf(\"nonexistent label\")\n\t\t\t}\n",
+                "newText": "\t\t\t}\n\t\t\th, minu, sec, ff := x[0], x[1], x[2], x[3]\n\t\t\tif h > 23 || minu > 59 || sec > 59 || ff > 29 || sec == 0 && ff < 2 && minu%10 != 0 {\n\t\t\t\treturn nil, fmt.Errorf(\"nonexistent label\")\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_drop_labels.go",
+            "edits": [
+              {
+                "oldText": "\t\tr := c.frames % 17982\n\t\tnom := c.frames + 18*blocks\n\t\tif r > 1800 {\n\t\t\tnom += 2 * (1 + (r-1800)/1798)\n\t\t}\n",
+                "newText": "\t\tr := c.frames % 17982\n\t\tnom := c.frames + 18*blocks\n\t\tif r >= 1800 {\n\t\t\tnom += 2 * (1 + (r-1800)/1798)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_drop_labels.go, analyze_drop_labels.go.\nВосстановлены исключения для десятиминутных границ и обратное преобразование в первую короткую минуту.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

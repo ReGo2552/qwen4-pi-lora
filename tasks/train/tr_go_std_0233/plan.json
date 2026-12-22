@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "comment_packet_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "comment_packet.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "comment_packet.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn \"\", fmt.Errorf(\"invalid comment\")\n\t\t}\n\t\tif k == key {\n\t\t\tout = append(out, val)\n\t\t}\n",
+                "newText": "\t\t\treturn \"\", fmt.Errorf(\"invalid comment\")\n\t\t}\n\t\tif strings.EqualFold(k, key) {\n\t\t\tout = append(out, val)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: comment_packet.go.\nИмя поля больше не чувствительно к регистру, одинаковые ключи остаются в порядке пакета.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

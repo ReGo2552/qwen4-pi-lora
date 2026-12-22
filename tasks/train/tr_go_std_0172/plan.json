@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "segmented_glyphs_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_segmented_glyphs_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_segmented_glyphs.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_segmented_glyphs.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_segmented_glyphs.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn d, fmt.Errorf(\"invalid cmap segment\")\n\t\t}\n\t\tprev = s[1] + 1\n\t}\n\tfor _, a := range [][]int{d.Glyphs, d.Queries} {\n",
+                "newText": "\t\t\treturn d, fmt.Errorf(\"invalid cmap segment\")\n\t\t}\n\t\tprev = s[1]\n\t}\n\tfor _, a := range [][]int{d.Glyphs, d.Queries} {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_segmented_glyphs.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t}\n\t\t\t\tval := doc.Glyphs[k]\n\t\t\t\tif val >= 0 {\n\t\t\t\t\tglyph = (val + s[2]) & 65535\n\t\t\t\t}\n",
+                "newText": "\t\t\t\t}\n\t\t\t\tval := doc.Glyphs[k]\n\t\t\t\tif val != 0 {\n\t\t\t\t\tglyph = (val + s[2]) & 65535\n\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_segmented_glyphs.go, analyze_segmented_glyphs.go.\nFixed inclusive neighbouring segments, indirect addresses and the missing-glyph rule.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

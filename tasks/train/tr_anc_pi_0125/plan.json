@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' monotone_blocks-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "monotone_blocks.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "duplicate_gauges.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pool_violations.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_monotone_blocks_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_monotone_blocks_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_monotone_blocks_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "monotone_blocks_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "duplicate_gauges.py",
+            "edits": [
+              {
+                "oldText": "        points[x] = (y*w, w)",
+                "newText": "        points[x] = (total+y*w, weight+w)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pool_violations.py",
+            "edits": [
+              {
+                "oldText": "        if len(blocks) > 1:",
+                "newText": "        while len(blocks) > 1:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "monotone_blocks.py",
+            "edits": [
+              {
+                "oldText": "    for x,y,_ in sorted(request[\"rows\"]):",
+                "newText": "    for x,y,_ in request[\"rows\"]:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_monotone_blocks_*.py\" -q && sh review-monotone-blocks.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "duplicate_gauges.py: Дубли координаты теперь накапливают обе взвешенные суммы.\npool_violations.py: Нарушение порядка устраняется до стабилизации всего префикса.\nmonotone_blocks.py: Остатки соотносятся с исходными наблюдениями, а не с отсортированными координатами.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

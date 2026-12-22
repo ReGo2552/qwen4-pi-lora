@@ -1,0 +1,224 @@
+[
+  {
+    "label": "onset_slices-1",
+    "input": {
+      "tokens": ["a", "p", "l", "s", "r", "l", "t", "r", "p", "r", "p", "a", "o", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["a", "p", "l", "s", "r", "l", "t", "r", "p", "r"],
+      ["p", "a"],
+      ["o"],
+      ["a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-2",
+    "input": {
+      "tokens": ["l", "r", "s", "a", "r", "p", "a", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["l", "r", "s", "a", "r", "p"],
+      ["a"],
+      ["t", "a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-6",
+    "input": {
+      "tokens": ["i", "t", "t", "p", "t", "a", "o", "s", "p", "a", "a", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["i", "t", "t", "p"],
+      ["t", "a"],
+      ["o", "s"],
+      ["p", "a"],
+      ["a"],
+      ["t", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-5",
+    "input": {
+      "tokens": ["p", "i", "a", "s", "o", "l", "l", "i", "s", "s", "r", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["p", "i"],
+      ["a", "s"],
+      ["o", "l", "l"],
+      ["i", "s", "s"],
+      ["r", "a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-12",
+    "input": {
+      "tokens": ["i", "s", "l", "p", "s", "a", "r", "p", "p", "r", "r", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["i", "s", "l", "p"],
+      ["s", "a", "r", "p", "p", "r", "r"],
+      ["t", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-8",
+    "input": {
+      "tokens": ["r", "o", "o", "o", "p", "p", "i", "p", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["r", "o"],
+      ["o"],
+      ["o", "p", "p"],
+      ["i", "p"],
+      ["a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-17",
+    "input": {
+      "tokens": ["i", "a", "a", "a", "t", "i", "l", "r", "p", "t", "s", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["i"],
+      ["a"],
+      ["a"],
+      ["a"],
+      ["t", "i", "l", "r", "p", "t", "s"],
+      ["a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-11",
+    "input": {
+      "tokens": ["p", "a", "p", "t", "p", "s", "p", "l", "o", "s", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["p", "a", "p", "t", "p", "s", "p", "l"],
+      ["o", "s"],
+      ["t", "a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-25",
+    "input": {
+      "tokens": ["i", "a", "r", "o", "s", "a", "p", "r", "o", "o", "t", "a", "s", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["i"],
+      ["a"],
+      ["r", "o"],
+      ["s", "a", "p"],
+      ["r", "o"],
+      ["o"],
+      ["t", "a"],
+      ["s", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-14",
+    "input": {
+      "tokens": ["t", "r", "a", "t", "p", "a", "t", "o", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["t", "r", "a", "t", "p"],
+      ["a"],
+      ["t", "o"],
+      ["a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-29",
+    "input": {
+      "tokens": ["a", "l", "l", "a", "a", "r", "p", "a", "i", "o", "o", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["a", "l", "l"],
+      ["a"],
+      ["a", "r", "p"],
+      ["a"],
+      ["i"],
+      ["o"],
+      ["o"],
+      ["a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-18",
+    "input": {
+      "tokens": ["r", "o", "p", "p", "t", "t", "t", "s", "o", "r", "t", "r", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["r", "o", "p", "p", "t", "t", "t"],
+      ["s", "o", "r"],
+      ["t", "r", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-33",
+    "input": {
+      "tokens": ["o", "a", "o", "o", "t", "t", "p", "a", "a", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["o"],
+      ["a"],
+      ["o"],
+      ["o", "t", "t"],
+      ["p", "a"],
+      ["a"],
+      ["a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-20",
+    "input": {
+      "tokens": ["l", "o", "s", "p", "p", "r", "t", "a", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["l", "o", "s", "p", "p", "r"],
+      ["t", "a"],
+      ["a", "s"],
+      ["t", "r", "i"]
+    ]
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "label": "hex-floor-log-private-opening",
+    "input": {
+      "routes": [["w", "ne", "sw", "nw"], ["ne", "ne", "e"], [], ["se", "nw"], [], ["nw"], ["w", "se", "sw"], ["sw"], ["e", "w", "w"], ["w", "ne", "sw", "nw"]],
+      "days": 1
+    },
+    "expected": {
+      "counts": [6, 6],
+      "dark": [[-2, 2], [-1, -1], [-1, 2], [0, -1], [0, 1], [1, -1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-duet",
+    "input": {
+      "routes": [["nw", "w"], ["ne", "ne", "ne", "sw"], ["e", "nw", "sw", "se", "se"], ["w", "e"], ["sw", "ne", "se", "sw"], ["nw", "sw", "sw"], ["ne", "w", "e"], ["e"], ["ne", "se", "e", "ne", "nw"], [], [], ["sw", "nw", "nw", "ne", "sw"], ["nw", "w"]],
+      "days": 4
+    },
+    "expected": {
+      "counts": [9, 12, 15, 22, 20],
+      "dark": [[-3, 2], [-2, -1], [-2, 0], [-1, -2], [-1, -1], [-1, 4], [0, -2], [1, -2], [1, 1], [1, 2], [1, 3], [2, -3], [2, 0], [2, 1], [2, 2], [3, 0], [4, -4], [4, -1], [5, -4], [5, -3]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-third-pass",
+    "input": {
+      "routes": [["nw", "w", "nw"], ["w", "se", "nw", "e", "sw"], [], ["e", "nw"], ["sw", "ne", "se", "w"], ["nw"], ["nw", "sw", "se"], ["sw", "e"], ["nw", "w", "nw"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [5],
+      "dark": [[-1, 1], [0, -1], [0, 0], [0, 1], [1, -1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-revised",
+    "input": {
+      "routes": [["w", "w", "e"], ["se", "sw", "se"], ["w"], ["e", "nw", "se"], [], ["se", "se"], ["se", "e", "sw", "ne", "ne"], ["nw", "e", "e"], ["w", "w", "e"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [7],
+      "dark": [[-1, 0], [-1, 3], [0, 0], [0, 2], [1, 0], [2, -1], [2, 0]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-page-five",
+    "input": {
+      "routes": [[], ["nw", "nw", "se", "sw", "e"], ["ne", "e", "e", "se"], ["w", "ne", "nw"], ["sw", "sw"], ["sw"], ["e", "sw"], [], ["ne"], ["ne", "sw", "ne", "sw", "e"], ["e", "nw", "w", "nw"], []],
+      "days": 3
+    },
+    "expected": {
+      "counts": [6, 9, 9, 17],
+      "dark": [[-3, 1], [-3, 2], [-3, 3], [-2, 0], [-2, 2], [-1, 0], [-1, 2], [0, -1], [0, 0], [1, -2], [1, -1], [1, 1], [1, 2], [2, -2], [2, 0], [3, -2], [3, 0]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-margin",
+    "input": {
+      "routes": [["se", "w"], ["ne", "w", "ne"], ["e", "ne", "nw", "nw"], ["se"], ["se", "ne", "nw"], ["sw"], ["ne", "e", "sw", "nw"], ["e"], ["nw"], ["ne"], ["ne", "w", "nw"], ["se", "w"]],
+      "days": 3
+    },
+    "expected": {
+      "counts": [8, 10, 14, 13],
+      "dark": [[-3, 1], [-3, 2], [-2, 2], [-2, 3], [-1, -2], [-1, 2], [0, 0], [0, 1], [0, 2], [1, -3], [2, -1], [2, 0], [3, -2]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-second-proof",
+    "input": {
+      "routes": [[], [], ["e", "w", "ne", "e", "sw"], ["sw", "sw", "se"], [], ["w", "w", "w", "ne"], ["ne", "se", "e", "w", "sw"], ["sw", "sw", "sw", "se"], []],
+      "days": 0
+    },
+    "expected": {
+      "counts": [5],
+      "dark": [[-3, 4], [-2, -1], [-2, 3], [0, 1], [1, 0]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-countercase",
+    "input": {
+      "routes": [["e"], ["nw", "e"], ["se", "e", "nw"], ["sw", "w"], ["ne", "sw"], [], ["ne", "se", "w"], ["se"], ["e"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [5],
+      "dark": [[-2, 1], [0, 0], [0, 1], [1, -1], [1, 0]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-return",
+    "input": {
+      "routes": [[], ["ne", "nw", "w"], ["se", "w", "nw", "se", "w"], ["nw", "e"], [], [], ["w", "se"], [], ["w", "se", "se", "se", "e"], ["w", "e", "se", "w"], []],
+      "days": 2
+    },
+    "expected": {
+      "counts": [5, 6, 7],
+      "dark": [[-2, 1], [-1, 0], [-1, 1], [1, -2], [1, 0], [2, -2], [2, -1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-corner",
+    "input": {
+      "routes": [["w", "nw", "se", "e"], ["e", "e", "w"], [], ["ne", "nw"], ["ne", "w", "ne", "sw", "nw"], ["se", "w"], ["sw", "w", "w", "sw", "ne"], [], [], ["nw", "w"], ["w", "nw", "se", "e"]],
+      "days": 2
+    },
+    "expected": {
+      "counts": [7, 10, 11],
+      "dark": [[-3, 1], [-2, 0], [-2, 1], [-2, 2], [-1, -2], [-1, 1], [0, 0], [1, -3], [1, -2], [1, 0], [2, -3]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-archive",
+    "input": {
+      "routes": [["se", "e", "se", "nw"], ["e"], ["nw", "se", "sw", "sw", "e"], ["sw", "nw", "w"], ["w", "se", "se", "ne", "e"], [], ["w", "e", "se"], [], ["se", "e", "se", "nw"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [5],
+      "dark": [[-2, 0], [-1, 2], [0, 1], [1, 0], [1, 1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-transposed",
+    "input": {
+      "routes": [["nw", "e", "w", "sw"], ["nw", "w", "e"], ["w", "se"], ["ne", "e", "w"], ["se", "se"], ["w", "e", "e", "e"], ["ne", "ne"], ["sw"], ["se", "w", "e", "sw"], ["nw", "e", "w", "sw"]],
+      "days": 1
+    },
+    "expected": {
+      "counts": [6, 10],
+      "dark": [[-1, 2], [-1, 3], [0, -1], [0, 0], [0, 1], [0, 2], [1, -1], [1, 0], [1, 1], [2, -2]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-wide",
+    "input": {
+      "routes": [["e", "nw", "nw", "se", "sw"], ["nw", "ne", "ne", "sw", "w"], ["nw", "se"], ["sw", "se", "se"], ["e", "sw", "nw", "e", "e"], ["se", "w", "se", "w", "w"], ["se", "nw", "e", "e", "e"], [], ["ne", "se", "ne", "e", "nw"], [], ["e", "nw", "nw", "se", "sw"]],
+      "days": 2
+    },
+    "expected": {
+      "counts": [7, 6, 6],
+      "dark": [[0, 0], [1, 0], [2, -1], [2, 1], [3, 0], [3, 1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-insert",
+    "input": {
+      "routes": [["ne", "e"], [], ["se", "nw", "w", "ne", "se"], ["w"], [], [], ["sw"], ["e", "w", "se"], ["ne", "e"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [3],
+      "dark": [[-1, 0], [-1, 1], [0, 1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-narrow",
+    "input": {
+      "routes": [["sw", "se", "e"], ["sw"], [], ["se", "se", "e"], ["nw", "w", "se", "w"], [], ["sw", "se"], ["w", "e"], ["se", "nw", "w", "se", "se"], ["sw"], ["e", "w", "nw", "w"], ["sw", "se", "e"]],
+      "days": 3
+    },
+    "expected": {
+      "counts": [4, 4, 6, 11],
+      "dark": [[-3, -1], [-3, 0], [-3, 1], [-2, -2], [-2, 0], [-1, -2], [-1, 0], [0, -3], [0, -2], [0, -1], [1, -2]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-followup",
+    "input": {
+      "routes": [["nw", "se"], ["sw", "w"], ["w", "e"], ["se", "w", "e", "nw"], ["nw", "se"], ["se", "nw", "nw", "e"], ["se", "w", "sw", "e", "nw"], ["nw", "se", "w", "nw"], [], [], ["e", "sw", "se", "sw"], ["sw", "se", "w"], ["nw", "se"]],
+      "days": 4
+    },
+    "expected": {
+      "counts": [7, 9, 8, 16, 10],
+      "dark": [[-3, 1], [-3, 3], [-1, -1], [-1, 3], [1, 2], [2, -3], [2, 0], [2, 1], [3, -2], [3, -1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-backward",
+    "input": {
+      "routes": [["e"], ["ne", "w", "se", "w", "ne"], ["sw", "ne"], [], ["w", "w", "nw", "ne", "se"], ["w", "e", "sw"], ["se", "se", "nw", "se"], ["w", "nw", "sw", "w", "w"], ["e"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [5],
+      "dark": [[-4, 0], [-1, -1], [-1, 1], [0, -1], [0, 2]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-second-copy",
+    "input": {
+      "routes": [["ne"], ["sw", "nw", "sw", "nw", "nw"], ["se", "ne", "e", "nw", "se"], ["ne"], ["se", "nw", "nw", "nw", "sw"], ["w", "e", "nw", "se", "w"], ["nw", "w", "e"], ["w", "w"], ["nw", "sw", "sw", "nw"], ["e", "sw"], ["ne"]],
+      "days": 2
+    },
+    "expected": {
+      "counts": [7, 9, 15],
+      "dark": [[-2, -2], [-2, -1], [-2, 0], [-2, 1], [-1, -2], [-1, 0], [-1, 1], [0, -3], [0, -2], [0, 1], [1, -3], [1, -2], [1, -1], [2, -1], [2, 0]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-alternate",
+    "input": {
+      "routes": [["sw", "e", "ne"], ["e", "e", "sw", "e", "ne"], ["ne", "nw", "nw", "se", "se"], ["se", "e", "w", "e"], ["w", "se", "se"], ["w"], ["w", "se"], ["ne", "sw", "e", "ne"], ["e"], [], ["sw", "se", "sw", "se"], ["ne", "e", "se", "se"], ["sw", "e", "ne"]],
+      "days": 4
+    },
+    "expected": {
+      "counts": [11, 15, 14, 20, 22],
+      "dark": [[-4, 2], [-4, 3], [-3, 1], [-3, 2], [-3, 4], [-2, -1], [-2, 0], [-2, 3], [-2, 4], [-1, 1], [-1, 2], [0, 1], [1, -2], [2, -3], [2, -2], [2, 0], [3, -1], [3, 1], [3, 2], [4, -2], [4, 1], [5, -1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-extended",
+    "input": {
+      "routes": [["sw"], ["se", "ne", "w", "nw", "ne"], ["sw", "nw"], ["nw"], ["nw", "sw"], [], ["se", "se", "w", "nw", "e"], [], ["sw"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [3],
+      "dark": [[0, -1], [0, 1], [1, -2]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-recheck",
+    "input": {
+      "routes": [[], ["se", "w", "se", "sw"], ["sw"], ["e", "sw", "ne"], [], ["nw", "se", "e", "w", "w"], ["w"], ["se", "sw", "e", "w"], ["sw"], ["w", "w", "nw"], [], [], []],
+      "days": 4
+    },
+    "expected": {
+      "counts": [5, 8, 10, 22, 12],
+      "dark": [[-3, 2], [-3, 4], [-3, 5], [-2, -1], [-2, 5], [0, 4], [1, -2], [2, -3], [2, -2], [2, 1], [3, -2], [3, -1]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-paired",
+    "input": {
+      "routes": [[], ["se", "e", "e", "e"], ["se", "sw"], ["nw", "sw", "sw", "sw", "ne"], ["w", "se", "w", "ne"], ["nw", "nw", "w", "ne", "sw"], ["se", "nw", "e"], ["e", "se", "nw", "sw", "nw"], ["e", "sw", "w"], ["e", "ne"], ["w", "e", "w", "w"], []],
+      "days": 3
+    },
+    "expected": {
+      "counts": [10, 8, 12, 9],
+      "dark": [[-3, 1], [-3, 2], [-2, -1], [0, -1], [0, 2], [2, 1], [3, -2], [3, -1], [3, 0]]
+    }
+  },
+  {
+    "label": "hex-floor-log-private-review",
+    "input": {
+      "routes": [["sw"], ["e"], ["e", "ne", "e", "se", "w"], ["sw", "ne", "sw", "se"], ["nw", "se", "se", "nw", "se"], ["ne", "se", "se", "e", "nw"], ["nw", "e", "se", "ne"], ["w"], ["sw"]],
+      "days": 0
+    },
+    "expected": {
+      "counts": [5],
+      "dark": [[-1, 0], [-1, 2], [0, 1], [1, 0], [2, -1]]
+    }
+  }
+]

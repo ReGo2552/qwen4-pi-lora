@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0196",
+  "category": "fullstack",
+  "tags": [
+    "splice-upcross",
+    "dry-run",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Loop splice index. First integer is a preferred cut index, followed by signed samples. A cut is the right-hand sample index i where prev<0 and current>=0. Choose the qualifying i nearest to the preferred index, preferring the LATER index on an exact tie. There is no implicit sample before index zero; return -1 when no upward crossing exists. Try without saving calculates the current reading into note but must not mutate rows, the revision, or the next GET. Normal captures persist. The \"Reversals\" readout must show the number of reversals in successive nonzero changes; plateaus do not reset direction. Keep labels, tickets, the embedded page and endpoint /desk/splice-upcross. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

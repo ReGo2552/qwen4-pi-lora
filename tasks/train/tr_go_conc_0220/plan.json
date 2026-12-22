@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/unisonboxes_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/unisonboxes_motion.go",
+            "edits": [
+              {
+                "oldText": "\tcase 0:\n\t\tif true {\n\t\t\treturn State{((x + 1) / 2), y, z}, true\n\t\t}\n\tcase 1:\n",
+                "newText": "\tcase 0:\n\t\tif true {\n\t\t\treturn State{(x / 2), y, z}, true\n\t\t}\n\tcase 1:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tfor op, v := range g[p[0]] {\n\t\t\t\tw := g[p[1]][(op+1)%4]\n\t\t\t\tn := xy{v, w}\n\t\t\t\tif v >= 0 && w >= 0 && !seen[n] {\n",
+                "newText": "\t\t\t}\n\t\t\tfor op, v := range g[p[0]] {\n\t\t\t\tw := g[p[1]][op]\n\t\t\t\tn := xy{v, w}\n\t\t\t\tif v >= 0 && w >= 0 && !seen[n] {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed unisonboxes_motion.go, query.go.\nThe motion card and parallel search report now agree with the recorded bench cases.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

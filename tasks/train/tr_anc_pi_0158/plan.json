@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-stage-mode-index.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "index_listing.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mode_choice.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_stage_mode_index.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "stage_mode_index_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "index_listing.jq",
+            "edits": [
+              {
+                "oldText": "    | {path: (.[$i+1:]|split(\"\\t\")|first),mode:$meta[0],object:$meta[1],stage:($meta[2]|tonumber)})",
+                "newText": "    | {path: .[$i+1:],mode:$meta[0],object:$meta[1],stage:($meta[2]|tonumber)})"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mode_choice.jq",
+            "edits": [
+              {
+                "oldText": " | ($zero // ([$group[]|select(.stage==2)]|first)) as $row",
+                "newText": " | ($zero // ([$group[]|select(.stage==$pref)]|first)) as $row"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-stage-mode-index.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "index_listing.jq: Only the first tab separates metadata from a literal pathname.\nmode_choice.jq: A missing requested stage remains null and mode is interpreted on the selected object.\nThe smoke suite and catalog replay passed."
+    }
+  ]
+}

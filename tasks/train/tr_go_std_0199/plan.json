@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "committed_frames_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_committed_frames_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_committed_frames.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_committed_frames.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_committed_frames.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tfor _, f := range d.Frames {\n\t\tif f.Page < 0 || f.Page > 8192 || f.CommitSize < 0 || f.CommitSize > 8192 || !valid(f.Value) {\n\t\t\treturn d, fmt.Errorf(\"invalid frame for page %d\", f.Page)\n\t\t}\n",
+                "newText": "\t}\n\tfor _, f := range d.Frames {\n\t\tif f.Page < 1 || f.Page > 8192 || f.CommitSize < 0 || f.CommitSize > 8192 || !valid(f.Value) {\n\t\t\treturn d, fmt.Errorf(\"invalid frame for page %d\", f.Page)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_committed_frames.go",
+            "edits": [
+              {
+                "oldText": "\tpending := map[int]string{}\n\tfor _, f := range doc.Frames {\n\t\tif _, exists := pending[f.Page]; !exists {\n\t\t\tpending[f.Page] = f.Value\n\t\t}\n\t\tif f.CommitSize == 0 {\n\t\t\tcontinue\n",
+                "newText": "\tpending := map[int]string{}\n\tfor _, f := range doc.Frames {\n\t\tpending[f.Page] = f.Value\n\t\tif f.CommitSize == 0 {\n\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_committed_frames.go, analyze_committed_frames.go.\nEarlier frames in one transaction can be superseded, and truncation does not revive dropped pages on growth.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

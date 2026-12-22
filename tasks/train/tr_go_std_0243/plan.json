@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "attribute_paths_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "attribute_paths.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "attribute_paths.go",
+            "edits": [
+              {
+                "oldText": "\t\tif a.Value.Kind() == slog.KindGroup {\n\t\t\tnext := path\n\t\t\tif a.Value.Kind() == slog.KindGroup {\n\t\t\t\tnext = append(slices.Clone(path), a.Key)\n\t\t\t}\n",
+                "newText": "\t\tif a.Value.Kind() == slog.KindGroup {\n\t\t\tnext := path\n\t\t\tif a.Key != \"\" {\n\t\t\t\tnext = append(slices.Clone(path), a.Key)\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: attribute_paths.go.\nАнонимные группы разворачиваются без дополнительного уровня имени.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

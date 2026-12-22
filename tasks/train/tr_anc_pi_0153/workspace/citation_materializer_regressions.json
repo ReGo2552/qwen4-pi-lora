@@ -1,0 +1,590 @@
+[
+  {
+    "label": "citation_materializer-1",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "annual": {"publisher": "P8", "volume": 11, "title": "T3"},
+        "mid": {"crossref": "annual", "issue": 2},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "annual"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P8", "volume": null, "title": "T3", "issue": 2}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P8", "volume": 11, "title": "T3"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P8", "volume": null, "title": "T3", "issue": 2}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-3",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "edition": {"publisher": "P7", "volume": 1, "title": "T15"},
+        "mid": {"crossref": "edition", "issue": 1},
+        "leaf": {"crossref": "mid", "publisher": null},
+        "draft": {"crossref": "edition"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": null, "volume": 1, "title": "T15", "issue": 1}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P7", "volume": 1, "title": "T15"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": null, "volume": 1, "title": "T15", "issue": 1}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-5",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "press": {"publisher": "P6", "volume": 3, "title": "T10"},
+        "mid": {"crossref": "press", "issue": 0},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "press"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P6", "volume": null, "title": "T10", "issue": 0}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P6", "volume": 3, "title": "T10"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P6", "volume": null, "title": "T10", "issue": 0}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-7",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "edition": {"publisher": "P5", "volume": 5, "title": "T5"},
+        "mid": {"crossref": "edition", "issue": 2},
+        "leaf": {"crossref": "mid", "publisher": null},
+        "draft": {"crossref": "edition"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": null, "volume": 5, "title": "T5", "issue": 2}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P5", "volume": 5, "title": "T5"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": null, "volume": 5, "title": "T5", "issue": 2}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-9",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "annual": {"publisher": "P4", "volume": 7, "title": "T0"},
+        "mid": {"crossref": "annual", "issue": 1},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "annual"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P4", "volume": null, "title": "T0", "issue": 1}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P4", "volume": 7, "title": "T0"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P4", "volume": null, "title": "T0", "issue": 1}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-11",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "press": {"publisher": "P3", "volume": 9, "title": "T12"},
+        "mid": {"crossref": "press", "issue": 0},
+        "leaf": {"crossref": "mid", "title": null},
+        "draft": {"crossref": "press"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P3", "volume": 9, "title": null, "issue": 0}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P3", "volume": 9, "title": "T12"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P3", "volume": 9, "title": null, "issue": 0}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-13",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "edition": {"publisher": "P2", "volume": 11, "title": "T7"},
+        "mid": {"crossref": "edition", "issue": 2},
+        "leaf": {"crossref": "mid", "title": null},
+        "draft": {"crossref": "edition"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P2", "volume": 11, "title": null, "issue": 2}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P2", "volume": 11, "title": "T7"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P2", "volume": 11, "title": null, "issue": 2}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-15",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "edition": {"publisher": "P1", "volume": 1, "title": "T2"},
+        "mid": {"crossref": "edition", "issue": 1},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "edition"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P1", "volume": null, "title": "T2", "issue": 1}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P1", "volume": 1, "title": "T2"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P1", "volume": null, "title": "T2", "issue": 1}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-17",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "press": {"publisher": "P0", "volume": 3, "title": "T14"},
+        "mid": {"crossref": "press", "issue": 0},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "press"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P0", "volume": null, "title": "T14", "issue": 0}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P0", "volume": 3, "title": "T14"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P0", "volume": null, "title": "T14", "issue": 0}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-19",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "edition": {"publisher": "P8", "volume": 5, "title": "T9"},
+        "mid": {"crossref": "edition", "issue": 2},
+        "leaf": {"crossref": "mid", "publisher": null},
+        "draft": {"crossref": "edition"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": null, "volume": 5, "title": "T9", "issue": 2}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P8", "volume": 5, "title": "T9"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": null, "volume": 5, "title": "T9", "issue": 2}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-21",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "press": {"publisher": "P7", "volume": 7, "title": "T4"},
+        "mid": {"crossref": "press", "issue": 1},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "press"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P7", "volume": null, "title": "T4", "issue": 1}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P7", "volume": 7, "title": "T4"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P7", "volume": null, "title": "T4", "issue": 1}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-23",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "edition": {"publisher": "P6", "volume": 9, "title": "T16"},
+        "mid": {"crossref": "edition", "issue": 0},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "edition"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P6", "volume": null, "title": "T16", "issue": 0}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P6", "volume": 9, "title": "T16"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P6", "volume": null, "title": "T16", "issue": 0}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-25",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "press": {"publisher": "P5", "volume": 11, "title": "T11"},
+        "mid": {"crossref": "press", "issue": 2},
+        "leaf": {"crossref": "mid", "volume": null},
+        "draft": {"crossref": "press"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P5", "volume": null, "title": "T11", "issue": 2}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P5", "volume": 11, "title": "T11"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P5", "volume": null, "title": "T11", "issue": 2}
+      }
+    ]
+  },
+  {
+    "label": "citation_materializer-27",
+    "input": {
+      "order": [
+        "leaf",
+        "draft",
+        "broken",
+        "loop",
+        "leaf"
+      ],
+      "records": {
+        "press": {"publisher": "P4", "volume": 1, "title": "T6"},
+        "mid": {"crossref": "press", "issue": 1},
+        "leaf": {"crossref": "mid", "title": null},
+        "draft": {"crossref": "press"},
+        "broken": {"crossref": "missing"},
+        "loop": {"crossref": "loop"}
+      }
+    },
+    "expected": [
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P4", "volume": 1, "title": null, "issue": 1}
+      },
+      {
+        "key": "draft",
+        "fields": {"publisher": "P4", "volume": 1, "title": "T6"}
+      },
+      {
+        "key": "broken",
+        "error": "missing"
+      },
+      {
+        "key": "loop",
+        "error": "cycle"
+      },
+      {
+        "key": "leaf",
+        "fields": {"publisher": "P4", "volume": 1, "title": null, "issue": 1}
+      }
+    ]
+  }
+]

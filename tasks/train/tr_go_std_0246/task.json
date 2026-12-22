@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0246",
+  "category": "go",
+  "tags": [
+    "market_row_sums",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Почини импорт Matrix Market для офлайн-сводки. Первая строка — %%MatrixMarket matrix coordinate integer со схемой general, symmetric либо skew-symmetric. После комментариев (%) и пустых строк идут размеры rows cols nnz и ровно nnz троек r c value (1-based). Для symmetric/skew матрица квадратная, записи только в нижнем треугольнике. Диагональ skew обязана быть нулевой; недиагональные записи отражаются в другую строку с тем же знаком для symmetric и с обратным для skew. Повторные координаты складываются. Верни целочисленные суммы строк через запятую, в том числе нули у пустых строк. Ограничения размеров 1..4096, nnz до 100000, |value|<=1000000."
+}

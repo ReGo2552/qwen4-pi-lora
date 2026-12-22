@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "double_height_cells_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_double_height_cells_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_double_height_cells.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_double_height_cells.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_double_height_cells.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcase \".\", \"DH\", \"SH\", \"HIDE\", \"SHOW\":\n\t\t\tdefault:\n\t\t\t\tif len(s) != 1 || s[0] < 'A' || s[0] >= 'Z' {\n\t\t\t\t\treturn d, fmt.Errorf(\"unknown cell %q\", s)\n\t\t\t\t}\n",
+                "newText": "\t\t\tcase \".\", \"DH\", \"SH\", \"HIDE\", \"SHOW\":\n\t\t\tdefault:\n\t\t\t\tif len(s) != 1 || s[0] < 'A' || s[0] > 'Z' {\n\t\t\t\t\treturn d, fmt.Errorf(\"unknown cell %q\", s)\n\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_double_height_cells.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tif !hide {\n\t\t\t\t\tc = t[0]\n\t\t\t\t\tif double {\n\t\t\t\t\t\tnext[i] = c + ('a' - 'A')\n\t\t\t\t\t}\n",
+                "newText": "\t\t\t\tif !hide {\n\t\t\t\t\tc = t[0]\n\t\t\t\t\tif double && lower[i] == 0 {\n\t\t\t\t\t\tnext[i] = c + ('a' - 'A')\n\t\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_double_height_cells.go, analyze_double_height_cells.go.\nУправляющие ячейки продолжают действовать под нижней половиной символа; скрытые клетки не создают новую тень.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

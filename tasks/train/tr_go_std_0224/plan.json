@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tagged_caption_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tagged_caption.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tagged_caption.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t}\n\tif title == \"\" {\n\t\treturn \"\", fmt.Errorf(\"missing caption\")\n\t}\n",
+                "newText": "\t\t}\n\t}\n\tif !seen[0] {\n\t\treturn \"\", fmt.Errorf(\"missing caption\")\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: tagged_caption.go.\nКласс тега и наличие пустой подписи теперь проверяются отдельно.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

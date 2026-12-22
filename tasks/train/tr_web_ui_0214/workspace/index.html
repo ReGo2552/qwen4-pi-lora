@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./bell-table.css">
+  <title>Стол ручных колокольчиков</title>
+</head>
+<body>
+  <main id="bell-table">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / bell-table</span>
+        <h1>Стол ручных колокольчиков</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В тренировочном звоннике строка цифр в команде перечисляет позиции, которые стоят на месте (с единицы); x не фиксирует ничего. Среди остальных позиций обменяй соседей попарно слева направо, не перепрыгивая фиксированную позицию; одинокую свободную оставь на месте. Каждая команда работает над предыдущим рядом. Покажи полученные ряды через косую черту, без начального.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Начальные колокола слева направо</label>
+          <textarea id="one" rows="2" spellcheck="false">ABCD</textarea>
+          <label for="two">Перестановки звона</label>
+          <textarea id="two" rows="2" spellcheck="false">x 14</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Two sockets and transferable sample</h2><div id="feature" data-module="bell-table-pinboard.mjs"><div class="slots"><div data-socket="0"><button data-do="save0">Save A</button><button data-do="use0">Use A</button></div>
+<div data-socket="1"><button data-do="save1">Save B</button><button data-do="use1">Use B</button></div></div>
+<button data-do="exchange">Move</button></div></section>
+    <footer><span>Стол ручных колокольчиков</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./bell-table-desk.mjs"></script>
+</body>
+</html>

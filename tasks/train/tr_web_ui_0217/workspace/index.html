@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./cut-time.css">
+  <title>Тактовый знаменатель</title>
+</head>
+<body>
+  <main id="cut-time">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / cut-time</span>
+        <h1>Тактовый знаменатель</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Панель показывает длины групп нот в долях такта. В первом поле сначала знаменатель метра, затем знаменатели нот. Второе поле — по одному коду на ноту: d даёт точку (×1.5), t привязывает ноту к следующей, dt совмещает оба, дефис означает обычную. Складывай связанную группу до ноты без t либо до конца. Округляй каждую группу до двух десятичных знаков.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Метр и длины нот</label>
+          <textarea id="one" rows="2" spellcheck="false">4 4 8 4</textarea>
+          <label for="two">Точка и лига</label>
+          <textarea id="two" rows="2" spellcheck="false">dt - t</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Imprint / Compare</h2><div id="feature" data-module="cut-time-clipboard.mjs"></div></section>
+    <footer><span>Тактовый знаменатель</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./cut-time-desk.mjs"></script>
+</body>
+</html>

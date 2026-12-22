@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0169",
+  "category": "fullstack",
+  "tags": [
+    "stamp-rally",
+    "stamp-copy",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Stamp rally clock. At a stamp rally a judge clocks five successful stamps at each station. Sequence of integer seconds relative to the beginning of each station: nonnegative entries are successful taps; -1 starts the next station. Five accepted taps finish that station at the time of its FIFTH tap, capped at 50 seconds. Otherwise a station ends at 50. Add all station times, including empty stations; the input with no readings describes one empty station. Duplicate last appends a copy of the most recent reading for the selected label under a new ticket, even if other labels were captured later. Do nothing for an absent label. The \"Record breaks\" readout must show the count of strict new maxima after the first observation in intake order. Keep labels, tickets, the embedded page and endpoint /desk/stamp-rally. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

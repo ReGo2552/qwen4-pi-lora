@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0182",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "conditional-service",
+    "ticket-ownership",
+    "tubecollar"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent dispatcher for telescopic display collars. A<B delimit an inclusive nondecreasing run. Rotate it N steps right only if N is strictly smaller than its length; equal heights are allowed. A blocked head may be overtaken by exactly one younger request during that head’s entire lifetime, not once per Pulse. The allowance resets for a new head. Open accepts six levels from 0..15; Offer queues a ticket, Pulse atomically serves the described group and returns its IDs. Wait on a served ticket gives that stage’s independent snapshot. Withdraw only a pending ticket once. Canceling a Wait must not withdraw for other observers. Install changes state without dispatch. Test with -race."
+}

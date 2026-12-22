@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0295",
+  "category": "web",
+  "tags": [
+    "decimal-cells",
+    "repair_ui",
+    "journal"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Align the literal decimal separator of each token (either dot or comma) at the target zero-based column by prepending spaces, represented as underscores. Integers align as though their invisible decimal point follows the last digit. Count a leading minus as part of the text; do not strip trailing digits or add a decimal point. If a number already overruns the target, leave it unchanged. Return tokens separated by a slash. Add evaluated samples to a session journal. Recall a specific saved computation by selecting its entry. Discard must remove the selected row rather than the newest one."
+}

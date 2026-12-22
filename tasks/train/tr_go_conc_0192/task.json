@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0192",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "conditional-service",
+    "ticket-ownership",
+    "apertureturn"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent dispatcher for mirror comb alignment. Different positions must share their top two bits. Advance the low pair of A by N modulo four, retreat the low pair of B by one, and preserve both high pairs. Within one Pulse visit classes 0,1,2. Apply each class’s first currently viable command against the evolving local state, skipping empty classes and publishing as one packet. Open accepts six levels from 0..15; Offer queues a ticket, Pulse atomically serves the described group and returns its IDs. Wait on a served ticket gives that stage’s independent snapshot. Withdraw only a pending ticket once. Canceling a Wait must not withdraw for other observers. Install changes state without dispatch. Test with -race."
+}

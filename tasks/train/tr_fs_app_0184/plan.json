@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_planisphere_wrap_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_planisphere_wrap.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_tsv_summary.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_planisphere_wrap.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/planisphere-wrap.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-planisphere-wrap.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_planisphere_wrap.go",
+            "edits": [
+              {
+                "oldText": "\t\tif d >= 180 {\n",
+                "newText": "\t\tif d > 180 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_tsv_summary.go",
+            "edits": [
+              {
+                "oldText": "\tsort.SliceStable(list, func(i, j int) bool { return list[i].Label > list[j].Label })\n",
+                "newText": "\tsort.SliceStable(list, func(i, j int) bool { return list[i].Label < list[j].Label })\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-planisphere-wrap.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!ns.length)return 'No mark';return (((v)%360+360)%360)+' deg';\n",
+                "newText": "  if(!ns.length)return 'No mark';return (((ns[0]+v)%360+360)%360)+' deg';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/planisphere-wrap.mjs && node --check ui/visual-planisphere-wrap.mjs && node ui/planisphere-wrap.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_planisphere_wrap.go.\nОбновил book_tsv_summary.go и представление «Last bearing» в visual-planisphere-wrap.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

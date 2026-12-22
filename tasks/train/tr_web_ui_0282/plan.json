@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/table-span-map-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/table-span-map-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/table-span-map-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/table-span-map-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/table-span-map-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/table-span-map-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const rows=a.split(\"/\").map(s=>words(s).map(k=>{const [id,r,c]=k.split(\":\");return {id,r:+r,c:+c};}));return {rows,query:words(b).map(k=>k.split(\":\").map(Number)),height:1};",
+                "newText": "  const rows=a.split(\"/\").map(s=>words(s).map(k=>{const [id,r,c]=k.split(\":\");return {id,r:+r,c:+c};}));return {rows,query:words(b).map(k=>k.split(\":\").map(Number)),height:rows.length};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/table-span-map-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const grid=[];for(let r=0;r<m.rows.length;r++){grid[r]??=[];let x=0;for(const v of m.rows[r]){while(Array.from({length:v.c},(_,i)=>grid[r][x+i]).some(Boolean))x++;for(let h=r;h<Math.min(m.rows.length,r+(v.r||m.height-r));h++){grid[h]??=[];for(let w=0;w<1;w++)grid[h][x+w]=v.id;}x+=v.c;}}return m.query.map(([r,c])=>grid[r]?.[c]||\"-\").join(\" \");",
+                "newText": "  const grid=[];for(let r=0;r<m.rows.length;r++){grid[r]??=[];let x=0;for(const v of m.rows[r]){while(Array.from({length:v.c},(_,i)=>grid[r][x+i]).some(Boolean))x++;for(let h=r;h<Math.min(m.rows.length,r+(v.r||m.height-r));h++){grid[h]??=[];for(let w=0;w<v.c;w++)grid[h][x+w]=v.id;}x+=v.c;}}return m.query.map(([r,c])=>grid[r]?.[c]||\"-\").join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/table-span-map-span-probe.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<label>Row<input type=\\\"number\\\" data-row value=\\\"0\\\" min=\\\"0\\\"></label><label>Column<input type=\\\"number\\\" data-col value=\\\"0\\\" min=\\\"0\\\"></label>\\n<label><input type=\\\"checkbox\\\" data-append>Append</label><button data-do=\\\"probe\\\">Probe</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const row=part.querySelector('[data-row]'),col=part.querySelector('[data-col]'),append=part.querySelector('[data-append]');\n  function valid(){const ok=[row,col].every(el=>el.value.trim()&&Number.isInteger(Number(el.value))&&Number(el.value)>=0);\n   action('probe').disabled=!ok;return ok;}\n  row.oninput=col.oninput=valid;\n  action('probe').onclick=()=>{if(!valid())return;const query=Number(row.value)+':'+Number(col.value),s=work.snapshot();\n   work.restore({...s,b:append.checked?(s.b+' '+query).trim():query});};\n  valid();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/table-span-map-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './table-span-map-span-probe.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check table-span-map-inputs.mjs && node --check table-span-map-engine.mjs && node --check table-span-map-span-probe.mjs && node --check table-span-map-desk.mjs && node table-span-map-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Connected table-span-map-span-probe.mjs for Table occupancy reader.\nChecked input handling in table-span-map-inputs.mjs and calculation in table-span-map-engine.mjs.\nThe syntax checks and table-span-map-smoke.mjs passed."
+    }
+  ]
+}

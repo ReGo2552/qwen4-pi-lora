@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0172",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "trailer-tail",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Read the final trailer paragraph of a supplied local commit message. Earlier paragraphs are body text even when they look like trailers. In the last nonempty paragraph, a token of ASCII letters/digits/hyphens plus colon starts a field; an indented continuation extends that field with a single space and stripped text. If there is a non-trailer or an orphan continuation in this paragraph, it contributes no trailers. For each requested key return its case-insensitive ordered values, retaining repeated fields. No Git writes or network are needed. The batch API and existing CLI reports in trailer_tail-contract.md must remain compatible."
+}

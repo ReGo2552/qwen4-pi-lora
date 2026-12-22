@@ -1,0 +1,128 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/overdubspan_report.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transport.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transport_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/overdubspan_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tout[min(4, n)-1] += e.Beat - last\n\t\t}\n\t\tkey := [2]int{0, e.Lane}\n\t\tif e.Kind == 0 {\n\t\t\tlive[key] = true\n",
+                "newText": "\t\t\tout[min(4, n)-1] += e.Beat - last\n\t\t}\n\t\tkey := [2]int{e.Writer, e.Lane}\n\t\tif e.Kind == 0 {\n\t\t\tlive[key] = true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/transport.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor k, p := range b.pending {\n\t\t\t_, ok := b.r.Lookup(p.need)\n\t\t\tif p.need.No == 0 || !ok {\n\t\t\t\tif err := b.r.Absorb([]Event{p.e}); err != nil {\n\t\t\t\t\treturn err\n",
+                "newText": "\t\tfor k, p := range b.pending {\n\t\t\t_, ok := b.r.Lookup(p.need)\n\t\t\tif p.need.No == 0 || ok {\n\t\t\t\tif err := b.r.Absorb([]Event{p.e}); err != nil {\n\t\t\t\t\treturn err\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены overdubspan_report.go, transport.go.\nВосстановлены согласованное слияние записей и расчёт отчёта по событиям.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

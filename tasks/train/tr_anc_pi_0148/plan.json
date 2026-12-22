@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' jump_notation-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "jump_notation.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "checker_landings.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "longest_series.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_jump_notation_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_jump_notation_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_jump_notation_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "jump_notation_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "checker_landings.py",
+            "edits": [
+              {
+                "oldText": "            for dy,dx in ((-1,-1),(-1,1)):",
+                "newText": "            for dy,dx in ((-1,-1),(-1,1),(1,-1),(1,1)):"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "longest_series.py",
+            "edits": [
+              {
+                "oldText": "    return [[list(q) for q in p] for p in sorted(done) if len(p)>0]",
+                "newText": "    return [[list(q) for q in p] for p in sorted(done) if len(p)==longest]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_jump_notation_*.py\" -q && sh review-jump-notation.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "checker_landings.py: Граф допустимых приземлений охватывает все диагональные направления.\nlongest_series.py: В итоговой ведомости остаются только серии наибольшей длины.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "at_strings_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "at_strings.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "at_strings.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif i+1 < len(raw) && raw[i+1] == '@' {\n\t\t\t\tb.WriteByte('@')\n\t\t\t\ti++\n\t\t\t\tcontinue\n\t\t\t}\n",
+                "newText": "\t\t\tif i+1 < len(raw) && raw[i+1] == '@' {\n\t\t\t\tb.WriteByte('@')\n\t\t\t\ti += 2\n\t\t\t\tcontinue\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: at_strings.go.\nУдвоенный разделитель в теле строки не закрывает литерал.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/roundsign_report.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/replica.go",
+            "edits": [
+              {
+                "oldText": "\tr.mu.RUnlock()\n\tchronological(all)\n\tfor i, j := 0, len(all)-1; i < j; i, j = i+1, j-1 {\n\t\tall[i], all[j] = all[j], all[i]\n\t}\n\treturn all\n}\n",
+                "newText": "\tr.mu.RUnlock()\n\tchronological(all)\n\treturn all\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/roundsign_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tpos[i] = (pos[i] + 16 - e.Value) % 8\n\t\tcase 2:\n\t\t\tpos[i] = (8 - pos[i]) % 8\n\t\tcase 3:\n\t\t\tout[pos[i]/2]++\n",
+                "newText": "\t\t\tpos[i] = (pos[i] + 16 - e.Value) % 8\n\t\tcase 2:\n\t\t\tpos[i] = 7 - pos[i]\n\t\tcase 3:\n\t\t\tout[pos[i]/2]++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены replica.go, roundsign_report.go.\nВосстановлены согласованное слияние записей и расчёт отчёта по событиям.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

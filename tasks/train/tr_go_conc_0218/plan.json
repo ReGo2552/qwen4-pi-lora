@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/shutterquart_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/shutterquart_motion.go",
+            "edits": [
+              {
+                "oldText": "\tcase 2:\n\t\tif true {\n\t\t\treturn State{((x + 1) % 4), y, ((z + d) % 4)}, true\n\t\t}\n\tcase 3:\n",
+                "newText": "\tcase 2:\n\t\tif true {\n\t\t\treturn State{((x + 2) % 4), y, ((z + d) % 4)}, true\n\t\t}\n\tcase 3:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor _, v := range front {\n\t\t\tfor _, n := range g[v] {\n\t\t\t\tk := [2]int{n, 0}\n\t\t\t\tif n >= 0 && !seen[k] {\n\t\t\t\t\tseen[k] = true\n",
+                "newText": "\t\tfor _, v := range front {\n\t\t\tfor _, n := range g[v] {\n\t\t\t\tk := [2]int{n, (d + 1) % 2}\n\t\t\t\tif n >= 0 && !seen[k] {\n\t\t\t\t\tseen[k] = true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены shutterquart_motion.go, query.go.\nКарта переходов и результат параллельного обхода сверены на контрольных состояниях.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

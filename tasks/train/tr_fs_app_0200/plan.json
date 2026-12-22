@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_spectral_centre_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_spectral_centre.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_stamp_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_spectral_centre.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/spectral-centre.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-spectral-centre.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_spectral_centre.go",
+            "edits": [
+              {
+                "oldText": "\t\tw := a\n",
+                "newText": "\t\tw := a * a\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-spectral-centre.mjs",
+            "edits": [
+              {
+                "oldText": "  let best=0; for(let i=1;i<xs.length;i++) best=Math.max(best,xs[i-1]-xs[i]); return best;\n",
+                "newText": "  let best=0; for(let i=1;i<xs.length;i++) best=Math.max(best,xs[i]-xs[i-1]); return best;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/spectral-centre.mjs && node --check ui/visual-spectral-centre.mjs && node ui/spectral-centre.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_spectral_centre.go.\nВ visual-spectral-centre.mjs скорректировал показатель «Largest rise».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "home_rook_ledger_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_home_rook_ledger_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_home_rook_ledger.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_home_rook_ledger.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_home_rook_ledger.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn d, fmt.Errorf(\"four fields per move\")\n\t\t}\n\t\ta, b := strings.ToLower(v[1]), strings.TrimSpace(v[2])\n\t\tif !square(a) || !square(b) || len(v[0]) != 1 || !strings.Contains(\"KQRBNPkqrbnp\", v[0]) || len(v[3]) != 1 || !strings.Contains(\"-KQRBNPkqrbnp\", v[3]) {\n\t\t\treturn d, fmt.Errorf(\"invalid move\")\n",
+                "newText": "\t\t\treturn d, fmt.Errorf(\"four fields per move\")\n\t\t}\n\t\ta, b := strings.ToLower(v[1]), strings.ToLower(v[2])\n\t\tif !square(a) || !square(b) || len(v[0]) != 1 || !strings.Contains(\"KQRBNPkqrbnp\", v[0]) || len(v[3]) != 1 || !strings.Contains(\"-KQRBNPkqrbnp\", v[3]) {\n\t\t\treturn d, fmt.Errorf(\"invalid move\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_home_rook_ledger.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tdrop(corner[m.piece+m.from])\n\t\tdrop(corner[m.capture+m.from])\n\t\tres := \"\"\n\t\tfor _, c := range \"KQkq\" {\n",
+                "newText": "\t\t}\n\t\tdrop(corner[m.piece+m.from])\n\t\tdrop(corner[m.capture+m.to])\n\t\tres := \"\"\n\t\tfor _, c := range \"KQkq\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_home_rook_ledger.go, analyze_home_rook_ledger.go.\nCase-insensitive board coordinates and captured corner-rook eligibility are now handled independently.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smooth-handles-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smooth-handles-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smooth-handles-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smooth-handles-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/smooth-handles-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/smooth-handles-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const initial=a.split(\",\").map(Number);return {initial,cmd:words(b).map(t=>{const [op,cs]=t.split(\":\");return {op,xy:cs.split(\",\").map(v=>Math.abs(Number(v)))};})};",
+                "newText": "  const initial=a.split(\",\").map(Number);return {initial,cmd:words(b).map(t=>{const [op,cs]=t.split(\":\");return {op,xy:cs.split(\",\").map(v=>Number(v))};})};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/smooth-handles-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  let [x,y]=m.initial,last=null;const marks=[];for(const {op,xy} of m.cmd){if(op===\"S\")marks.push((last?2*x-last[0]:x)+\",\"+(last?2*y-last[1]:y));if(op===\"L\"){[x,y]=xy;last=last;}else{last=xy.slice(0,2);[x,y]=xy.slice(2);}}return marks.join(\" \")||\"-\";",
+                "newText": "  let [x,y]=m.initial,last=null;const marks=[];for(const {op,xy} of m.cmd){if(op===\"S\")marks.push((last?2*x-last[0]:x)+\",\"+(last?2*y-last[1]:y));if(op===\"L\"){[x,y]=xy;last=null;}else{last=xy.slice(0,2);[x,y]=xy.slice(2);}}return marks.join(\" \")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/smooth-handles-handle-preview.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<svg data-canvas viewBox=\\\"0 0 120 72\\\" style=\\\"width:min(16rem,100%);height:auto\\\" aria-label=\\\"Handles\\\"></svg><button data-do=\\\"previous\\\">Earlier</button><button data-do=\\\"next\\\">Later</button><output data-choice></output>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const canvas=part.querySelector('[data-canvas]'),choice=part.querySelector('[data-choice]');let active=0,coords=[];\n  function select(){const chosen=coords[active];choice.value=chosen?chosen.join(','):'-';\n   Array.from(canvas.children).forEach((el,i)=>el.setAttribute('data-selected',String(i===active)));\n   action('previous').disabled=active<=0;action('next').disabled=active+1>=coords.length;}\n  function render(){const answer=work.snapshot().answer;coords=answer==='-'?[]:answer.split(' ').map(s=>s.split(',').map(Number));active=0;\n   const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1]),lx=Math.min(0,...xs)-2,ly=Math.min(0,...ys)-2;\n   canvas.setAttribute('viewBox',[lx,ly,Math.max(1,...xs)-lx+2,Math.max(1,...ys)-ly+2].join(' '));\n   canvas.replaceChildren(...coords.map(([x,y],i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','.4');c.setAttribute('aria-label',x+','+y);c.onclick=()=>{active=i;select();};return c;})); select();}\n  action('previous').onclick=()=>{if(active>0)active--;select();};action('next').onclick=()=>{if(active+1<coords.length)active++;select();};\n  work.subscribe(render);render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/smooth-handles-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './smooth-handles-handle-preview.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check smooth-handles-inputs.mjs && node --check smooth-handles-engine.mjs && node --check smooth-handles-handle-preview.mjs && node --check smooth-handles-desk.mjs && node smooth-handles-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил smooth-handles-handle-preview.mjs для «Отражённая ручка SVG».\nПроверил обработку полей в smooth-handles-inputs.mjs и расчёт в smooth-handles-engine.mjs.\nПроверки node --check и smooth-handles-smoke.mjs прошли."
+    }
+  ]
+}

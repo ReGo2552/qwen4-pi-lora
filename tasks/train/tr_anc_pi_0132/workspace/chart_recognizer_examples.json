@@ -1,0 +1,287 @@
+[
+  {
+    "label": "chart-recognizer-opening",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["a", "A"]], "B": [["A"], ["c", "B"], ["A", "c"]]},
+      "start": "S",
+      "words": ["", "caca", "cc", "c", "ac", "aaa", "aac", "a"],
+      "alphabet": ["a", "c"]
+    },
+    "expected": [
+      [0],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1]
+    ]
+  },
+  {
+    "label": "chart-recognizer-duet",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["a", "A"]], "B": [["A"], ["c", "B"], ["A", "c"]]},
+      "start": "S",
+      "words": ["aac", "a", "ac", "c", "cc", "", "aaa", "caca"],
+      "alphabet": ["a", "c"]
+    },
+    "expected": [
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2],
+      [0],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-third-pass",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["d", "A"], ["A", "d"]], "B": [["A"], ["a", "B"], ["A", "a"]]},
+      "start": "S",
+      "words": ["dda", "ddd", "d", "aa", "da", "adad", "a", ""],
+      "alphabet": ["d", "a"]
+    },
+    "expected": [
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1, 2],
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0]
+    ]
+  },
+  {
+    "label": "chart-recognizer-revised",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["b", "A"]], "B": [["A"], ["c", "B"], ["A", "c"]]},
+      "start": "S",
+      "words": ["cbcb", "", "b", "bbc", "cc", "c", "bbb", "bc"],
+      "alphabet": ["b", "c"]
+    },
+    "expected": [
+      [0, 1, 2, 3],
+      [0],
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2]
+    ]
+  },
+  {
+    "label": "chart-recognizer-page-five",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["a", "A"]], "B": [["A"], ["b", "B"], ["A", "b"]]},
+      "start": "S",
+      "words": ["aaa", "b", "bb", "baba", "ab", "a", "", "aab"],
+      "alphabet": ["a", "b"]
+    },
+    "expected": [
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1],
+      [0],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-margin",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["b", "A"], ["A", "b"]], "B": [["A"], ["a", "B"], ["A", "a"]]},
+      "start": "S",
+      "words": ["a", "bba", "ba", "aa", "bbb", "", "abab", "b"],
+      "alphabet": ["b", "a"]
+    },
+    "expected": [
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0],
+      [0, 1, 2, 3],
+      [0, 1]
+    ]
+  },
+  {
+    "label": "chart-recognizer-second-proof",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["c", "A"]], "B": [["A"], ["b", "B"], ["A", "b"]]},
+      "start": "S",
+      "words": ["bcbc", "", "c", "cb", "ccb", "bb", "b", "ccc"],
+      "alphabet": ["c", "b"]
+    },
+    "expected": [
+      [0, 1, 2, 3],
+      [0],
+      [0, 1],
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-countercase",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["a", "A"]], "B": [["A"], ["c", "B"], ["A", "c"]]},
+      "start": "S",
+      "words": ["", "c", "a", "ac", "cc", "aaa", "aac", "caca"],
+      "alphabet": ["a", "c"]
+    },
+    "expected": [
+      [0],
+      [0, 1],
+      [0, 1],
+      [0, 1, 2],
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-return",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["b", "A"], ["A", "b"]], "B": [["A"], ["d", "B"], ["A", "d"]]},
+      "start": "S",
+      "words": ["dbdb", "bbb", "bd", "dd", "", "bbd", "b", "d"],
+      "alphabet": ["b", "d"]
+    },
+    "expected": [
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1, 2],
+      [0],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1]
+    ]
+  },
+  {
+    "label": "chart-recognizer-corner",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["c", "A"]], "B": [["A"], ["a", "B"], ["A", "a"]]},
+      "start": "S",
+      "words": ["aa", "c", "cca", "ca", "", "a", "acac", "ccc"],
+      "alphabet": ["c", "a"]
+    },
+    "expected": [
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0],
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-archive",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["b", "A"]], "B": [["A"], ["d", "B"], ["A", "d"]]},
+      "start": "S",
+      "words": ["b", "bbb", "dd", "d", "dbdb", "bbd", "bd", ""],
+      "alphabet": ["b", "d"]
+    },
+    "expected": [
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0]
+    ]
+  },
+  {
+    "label": "chart-recognizer-transposed",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["d", "A"], ["A", "d"]], "B": [["A"], ["b", "B"], ["A", "b"]]},
+      "start": "S",
+      "words": ["db", "ddb", "b", "d", "bb", "", "ddd", "bdbd"],
+      "alphabet": ["d", "b"]
+    },
+    "expected": [
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1],
+      [0, 1, 2],
+      [0],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-wide",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["c", "A"]], "B": [["A"], ["d", "B"], ["A", "d"]]},
+      "start": "S",
+      "words": ["dd", "ccc", "dcdc", "d", "ccd", "", "c", "cd"],
+      "alphabet": ["c", "d"]
+    },
+    "expected": [
+      [0, 1, 2],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1, 2, 3],
+      [0],
+      [0, 1],
+      [0, 1, 2]
+    ]
+  },
+  {
+    "label": "chart-recognizer-insert",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["a", "A"]], "B": [["A"], ["b", "B"], ["A", "b"]]},
+      "start": "S",
+      "words": ["bb", "ab", "a", "", "aaa", "baba", "b", "aab"],
+      "alphabet": ["a", "b"]
+    },
+    "expected": [
+      [0, 1, 2],
+      [0, 1, 2],
+      [0, 1],
+      [0],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1, 2, 3]
+    ]
+  },
+  {
+    "label": "chart-recognizer-narrow",
+    "input": {
+      "rules": {"S": [["A", "B"]], "A": [[], ["d", "A"], ["A", "d"]], "B": [["A"], ["a", "B"], ["A", "a"]]},
+      "start": "S",
+      "words": ["d", "dda", "adad", "", "ddd", "aa", "a", "da"],
+      "alphabet": ["d", "a"]
+    },
+    "expected": [
+      [0, 1],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0],
+      [0, 1, 2, 3],
+      [0, 1, 2],
+      [0, 1],
+      [0, 1, 2]
+    ]
+  }
+]

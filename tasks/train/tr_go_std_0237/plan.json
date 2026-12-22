@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tar_numeric_field_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tar_numeric_field.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tar_numeric_field.go",
+            "edits": [
+              {
+                "oldText": "\tv := new(big.Int).SetBytes(b)\n\tif neg {\n\t\tm := new(big.Int).Lsh(big.NewInt(1), uint(8*len(b)))\n\t\tv.Sub(v, m)\n\t}\n",
+                "newText": "\tv := new(big.Int).SetBytes(b)\n\tif neg {\n\t\tm := new(big.Int).Lsh(big.NewInt(1), uint(8*len(b)-1))\n\t\tv.Sub(v, m)\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: tar_numeric_field.go.\nПри отрицательном двоичном поле вычитается модуль именно полезных битов без флага формата.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' take_alignment-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "take_alignment.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "take_window.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "warp_trace.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_take_alignment_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_take_alignment_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_take_alignment_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "take_alignment_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "take_window.py",
+            "edits": [
+              {
+                "oldText": "        right = min(len(b), i+radius)",
+                "newText": "        right = min(len(b), i+radius+1)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -c 'from take_alignment import take_alignment as run; from test_take_alignment_cases import BOOK; row=BOOK[0]; assert run(row[\"input\"]) == row[\"expected\"], row[\"label\"]'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "warp_trace.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "warp_trace.py",
+            "edits": [
+              {
+                "oldText": "                    candidates.append((costs[pred],pred))",
+                "newText": "                    candidates.append((costs[pred]+extra,pred))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "take_alignment.py",
+            "edits": [
+              {
+                "oldText": "            windows[ref][0] = take",
+                "newText": "            windows[ref][1] = take+1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_take_alignment_*.py\" -q && sh review-take-alignment.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "take_window.py: Верхняя граница полосы включена в допустимые клетки.\nwarp_trace.py: Штраф повторного отсчёта учитывается при выборе предшественника.\ntake_alignment.py: Длительные растяжения проецируются в целые полуинтервалы дубля.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

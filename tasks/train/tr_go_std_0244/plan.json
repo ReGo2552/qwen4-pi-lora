@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "posix_zone_card_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "posix_zone_card.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "posix_zone_card.go",
+            "edits": [
+              {
+                "oldText": "\tout := fmt.Sprintf(\"%s=%d\", strings.Trim(m[1], \"<>\"), std)\n\tif m[3] != \"\" {\n\t\tdst := std - 3600\n\t\tif m[4] != \"\" {\n\t\t\tdst, e = offset(m[4])\n",
+                "newText": "\tout := fmt.Sprintf(\"%s=%d\", strings.Trim(m[1], \"<>\"), std)\n\tif m[3] != \"\" {\n\t\tdst := std + 3600\n\t\tif m[4] != \"\" {\n\t\t\tdst, e = offset(m[4])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated posix_zone_card.go.\nThe implied daylight offset now advances local time, also for west-of-UTC zones.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

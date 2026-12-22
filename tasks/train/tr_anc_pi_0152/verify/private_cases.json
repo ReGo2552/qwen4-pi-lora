@@ -1,0 +1,271 @@
+[
+  {
+    "label": "theme_icon_lookup-76",
+    "input": {
+      "size": 32,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": false}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 25, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      4
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-4",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 18, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      39
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-10",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": false}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": false}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 20, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-5",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": []}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 24, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "fallback",
+      "fallback32",
+      8
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-14",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 27, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      44
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-21",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 18, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-7",
+    "input": {
+      "size": 22,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": false}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 19, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d0",
+      6
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-24",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 19, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      39
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-36",
+    "input": {
+      "size": 22,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": false}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 23, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-11",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": []}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 26, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "fallback",
+      "fallback32",
+      8
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-29",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 15, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      39
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-42",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": false}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": false}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 25, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-16",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": false}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 22, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d3",
+      8
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-34",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 28, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      44
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-48",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": false}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 27, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-18",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": false}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": false}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 17, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d2",
+      5
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-39",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 24, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      44
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-57",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 30, "available": false}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-22",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {"paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": false}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": false}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}]}, "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 24, "available": true}]}, "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}}
+    },
+    "expected": [
+      "paper",
+      "d2",
+      5
+    ]
+  },
+  {
+    "label": "edge-proof-152-1",
+    "input": {
+      "size": 20,
+      "start": "bright",
+      "themes": {"bright": {"dirs": [], "inherits": ["dim"]}, "dim": {"dirs": [], "inherits": ["bright"]}}
+    },
+    "expected": null
+  },
+  {
+    "label": "edge-proof-152-2",
+    "input": {
+      "size": 20,
+      "start": "bright",
+      "themes": {"bright": {"dirs": [{"id": "ring", "type": "Threshold", "s": 24, "threshold": 4, "available": true}, {"id": "square", "type": "Scalable", "min": 16, "max": 22, "s": 19, "available": true}], "inherits": []}}
+    },
+    "expected": [
+      "bright",
+      "ring",
+      0
+    ]
+  }
+]

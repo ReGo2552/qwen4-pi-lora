@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_ridge_saddle_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_ridge_saddle.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_dry_run.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_ridge_saddle.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/ridge-saddle.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-ridge-saddle.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_ridge_saddle.go",
+            "edits": [
+              {
+                "oldText": "\tfor i := a + 1; i < b; i++ {\n",
+                "newText": "\tfor i := a + 1; i <= b; i++ {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-ridge-saddle.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!xs.length)return 0;const base=xs[0];return xs.reduce((sum,value)=>sum+value-base,0);\n",
+                "newText": "  if(!xs.length)return 0;const base=xs[0];return xs.reduce((sum,value)=>sum+Math.max(0,value-base),0);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/ridge-saddle.mjs && node --check ui/visual-ridge-saddle.mjs && node ui/ridge-saddle.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the reading in calibrate_ridge_saddle.go.\nvisual-ridge-saddle.mjs reports the corrected excess.\nGo vet, race tests and the JS smoke test passed."
+    }
+  ]
+}

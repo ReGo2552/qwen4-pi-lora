@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_hollowcup.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\terr := parallel(ctx, lanes, len(packs), func(c context.Context, index int) error {\n\t\tpack := packs[index]\n\t\tif len(pack) > 1 {\n\t\t\tpack = pack[:1]\n\t\t}\n\t\tfor {\n\t\t\tchanged := false\n",
+                "newText": "\terr := parallel(ctx, lanes, len(packs), func(c context.Context, index int) error {\n\t\tpack := packs[index]\n\t\tfor {\n\t\t\tchanged := false\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_hollowcup.go",
+            "edits": [
+              {
+                "oldText": "package hollowcup\n\nfunc match(a, b, k, n int) bool { return (b&3)-(a&3) >= k%3 && (a>>2)-(b>>2) >= n%3 }\n",
+                "newText": "package hollowcup\n\nfunc match(a, b, k, n int) bool { return (b&3)-(a&3) >= k%3 && (b>>2)-(a>>2) >= n%3 }\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены resolve.go, relation_hollowcup.go.\nДиспетчер распространяет сужения до неподвижной точки; направленные ограничения сверены на примерах.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

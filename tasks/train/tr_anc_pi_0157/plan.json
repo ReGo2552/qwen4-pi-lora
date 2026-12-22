@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-editor-layers.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "active_ancestors.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "unset_props.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_editor_layers.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "editor_layers_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "active_ancestors.jq",
+            "edits": [
+              {
+                "oldText": " | {files,sections:[.directories[]|.sections[]]};",
+                "newText": " | {files,sections:[.directories[$from:][]|.sections[]]};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-editor-layers.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "unset_props.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "unset_props.jq",
+            "edits": [
+              {
+                "oldText": "   ({}; if $p.value==\"unset\" then .[$p.key]=\"unset\" else .[$p.key]=$p.value end)];",
+                "newText": "   ({}; if $p.value==\"unset\" then del(.[$p.key]) else .[$p.key]=$p.value end)];"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-editor-layers.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "active_ancestors.jq: Ближайший root отсёк верхние настройки.\nunset_props.jq: Значение unset удаляет уже вычисленное свойство.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

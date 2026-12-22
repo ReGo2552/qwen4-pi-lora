@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "stem_choice_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_stem_choice_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_stem_choice.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_stem_choice.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_stem_choice.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t}\n\td.dir = \"\"\n\treturn d, nil\n}\n",
+                "newText": "\t\t}\n\t}\n\td.dir = strings.TrimSuffix(d.dir, \"/\")\n\treturn d, nil\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_stem_choice.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\ts := sub[len(a) : len(sub)-len(b)]\n\t\tif best < 0 || len(s) <= best {\n\t\t\tbest = len(s)\n\t\t\twin = r\n",
+                "newText": "\t\t}\n\t\ts := sub[len(a) : len(sub)-len(b)]\n\t\tif best < 0 || len(s) < best {\n\t\t\tbest = len(s)\n\t\t\twin = r\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_stem_choice.go, analyze_stem_choice.go.\nDirectory reattachment is limited to stem-bearing prerequisites; equal-length rule candidates keep their order.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

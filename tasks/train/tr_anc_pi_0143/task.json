@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0143",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "dance-progression",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Repair the printed rehearsal formation. lines gives two dancers per cross-set, from the caller to the far end. pass pairs adjacent rows (0,1),(2,3),… on the first pass, then (1,2),(3,4),… on the next; exchange their entire rows and alternate the starting parity only for pass. Unpaired rows wait. wheel rotates just the left column one row toward the caller, with wrap; return does the inverse. swap exchanges left/right within each row; trade reverses row order without reversing the two dancers. Return final rows plus lead’s [row,column] before the calls and after each call. The batch API and existing CLI reports in dance_progression-contract.md must remain compatible."
+}

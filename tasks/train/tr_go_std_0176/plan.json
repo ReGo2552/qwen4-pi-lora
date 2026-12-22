@@ -1,0 +1,139 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "savepoint_stack_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_savepoint_stack_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_savepoint_stack.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_savepoint_stack.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_savepoint_stack.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn nil, fmt.Errorf(\"marker at %d\", no+1)\n\t\t\t}\n\t\t\tc.k = strings.TrimSpace(f[1])\n\t\tdefault:\n\t\t\treturn nil, fmt.Errorf(\"unexpected command %q\", f[0])\n",
+                "newText": "\t\t\t\treturn nil, fmt.Errorf(\"marker at %d\", no+1)\n\t\t\t}\n\t\t\tc.k = strings.ToLower(f[1])\n\t\tdefault:\n\t\t\treturn nil, fmt.Errorf(\"unexpected command %q\", f[0])\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_savepoint_stack.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif c.op == \"BACK\" {\n\t\t\t\tstate = maps.Clone(stack[j].state)\n\t\t\t\tstack = stack[:j]\n\t\t\t} else {\n\t\t\t\tstack = stack[:j]\n",
+                "newText": "\t\t\tif c.op == \"BACK\" {\n\t\t\t\tstate = maps.Clone(stack[j].state)\n\t\t\t\tstack = stack[:j+1]\n\t\t\t} else {\n\t\t\t\tstack = stack[:j]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "manifest_scan.go",
+            "edits": [
+              {
+                "oldText": "\tnames := map[string]bool{}\n\tfor k, v := range previous {\n\t\tif n, ok := next[k]; ok && n != v {\n\t\t\tnames[k] = true\n\t\t}\n",
+                "newText": "\tnames := map[string]bool{}\n\tfor k, v := range previous {\n\t\tif n, ok := next[k]; !ok || n != v {\n\t\t\tnames[k] = true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_savepoint_stack.go, analyze_savepoint_stack.go, manifest_scan.go.\nВложенные одноимённые точки сопоставляются без учёта регистра; откат оставляет целевую точку доступной. Сверка двух журналов учитывает удалённые ключи и целое значение.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

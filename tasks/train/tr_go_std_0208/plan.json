@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "field_dominance_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_field_dominance_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_field_dominance.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_field_dominance.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_field_dominance.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tkey, _, _ := strings.Cut(f.Tag, \",\")\n\t\tnamed := f.Tag != \"\"\n\t\tif !named {\n\t\t\tkey = f.Name\n",
+                "newText": "\t\t}\n\t\tkey, _, _ := strings.Cut(f.Tag, \",\")\n\t\tnamed := key != \"\"\n\t\tif !named {\n\t\t\tkey = f.Name\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_field_dominance.go",
+            "edits": [
+              {
+                "oldText": "\t\tdepth := v[0].depth\n\t\tfor _, c := range v {\n\t\t\tdepth = max(depth, c.depth)\n\t\t}\n\t\tvar same, named []candidate\n",
+                "newText": "\t\tdepth := v[0].depth\n\t\tfor _, c := range v {\n\t\t\tdepth = min(depth, c.depth)\n\t\t}\n\t\tvar same, named []candidate\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_field_dominance.go, analyze_field_dominance.go.\nПустое имя с опциями больше не получает приоритет тега, а конфликты на малой глубине скрывают более глубокие поля.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

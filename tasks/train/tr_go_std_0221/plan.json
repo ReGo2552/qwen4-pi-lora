@@ -1,0 +1,83 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "field_locations_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "field_locations.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "field_locations.go",
+            "edits": [
+              {
+                "oldText": "    \tvar fields []string\n\t\tfor i := range v {\n\t\t\t_, col := r.FieldPos(i)\n\t\t\tline := len(records) + 1\n\t\t\tfields = append(fields, fmt.Sprintf(\"%d:%d\", line, col))\n\t\t}\n",
+                "newText": "\t\tvar fields []string\n\t\tfor i := range v {\n\t\t\tline, col := r.FieldPos(i)\n\t\t\tfields = append(fields, fmt.Sprintf(\"%d:%d\", line, col))\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "field_locations.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "field_locations.go",
+            "edits": [
+              {
+                "oldText": "\t\tvar fields []string\n\t\tfor i := range v {\n\t\t\t_, col := r.FieldPos(i)\n\t\t\tline := len(records) + 1\n\t\t\tfields = append(fields, fmt.Sprintf(\"%d:%d\", line, col))\n\t\t}\n",
+                "newText": "\t\tvar fields []string\n\t\tfor i := range v {\n\t\t\tline, col := r.FieldPos(i)\n\t\t\tfields = append(fields, fmt.Sprintf(\"%d:%d\", line, col))\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: field_locations.go.\nНачало поля берётся из фактической позиции, в том числе после многострочных кавычек.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

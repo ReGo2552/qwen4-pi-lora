@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tag_extent_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tag_extent.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tag_extent.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn \"\", fmt.Errorf(\"not synchsafe\")\n\t\t}\n\t\tn = (n << 8) | int(v)\n\t}\n\tn += 10\n",
+                "newText": "\t\t\treturn \"\", fmt.Errorf(\"not synchsafe\")\n\t\t}\n\t\tn = (n << 7) | int(v)\n\t}\n\tn += 10\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated tag_extent.go.\nThe size accumulator now shifts seven bits per synchsafe byte.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_window_lead_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_window_lead.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_seal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_window_lead.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/window-lead.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-window-lead.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_window_lead.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor y := 0; y < h-1; y++ {\n",
+                "newText": "\t\tfor y := 0; y < h; y++ {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-window-lead.mjs",
+            "edits": [
+              {
+                "oldText": "  let prev=0,count=0;for(let i=1;i<xs.length;i++){const sign=Math.sign(xs[i]-xs[i-1]);if(sign===0){prev=0;continue};if(prev&&prev!==sign)count++;prev=sign}return count;\n",
+                "newText": "  let prev=0,count=0;for(let i=1;i<xs.length;i++){const sign=Math.sign(xs[i]-xs[i-1]);if(sign===0)continue;if(prev&&prev!==sign)count++;prev=sign}return count;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/window-lead.mjs && node --check ui/visual-window-lead.mjs && node ui/window-lead.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_window_lead.go.\nВ visual-window-lead.mjs скорректировал показатель «Reversals».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

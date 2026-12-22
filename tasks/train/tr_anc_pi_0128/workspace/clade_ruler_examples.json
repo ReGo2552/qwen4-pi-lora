@@ -1,0 +1,302 @@
+[
+  {
+    "label": "clade-ruler-opening",
+    "input": {
+      "tree": "((A:1,B:9):6,(E:4,C:2):2,D:9);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      10,
+      13,
+      13,
+      0,
+      24
+    ]
+  },
+  {
+    "label": "clade-ruler-duet",
+    "input": {
+      "tree": "((A:1,B:9):2,(D:1,C:6):7,E:2);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      10,
+      5,
+      7,
+      0,
+      19
+    ]
+  },
+  {
+    "label": "clade-ruler-third-pass",
+    "input": {
+      "tree": "((D:5,A:8):6,(B:2,C:1):5,E:7);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      21,
+      21,
+      17,
+      0,
+      18
+    ]
+  },
+  {
+    "label": "clade-ruler-revised",
+    "input": {
+      "tree": "((C:8,B:4):3,(A:4,E:7):4,D:5);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      15,
+      11,
+      16,
+      0,
+      12
+    ]
+  },
+  {
+    "label": "clade-ruler-page-five",
+    "input": {
+      "tree": "((E:2,A:9):2,(C:6,D:5):2,B:1);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      12,
+      11,
+      11,
+      0,
+      8
+    ]
+  },
+  {
+    "label": "clade-ruler-margin",
+    "input": {
+      "tree": "((C:2,D:2):7,(B:4,E:3):6,A:4);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      14,
+      13,
+      4,
+      0,
+      19
+    ]
+  },
+  {
+    "label": "clade-ruler-second-proof",
+    "input": {
+      "tree": "((C:8,A:5):5,(B:8,D:5):5,E:6);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      23,
+      16,
+      23,
+      0,
+      13
+    ]
+  },
+  {
+    "label": "clade-ruler-countercase",
+    "input": {
+      "tree": "((A:2,B:9):4,(E:9,C:6):2,D:9);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      11,
+      17,
+      17,
+      0,
+      22
+    ]
+  },
+  {
+    "label": "clade-ruler-return",
+    "input": {
+      "tree": "((E:9,C:3):3,(D:3,B:5):5,A:4);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      14,
+      16,
+      14,
+      0,
+      8
+    ]
+  },
+  {
+    "label": "clade-ruler-corner",
+    "input": {
+      "tree": "((C:8,B:1):7,(A:5,D:5):7,E:1);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      20,
+      13,
+      27,
+      0,
+      20
+    ]
+  },
+  {
+    "label": "clade-ruler-archive",
+    "input": {
+      "tree": "((D:8,E:9):5,(A:3,B:6):4,C:1);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      9,
+      21,
+      14,
+      0,
+      23
+    ]
+  },
+  {
+    "label": "clade-ruler-transposed",
+    "input": {
+      "tree": "((A:8,C:6):3,(D:2,E:2):2,B:5);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      16,
+      15,
+      13,
+      0,
+      9
+    ]
+  },
+  {
+    "label": "clade-ruler-wide",
+    "input": {
+      "tree": "((E:9,D:2):6,(A:6,B:4):5,C:3);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      10,
+      26,
+      11,
+      0,
+      17
+    ]
+  },
+  {
+    "label": "clade-ruler-insert",
+    "input": {
+      "tree": "((C:5,B:5):4,(E:9,D:5):5,A:1);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      10,
+      15,
+      19,
+      0,
+      19
+    ]
+  },
+  {
+    "label": "clade-ruler-narrow",
+    "input": {
+      "tree": "((B:3,E:6):6,(C:4,A:8):5,D:5);",
+      "pairs": [
+        ["A", "B"],
+        ["A", "E"],
+        ["C", "D"],
+        ["E", "E"],
+        ["B", "D"]
+      ]
+    },
+    "expected": [
+      22,
+      25,
+      14,
+      0,
+      14
+    ]
+  }
+]

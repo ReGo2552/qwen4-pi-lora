@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' smoothing_desk-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "smoothing_desk.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "centered_stencil.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "normal_fit.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_smoothing_desk_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_smoothing_desk_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_smoothing_desk_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "smoothing_desk_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "centered_stencil.py",
+            "edits": [
+              {
+                "oldText": "        section=pairs[max(0,k-r):k+r]",
+                "newText": "        section=pairs[max(0,k-r):k+r+1]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "normal_fit.py",
+            "edits": [
+              {
+                "oldText": "                +[Fraction(sum(t**(i+1)*y for t,y in section))] for i in range(n)]",
+                "newText": "                +[Fraction(sum(t**i*y for t,y in section))] for i in range(n)]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_smoothing_desk_*.py\" -q && sh review-smoothing-desk.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "centered_stencil.py: Окно у центра включает дальнего правого соседа.\nnormal_fit.py: Вектор наблюдений строится для тех же степеней, что и матрица.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

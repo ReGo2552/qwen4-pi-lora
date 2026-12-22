@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0139",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "tangent-plate",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Project sky markers onto a planetarium’s gnomonic chart. Equatorial angles (longitude, latitude) are degrees. Form a local tangent frame with the celestial-east and north axes at center; divide east/north dot products by the forward dot product. Discard points on or behind the tangent horizon (depth <= 1e-10) as null. Rotate chart coordinates counterclockwise by turn degrees and round to six places. The origin remains at the requested center, even across the longitude seam. The batch API and existing CLI reports in tangent_plate-contract.md must remain compatible."
+}

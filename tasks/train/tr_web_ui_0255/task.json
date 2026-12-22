@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0255",
+  "category": "web",
+  "tags": [
+    "rotation-slip",
+    "repair_ui",
+    "clipboard"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Track our six court positions. A service win while our team is already serving does not rotate. When our team wins a rally while receiving, rotate so the player in position 2 moves to position 1, each following player advances and the old server moves to position 6. The initial server and every rally winner are OUR or AWAY. Report the player in position 1 after every rally. Keep an imprint of a result, including the pair of input strings. Compare calculated result values, not object identity; recomputing the same specimen must display equal."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0258",
+  "category": "web",
+  "tags": [
+    "dive-panel",
+    "repair_ui",
+    "shelf"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Remove the requested number of highest AND lowest judge cards by position in sorted order, not all equal-valued scores. Take the sum of the remaining tenths and multiply by the difficulty in tenths, dividing by 100. If no cards remain report void; otherwise show a two-decimal score. Store evaluated samples in independent L and R pockets. Both records survive reload; restoring a pocket reinstates that pocket's fields and computed view."
+}

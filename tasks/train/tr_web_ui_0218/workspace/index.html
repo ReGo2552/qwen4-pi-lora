@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./handed-fan.css">
+  <title>Handed cue fan</title>
+</head>
+<body>
+  <main id="handed-fan">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / handed-fan</span>
+        <h1>Handed cue fan</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Repair a stage cue fan. A cue is a signed slot number: negative addresses the left hand and positive the right. Zero is a rest. Read pairs of hand capacities L:R in cycle, one pair for each cue including rests. Report Lk or Rk if the slot is available, rest for zero and miss otherwise.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Indicated positions</label>
+          <textarea id="one" rows="2" spellcheck="false">-2 2 0 -3 1</textarea>
+          <label for="two">Open slots L:R</label>
+          <textarea id="two" rows="2" spellcheck="false">2:0 3:2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Pin / Swap</h2><div id="feature" data-module="handed-fan-comparison.mjs"></div></section>
+    <footer><span>Handed cue fan</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./handed-fan-desk.mjs"></script>
+</body>
+</html>

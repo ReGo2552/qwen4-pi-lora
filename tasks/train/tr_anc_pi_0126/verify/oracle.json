@@ -1,0 +1,254 @@
+[
+  {
+    "label": "tabstop-proof-private-opening",
+    "input": {
+      "snippet": "text draft$2 suffix ${2:draft} +  draft",
+      "values": {}
+    },
+    "expected": {
+      "text": "text draftdraft suffix draft +  draft",
+      "caret": 37,
+      "stops": [[2, [[10, 15], [23, 28]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-duet",
+    "input": {
+      "snippet": "text red$4 suffix ${4:red} + ${5:other} red",
+      "values": {"5": "file"}
+    },
+    "expected": {
+      "text": "text redred suffix red + file red",
+      "caret": 33,
+      "stops": [[4, [[8, 11], [19, 22]]], [5, [[25, 29]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-third-pass",
+    "input": {
+      "snippet": "text file$4 suffix ${4:file} + ${5:other}$0 file",
+      "values": {"5": "archive"}
+    },
+    "expected": {
+      "text": "text filefile suffix file + archive file",
+      "caret": 35,
+      "stops": [[4, [[9, 13], [21, 25]]], [5, [[28, 35]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-revised",
+    "input": {
+      "snippet": "text red$4 suffix ${4:red} + ${5:other}$0\\$ red",
+      "values": {}
+    },
+    "expected": {
+      "text": "text redred suffix red + other$ red",
+      "caret": 30,
+      "stops": [[4, [[8, 11], [19, 22]]], [5, [[25, 30]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-page-five",
+    "input": {
+      "snippet": "text blue$4 suffix ${4:blue} + ${5:other}$0\\$\\} blue",
+      "values": {"5": "archive"}
+    },
+    "expected": {
+      "text": "text blueblue suffix blue + archive$} blue",
+      "caret": 35,
+      "stops": [[4, [[9, 13], [21, 25]]], [5, [[28, 35]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-margin",
+    "input": {
+      "snippet": "text draft$4 suffix ${4:draft} + ${5:other}$0\\$\\} $5 draft",
+      "values": {"5": "red"}
+    },
+    "expected": {
+      "text": "text draftdraft suffix draft + red$} red draft",
+      "caret": 34,
+      "stops": [[4, [[10, 15], [23, 28]]], [5, [[31, 34], [37, 40]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-second-proof",
+    "input": {
+      "snippet": "text file$5 suffix ${5:file} +  file",
+      "values": {}
+    },
+    "expected": {
+      "text": "text filefile suffix file +  file",
+      "caret": 33,
+      "stops": [[5, [[9, 13], [21, 25]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-countercase",
+    "input": {
+      "snippet": "text red$1 suffix ${1:red} + ${2:other} red",
+      "values": {"2": "red"}
+    },
+    "expected": {
+      "text": "text redred suffix red + red red",
+      "caret": 32,
+      "stops": [[1, [[8, 11], [19, 22]]], [2, [[25, 28]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-return",
+    "input": {
+      "snippet": "text archive$3 suffix ${3:archive} + ${4:other}$0 archive",
+      "values": {"4": "file"}
+    },
+    "expected": {
+      "text": "text archivearchive suffix archive + file archive",
+      "caret": 41,
+      "stops": [[3, [[12, 19], [27, 34]]], [4, [[37, 41]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-corner",
+    "input": {
+      "snippet": "text red$5 suffix ${5:red} + ${6:other}$0\\$ red",
+      "values": {}
+    },
+    "expected": {
+      "text": "text redred suffix red + other$ red",
+      "caret": 30,
+      "stops": [[5, [[8, 11], [19, 22]]], [6, [[25, 30]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-archive",
+    "input": {
+      "snippet": "text archive$1 suffix ${1:archive} + ${2:other}$0\\$\\} archive",
+      "values": {"2": "file"}
+    },
+    "expected": {
+      "text": "text archivearchive suffix archive + file$} archive",
+      "caret": 41,
+      "stops": [[1, [[12, 19], [27, 34]]], [2, [[37, 41]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-transposed",
+    "input": {
+      "snippet": "text blue$5 suffix ${5:blue} + ${6:other}$0\\$\\} $6 blue",
+      "values": {"6": "archive"}
+    },
+    "expected": {
+      "text": "text blueblue suffix blue + archive$} archive blue",
+      "caret": 35,
+      "stops": [[5, [[9, 13], [21, 25]]], [6, [[28, 35], [38, 45]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-wide",
+    "input": {
+      "snippet": "text draft$5 suffix ${5:draft} +  draft",
+      "values": {}
+    },
+    "expected": {
+      "text": "text draftdraft suffix draft +  draft",
+      "caret": 37,
+      "stops": [[5, [[10, 15], [23, 28]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-insert",
+    "input": {
+      "snippet": "text draft$2 suffix ${2:draft} + ${3:other} draft",
+      "values": {"3": "file"}
+    },
+    "expected": {
+      "text": "text draftdraft suffix draft + file draft",
+      "caret": 41,
+      "stops": [[2, [[10, 15], [23, 28]]], [3, [[31, 35]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-narrow",
+    "input": {
+      "snippet": "text file$4 suffix ${4:file} + ${5:other}$0 file",
+      "values": {"5": "draft"}
+    },
+    "expected": {
+      "text": "text filefile suffix file + draft file",
+      "caret": 33,
+      "stops": [[4, [[9, 13], [21, 25]]], [5, [[28, 33]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-followup",
+    "input": {
+      "snippet": "text file$4 suffix ${4:file} + ${5:other}$0\\$ file",
+      "values": {}
+    },
+    "expected": {
+      "text": "text filefile suffix file + other$ file",
+      "caret": 33,
+      "stops": [[4, [[9, 13], [21, 25]]], [5, [[28, 33]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-backward",
+    "input": {
+      "snippet": "text blue$3 suffix ${3:blue} + ${4:other}$0\\$\\} blue",
+      "values": {"4": "archive"}
+    },
+    "expected": {
+      "text": "text blueblue suffix blue + archive$} blue",
+      "caret": 35,
+      "stops": [[3, [[9, 13], [21, 25]]], [4, [[28, 35]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-second-copy",
+    "input": {
+      "snippet": "text blue$3 suffix ${3:blue} + ${4:other}$0\\$\\} $4 blue",
+      "values": {"4": "red"}
+    },
+    "expected": {
+      "text": "text blueblue suffix blue + red$} red blue",
+      "caret": 31,
+      "stops": [[3, [[9, 13], [21, 25]]], [4, [[28, 31], [34, 37]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-alternate",
+    "input": {
+      "snippet": "text file$1 suffix ${1:file} +  file",
+      "values": {}
+    },
+    "expected": {
+      "text": "text filefile suffix file +  file",
+      "caret": 33,
+      "stops": [[1, [[9, 13], [21, 25]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-extended",
+    "input": {
+      "snippet": "text blue$4 suffix ${4:blue} + ${5:other} blue",
+      "values": {"5": "file"}
+    },
+    "expected": {
+      "text": "text blueblue suffix blue + file blue",
+      "caret": 37,
+      "stops": [[4, [[9, 13], [21, 25]]], [5, [[28, 32]]]]
+    }
+  },
+  {
+    "label": "tabstop-proof-private-recheck",
+    "input": {
+      "snippet": "text file$1 suffix ${1:file} + ${2:other}$0 file",
+      "values": {"2": "blue"}
+    },
+    "expected": {
+      "text": "text filefile suffix file + blue file",
+      "caret": 32,
+      "stops": [[1, [[9, 13], [21, 25]]], [2, [[28, 32]]]]
+    }
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_warp_take_up_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_warp_take_up.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_tsv_summary.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_warp_take_up.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/warp-take-up.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-warp-take-up.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_warp_take_up.go",
+            "edits": [
+              {
+                "oldText": "\t\tused += w\n",
+                "newText": "\t\tused += p\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_tsv_summary.go",
+            "edits": [
+              {
+                "oldText": "\tprev := \"\"\n\tfor _, item := range list {\n\t\tif item.Label == prev {\n\t\t\tcontinue\n\t\t}\n\t\tprev = item.Label\n",
+                "newText": "\tfor _, item := range list {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-warp-take-up.mjs",
+            "edits": [
+              {
+                "oldText": "  let loss=0;for(let i=0;i+1<ns.length;i+=2){let w=ns[i],p=ns[i+1];if(w>0)loss+=p-w}return loss+' mm / '+v+' permille';\n",
+                "newText": "  let loss=0;for(let i=0;i+1<ns.length;i+=2){let w=ns[i],p=ns[i+1];if(w>0&&p>=w)loss+=p-w}return loss+' mm / '+v+' permille';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/warp-take-up.mjs && node --check ui/visual-warp-take-up.mjs && node ui/warp-take-up.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_warp_take_up.go.\nОбновил book_tsv_summary.go и представление «Thread loss» в visual-warp-take-up.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

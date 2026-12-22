@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "list_ordinals_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_list_ordinals_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_list_ordinals.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_list_ordinals.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_list_ordinals.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn d, e\n\t}\n\tif d.Start == nil || *d.Start == 0 {\n\t\tx := 1\n\t\tif d.Reversed {\n",
+                "newText": "\t\treturn d, e\n\t}\n\tif d.Start == nil {\n\t\tx := 1\n\t\tif d.Reversed {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_list_ordinals.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\twalk(it.Child, label+\".\")\n\t\t\t}\n\t\t\tif it.Value != nil {\n\t\t\t\tn++\n\t\t\t} else {\n\t\t\t\tn += step\n\t\t\t}\n\t\t}\n\t}\n",
+                "newText": "\t\t\t\twalk(it.Child, label+\".\")\n\t\t\t}\n\t\t\tn += step\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_list_ordinals.go, analyze_list_ordinals.go.\nAn explicit zero start is preserved and reversed counters resume correctly after an item override.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

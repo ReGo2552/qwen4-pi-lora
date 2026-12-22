@@ -1,0 +1,83 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "market_row_sums_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "market_row_sums.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "market_row_sums.go",
+            "edits": [
+              {
+                "oldText": "    \t\tmirror := v\n\t\t\tif kind == \"skew-symmetric\" {\n\t\t\t\tmirror = v\n\t\t\t}\n\t\t\tsums[c] += mirror\n",
+                "newText": "\t\t\tmirror := v\n\t\t\tif kind == \"skew-symmetric\" {\n\t\t\t\tmirror = -v\n\t\t\t}\n\t\t\tsums[c] += mirror\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "market_row_sums.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "market_row_sums.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tmirror := v\n\t\t\tif kind == \"skew-symmetric\" {\n\t\t\t\tmirror = v\n\t\t\t}\n\t\t\tsums[c] += mirror\n",
+                "newText": "\t\t\tmirror := v\n\t\t\tif kind == \"skew-symmetric\" {\n\t\t\t\tmirror = -v\n\t\t\t}\n\t\t\tsums[c] += mirror\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: market_row_sums.go.\nКососимметричное отражение теперь меняет знак, не удваивая диагональ.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

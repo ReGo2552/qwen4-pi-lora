@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/doubletraces_report.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/replica.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn ErrCollision\n\t\t}\n\t\tfresh[ID{0, key.No}] = e\n\t}\n\tfor id, e := range fresh {\n",
+                "newText": "\t\t\treturn ErrCollision\n\t\t}\n\t\tfresh[key] = e\n\t}\n\tfor id, e := range fresh {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/doubletraces_report.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, e := range rows {\n\t\tp, ok := seen[e.Lane]\n\t\tif ok && p.who == e.Writer {\n\t\t\tout[e.Lane] += abs(e.Value - p.v)\n\t\t}\n",
+                "newText": "\tfor _, e := range rows {\n\t\tp, ok := seen[e.Lane]\n\t\tif ok && p.who != e.Writer {\n\t\t\tout[e.Lane] += abs(e.Value - p.v)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены replica.go, doubletraces_report.go.\nВосстановлены согласованное слияние записей и расчёт отчёта по событиям.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

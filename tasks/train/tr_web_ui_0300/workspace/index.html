@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./ink-ceiling.css">
+  <title>Лимит красочного слоя</title>
+</head>
+<body>
+  <main id="ink-ceiling">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / ink-ceiling</span>
+        <h1>Лимит красочного слоя</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В пробе CMYK не превышай общую сумму покрытий. Сохрани чёрный до min(K,limit); на C,M,Y остаётся limit−black. Если сумма этих трёх больше остатка, умножь каждую на одинаковый коэффициент, иначе оставь как есть. Проценты неотрицательны. Для каждой плашки напечатай четыре покрытия через запятую с одной дробной цифрой, плашки раздели /.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Плашки C,M,Y,K</label>
+          <textarea id="one" rows="2" spellcheck="false">60,20,20,40 10,20,10,5</textarea>
+          <label for="two">Предельная сумма процентов</label>
+          <textarea id="two" rows="2" spellcheck="false">90</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Two sockets and transferable sample</h2><div id="feature" data-module="ink-ceiling-pinboard.mjs"><div class="slots"><div data-socket="0"><button data-do="save0">Save A</button><button data-do="use0">Use A</button></div>
+<div data-socket="1"><button data-do="save1">Save B</button><button data-do="use1">Use B</button></div></div>
+<button data-do="exchange">Move</button></div></section>
+    <footer><span>Лимит красочного слоя</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./ink-ceiling-desk.mjs"></script>
+</body>
+</html>

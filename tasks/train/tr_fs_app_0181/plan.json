@@ -1,0 +1,152 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_meridian_catalog_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_meridian_catalog.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_event_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_meridian_catalog.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/meridian-catalog.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-meridian-catalog.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run Example ./...",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_meridian_catalog.go",
+            "edits": [
+              {
+                "oldText": "\t\tif wait < 0 {\n",
+                "newText": "\t\tif wait == 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "serve_meridian_catalog.go",
+            "edits": [
+              {
+                "oldText": "\t\tif r.Header.Get(\"Last-Event-ID\") == \"\" {\n\t\t\treturn\n\t\t}\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-meridian-catalog.mjs",
+            "edits": [
+              {
+                "oldText": "  if(v<0)return 'No transit';const t=ns[0]*60+ns[1]+v;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');\n",
+                "newText": "  if(v<0)return 'No transit';const t=(ns[0]*60+ns[1]+v)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/meridian-catalog.mjs && node --check ui/visual-meridian-catalog.mjs && node ui/meridian-catalog.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_meridian_catalog.go.\nОбновил serve_meridian_catalog.go и представление «Clock at transit» в visual-meridian-catalog.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

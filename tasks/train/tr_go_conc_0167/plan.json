@@ -1,0 +1,116 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_fontstacks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\tpending = pending[:0]\n\t\tfor i, e := range b.Links {\n\t\t\tif dirty[e.Left] && dirty[e.Right] {\n\t\t\t\tpending = append(pending, i)\n\t\t\t}\n",
+                "newText": "\t\tpending = pending[:0]\n\t\tfor i, e := range b.Links {\n\t\t\tif dirty[e.Left] || dirty[e.Right] {\n\t\t\t\tpending = append(pending, i)\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_fontstacks.go",
+            "edits": [
+              {
+                "oldText": "\ts := k % 4\n\trot := ((a << s) | (a >> (4 - s))) & 15\n\treturn pop(rot|b) <= n%5\n}\n",
+                "newText": "\ts := k % 4\n\trot := ((a << s) | (a >> (4 - s))) & 15\n\treturn pop(rot^b) <= n%5\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed resolve.go, relation_fontstacks.go.\nThe dispatch loop now settles every supported code and honours the directed rule.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

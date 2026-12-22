@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./quatro-tags.css">
+  <title>Quarto trait line</title>
+</head>
+<body>
+  <main id="quatro-tags">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / quatro-tags</span>
+        <h1>Quarto trait line</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>A Quarto line uses four DISTINCT pieces selected by zero-based position. For each bit position shared by all four (all zero or all one), display index=value in order. If any selected position repeats or is missing, display invalid; if nothing matches, display dash. Preserve leading zeroes in pieces.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Binary trait pieces</label>
+          <textarea id="one" rows="2" spellcheck="false">0101 0111 0100 0110</textarea>
+          <label for="two">Positions of four pieces</label>
+          <textarea id="two" rows="2" spellcheck="false">0 1 2 3</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Trait pick order</h2><div id="feature" data-module="quatro-tags-trait-picker.mjs"></div></section>
+    <footer><span>Quarto trait line</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./quatro-tags-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' chart_recognizer-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "chart_recognizer.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "grammar_productions.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "earley_columns.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_chart_recognizer_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_chart_recognizer_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_chart_recognizer_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "chart_recognizer_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "grammar_productions.py",
+            "edits": [
+              {
+                "oldText": "    grammar  =  {name:[tuple(rhs) for rhs in variants if rhs] for name,variants in request[\"rules\"].items()}",
+                "newText": "    grammar = {name:[tuple(rhs) for rhs in variants] for name,variants in request[\"rules\"].items()}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "grammar_productions.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "grammar_productions.py",
+            "edits": [
+              {
+                "oldText": "    grammar = {name:[tuple(rhs) for rhs in variants if rhs] for name,variants in request[\"rules\"].items()}",
+                "newText": "    grammar = {name:[tuple(rhs) for rhs in variants] for name,variants in request[\"rules\"].items()}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "earley_columns.py",
+            "edits": [
+              {
+                "oldText": "                col.update(more)\n                break",
+                "newText": "                col.update(more)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_chart_recognizer_*.py\" -q && sh review-chart-recognizer.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "grammar_productions.py: Пустые продукции сохраняются при построении грамматики.\nearley_columns.py: Каждая колонка замыкается до сканирования следующего символа.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

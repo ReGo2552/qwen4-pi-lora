@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0275",
+  "category": "web",
+  "tags": [
+    "quatro-tags",
+    "build_component",
+    "trait-picker"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "A Quarto line uses four DISTINCT pieces selected by zero-based position. For each bit position shared by all four (all zero or all one), display index=value in order. If any selected position repeats or is missing, display invalid; if nothing matches, display dash. Preserve leading zeroes in pieces. Build a four-piece selector. Repeat click removes a piece. Apply is enabled exactly at four distinct picks and sends their indices in pick order. Build the missing quatro-tags-trait-picker.mjs component for the empty section and connect it."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0159",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "cell-displays",
+    "jq",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Обнови экспорт блокнота по потоку ячеек. Каждая команда show,id,text создаёт вывод с display_id; text добавляет вывод без ID. update,id,text обновляет все ещё видимые выводы с этим ID по ВСЕМ ячейкам и сам ничего не добавляет. clear,false очищает сразу; clear,true ждёт следующего show/text ТОЛЬКО в этой ячейке, update не осуществляет отложенную очистку. Верни массив видимых строк каждой ячейки; пустые ячейки сохраняются. Сохрани совместимость с CLI из using-cell-displays.md."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0251",
+  "category": "go",
+  "tags": [
+    "area_rectangles",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the print stylesheet linter for CSS grid-template-areas. Rows are whitespace-separated cell names, one physical line per row. One or more dots in a cell make the unnamed slot; all other names use ASCII letters, digits, underscore or dash. The grid must be nonempty and rectangular. Every named area must occupy its complete bounding rectangle, not merely have matching start and end corners. Return lexical name order with zero-based row,column and height x width, separated by semicolons. Omit unnamed cells."
+}

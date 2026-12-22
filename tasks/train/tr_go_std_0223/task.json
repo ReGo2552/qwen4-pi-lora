@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0223",
+  "category": "go",
+  "tags": [
+    "launcher_split",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the offline launcher-card parser (it never starts a process). A card is one shebang line. For a direct interpreter path return a JSON argv of that path and at most one optional argument containing the rest verbatim after trimming. For /usr/bin/env require -S, then tokenize the remainder with spaces/tabs, single/double quotes, backslash outside single quotes, and empty quoted words. Reject unclosed quotes, dangling escapes, or an empty command. Do not expand variables, globs or shell expressions."
+}

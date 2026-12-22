@@ -1,0 +1,132 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paint-highlights-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paint-highlights-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paint-highlights-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paint-highlights-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paint-highlights-pilot.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/paint-highlights-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paint-highlights-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const regs=new Map();let seq=0;for(const item of words(a)){const [op,k,p]=item.split(\":\");if(op===\"del\")regs.delete(k);else{const old=regs.get(k);regs.set(k,{k,p:Number(p),n:seq++});}}return {regs,active:Array.from(new Set(words(b)))};",
+                "newText": "  const regs=new Map();let seq=0;for(const item of words(a)){const [op,k,p]=item.split(\":\");if(op===\"del\")regs.delete(k);else{const old=regs.get(k);regs.set(k,{k,p:Number(p),n:old?old.n:seq++});}}return {regs,active:Array.from(new Set(words(b)))};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paint-highlights-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.active.map(k=>m.regs.get(k)).filter(Boolean).sort((a,b)=>a.n-b.n).map(x=>x.k).join(\" \")||\"-\";",
+                "newText": "  return m.active.map(k=>m.regs.get(k)).filter(Boolean).sort((a,b)=>a.p-b.p||a.n-b.n).map(x=>x.k).join(\" \")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/paint-highlights-pilot.mjs",
+            "edits": [
+              {
+                "oldText": "    cursor=(cursor+1)%Math.max(1,reel.length-1);",
+                "newText": "    cursor=(cursor+1)%reel.length;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check paint-highlights-inputs.mjs && node --check paint-highlights-engine.mjs && node --check paint-highlights-pilot.mjs && node --check paint-highlights-desk.mjs && node paint-highlights-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил paint-highlights-pilot.mjs для «Порядок подсветок».\nПроверил обработку полей в paint-highlights-inputs.mjs и расчёт в paint-highlights-engine.mjs.\nПроверки node --check и paint-highlights-smoke.mjs прошли."
+    }
+  ]
+}

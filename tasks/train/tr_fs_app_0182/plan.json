@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_sunspot_index_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_sunspot_index.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_paired_offset.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_sunspot_index.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/sunspot-index.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-sunspot-index.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_sunspot_index.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tgroups[g] += n\n",
+                "newText": "\t\t\tgroups[g] = n\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_paired_offset.go",
+            "edits": [
+              {
+                "oldText": "\tif value < 0 {\n\t\tvalue = -value\n\t}\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-sunspot-index.mjs",
+            "edits": [
+              {
+                "oldText": "  const groups=new Set();for(const t of source.trim().split(/[\\s/]+/)){const [name,n]=t.split(':');if(!name||!/^\\d+$/.test(n??''))continue;if(Number(n)===0)groups.add(name);else groups.add(name)}return groups.size+' groups / '+(v-10*groups.size)+' spots';\n",
+                "newText": "  const groups=new Set();for(const t of source.trim().split(/[\\s/]+/)){const [name,n]=t.split(':');if(!name||!/^\\d+$/.test(n??''))continue;if(Number(n)===0)groups.delete(name);else groups.add(name)}return groups.size+' groups / '+(v-10*groups.size)+' spots';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/sunspot-index.mjs && node --check ui/visual-sunspot-index.mjs && node ui/sunspot-index.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_sunspot_index.go.\nОбновил book_paired_offset.go и представление «Groups / spots» в visual-sunspot-index.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

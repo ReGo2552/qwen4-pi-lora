@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0183",
+  "category": "fullstack",
+  "tags": [
+    "seeing-width",
+    "stamp-copy",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Seeing profile width. An isolated star profile is given as integer intensities in adjacent detector columns. Define background as the lesser endpoint. Threshold is halfway from that background to the peak. Return the length of the CONTIGUOUS interval containing the leftmost peak with intensity at least threshold; do not include a detached bright island. A flat trace has width zero. Compare doubled values without rounding. Duplicate last appends a copy of the most recent reading for the selected label under a new ticket, even if other labels were captured later. Do nothing for an absent label. The \"Positive variation\" readout must show the sum of only positive differences between successive tickets. Keep labels, tickets, the embedded page and endpoint /desk/seeing-width. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. Show the first and last column of the selected contiguous half-height interval as left..right, with zero-based endpoints. A flat trace displays Flat. The ticket selector and the row buttons must select the same inspection card."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0201",
+  "category": "go",
+  "tags": [
+    "color_layers",
+    "stdlib",
+    "multifile",
+    "recovery"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь разворачивание слоёв цветного глифа из упрощённой таблицы COLR/CPAL. Palette содержит восьмизначные hex BGRA; Foreground — восьмизначный RGBA, индекс палитры 65535 означает именно его. Слои [glyphID,paletteIndex] упорядочены снизу вверх, одну и ту же форму с разными цветами не склеивай. Переводи BGRA в lowercase RGBA, фон не переставляй. Верни ID:#rrggbbaa для каждого непустого слоя через пробел; слой с alpha=00 пропускается даже у foreground. Не принимай нарушенные индексы/цвета (проверяй и неиспользованные цвета)."
+}

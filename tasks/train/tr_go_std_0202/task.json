@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0202",
+  "category": "go",
+  "tags": [
+    "indirect_nodes",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the split Info node locator. Each Parts entry has a unique Name, increasing logical byte Base, Preamble text and Body. The directory uses logical offsets in concatenated bodies and does not count preamble bytes. A tag [logical offset] resolves only at the start of a body record: one unit-separator byte (0x1f), newline, title, newline. Report filename@physicalOffset=title (one line per requested tag); physical offsets include that part’s UTF-8 preamble. Gaps are invalid, as are empty titles, tags into a record and overlaps. An offset on a part boundary belongs to the new part. Do not fetch any files."
+}

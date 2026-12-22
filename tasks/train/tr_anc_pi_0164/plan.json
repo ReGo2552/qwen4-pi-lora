@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-offset-gaps.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "spaced_keyframes.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sample_side.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_offset_gaps.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "offset_gaps_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "spaced_keyframes.mjs",
+            "edits": [
+              {
+                "oldText": "      offsets[k]=offsets[i]+(offsets[j]-offsets[i])*(k-i)/(j-i+1);",
+                "newText": "      offsets[k]=offsets[i]+(offsets[j]-offsets[i])*(k-i)/(j-i);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sample_side.mjs",
+            "edits": [
+              {
+                "oldText": "    while(i+1<offsets.length && offsets[i+1]<q)i++;\n    if(offsets[i]===q)return values[i];",
+                "newText": "    while(i+1<offsets.length && offsets[i+1]<=q)i++;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check spaced_keyframes.mjs && node --check sample_side.mjs && node --check offset_gaps.mjs && sh smoke-offset-gaps.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "spaced_keyframes.mjs: Пустые offset равномерно распределяются между явными якорями.\nsample_side.mjs: На повторном offset выбран последний кадр группы.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

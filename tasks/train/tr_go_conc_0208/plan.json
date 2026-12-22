@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rubricclip_report.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/replica.go",
+            "edits": [
+              {
+                "oldText": "\tr.mu.RLock()\n\tdefer r.mu.RUnlock()\n\te, ok := r.records[ID{k.Writer + 1, k.No}]\n\treturn e, ok\n}\n",
+                "newText": "\tr.mu.RLock()\n\tdefer r.mu.RUnlock()\n\te, ok := r.records[k]\n\treturn e, ok\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rubricclip_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tmasks[e.Writer] |= 1 << e.Lane\n\t\tcase 1:\n\t\t\tmasks[e.Writer] ^= 1 << e.Lane\n\t\tcase 2:\n\t\t\tfor i := 0; i < 4; i++ {\n",
+                "newText": "\t\t\tmasks[e.Writer] |= 1 << e.Lane\n\t\tcase 1:\n\t\t\tmasks[e.Writer] &^= 1 << e.Lane\n\t\tcase 2:\n\t\t\tfor i := 0; i < 4; i++ {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены replica.go, rubricclip_report.go.\nВосстановлены согласованное слияние записей и расчёт отчёта по событиям.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

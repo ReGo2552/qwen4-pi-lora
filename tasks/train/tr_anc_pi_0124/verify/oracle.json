@@ -1,0 +1,310 @@
+[
+  {
+    "label": "territory-proof-private-opening",
+    "input": {
+      "rows": ["OOO...", ".XX.O.", "X..XX.", "..O.X.", "...X..", "...X.."],
+      "dead": [[0, 1], [1, 2], [3, 4]],
+      "komi2": 5
+    },
+    "expected": {
+      "rows": ["......", "....O.", "X.....", "..O...", "...X..", "...X.."],
+      "area": {"X": 3, "O": 2},
+      "neutral": 31,
+      "margin2": -3
+    }
+  },
+  {
+    "label": "territory-proof-private-duet",
+    "input": {
+      "rows": ["XO..OO", ".XX.O.", "..O.X.", "...X..", "XO..OO"],
+      "dead": [],
+      "komi2": 8
+    },
+    "expected": {
+      "rows": ["XO..OO", ".XX.O.", "..O.X.", "...X..", "XO..OO"],
+      "area": {"X": 6, "O": 8},
+      "neutral": 16,
+      "margin2": -12
+    }
+  },
+  {
+    "label": "territory-proof-private-third-pass",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[0, 4], [1, 0], [1, 3]],
+      "komi2": 7
+    },
+    "expected": {
+      "rows": ["......", "....O.", "......", "...OOO", "OOO..."],
+      "area": {"X": 0, "O": 30},
+      "neutral": 0,
+      "margin2": -67
+    }
+  },
+  {
+    "label": "territory-proof-private-revised",
+    "input": {
+      "rows": ["OOO...", "XO..OO", "OOO...", "XO..OO", "OOO..."],
+      "dead": [],
+      "komi2": 1
+    },
+    "expected": {
+      "rows": ["OOO...", "XO..OO", "OOO...", "XO..OO", "OOO..."],
+      "area": {"X": 2, "O": 28},
+      "neutral": 0,
+      "margin2": -53
+    }
+  },
+  {
+    "label": "territory-proof-private-page-five",
+    "input": {
+      "rows": ["XO..OO", "..O.X.", "...X..", "...X..", "OOO..."],
+      "dead": [[0, 1], [0, 5]],
+      "komi2": 6
+    },
+    "expected": {
+      "rows": ["X.....", "..O.X.", "...X..", "...X..", "OOO..."],
+      "area": {"X": 4, "O": 4},
+      "neutral": 22,
+      "margin2": -6
+    }
+  },
+  {
+    "label": "territory-proof-private-margin",
+    "input": {
+      "rows": ["..O.X.", "X..XX.", "OOO...", "...X..", ".XX.O."],
+      "dead": [[0, 2]],
+      "komi2": 1
+    },
+    "expected": {
+      "rows": ["....X.", "X..XX.", "OOO...", "...X..", ".XX.O."],
+      "area": {"X": 7, "O": 4},
+      "neutral": 19,
+      "margin2": 5
+    }
+  },
+  {
+    "label": "territory-proof-private-second-proof",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[0, 1], [0, 3], [1, 0], [3, 5]],
+      "komi2": 0
+    },
+    "expected": {
+      "rows": ["......", "....O.", "......", "......", "OOO..."],
+      "area": {"X": 0, "O": 30},
+      "neutral": 0,
+      "margin2": -60
+    }
+  },
+  {
+    "label": "territory-proof-private-countercase",
+    "input": {
+      "rows": ["XO..OO", "...X..", "X..XX.", "...X..", ".XX.O.", "..O.X.", "OOO..."],
+      "dead": [[1, 3], [2, 4], [5, 2]],
+      "komi2": 8
+    },
+    "expected": {
+      "rows": ["XO..OO", "......", "X.....", "......", ".XX.O.", "....X.", "......"],
+      "area": {"X": 5, "O": 4},
+      "neutral": 33,
+      "margin2": -6
+    }
+  },
+  {
+    "label": "territory-proof-private-return",
+    "input": {
+      "rows": [".XX.O.", "..O.X.", ".XX.O.", "XO..OO", "..O.X.", "XO..OO"],
+      "dead": [[4, 4]],
+      "komi2": 4
+    },
+    "expected": {
+      "rows": [".XX.O.", "..O.X.", ".XX.O.", "XO..OO", "..O...", "XO..OO"],
+      "area": {"X": 7, "O": 10},
+      "neutral": 19,
+      "margin2": -10
+    }
+  },
+  {
+    "label": "territory-proof-private-corner",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[0, 2], [0, 4], [1, 4], [4, 0]],
+      "komi2": 4
+    },
+    "expected": {
+      "rows": ["......", "......", "......", "...OOO", "......"],
+      "area": {"X": 0, "O": 30},
+      "neutral": 0,
+      "margin2": -64
+    }
+  },
+  {
+    "label": "territory-proof-private-archive",
+    "input": {
+      "rows": ["X..XX.", "...X..", ".XX.O.", "OOO...", "X..XX.", "X..XX."],
+      "dead": [[3, 0]],
+      "komi2": 9
+    },
+    "expected": {
+      "rows": ["X..XX.", "...X..", ".XX.O.", "......", "X..XX.", "X..XX."],
+      "area": {"X": 12, "O": 1},
+      "neutral": 23,
+      "margin2": 13
+    }
+  },
+  {
+    "label": "territory-proof-private-transposed",
+    "input": {
+      "rows": [".XX.O.", "XO..OO", "OOO...", "OOO...", "..O.X.", "XO..OO"],
+      "dead": [],
+      "komi2": 1
+    },
+    "expected": {
+      "rows": [".XX.O.", "XO..OO", "OOO...", "OOO...", "..O.X.", "XO..OO"],
+      "area": {"X": 6, "O": 15},
+      "neutral": 15,
+      "margin2": -19
+    }
+  },
+  {
+    "label": "territory-proof-private-wide",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[0, 5], [2, 1]],
+      "komi2": 8
+    },
+    "expected": {
+      "rows": ["......", "....O.", "......", "...OOO", "OOO..."],
+      "area": {"X": 0, "O": 30},
+      "neutral": 0,
+      "margin2": -68
+    }
+  },
+  {
+    "label": "territory-proof-private-insert",
+    "input": {
+      "rows": ["OOO...", "...X..", "XO..OO", ".XX.O.", "..O.X."],
+      "dead": [[0, 2], [4, 4]],
+      "komi2": 10
+    },
+    "expected": {
+      "rows": ["......", "...X..", "XO..OO", ".XX.O.", "..O..."],
+      "area": {"X": 4, "O": 5},
+      "neutral": 21,
+      "margin2": -12
+    }
+  },
+  {
+    "label": "territory-proof-private-narrow",
+    "input": {
+      "rows": ["X..XX.", ".XX.O.", "..O.X.", "...X..", "OOO...", "XO..OO", "OOO..."],
+      "dead": [],
+      "komi2": 4
+    },
+    "expected": {
+      "rows": ["X..XX.", ".XX.O.", "..O.X.", "...X..", "OOO...", "XO..OO", "OOO..."],
+      "area": {"X": 10, "O": 11},
+      "neutral": 21,
+      "margin2": -6
+    }
+  },
+  {
+    "label": "territory-proof-private-followup",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[0, 2], [3, 3], [4, 1]],
+      "komi2": 1
+    },
+    "expected": {
+      "rows": ["......", "....O.", "......", "......", "......"],
+      "area": {"X": 0, "O": 30},
+      "neutral": 0,
+      "margin2": -61
+    }
+  },
+  {
+    "label": "territory-proof-private-backward",
+    "input": {
+      "rows": ["XO..OO", "XO..OO", "..O.X.", "XO..OO", ".XX.O.", "X..XX.", "XO..OO"],
+      "dead": [[0, 5], [1, 0], [3, 5], [4, 1], [5, 0]],
+      "komi2": 1
+    },
+    "expected": {
+      "rows": [".O....", ".O....", "..O.X.", "XO....", "......", "...XX.", ".O..OO"],
+      "area": {"X": 4, "O": 7},
+      "neutral": 31,
+      "margin2": -7
+    }
+  },
+  {
+    "label": "territory-proof-private-second-copy",
+    "input": {
+      "rows": ["..O.X.", "..O.X.", ".XX.O.", "X..XX.", "..O.X.", "XO..OO"],
+      "dead": [[2, 4]],
+      "komi2": 10
+    },
+    "expected": {
+      "rows": ["..O.X.", "..O.X.", ".XX...", "X..XX.", "..O.X.", "XO..OO"],
+      "area": {"X": 9, "O": 6},
+      "neutral": 21,
+      "margin2": -4
+    }
+  },
+  {
+    "label": "territory-proof-private-alternate",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[0, 5], [2, 1]],
+      "komi2": 5
+    },
+    "expected": {
+      "rows": ["......", "....O.", "......", "...OOO", "OOO..."],
+      "area": {"X": 0, "O": 30},
+      "neutral": 0,
+      "margin2": -65
+    }
+  },
+  {
+    "label": "territory-proof-private-extended",
+    "input": {
+      "rows": [".XX.O.", "X..XX.", "..O.X.", "..O.X.", "...X..", "..O.X."],
+      "dead": [[1, 4]],
+      "komi2": 2
+    },
+    "expected": {
+      "rows": [".XX.O.", "X.....", "..O...", "..O...", "...X..", "..O.X."],
+      "area": {"X": 6, "O": 4},
+      "neutral": 26,
+      "margin2": 2
+    }
+  },
+  {
+    "label": "territory-proof-private-recheck",
+    "input": {
+      "rows": ["XO..OO", "XO..OO", "OOO...", ".XX.O.", "...X..", "..O.X.", "XO..OO"],
+      "dead": [[6, 0]],
+      "komi2": 2
+    },
+    "expected": {
+      "rows": ["XO..OO", "XO..OO", "OOO...", ".XX.O.", "...X..", "..O.X.", ".O..OO"],
+      "area": {"X": 6, "O": 14},
+      "neutral": 22,
+      "margin2": -18
+    }
+  },
+  {
+    "label": "territory-proof-private-paired",
+    "input": {
+      "rows": ["XXXXXX", "X..XOX", "XXXXXX", "...OOO", "OOO..."],
+      "dead": [[1, 3], [1, 4], [3, 5], [4, 2]],
+      "komi2": 9
+    },
+    "expected": {
+      "rows": ["......", "......", "......", "......", "......"],
+      "area": {"X": 0, "O": 0},
+      "neutral": 30,
+      "margin2": -9
+    }
+  }
+]

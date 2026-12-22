@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/preferred-column-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/preferred-column-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/preferred-column-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/preferred-column-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/preferred-column-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/preferred-column-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const lines=a.split(\"/\"),[col,...keys]=words(b);return {lines,goal:0,keys};",
+                "newText": "  const lines=a.split(\"/\"),[col,...keys]=words(b);return {lines,goal:Math.min(lines[0].length,Math.max(0,+col)),keys};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/preferred-column-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  let r=0,p=m.goal,target=p;const out=[];for(const k of m.keys){if(k===\"D\"||k===\"U\"){r=Math.min(m.lines.length-1,Math.max(0,r+(k===\"D\"?1:-1)));p=Math.min(target,m.lines[r].length);target=p;}else{p=Math.min(m.lines[r].length,Math.max(0,p+(k===\"R\"?1:-1)));target=p;}out.push(r+\":\"+p);}return out.join(\" \");",
+                "newText": "  let r=0,p=m.goal,target=p;const out=[];for(const k of m.keys){if(k===\"D\"||k===\"U\"){r=Math.min(m.lines.length-1,Math.max(0,r+(k===\"D\"?1:-1)));p=Math.min(target,m.lines[r].length);void 0;}else{p=Math.min(m.lines[r].length,Math.max(0,p+(k===\"R\"?1:-1)));target=p;}out.push(r+\":\"+p);}return out.join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/preferred-column-caret-pad.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button data-do=\\\"pad\\\" aria-label=\\\"Caret pad\\\">↔</button><output data-position></output>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const pad=action('pad'),position=part.querySelector('[data-position]');\n  const keys={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'};\n  pad.onkeydown=e=>{\n   const s=work.snapshot(),moves=s.b.trim().split(/\\s+/);\n   if(e.key==='Home')moves.splice(1);else if(Object.hasOwn(keys,e.key))moves.push(keys[e.key]);else return;\n   e.preventDefault();work.restore({...s,b:moves.join(' ')});\n  };\n  function show(){position.value=work.snapshot().answer.trim().split(/\\s+/).at(-1)||'0:'+work.snapshot().b.trim().split(/\\s+/)[0];}\n  work.subscribe(show);show();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/preferred-column-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './preferred-column-caret-pad.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check preferred-column-inputs.mjs && node --check preferred-column-engine.mjs && node --check preferred-column-caret-pad.mjs && node --check preferred-column-desk.mjs && node preferred-column-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил preferred-column-caret-pad.mjs для «Вертикальный курсор».\nПроверил обработку полей в preferred-column-inputs.mjs и расчёт в preferred-column-engine.mjs.\nПроверки node --check и preferred-column-smoke.mjs прошли."
+    }
+  ]
+}

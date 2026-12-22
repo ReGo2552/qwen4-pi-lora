@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./dormie-card.css">
+  <title>Карточка матча на лунках</title>
+</head>
+<body>
+  <main id="dormie-card">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / dormie-card</span>
+        <h1>Карточка матча на лунках</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В матчевой мини-игре лунку берёт игрок, затративший меньше ударов; ничья не меняет перевес. Матч завершается, когда модуль перевеса СТРОГО больше числа оставшихся лунок, либо лунки закончились. После этого результаты не учитывай. Напечатай сыграно:перевесА:статус (live, A, B или draw).</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Число лунок</label>
+          <textarea id="one" rows="2" spellcheck="false">4</textarea>
+          <label for="two">Удары A:B по лункам</label>
+          <textarea id="two" rows="2" spellcheck="false">2:10 3:6 6:2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Stamp / Back / Forward</h2><div id="feature" data-module="dormie-card-stages.mjs"><button data-do="stamp">Stamp</button><button data-do="back">Back</button>
+<button data-do="forward">Forward</button><output data-revision></output></div></section>
+    <footer><span>Карточка матча на лунках</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./dormie-card-desk.mjs"></script>
+</body>
+</html>

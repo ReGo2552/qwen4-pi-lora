@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0179",
+  "category": "go",
+  "tags": [
+    "cribbage_core",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the rank-only part of a cribbage hand scorer (no flush or nobs). Input has exactly five ranks, A 2..9 T J Q K; treat 10 as T and accept lowercase. Reject more than four of one rank. Report points as fifteens=N pairs=N runs=N. Each subset summing to fifteen by pip value earns two points, each pair two. Only maximal-length rank runs count, with multiplicity per distinct physical card. Ace is low; face ranks are distinct but all worth ten pips."
+}

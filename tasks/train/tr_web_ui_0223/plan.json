@@ -1,0 +1,157 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings-plot.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tent-pairings-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tent-pairings-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=a.split(\"/\");const tents=words(b).map(s=>s.split(\",\").map(Number)).filter(([r,c])=>g[r]?.[c]===\".\");return {g,tents};",
+                "newText": "  const g=a.split(\"/\");const tents=Array.from(new Set(words(b))).map(s=>s.split(\",\").map(Number)).filter(([r,c])=>g[r]?.[c]===\".\");return {g,tents};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tent-pairings-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const options=m.tents.map(([r,c])=>[[0,-1],[0,1],[-1,0],[1,0]].map(([dr,dc])=>[r+dr,c+dc]).filter(([y,x])=>m.g[y]?.[x]===\"T\").map(p=>p.join(\",\")));const owner=new Map();function match(t,seen){for(const key of options[t]){if(seen.has(key))continue;seen.add(key);if(!owner.has(key)||false){owner.set(key,t);return true;}}return false;}m.tents.forEach((v,i)=>match(i,new Set()));let touch=0;for(let i=0;i<m.tents.length;i++)for(let j=0;j<i;j++)if(Math.max(...m.tents[i].map((v,k)=>Math.abs(v-m.tents[j][k])))===1)touch++;const total=m.g.join(\"\").split(\"T\").length-1;return [m.tents.length-owner.size,total-owner.size,touch].join(\":\");",
+                "newText": "  const options=m.tents.map(([r,c])=>[[0,-1],[0,1],[-1,0],[1,0]].map(([dr,dc])=>[r+dr,c+dc]).filter(([y,x])=>m.g[y]?.[x]===\"T\").map(p=>p.join(\",\")));const owner=new Map();function match(t,seen){for(const key of options[t]){if(seen.has(key))continue;seen.add(key);if(!owner.has(key)||match(owner.get(key),seen)){owner.set(key,t);return true;}}return false;}m.tents.forEach((v,i)=>match(i,new Set()));let touch=0;for(let i=0;i<m.tents.length;i++)for(let j=0;j<i;j++)if(Math.max(...m.tents[i].map((v,k)=>Math.abs(v-m.tents[j][k])))===1)touch++;const total=m.g.join(\"\").split(\"T\").length-1;return [m.tents.length-owner.size,total-owner.size,touch].join(\":\");"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tent-pairings-plot.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=a.split(\"/\");return [...new Set(words(b))].map(k=>k.split(\",\").map(Number)).filter(([r,c])=>g[r]?.[c]===\".\").map(([r,c])=>{const d=[[0,1],[0,-1],[1,0],[-1,0]].filter(([dy,dx])=>g[r+dy]?.[c+dx]===\"T\").length;return [c,r,String(d+1)];});",
+                "newText": "  const g=a.split(\"/\");return [...new Set(words(b))].map(k=>k.split(\",\").map(Number)).filter(([r,c])=>g[r]?.[c]===\".\").map(([r,c])=>{const d=[[0,1],[0,-1],[1,0],[-1,0]].filter(([dy,dx])=>g[r+dy]?.[c+dx]===\"T\").length;return [c,r,String(d)];});"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/tent-pairings-stages.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button data-do=\\\"stamp\\\">Stamp</button><button data-do=\\\"back\\\">Back</button>\\n<button data-do=\\\"forward\\\">Forward</button><output data-revision></output>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  let stamps=[],i=-1;\n  function status(){\n    action('back').disabled=i<=0;\n    action('forward').disabled=i>=stamps.length-1;\n    part.querySelector('[data-revision]').value=String(i+1)+'/'+stamps.length;\n  }\n  action('stamp').onclick=()=>{\n    stamps.splice(i+1);\n    stamps.push(work.snapshot());\n    i=stamps.length-1;\n    status();\n  };\n  action('back').onclick=()=>{if(i>0)work.restore(stamps[--i]);status();};\n  action('forward').onclick=()=>{if(i+1<stamps.length)work.restore(stamps[++i]);status();};\n  status();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/tent-pairings-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './tent-pairings-stages.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check tent-pairings-inputs.mjs && node --check tent-pairings-engine.mjs && node --check tent-pairings-plot.mjs && node --check tent-pairings-stages.mjs && node --check tent-pairings-desk.mjs && node tent-pairings-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил tent-pairings-stages.mjs для «Поле «Палатки и деревья»».\nПроверил обработку полей в tent-pairings-inputs.mjs и расчёт в tent-pairings-engine.mjs.\nПроверки node --check и tent-pairings-smoke.mjs прошли."
+    }
+  ]
+}

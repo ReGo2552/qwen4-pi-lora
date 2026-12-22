@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./pixel-aspect.css">
+  <title>Квадратный пиксель</title>
+</head>
+<body>
+  <main id="pixel-aspect">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / pixel-aspect</span>
+        <h1>Квадратный пиксель</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Макет преобразует неплоские пиксели видео в квадратные. Сначала вычисляй точное отношение отображения width × SARnum / (height × SARden). Затем умножай на целевую высоту и округляй к ближайшему ЧЁТНОМУ числу; при равном расстоянии выбирай большее. Не округляй ширину кадра перед масштабированием. Ответ width x height без пробелов.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Размер кодированного кадра</label>
+          <textarea id="one" rows="2" spellcheck="false">720 576</textarea>
+          <label for="two">SAR num:den и целевая высота</label>
+          <textarea id="two" rows="2" spellcheck="false">16:15 300</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Specimen listbox</h2><div id="feature" data-module="pixel-aspect-navigator.mjs"><div data-keys role="listbox" aria-label="Specimen picker"></div></div></section>
+    <footer><span>Квадратный пиксель</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./pixel-aspect-desk.mjs"></script>
+</body>
+</html>

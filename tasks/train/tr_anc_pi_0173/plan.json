@@ -1,0 +1,113 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' bisect_desk-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bisect_desk.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "history_cut.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "balanced_probe.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_bisect_desk_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_bisect_desk_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bisect_desk_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "history_cut.py",
+            "edits": [
+              {
+                "oldText": "    for k in request[\"good\"]:opened.discard(k)",
+                "newText": "    for k in request[\"good\"]:opened-=ancestors(k)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "balanced_probe.py",
+            "edits": [
+              {
+                "oldText": "        options.append((x,key))",
+                "newText": "        options.append((max(x,len(opened)-x),key))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_bisect_desk_*.py\" -q && sh review-bisect-desk.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "history_cut.py: Закрывается вся предковая область хорошего коммита.\nbalanced_probe.py: Следующая проверка балансирует обе возможные части истории.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

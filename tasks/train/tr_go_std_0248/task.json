@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0248",
+  "category": "go",
+  "tags": [
+    "intl_text_chunk",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь чтение полезной нагрузки PNG iTXt (вход hex, без длины/типа/CRC). Поля: keyword до NUL (1..79 байт Latin-1), flag 0/1, method 0, язык ASCII до NUL, translated keyword UTF-8 до NUL, оставшийся UTF-8 text. Только поле text с flag=1 является zlib-потоком; заголовки не распаковывай. Для результата добавь JSON-массив строк [keyword,language,translated,text]. Неверное сжатие, отсутствующие разделители или UTF-8 ошибка отклоняются. Ограничь распакованный текст 65536 байт."
+}

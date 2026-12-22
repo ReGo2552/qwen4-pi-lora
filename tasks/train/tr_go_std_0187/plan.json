@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "spool_ejection_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_spool_ejection_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_spool_ejection.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_spool_ejection.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_spool_ejection.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn nil, fmt.Errorf(\"mode missing\")\n\t\t\t}\n\t\t\td.arg = strings.TrimSpace(f[1])\n\t\t\tif d.arg != \"simplex\" && d.arg != \"duplex\" {\n\t\t\t\treturn nil, fmt.Errorf(\"unknown mode\")\n",
+                "newText": "\t\t\t\treturn nil, fmt.Errorf(\"mode missing\")\n\t\t\t}\n\t\t\td.arg = strings.ToLower(f[1])\n\t\t\tif d.arg != \"simplex\" && d.arg != \"duplex\" {\n\t\t\t\treturn nil, fmt.Errorf(\"unknown mode\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_spool_ejection.go",
+            "edits": [
+              {
+                "oldText": "\t\tswitch d.kind {\n\t\tcase \"MODE\":\n\t\t\tif mode != \"\" {\n\t\t\t\tflush()\n\t\t\t}\n",
+                "newText": "\t\tswitch d.kind {\n\t\tcase \"MODE\":\n\t\t\tif mode != d.arg {\n\t\t\t\tflush()\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_spool_ejection.go, analyze_spool_ejection.go.\nИсправлены разбор режима и условие выпуска листа при повторной команде MODE.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

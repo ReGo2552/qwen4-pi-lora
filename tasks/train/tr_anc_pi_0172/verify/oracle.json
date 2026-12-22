@@ -1,0 +1,276 @@
+[
+  {
+    "label": "trailer-tail-private-opening",
+    "input": {
+      "message": "Title: 10026\n\nEarlier: paragraph\n\nAck: one\n  continued 0\nTag: first\nTag: second\n one tail\n",
+      "keys": ["ack", "tag", "missing"]
+    },
+    "expected": [
+      ["one continued 0"],
+      ["first", "second one tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-duet",
+    "input": {
+      "message": "Title: 10093\n\nEarlier: paragraph\n\nReviewed-by: film\n  continued 4\nTag: first\nTag: second\n film tail\n",
+      "keys": ["reviewed-by", "tag", "missing"]
+    },
+    "expected": [
+      ["film continued 4"],
+      ["first", "second film tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-third-pass",
+    "input": {
+      "message": "Title: 10160\n\nEarlier: paragraph\n\nPair-With: book\n  continued 8\nTag: first\nTag: second\n book tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 8"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-revised",
+    "input": {
+      "message": "Title: 10227\n\nEarlier: paragraph\n\nReviewed-by: book\n  continued 3\nTag: first\nTag: second\n book tail\n",
+      "keys": ["reviewed-by", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 3"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-page-five",
+    "input": {
+      "message": "Title: 10294\n\nEarlier: paragraph\n\nPair-With: book\n  continued 7\nTag: first\nTag: second\n book tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 7"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-margin",
+    "input": {
+      "message": "Title: 10361\n\nEarlier: paragraph\n\nAck: book\n  continued 2\nTag: first\nTag: second\n book tail\n",
+      "keys": ["ack", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 2"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-second-proof",
+    "input": {
+      "message": "Title: 10428\n\nEarlier: paragraph\n\nPair-With: film\n  continued 6\nTag: first\nTag: second\n film tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["film continued 6"],
+      ["first", "second film tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-countercase",
+    "input": {
+      "message": "Title: 10495\n\nEarlier: paragraph\n\nReviewed-by: one\n  continued 1\nTag: first\nTag: second\n one tail\n",
+      "keys": ["reviewed-by", "tag", "missing"]
+    },
+    "expected": [
+      ["one continued 1"],
+      ["first", "second one tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-return",
+    "input": {
+      "message": "Title: 10562\n\nEarlier: paragraph\n\nReviewed-by: book\n  continued 5\nTag: first\nTag: second\n book tail\n",
+      "keys": ["reviewed-by", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 5"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-corner",
+    "input": {
+      "message": "Title: 10629\n\nEarlier: paragraph\n\nReviewed-by: film\n  continued 0\nTag: first\nTag: second\n film tail\n",
+      "keys": ["reviewed-by", "tag", "missing"]
+    },
+    "expected": [
+      ["film continued 0"],
+      ["first", "second film tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-archive",
+    "input": {
+      "message": "Title: 10696\n\nEarlier: paragraph\n\nReviewed-by: one\n  continued 4\nTag: first\nTag: second\n one tail\n",
+      "keys": ["reviewed-by", "tag", "missing"]
+    },
+    "expected": [
+      ["one continued 4"],
+      ["first", "second one tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-transposed",
+    "input": {
+      "message": "Title: 10763\n\nEarlier: paragraph\n\nPair-With: film\n  continued 8\nTag: first\nTag: second\n film tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["film continued 8"],
+      ["first", "second film tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-wide",
+    "input": {
+      "message": "Title: 10830\n\nEarlier: paragraph\n\nAck: film\n  continued 3\nTag: first\nTag: second\n film tail\n",
+      "keys": ["ack", "tag", "missing"]
+    },
+    "expected": [
+      ["film continued 3"],
+      ["first", "second film tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-insert",
+    "input": {
+      "message": "Title: 10897\n\nEarlier: paragraph\n\nAck: one\n  continued 7\nTag: first\nTag: second\n one tail\n",
+      "keys": ["ack", "tag", "missing"]
+    },
+    "expected": [
+      ["one continued 7"],
+      ["first", "second one tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-narrow",
+    "input": {
+      "message": "Title: 10964\n\nEarlier: paragraph\n\nPair-With: book\n  continued 2\nTag: first\nTag: second\n book tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 2"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-followup",
+    "input": {
+      "message": "Title: 11031\n\nEarlier: paragraph\n\nPair-With: book\n  continued 6\nTag: first\nTag: second\n book tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 6"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-backward",
+    "input": {
+      "message": "Title: 11098\n\nEarlier: paragraph\n\nPair-With: book\n  continued 1\nTag: first\nTag: second\n book tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 1"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-second-copy",
+    "input": {
+      "message": "Title: 11165\n\nEarlier: paragraph\n\nPair-With: book\n  continued 5\nTag: first\nTag: second\n book tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 5"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-alternate",
+    "input": {
+      "message": "Title: 11232\n\nEarlier: paragraph\n\nAck: book\n  continued 0\nTag: first\nTag: second\n book tail\n",
+      "keys": ["ack", "tag", "missing"]
+    },
+    "expected": [
+      ["book continued 0"],
+      ["first", "second book tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-extended",
+    "input": {
+      "message": "Title: 11299\n\nEarlier: paragraph\n\nPair-With: film\n  continued 4\nTag: first\nTag: second\n film tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["film continued 4"],
+      ["first", "second film tail"],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-private-recheck",
+    "input": {
+      "message": "Title: 11366\n\nEarlier: paragraph\n\nPair-With: one\n  continued 8\nTag: first\nTag: second\n one tail\n",
+      "keys": ["pair-with", "tag", "missing"]
+    },
+    "expected": [
+      ["one continued 8"],
+      ["first", "second one tail"],
+      []
+    ]
+  },
+  {
+    "label": "edge-proof-172-1",
+    "input": {
+      "message": "A: earlier\n\n  orphan\nB: title",
+      "keys": ["a", "B"]
+    },
+    "expected": [
+      [],
+      []
+    ]
+  },
+  {
+    "label": "edge-proof-172-2",
+    "input": {
+      "message": "Subject\n\nKey: first\n KEY text\nkey: second\n",
+      "keys": ["Key", "kEY"]
+    },
+    "expected": [
+      ["first KEY text", "second"],
+      ["first KEY text", "second"]
+    ]
+  }
+]

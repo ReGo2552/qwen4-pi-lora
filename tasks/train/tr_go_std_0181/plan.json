@@ -1,0 +1,138 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lift_sweep_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_lift_sweep_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_lift_sweep.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_lift_sweep.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_lift_sweep.go",
+            "edits": [
+              {
+                "oldText": "\n\tif d.Direction == \"\" {\n\t\td.Direction = \"DOWN\"\n\t}\n\tif d.Start < 0 || d.Start > 50 || (d.Direction != \"UP\" && d.Direction != \"DOWN\") {\n",
+                "newText": "\n\tif d.Direction == \"\" {\n\t\td.Direction = \"UP\"\n\t}\n\tif d.Start < 0 || d.Start > 50 || (d.Direction != \"UP\" && d.Direction != \"DOWN\") {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_lift_sweep.go",
+            "edits": [
+              {
+                "oldText": "    \t\t}\n\t\t}\n\t\tif old&(mask|4) != 0 {\n\t\t\tremain = 0\n\t\t}\n\t\tif !ahead {\n\t\t\tdir = -dir\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tif !ahead {\n\t\t\tdir = -dir\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_lift_sweep.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_lift_sweep.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t}\n\t\tif old&(mask|4) != 0 {\n\t\t\tremain = 0\n\t\t}\n\t\tif !ahead {\n\t\t\tdir = -dir\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tif !ahead {\n\t\t\tdir = -dir\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_lift_sweep.go, analyze_lift_sweep.go.\nВосстановлены направление по умолчанию и учёт встречного вызова за текущим этажом.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

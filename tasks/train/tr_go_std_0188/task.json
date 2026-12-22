@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0188",
+  "category": "go",
+  "tags": [
+    "home_rook_ledger",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the offline castling-rights ledger: the first line lists any subset of KQkq (or -); following lines are observed moves of the form PIECE FROM TO CAPTURED, where - means no capture. Uppercase pieces are white. This tool tracks eligibility only and never validates chess move legality or implements attacks. Moving a king clears both rights of that color; a rook moving from its own original corner clears only its matching right. Capturing a rook on its original corner removes that right too. Moving back to a corner never creates rights. Parse files a-h case-insensitively and output the canonical rights after each move separated by spaces. Reject duplicated initial rights, malformed squares and unknown pieces."
+}

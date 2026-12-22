@@ -1,0 +1,219 @@
+[
+  {
+    "label": "jump-notation-opening",
+    "input": {
+      "n": 7,
+      "piece": [3, 4],
+      "opponents": [[0, 5], [2, 3], [2, 5], [4, 1], [4, 3], [6, 1], [6, 3], [6, 5]],
+      "blocked": [[5, 0]]
+    },
+    "expected": [
+      [[5, 2], [3, 0]]
+    ]
+  },
+  {
+    "label": "jump-notation-duet",
+    "input": {
+      "n": 7,
+      "piece": [4, 2],
+      "opponents": [[0, 0], [0, 4], [0, 6], [1, 3], [3, 1], [3, 3], [5, 1]],
+      "blocked": [[2, 2], [6, 2]]
+    },
+    "expected": [
+      [[2, 4], [0, 2]]
+    ]
+  },
+  {
+    "label": "jump-notation-third-pass",
+    "input": {
+      "n": 7,
+      "piece": [3, 4],
+      "opponents": [[0, 1], [0, 5], [2, 1], [2, 3], [2, 5], [3, 0], [4, 3], [6, 5]],
+      "blocked": [[5, 0], [1, 0]]
+    },
+    "expected": [
+      [[1, 2]],
+      [[1, 6]],
+      [[5, 2]]
+    ]
+  },
+  {
+    "label": "jump-notation-revised",
+    "input": {
+      "n": 7,
+      "piece": [4, 4],
+      "opponents": [[1, 1], [1, 5], [3, 3], [3, 5], [5, 3], [6, 6]],
+      "blocked": [[4, 2]]
+    },
+    "expected": [
+      [[2, 2], [0, 0]],
+      [[2, 6], [0, 4]]
+    ]
+  },
+  {
+    "label": "jump-notation-page-five",
+    "input": {
+      "n": 7,
+      "piece": [3, 4],
+      "opponents": [[0, 3], [2, 3], [2, 5], [4, 3], [5, 2], [6, 1]],
+      "blocked": [[0, 1], [3, 0]]
+    },
+    "expected": [
+      [[1, 2]],
+      [[1, 6]]
+    ]
+  },
+  {
+    "label": "jump-notation-margin",
+    "input": {
+      "n": 7,
+      "piece": [3, 4],
+      "opponents": [[0, 1], [2, 1], [2, 3], [2, 5], [3, 6], [4, 3], [6, 1]],
+      "blocked": [[3, 2], [1, 0]]
+    },
+    "expected": [
+      [[1, 2], [3, 0]]
+    ]
+  },
+  {
+    "label": "jump-notation-second-proof",
+    "input": {
+      "n": 7,
+      "piece": [4, 2],
+      "opponents": [[1, 1], [3, 1], [3, 3], [4, 0], [5, 3], [6, 0], [6, 2]],
+      "blocked": [[3, 5], [0, 4]]
+    },
+    "expected": [
+      [[2, 0], [0, 2]]
+    ]
+  },
+  {
+    "label": "jump-notation-countercase",
+    "input": {
+      "n": 7,
+      "piece": [4, 3],
+      "opponents": [[3, 2], [3, 4], [5, 4], [5, 6]],
+      "blocked": [[4, 5], [6, 3]]
+    },
+    "expected": [
+      [[2, 1]],
+      [[2, 5]],
+      [[6, 5]]
+    ]
+  },
+  {
+    "label": "jump-notation-return",
+    "input": {
+      "n": 7,
+      "piece": [4, 2],
+      "opponents": [[0, 0], [0, 4], [1, 1], [3, 1], [3, 3], [4, 4]],
+      "blocked": [[2, 2], [0, 2]]
+    },
+    "expected": [
+      [[2, 0]],
+      [[2, 4]]
+    ]
+  },
+  {
+    "label": "jump-notation-corner",
+    "input": {
+      "n": 7,
+      "piece": [4, 2],
+      "opponents": [[0, 0], [0, 6], [3, 1], [3, 3], [4, 0], [5, 3], [5, 5], [6, 2]],
+      "blocked": [[6, 6], [3, 5]]
+    },
+    "expected": [
+      [[6, 4], [4, 6]]
+    ]
+  },
+  {
+    "label": "jump-notation-archive",
+    "input": {
+      "n": 7,
+      "piece": [4, 4],
+      "opponents": [[1, 5], [3, 1], [3, 3], [3, 5], [4, 0]],
+      "blocked": [[1, 1], [5, 1]]
+    },
+    "expected": [
+      [[2, 6], [0, 4]]
+    ]
+  },
+  {
+    "label": "jump-notation-transposed",
+    "input": {
+      "n": 7,
+      "piece": [3, 4],
+      "opponents": [[1, 0], [2, 3], [2, 5], [4, 3], [6, 5]],
+      "blocked": [[5, 0], [3, 0]]
+    },
+    "expected": [
+      [[1, 2]],
+      [[1, 6]],
+      [[5, 2]]
+    ]
+  },
+  {
+    "label": "jump-notation-wide",
+    "input": {
+      "n": 7,
+      "piece": [3, 4],
+      "opponents": [[0, 3], [2, 3], [2, 5], [5, 6], [6, 1]],
+      "blocked": [[4, 3], [2, 1]]
+    },
+    "expected": [
+      [[1, 2]],
+      [[1, 6]]
+    ]
+  },
+  {
+    "label": "jump-notation-insert",
+    "input": {
+      "n": 7,
+      "piece": [3, 2],
+      "opponents": [[2, 1], [2, 3], [2, 5], [4, 3], [6, 3], [6, 5]],
+      "blocked": [[3, 4]]
+    },
+    "expected": [
+      [[1, 4], [3, 6]]
+    ]
+  },
+  {
+    "label": "jump-notation-narrow",
+    "input": {
+      "n": 7,
+      "piece": [4, 3],
+      "opponents": [[0, 5], [1, 4], [1, 6], [3, 2], [3, 4], [5, 4]],
+      "blocked": [[4, 1]]
+    },
+    "expected": [
+      [[2, 5], [0, 3]]
+    ]
+  },
+  {
+    "label": "jump-notation-followup",
+    "input": {
+      "n": 7,
+      "piece": [4, 2],
+      "opponents": [[0, 2], [0, 6], [1, 1], [1, 3], [3, 1], [3, 3], [5, 3], [6, 6]],
+      "blocked": [[6, 0], [4, 4]]
+    },
+    "expected": [
+      [[2, 0]],
+      [[2, 4]],
+      [[6, 4]]
+    ]
+  },
+  {
+    "label": "jump-notation-backward",
+    "input": {
+      "n": 7,
+      "piece": [3, 3],
+      "opponents": [[2, 2], [2, 4], [2, 6], [3, 1], [3, 5], [5, 1], [6, 4], [6, 6]],
+      "blocked": [[0, 6]]
+    },
+    "expected": [
+      [[1, 1]],
+      [[1, 5]]
+    ]
+  }
+]

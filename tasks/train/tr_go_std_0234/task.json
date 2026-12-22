@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0234",
+  "category": "go",
+  "tags": [
+    "speaker_slots",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь раскладку каналов WAVEFORMATEXTENSIBLE. Первая строка содержит decimal channelCount и hex channelMask. Поддерживается таблица битов от 0: FL FR FC LFE BL BR FLC FRC BC SL SR TC TFL TFC TFR TBL TBC TBR. Для ненулевой маски число битов должно совпасть с channelCount; номера входных слотов соответствуют установленным битам от младшего к старшему, а не абсолютным битовым позициям. Для нулевой маски возвращай CH1,CH2... без догадок о позициях. На второй строке имена запрашиваемых позиций, для каждого верни слот с 1 или \"-\" при отсутствии."
+}

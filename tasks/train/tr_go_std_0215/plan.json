@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "propstat_quilt_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "propstat_quilt.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "propstat_quilt.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tkey := \"{\" + p.XMLName.Space + \"}\" + p.XMLName.Local\n\t\t\trow := key + \"=\" + strings.TrimSpace(p.Value)\n\t\t\tindex := p.XMLName.Local\n\t\t\tif j, ok := seen[index]; ok {\n\t\t\t\trows[j] = row\n",
+                "newText": "\t\t\tkey := \"{\" + p.XMLName.Space + \"}\" + p.XMLName.Local\n\t\t\trow := key + \"=\" + strings.TrimSpace(p.Value)\n\t\t\tindex := key\n\t\t\tif j, ok := seen[index]; ok {\n\t\t\t\trows[j] = row\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: propstat_quilt.go.\nУбрано смешивание одноимённых свойств из разных пространств имён.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

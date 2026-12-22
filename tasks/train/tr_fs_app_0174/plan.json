@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_shadow_stairs_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_shadow_stairs.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_event_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_shadow_stairs.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/shadow-stairs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-shadow-stairs.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_shadow_stairs.go",
+            "edits": [
+              {
+                "oldText": "\t\tenvelope = height\n",
+                "newText": "\t\tenvelope = max(envelope, height)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "serve_shadow_stairs.go",
+            "edits": [
+              {
+                "oldText": "\t\tif len(snap.Rows) > 0 {\n\t\t\tsnap.Rows = snap.Rows[len(snap.Rows)-1:]\n\t\t}\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-shadow-stairs.mjs",
+            "edits": [
+              {
+                "oldText": "  return (ns.reduce((sum,h)=>sum+h,0))+' total cells';\n",
+                "newText": "  return (v+ns.reduce((sum,h)=>sum+h,0))+' total cells';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/shadow-stairs.mjs && node --check ui/visual-shadow-stairs.mjs && node ui/shadow-stairs.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_shadow_stairs.go.\nОбновил serve_shadow_stairs.go и представление «Shadow envelope» в visual-shadow-stairs.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

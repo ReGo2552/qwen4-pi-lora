@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0225",
+  "category": "web",
+  "tags": [
+    "hitori-neighbours",
+    "build_component",
+    "comparison"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "A Hitori proof has two faults to count: equal pairs in the same row or column among WHITE cells and orthogonally adjacent pairs of BLACK cells. Count each unordered pair once. Deduplicate marked coordinates and ignore out-of-bounds marks. Report duplicatePairs:blackEdges. Pin a comparison specimen. Evaluating a new working sample must not change the pin. Swap exchanges the pinned and evaluated samples and restores their inputs. Build the missing hitori-neighbours-comparison.mjs component for the empty section and connect it. Mark every black cell in input order at (column,row); label it with the number of orthogonally adjacent black cells. Ignore duplicate or off-board marks. Right/Left and Home/End select a point, showing label @ x,y."
+}

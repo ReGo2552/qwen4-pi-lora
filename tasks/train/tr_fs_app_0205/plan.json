@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_shared_exposure_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_shared_exposure.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_event_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_shared_exposure.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/shared-exposure.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-shared-exposure.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_shared_exposure.go",
+            "edits": [
+              {
+                "oldText": "\t\tluma := mantissa\n",
+                "newText": "\t\tluma := mantissa << (e + 6)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "serve_shared_exposure.go",
+            "edits": [
+              {
+                "oldText": "\tatOpen := s.Snapshot()\n\tmux.HandleFunc(\"GET \"+base+\"/watch\", func(w http.ResponseWriter, r *http.Request) {\n\t\tsnap := atOpen\n",
+                "newText": "\tmux.HandleFunc(\"GET \"+base+\"/watch\", func(w http.ResponseWriter, r *http.Request) {\n\t\tsnap := s.Snapshot()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-shared-exposure.mjs",
+            "edits": [
+              {
+                "oldText": "  if(v<0)return 'No pixel';const rgb=ns.slice(0,3);const peak=Math.max(...rgb);return v+':'+[...('RGB')].filter((c,i)=>rgb[i]===peak).join('');\n",
+                "newText": "  if(v<0)return 'No pixel';const rgb=ns.slice(v*4,v*4+3);const peak=Math.max(...rgb);return v+':'+[...('RGB')].filter((c,i)=>rgb[i]===peak).join('');\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/shared-exposure.mjs && node --check ui/visual-shared-exposure.mjs && node ui/shared-exposure.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_shared_exposure.go.\nОбновил serve_shared_exposure.go и представление «Peak channels» в visual-shared-exposure.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

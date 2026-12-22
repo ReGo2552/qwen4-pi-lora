@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0205",
+  "category": "web",
+  "tags": [
+    "stop-stack",
+    "repair_ui",
+    "transaction"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Repair the grayscale strip. In declaration order move a backwards stop forward to the preceding position; do not sort. Interpolate between stops, rounding to the nearest integer. At a shared position use the last of the coincident stops. Extend the nearest colour outside the strip. Return sample levels separated by spaces. Open snapshots the current computation into a dialog. Edit the second parameter in the dialog draft. Cancel leaves the source untouched; Accept commits that draft value to the working sample."
+}

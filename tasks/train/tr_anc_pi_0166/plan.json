@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-ring-stitch.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "way_links.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "canonical_loops.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ring_stitch.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ring_stitch_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "way_links.mjs",
+            "edits": [
+              {
+                "oldText": "    for(const node of [nodes[0]])",
+                "newText": "    for(const node of [nodes[0],nodes.at(-1)])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "canonical_loops.mjs",
+            "edits": [
+              {
+                "oldText": "    closed.push(f.join(\"\\u0000\")<=b.join(\"\\u0000\") ? f : f);",
+                "newText": "    closed.push(f.join(\"\\u0000\")<=b.join(\"\\u0000\") ? f : b);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check way_links.mjs && node --check canonical_loops.mjs && node --check ring_stitch.mjs && sh smoke-ring-stitch.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "way_links.mjs: Концы каждой ломаной индексируются с обеих сторон.\ncanonical_loops.mjs: Итоговое кольцо выбирается из обоих направлений после поворота.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

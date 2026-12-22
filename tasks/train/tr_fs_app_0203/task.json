@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0203",
+  "category": "fullstack",
+  "tags": [
+    "premium-rack",
+    "dry-run",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Word tile premium sheet. Input has a space-separated token per cell in one completed word. Each token is old:value or one of plain:value, dl:value, tl:value, dw:value, tw:value for a newly placed tile. Old and plain tiles add face value, letter premiums affect only their own tile, and word multipliers multiply the whole sum. If no NEW tile was placed the move scores zero. Blank tiles may have value zero but still activate a word premium. Try without saving calculates the current reading into note but must not mutate rows, the revision, or the next GET. Normal captures persist. The \"Next distinct\" readout must show the second-largest distinct reading, or zero if it does not exist. Keep labels, tickets, the embedded page and endpoint /desk/premium-rack. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. Show the bonus over face values for a legal move, as +N bonus. If all tiles were already on the board, display No new tile instead, even on a high face total. The ticket selector and the row buttons must select the same inspection card."
+}

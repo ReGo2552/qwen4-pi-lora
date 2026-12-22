@@ -1,0 +1,122 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tickets.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/act_tubecollar.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ownership_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transcript_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rounds_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif i > 0 {\n\t\t\td.bypassIDPrevious= it.id\n\t\t}\n\t\treturn []grant{{i, s}}\n",
+                "newText": "\t\t}\n\t\tif i > 0 {\n\t\t\td.bypassID = d.pending[0].id\n\t\t}\n\t\treturn []grant{{i, s}}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif i > 0 {\n\t\t\td.bypassID = it.id\n\t\t}\n\t\treturn []grant{{i, s}}\n",
+                "newText": "\t\t}\n\t\tif i > 0 {\n\t\t\td.bypassID = d.pending[0].id\n\t\t}\n\t\treturn []grant{{i, s}}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/act_tubecollar.go",
+            "edits": [
+              {
+                "oldText": "\torig := s\n\tfor k := a; k <= b; k++ {\n\t\ts[a+(k-a+1)%(b-a+1)] = orig[k]\n\t}\n\treturn s, true\n",
+                "newText": "\torig := s\n\tfor k := a; k <= b; k++ {\n\t\ts[a+(k-a+n)%(b-a+1)] = orig[k]\n\t}\n\treturn s, true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed dispatch.go, act_tubecollar.go.\nSelection and ticket snapshots now follow the atomic dispatch contract.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

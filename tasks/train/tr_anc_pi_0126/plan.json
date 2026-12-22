@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' tabstop_proof-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tabstop_proof.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "snippet_tokens.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "caret_manifest.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tabstop_proof_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tabstop_proof_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tabstop_proof_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tabstop_proof_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "snippet_tokens.py",
+            "edits": [
+              {
+                "oldText": "            defaults.setdefault(key,\"\")",
+                "newText": "            defaults.setdefault(key,value)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "caret_manifest.py",
+            "edits": [
+              {
+                "oldText": "            ranges[key] = [[width,width+len(text)]]",
+                "newText": "            ranges.setdefault(key,[]).append([width,width+len(text)])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_tabstop_proof_*.py\" -q && sh review-tabstop-proof.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "snippet_tokens.py: Defaults are resolved before emitting the first mirror.\ncaret_manifest.py: Selection ranges now include every occurrence of each numeric stop.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

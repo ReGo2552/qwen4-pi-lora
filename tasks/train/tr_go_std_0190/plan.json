@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "packed_metric_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_packed_metric_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_packed_metric.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_packed_metric.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_packed_metric.go",
+            "edits": [
+              {
+                "oldText": "\t\tb = b[size:]\n\t\tif c.wire == 2 && size == 0 {\n\t\t\treturn nil, fmt.Errorf(\"empty segment\")\n\t\t}\n\t\tout = append(out, c)\n",
+                "newText": "\t\tb = b[size:]\n\t\tif c.wire == 2 && size == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, c)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_packed_metric.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\treturn \"\", fmt.Errorf(\"invalid sint32\")\n\t\t\t}\n\t\t\tv := int64(u>>1) - int64(u&1)\n\t\t\tout = append(out, strconv.FormatInt(v, 10))\n\t\t\tp = p[n:]\n",
+                "newText": "\t\t\t\treturn \"\", fmt.Errorf(\"invalid sint32\")\n\t\t\t}\n\t\t\tv := int64(u>>1) ^ -int64(u&1)\n\t\t\tout = append(out, strconv.FormatInt(v, 10))\n\t\t\tp = p[n:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_packed_metric.go, analyze_packed_metric.go.\nПустые packed-блоки пропускаются, ZigZag правильно восстанавливает отрицательные отсчёты.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

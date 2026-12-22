@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0193",
+  "category": "fullstack",
+  "tags": [
+    "alias-fold",
+    "personal-best",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Aliased tone inspector. First number is integer sample rate F>0; it is followed by pure tone frequencies. On an ideal real-valued sampler, fold EACH frequency to its distance from the nearest multiple of F. Sum these nonnegative aliases; allow negative frequencies and odd rates, and do not round half the rate. Keep the strictly best numeric value per label. Replace the previous row in place, keep its original input on a tie, and clear only the selected label with Clear best. The \"Ascending strip\" readout must show the length of the longest contiguous nondecreasing run in intake order. Keep labels, tickets, the embedded page and endpoint /desk/alias-fold. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. In the selected sample show aliases in their ORIGINAL order separated by slashes, followed by = and the sum. A negative source may map to a positive alias. The ticket selector and the row buttons must select the same inspection card."
+}

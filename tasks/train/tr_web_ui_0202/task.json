@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0202",
+  "category": "web",
+  "tags": [
+    "stacking-siblings",
+    "repair_ui",
+    "journal"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Repair an isolated stacking preview. Each group is an indivisible paint subtree; sort groups by ascending numeric z, breaking ties by registration order. Within a group sort the children by ascending signed z, also breaking ties by registration order. Ignore children of unknown groups. Output child names in back-to-front order, joined with a slash. Add evaluated samples to a session journal. Recall a specific saved computation by selecting its entry. Discard must remove the selected row rather than the newest one."
+}

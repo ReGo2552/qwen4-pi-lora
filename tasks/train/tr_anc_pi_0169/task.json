@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0169",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "catalog-plurals",
+    "js",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Локальный прототип каталога применяет оговорённое подмножество plural. Для каждого исходного n сначала проверить ключ =n. Иначе рассчитать категорию от n−offset: one при |n−offset|=1, other в остальных случаях. Если категории нет, брать other. В выбранной фразе все # заменить десятичным n−offset, даже при точном ключе. Верни для каждого n {key,text}, сохраняя исходный порядок. Не пытаемся воспроизвести полные языковые правила ICU. Сохрани совместимость с CLI из using-catalog-plurals.md."
+}

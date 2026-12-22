@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0185",
+  "category": "go",
+  "tags": [
+    "stem_choice",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the selection of a GNU-make-style implicit pattern rule in a local dependency preview (no recipe execution). Patterns contain exactly one %. For a pattern without slash, match against the target basename; reattach its directory only to prerequisites that actually had a %. For a slash pattern match the whole target and do not prepend a separate directory. Choose the shortest matched stem (ties keep original rule order, measured on the matcher subject), replace the first % in each prerequisite, preserve literal prerequisites. An empty stem is not a match. Output the expanded names separated by spaces."
+}

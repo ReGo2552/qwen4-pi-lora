@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "spine_paths_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_spine_paths_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_spine_paths.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_spine_paths.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_spine_paths.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t}\n\t\tif ex != 0 && ex != 1 {\n\t\t\treturn d, fmt.Errorf(\"unpaired exchange\")\n\t\t}\n",
+                "newText": "\t\t\t}\n\t\t}\n\t\tif ex != 0 && ex != 2 {\n\t\t\treturn d, fmt.Errorf(\"unpaired exchange\")\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_spine_paths.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tnext = append(next, names[j])\n\t\t\tcase \"*^\":\n\t\t\t\tnext = append(next, names[j]+\"b\", names[j]+\"a\")\n\t\t\tcase \"*-\":\n\t\t\tcase \"*v\":\n",
+                "newText": "\t\t\t\tnext = append(next, names[j])\n\t\t\tcase \"*^\":\n\t\t\t\tnext = append(next, names[j]+\"a\", names[j]+\"b\")\n\t\t\tcase \"*-\":\n\t\t\tcase \"*v\":\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_spine_paths.go, analyze_spine_paths.go.\nВосстановлены порядок ветвей при расщеплении и обмен по исходным позициям.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

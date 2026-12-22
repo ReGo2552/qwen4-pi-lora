@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-citation-materializer.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "crossref_path.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inherited_fields.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_citation_materializer.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "citation_materializer_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "crossref_path.jq",
+            "edits": [
+              {
+                "oldText": "  if ($seen|index($k))!=null then {\"error\":\"missing\"}",
+                "newText": "  if ($seen|index($k))!=null then {\"error\":\"cycle\"}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "inherited_fields.jq",
+            "edits": [
+              {
+                "oldText": "      else {key,fields:(reduce (.chain|reverse)[] as $record ({}; .+$record))} end);",
+                "newText": "      else {key,fields:(reduce .chain[] as $record ({}; .+$record))} end);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-citation-materializer.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "crossref_path.jq: Циклическая ссылка отличена от отсутствующей записи.\ninherited_fields.jq: Слияние идёт от предка к потомку и сохраняет явные пустые значения.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0162",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "halo-exchange",
+    "phase-barrier",
+    "paperweir-stencil",
+    "paperweir"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix one-way wicking register. Every row wicks left on even (row+tick), right on odd. Each cell gives at most one unit to its downstream neighbour if at least two above it. Outgoing and incoming are computed from the same old frame. Boundary rule: zero beyond top/bottom and wrap columns. Develop(ctx,Raster,ticks,lanes,hook) assigns min(Height,max(lanes,1)) nonempty row bands per tick. Run one hook per band in parallel and join the whole tick before sampling the next. On a hook error cancel the other lanes, join them and return the original cause, never a partial image. Return independent planes even for zero ticks; verify irregular strip sizes with -race."
+}

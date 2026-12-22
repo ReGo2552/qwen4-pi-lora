@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0189",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "conditional-service",
+    "ticket-ownership",
+    "ribcurl"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent dispatcher for curled lip guide. Leave at least one tooth at A after subtracting N and toggle the low ornament bits of B by XOR with N. A and B are distinct. Choose the viable move with the smallest total absolute change across all six stations; ties go to the older ticket. Open accepts six levels from 0..15; Offer queues a ticket, Pulse atomically serves the described group and returns its IDs. Wait on a served ticket gives that stage’s independent snapshot. Withdraw only a pending ticket once. Canceling a Wait must not withdraw for other observers. Install changes state without dispatch. Test with -race."
+}

@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tickets.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/act_ripplecane.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ownership_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transcript_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rounds_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\tfor i, it := range d.pending {\n\t\tif it.cmd.Seal {\n\t\t\tstart, end = -1, i\n\t\t}\n\t}\n",
+                "newText": "\tfor i, it := range d.pending {\n\t\tif it.cmd.Seal {\n\t\t\tstart, end = end, i\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/act_ripplecane.go",
+            "edits": [
+              {
+                "oldText": "\tempty := false\n\tfor k := a; ; k = (k + 1) % 6 {\n\t\tif s[k] != 0 {\n\t\t\tempty = true\n\t\t}\n",
+                "newText": "\tempty := false\n\tfor k := a; ; k = (k + 1) % 6 {\n\t\tif s[k] == 0 {\n\t\t\tempty = true\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены dispatch.go, act_ripplecane.go.\nДиспетчер сохраняет порядок квитанций и атомарно применяет правила выдачи.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

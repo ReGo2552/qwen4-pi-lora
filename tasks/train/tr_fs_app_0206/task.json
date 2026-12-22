@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0206",
+  "category": "fullstack",
+  "tags": [
+    "numeric-braille",
+    "paired-offset",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Number sign counter. Count numeric-mode indicators needed by a simplified transcription, over an ASCII line. The first digit of a run starts numeric mode. A comma or ASCII period preserves that mode only when immediately followed by a digit; every other nondigit ends it. Consecutive separators are not one separator. Return the number of mode starts, not the number of digits. Compare ends returns the most recent minus the first value FOR THE SELECTED LABEL in note; fewer than two yields 0. No row or revision changes. The \"Excess\" readout must show the total positive excess above the earliest surviving reading. Keep labels, tickets, the embedded page and endpoint /desk/numeric-braille. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

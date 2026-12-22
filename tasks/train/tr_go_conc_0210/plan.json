@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/echofoil_report.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/replica.go",
+            "edits": [
+              {
+                "oldText": "\tall := make([]Event, 0, len(r.records))\n\tfor _, e := range r.records {\n\t\tif e.Value != 0 {\n\t\t\tall = append(all, e)\n\t\t}\n\t}\n\tr.mu.RUnlock()\n",
+                "newText": "\tall := make([]Event, 0, len(r.records))\n\tfor _, e := range r.records {\n\t\tall = append(all, e)\n\t}\n\tr.mu.RUnlock()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/echofoil_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif e.Value == v {\n\t\t\t\tout[e.Lane]++\n\t\t\t\tdelete(book, k)\n\t\t\t}\n\t\t}\n\t}\n",
+                "newText": "\t\t\tif e.Value == v {\n\t\t\t\tout[e.Lane]++\n\t\t\t}\n\t\t\tdelete(book, k)\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены replica.go, echofoil_report.go.\nВосстановлены согласованное слияние записей и расчёт отчёта по событиям.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

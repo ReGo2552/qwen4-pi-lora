@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tab_stop_panel_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tab_stop_panel.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tab_stop_panel.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tnext := edge\n\t\t\tfor j := pos; j >= 0 && j < w; j += d {\n\t\t\t\tif st[j] {\n\t\t\t\t\tnext = j\n",
+                "newText": "\t\t\t}\n\t\t\tnext := edge\n\t\t\tfor j := pos + d; j >= 0 && j < w; j += d {\n\t\t\t\tif st[j] {\n\t\t\t\t\tnext = j\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: tab_stop_panel.go.\nПоиск идёт строго от соседней колонки и корректно доходит до границы без стопов.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

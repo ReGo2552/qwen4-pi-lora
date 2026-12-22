@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_stairflute.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tstate[e.Left] &= p.left\n\t\t\tstate[e.Right] &= p.right\n\t\t\tif state[e.Left] != a && state[e.Right] != z {\n\t\t\t\tchanges.Store(true)\n\t\t\t}\n",
+                "newText": "\t\t\tstate[e.Left] &= p.left\n\t\t\tstate[e.Right] &= p.right\n\t\t\tif state[e.Left] != a || state[e.Right] != z {\n\t\t\t\tchanges.Store(true)\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_stairflute.go",
+            "edits": [
+              {
+                "oldText": "\tdown := pop(b &^ a)\n\tup := pop(a &^ b)\n\treturn down == 0 && down <= 1+k%4 && up == n%3\n}\n",
+                "newText": "\tdown := pop(b &^ a)\n\tup := pop(a &^ b)\n\treturn down >= 1 && down <= 1+k%4 && up == n%3\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены resolve.go, relation_stairflute.go.\nДиспетчер распространяет сужения до неподвижной точки; направленные ограничения сверены на примерах.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

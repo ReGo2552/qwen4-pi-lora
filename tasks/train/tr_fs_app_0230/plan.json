@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_scope_holdoff_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_scope_holdoff.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_paired_offset.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_scope_holdoff.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/scope-holdoff.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-scope-holdoff.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_scope_holdoff.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tnext = i + h\n",
+                "newText": "\t\t\tnext = i + h + 1\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-scope-holdoff.mjs",
+            "edits": [
+              {
+                "oldText": "  let peak=xs[0],count=0;for(const value of xs.slice(1)){if(value>=peak){peak=value;count++}}return count;\n",
+                "newText": "  let peak=xs[0],count=0;for(const value of xs.slice(1)){if(value>peak){peak=value;count++}}return count;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/scope-holdoff.mjs && node --check ui/visual-scope-holdoff.mjs && node ui/scope-holdoff.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_scope_holdoff.go.\nВ visual-scope-holdoff.mjs скорректировал показатель «Record breaks».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

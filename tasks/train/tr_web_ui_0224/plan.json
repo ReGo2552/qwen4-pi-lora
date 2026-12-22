@@ -1,0 +1,157 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves-plot.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/lantern-caves-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/lantern-caves-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=a.split(\"/\").map(s=>[...s]);const lamps=Array.from(new Set(words(b))).map(s=>s.split(\",\").map(Number)).filter(([r,c])=>Boolean(g[r]?.[c]));return {g,lamps};",
+                "newText": "  const g=a.split(\"/\").map(s=>[...s]);const lamps=Array.from(new Set(words(b))).map(s=>s.split(\",\").map(Number)).filter(([r,c])=>g[r]?.[c]===\".\");return {g,lamps};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/lantern-caves-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const lit=new Set(),bulbs=new Set(m.lamps.map(x=>x.join(\",\")));let hits=0;for(const [r,c] of m.lamps){lit.add(r+\",\"+c);for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){let y=r+dr,x=c+dc;while(m.g[y]?.[x]===\".\"){const key=y+\",\"+x;lit.add(key);if(bulbs.has(key))hits++;y+=dr;x+=dc;}}}return lit.size+\":\"+(hits);",
+                "newText": "  const lit=new Set(),bulbs=new Set(m.lamps.map(x=>x.join(\",\")));let hits=0;for(const [r,c] of m.lamps){lit.add(r+\",\"+c);for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){let y=r+dr,x=c+dc;while(m.g[y]?.[x]===\".\"){const key=y+\",\"+x;lit.add(key);if(bulbs.has(key))hits++;y+=dr;x+=dc;}}}return lit.size+\":\"+(hits/2);"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/lantern-caves-plot.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=a.split(\"/\"),result=[];for(const k of new Set(words(b))){const [y,x]=k.split(\",\").map(Number);if(g[y]?.[x]!==\".\")continue;let count=0;for(const [dy,dx] of [[0,1],[0,-1],[1,0],[-1,0]]){let r=y+dy,c=x+dx;while(g[r]?.[c]===\".\"){count++;r+=dy;c+=dx;}}result.push([x,y,String(count)]);}return result;",
+                "newText": "  const g=a.split(\"/\"),result=[];for(const k of new Set(words(b))){const [y,x]=k.split(\",\").map(Number);if(g[y]?.[x]!==\".\")continue;let count=1;for(const [dy,dx] of [[0,1],[0,-1],[1,0],[-1,0]]){let r=y+dy,c=x+dx;while(g[r]?.[c]===\".\"){count++;r+=dy;c+=dx;}}result.push([x,y,String(count)]);}return result;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/lantern-caves-clipboard.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button data-do=\\\"imprint\\\">Imprint</button><button data-do=\\\"check\\\">Compare</button>\\n<output data-match aria-label=\\\"Comparison result\\\"></output><details><summary>Source</summary><pre data-source></pre></details>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  let saved=null;\n  const report=part.querySelector('[data-match]');\n  const details=part.querySelector('[data-source]');\n  action('imprint').onclick=()=>{\n    saved=work.snapshot();\n    details.textContent=[saved.a,saved.b].join('\\n');\n    report.value='';\n  };\n  action('check').onclick=()=>{\n    if(!saved){report.value='empty';return;}\n    const now=work.snapshot();\n    report.value=(now.answer===saved.answer)?'equal':'different';\n  };\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/lantern-caves-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './lantern-caves-clipboard.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check lantern-caves-inputs.mjs && node --check lantern-caves-engine.mjs && node --check lantern-caves-plot.mjs && node --check lantern-caves-clipboard.mjs && node --check lantern-caves-desk.mjs && node lantern-caves-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил lantern-caves-clipboard.mjs для «Область света Akari».\nПроверил обработку полей в lantern-caves-inputs.mjs и расчёт в lantern-caves-engine.mjs.\nПроверки node --check и lantern-caves-smoke.mjs прошли."
+    }
+  ]
+}

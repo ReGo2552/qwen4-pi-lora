@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0212",
+  "category": "web",
+  "tags": [
+    "gliss-lanes",
+    "repair_ui",
+    "transaction"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "On the score proof, assign lanes to glissando marks. Ascending and descending intervals occupy separate banks. A mark from x to y covers the half-open interval [min(x,y),max(x,y)); zero-length marks are omitted. Within each bank sort by low end, then input order, assigning the lowest lane whose previous mark ended no later than this start. Add the supplied ascending/descending base numbers to lane indices; print key:lane in original input order. Open snapshots the current computation into a dialog. Edit the second parameter in the dialog draft. Cancel leaves the source untouched; Accept commits that draft value to the working sample."
+}

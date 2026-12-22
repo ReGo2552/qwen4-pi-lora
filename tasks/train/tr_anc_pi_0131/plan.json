@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' spline_probe-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "spline_probe.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "knot_windows.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "deboor_levels.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_spline_probe_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_spline_probe_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_spline_probe_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "spline_probe_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "knot_windows.py",
+            "edits": [
+              {
+                "oldText": "        k = max(p,min(len(P)-1,bisect_right(U,t)))",
+                "newText": "        k = max(p,min(len(P)-1,bisect_right(U,t)-1))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "deboor_levels.py",
+            "edits": [
+              {
+                "oldText": "            for j in range(r,p+1):",
+                "newText": "            for j in range(p,r-1,-1):"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_spline_probe_*.py\" -q && sh review-spline-probe.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "knot_windows.py: Исправлен номер активного пролёта у внутренних узлов.\ndeboor_levels.py: Слои де Бура обновляются без перезаписи левого соседа.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

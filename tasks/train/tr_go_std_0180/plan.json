@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "stableford_round_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_stableford_round_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_stableford_round.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_stableford_round.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_stableford_round.go",
+            "edits": [
+              {
+                "oldText": "\t\tseen[h.Index] = true\n\t\tif h.Gross == 0 {\n\t\t\th.Gross = h.Par\n\t\t}\n\t}\n",
+                "newText": "\t\tseen[h.Index] = true\n\t\tif h.Gross == 0 {\n\t\t\th.Gross = -1\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_stableford_round.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, h := range doc.Holes {\n\t\tgiven := doc.Handicap / n\n\t\tif h.Index < doc.Handicap%n {\n\t\t\tgiven++\n\t\t}\n",
+                "newText": "\tfor _, h := range doc.Holes {\n\t\tgiven := doc.Handicap / n\n\t\tif h.Index <= doc.Handicap%n {\n\t\t\tgiven++\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_stableford_round.go, analyze_stableford_round.go.\nСнятый мяч не превращается в пар, дополнительные удары назначаются по рангу сложности.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

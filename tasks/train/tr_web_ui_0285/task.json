@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0285",
+  "category": "web",
+  "tags": [
+    "map-hit-order",
+    "build_component",
+    "hotspot-pick"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Order matters on this image map: the FIRST defined rectangle containing a click wins even if a later smaller one also contains it. Normalize inverted coordinate pairs per axis. Boundaries are included. Print region IDs in point order and background for clicks outside every area. Build a clickable SVG map plus a keyboard-accessible centre button per region. Clicks select integer map coordinates, not the topmost SVG element. Both paths use the same hit rule. Build the missing map-hit-order-hotspot-pick.mjs component for the empty section and connect it."
+}

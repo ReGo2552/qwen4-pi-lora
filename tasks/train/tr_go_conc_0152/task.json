@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0152",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "halo-exchange",
+    "phase-barrier",
+    "wirepulse-stencil",
+    "wirepulse"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix propagation on a drafting-table circuit. Blank=0, conductor=1, head=2, tail=3. A head leaves a tail; a tail becomes a conductor. A conductor becomes a head only with exactly one or two of the eight neighbours in the head state. Other states are blank. Boundary rule: zero outside. Develop(ctx,Raster,ticks,lanes,hook) assigns min(Height,max(lanes,1)) nonempty row bands per tick. Run one hook per band in parallel and join the whole tick before sampling the next. On a hook error cancel the other lanes, join them and return the original cause, never a partial image. Return independent planes even for zero ticks; verify irregular strip sizes with -race. ScopeTicks takes packets of probe labels. A nonempty packet advances one tick and sends the new frame once per distinct label in first-seen order; duplicates only coalesce within that packet. Each probe owns its data. Empty packets do not advance."
+}

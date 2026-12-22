@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' lifting_pyramid-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lifting_pyramid.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "polyphase_pairs.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "level_bands.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_lifting_pyramid_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_lifting_pyramid_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_lifting_pyramid_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "lifting_pyramid_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "polyphase_pairs.py",
+            "edits": [
+              {
+                "oldText": "        right = evens[(i + 1) % len(evens)]",
+                "newText": "        right = evens[min(i + 1, len(evens)-1)]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "level_bands.py",
+            "edits": [
+              {
+                "oldText": "        bands.append(details)",
+                "newText": "        bands.insert(0, details)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "lifting_pyramid.py",
+            "edits": [
+              {
+                "oldText": "        for i,value in enumerate(reversed(band)):",
+                "newText": "        for i,value in enumerate(band):"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_lifting_pyramid_*.py\" -q && sh review-lifting-pyramid.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "polyphase_pairs.py: The prediction repeats the edge even sample rather than wrapping.\nlevel_bands.py: The stored detail bands now start at the coarsest reconstruction level.\nlifting_pyramid.py: The interleave view maps fine-scale detail to odd sample indices.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

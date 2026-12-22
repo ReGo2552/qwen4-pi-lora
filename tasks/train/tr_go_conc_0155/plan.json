@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/plate.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/window.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/develop.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/waxguard_rule.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cutexposure.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tiles_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proofs_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/cutexposure_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/develop.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn Raster{}, err\n\t\t}\n\t\tnext = append(next[:0], cur.Pixels...)\n\t}\n\treturn cur, nil\n",
+                "newText": "\t\t\treturn Raster{}, err\n\t\t}\n\t\tcur.Pixels, next = next, cur.Pixels\n\t}\n\treturn cur, nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/waxguard_rule.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, d := range cross {\n\t\tq := near(d[0], d[1])\n\t\tif q <= g {\n\t\t\tsum += q\n\t\t\tn++\n",
+                "newText": "\tfor _, d := range cross {\n\t\tq := near(d[0], d[1])\n\t\tif abs(q-c) <= g {\n\t\t\tsum += q\n\t\t\tn++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/cutexposure.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tb.mu.Lock()\n\t\t\tfor name, old := range images {\n\t\t\t\tb.pending[name] = old\n\t\t\t}\n\t\t\tb.mu.Unlock()\n",
+                "newText": "\t\t\tb.mu.Lock()\n\t\t\tfor name, old := range images {\n\t\t\t\tif _, newer := b.pending[name]; !newer {\n\t\t\t\t\tb.pending[name] = old\n\t\t\t\t}\n\t\t\t}\n\t\t\tb.mu.Unlock()\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed develop.go, waxguard_rule.go, cutexposure.go.\nTile ownership, the phase barrier and local transfers now match the proof frames.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

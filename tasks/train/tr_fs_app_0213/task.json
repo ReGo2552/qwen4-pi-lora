@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0213",
+  "category": "fullstack",
+  "tags": [
+    "bridge-nulling",
+    "paired-offset",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Slide-wire balance. A calibration plate lists signed imbalance readings at equally spaced taps, left to right. Locate the FIRST exact zero or transition between opposite signs. Return the position in tenths of a tap, interpolating linearly across a transition and rounding to nearest tenth (ties upward). No zero and no crossing yields -1. A sample at the last tap still counts. Compare ends returns the most recent minus the first value FOR THE SELECTED LABEL in note; fewer than two yields 0. No row or revision changes. The \"Record breaks\" readout must show the count of strict new maxima after the first observation in intake order. Keep labels, tickets, the embedded page and endpoint /desk/bridge-nulling. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. For a selected valid reading show its left integer tap and fractional tenth as tap t + u/10. Use No balance if there is no crossing; an exact tap has zero fractional part. The ticket selector and the row buttons must select the same inspection card."
+}

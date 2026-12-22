@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0173",
+  "category": "fullstack",
+  "tags": [
+    "diagonal-coeff",
+    "inverted-table",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Diagonal coefficient viewer. A square transform block of side N is visited along constant x+y diagonals in increasing order. Within even diagonals visit larger y first, within odd diagonals smaller y first. Input N,x,y in 0-based coordinates. Return the visited coefficient’s 0-based sequence index; an out-of-range coordinate gets -1. Clip each diagonal at the block edge. Default view sorts by reading ascending, then intake ticket ascending. Reverse view temporarily reverses reading order, not tie order, and must not affect a subsequent GET. The \"Span\" readout must show the span of saved observations, with zero for empty. Keep labels, tickets, the embedded page and endpoint /desk/diagonal-coeff. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. Label an invalid coefficient Outside, the zero-index coefficient DC, and every other coefficient AC#i with its actual visited index, not its matrix row index. The ticket selector and the row buttons must select the same inspection card."
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./alpha-matte.css">
+  <title>Маска непрозрачности</title>
+</head>
+<body>
+  <main id="alpha-matte">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / alpha-matte</span>
+        <h1>Маска непрозрачности</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В миниатюре все покрытия измеряются целыми процентами, промежуточные расчёты не округляй. Для mask-in результат A×B/100, для mask-out A×(100−B)/100, для xor A×(100−B)/100 + B×(100−A)/100. Ограничивай входные покрытия диапазоном 0..100. Итог каждой ячейки округляй к ближайшему целому.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Покрытие A по ячейкам</label>
+          <textarea id="one" rows="2" spellcheck="false">50 100 0</textarea>
+          <label for="two">Режим и покрытие B</label>
+          <textarea id="two" rows="2" spellcheck="false">xor 50 25 80</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Stamp / Back / Forward</h2><div id="feature" data-module="alpha-matte-stages.mjs"><button data-do="stamp">Stamp</button><button data-do="back">Back</button>
+<button data-do="forward">Forward</button><output data-revision></output></div></section>
+    <footer><span>Маска непрозрачности</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./alpha-matte-desk.mjs"></script>
+</body>
+</html>

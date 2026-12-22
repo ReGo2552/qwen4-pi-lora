@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' axis_calibration-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "axis_calibration.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "design_norm.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "avar_segments.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_axis_calibration_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_axis_calibration_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_axis_calibration_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "axis_calibration_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "design_norm.py",
+            "edits": [
+              {
+                "oldText": "        width=hi-lo",
+                "newText": "        width=hi-default if value>=default else default-lo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "avar_segments.py",
+            "edits": [
+              {
+                "oldText": "        u=(pos-left)",
+                "newText": "        u=(pos-left)/(right-left)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_axis_calibration_*.py\" -q && sh review-axis-calibration.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "design_norm.py: Нормировка использует свою полушкалу по каждую сторону default.\navar_segments.py: Доля внутри сегмента учитывает расстояние между соседними узлами.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

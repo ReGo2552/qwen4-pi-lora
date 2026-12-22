@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0224",
+  "category": "go",
+  "tags": [
+    "tagged_caption",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь декодирование небольших карточек титров в DER (не подписи/ключи). Вход — hex одного SEQUENCE. Внутри идут элементы [0] UTF-8 подпись и [1] однобайтовая позиция, оба IMPLICIT primitive context-specific. Порядок произвольный, каждый встречается не более раза, подпись обязательна и может быть пустой. Позиция по умолчанию 0. Не путай universal tag 0/1 с context-specific, явно отвергай лишние байты, неизвестные теги и повреждённый UTF-8. Верни «позиция:подпись»."
+}

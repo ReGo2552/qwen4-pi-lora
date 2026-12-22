@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./branch-visibility.css">
+  <title>Обход дерева макета</title>
+</head>
+<body>
+  <main id="branch-visibility">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / branch-visibility</span>
+        <h1>Обход дерева макета</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Для печатной версии DOM обходится поддерево выбранного узла, включая его самого. Записи даны в глубинном порядке, глубина с нуля. keep показывает узел и разрешает детей; skip скрывает сам узел, но пропускает детей дальше; prune вырезает целую ветвь. Не переходи в соседнюю ветвь, даже если в ней такие же уровни. Результат — видимые имена через / либо дефис.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Предобход id:глубина:фильтр</label>
+          <textarea id="one" rows="2" spellcheck="false">page:0:keep menu:1:skip link:2:keep ad:1:prune sub:2:keep</textarea>
+          <label for="two">Запрошенный корень</label>
+          <textarea id="two" rows="2" spellcheck="false">page</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Subtree root</h2><div id="feature" data-module="branch-visibility-subtree-switch.mjs"></div></section>
+    <footer><span>Обход дерева макета</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./branch-visibility-desk.mjs"></script>
+</body>
+</html>

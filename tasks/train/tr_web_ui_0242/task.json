@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0242",
+  "category": "web",
+  "tags": [
+    "seam-map",
+    "repair_ui",
+    "pilot"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Draw a polyline on a wraparound plate whose right edge is the given seam and left edge is seam−360. Normalize each longitude into [left,right); for each neighbouring pair take the shorter longitude displacement (no 180-degree ties in the inputs). If it crosses the seam, interpolate the latitude there and output the two boundary points separated by a slash segment break. Use one decimal in all x,y pairs and spaces between successive points. Capture a reel of sample results. Rewind shows the first still; Step cycles through every captured sample including the last, without consuming it. In the seam plot keep both boundary copies. Mark them out and in, break the stroke between them and label ordinary vertices point. Use longitude and latitude as diagram coordinates. Right/Left and Home/End select a point, showing label @ x,y."
+}

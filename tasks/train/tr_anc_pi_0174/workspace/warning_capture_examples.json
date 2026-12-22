@@ -1,0 +1,262 @@
+[
+  {
+    "label": "warning-capture-opening",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "quiet"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["tool", 16, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 1, "Info", "other 5"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-duet",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "old"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["tool", 16, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 5, "Info", "other 2"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-third-pass",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "slow"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "slow mode"],
+        ["app", 16, "Notice", "slow mode"],
+        ["app", 12, "Notice", "slow mode"],
+        ["tool", 12, "Notice", "slow mode"],
+        ["tool", 16, "Notice", "slow mode"],
+        ["tool", 12, "Notice", "slow mode"],
+        ["app", 12, "Notice", "slow mode"],
+        ["app", 16, "Notice", "slow mode"],
+        ["app", 12, "Notice", "slow mode"],
+        ["app", 0, "Info", "other 6"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-revised",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "quiet"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["tool", 16, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 4, "Info", "other 3"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-page-five",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "quiet"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["tool", 16, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 8, "Info", "other 0"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-margin",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "old"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["tool", 16, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 3, "Info", "other 4"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-second-proof",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "quiet"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["tool", 16, "Notice", "quiet mode"],
+        ["tool", 12, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 16, "Notice", "quiet mode"],
+        ["app", 12, "Notice", "quiet mode"],
+        ["app", 7, "Info", "other 1"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-countercase",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "old"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["tool", 16, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 2, "Info", "other 5"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-return",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "old"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["tool", 16, "Notice", "old mode"],
+        ["tool", 12, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 16, "Notice", "old mode"],
+        ["app", 12, "Notice", "old mode"],
+        ["app", 6, "Info", "other 2"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  },
+  {
+    "label": "warning-capture-corner",
+    "input": {
+      "filters": [
+        ["ignore", "tool", "Notice", 0, ""],
+        ["once", "*", "Notice", 0, "slow"],
+        ["always", "*", "*", 0, ""]
+      ],
+      "events": [
+        ["app", 12, "Notice", "slow mode"],
+        ["app", 16, "Notice", "slow mode"],
+        ["app", 12, "Notice", "slow mode"],
+        ["tool", 12, "Notice", "slow mode"],
+        ["tool", 16, "Notice", "slow mode"],
+        ["tool", 12, "Notice", "slow mode"],
+        ["app", 12, "Notice", "slow mode"],
+        ["app", 16, "Notice", "slow mode"],
+        ["app", 12, "Notice", "slow mode"],
+        ["app", 1, "Info", "other 6"]
+      ]
+    },
+    "expected": [
+      0,
+      9
+    ]
+  }
+]

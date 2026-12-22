@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-drum-chokes.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hit_order.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "choke_release.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_drum_chokes.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "drum_chokes_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hit_order.jq",
+            "edits": [
+              {
+                "oldText": "  | sort_by([.t,-.source])",
+                "newText": "  | sort_by([.t,.source])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "choke_release.jq",
+            "edits": [
+              {
+                "oldText": "    | (if $h.group!=null then $stop",
+                "newText": "    | (if $h.group==null then $stop"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-drum-chokes.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "hit_order.jq: Удары одной отметки сохраняют входной порядок.\nchoke_release.jq: Глушение действует по группе и не захватывает свободно звучащие удары.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

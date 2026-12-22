@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' gesture_lattice-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gesture_lattice.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "transition_rows.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "viterbi_path.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_gesture_lattice_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_gesture_lattice_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_gesture_lattice_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "gesture_lattice_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "transition_rows.py",
+            "edits": [
+              {
+                "oldText": "        key = (to,frm)",
+                "newText": "        key = (frm,to)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "viterbi_path.py",
+            "edits": [
+              {
+                "oldText": "    previous={q:(emissions[0][q],[q]) for q in labels if q in start and q in emissions[0]}",
+                "newText": "    previous={q:(start[q]+emissions[0][q],[q]) for q in labels if q in start and q in emissions[0]}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "gesture_lattice.py",
+            "edits": [
+              {
+                "oldText": "        if spans and spans[0][0]==state:",
+                "newText": "        if spans and spans[-1][0]==state:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_gesture_lattice_*.py\" -q && sh review-gesture-lattice.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "transition_rows.py: Directed transition weights retain their original endpoints.\nviterbi_path.py: The opening state now contributes its initial log-score.\ngesture_lattice.py: The run view merges adjacent equal states without swallowing later returns.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

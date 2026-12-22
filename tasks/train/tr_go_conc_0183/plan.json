@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tickets.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/act_drumkey.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ownership_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transcript_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rounds_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ts, ok := step(d.levels, it.cmd)\n\t\t\tif ok {\n\t\t\t\td.lastLane = (lane + 2) % 3\n\t\t\t\treturn []grant{{i, s}}\n\t\t\t}\n",
+                "newText": "\t\t\ts, ok := step(d.levels, it.cmd)\n\t\t\tif ok {\n\t\t\t\td.lastLane = lane\n\t\t\t\treturn []grant{{i, s}}\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/act_drumkey.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\ts[a] = (s[a] + n) % 16\n\ts[b] = (s[b] + 32 - n) % 16\n\treturn s, true\n}\n",
+                "newText": "\t}\n\ts[a] = (s[a] + n) % 16\n\ts[b] = (s[b] + 32 - 2*n) % 16\n\treturn s, true\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены dispatch.go, act_drumkey.go.\nДиспетчер сохраняет порядок квитанций и атомарно применяет правила выдачи.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0185",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "conditional-service",
+    "ticket-ownership",
+    "ribpallet"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent dispatcher for levelling edge ribs. Level distinct A and B if their absolute gap is at least N. Both take the floor of their average and B keeps the odd extra step regardless of which started lower. Older unserved requests reserve both endpoint stations. A younger candidate can bypass only if it touches none of the reserved endpoints. A candidate skipped for a reservation also contributes both its endpoints. Open accepts six levels from 0..15; Offer queues a ticket, Pulse atomically serves the described group and returns its IDs. Wait on a served ticket gives that stage’s independent snapshot. Withdraw only a pending ticket once. Canceling a Wait must not withdraw for other observers. Install changes state without dispatch. Test with -race."
+}

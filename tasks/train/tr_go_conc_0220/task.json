@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0220",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "parallel-machine-search",
+    "bounded-state-space",
+    "unisonboxes"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent shop bench for paired music box reset. Read service-card.md for the four labelled controls. An unavailable command has no edge, distinct from a legal idle command. Start two boxes at Start and Alternate. A shared command must be legal for both. Find the earliest simultaneous equality and all possible common states at that first tick. Codes X+4*Y+16*Z run from 0 to 63; fixed Dial is 0..3 and Limit is 0..12 inclusive. A missing answer is Depth=-1 with empty Values. Before search, probe all 64 positions in parallel, joining started workers and preserving an observer error. Results must be independent of lane count."
+}

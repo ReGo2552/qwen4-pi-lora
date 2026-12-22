@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./ornament-ring.css">
+  <title>Школа форшлага</title>
+</head>
+<body>
+  <main id="ornament-ring">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / ornament-ring</span>
+        <h1>Школа форшлага</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В строке орнаментики перед каждой основной нотой сыграй её группу смещений, затем саму ноту. Индексы основных нот с единицы; отрицательные смещения сохраняются. Несколько групп одной ноты дополняют друг друга по порядку ввода. Номера за пределами строки игнорируй. Верни высоты по порядку через пробел.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Основные ноты</label>
+          <textarea id="one" rows="2" spellcheck="false">60 62</textarea>
+          <label for="two">Украшения номер:смещения</label>
+          <textarea id="two" rows="2" spellcheck="false">1:-2,1 1:-1 2:2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Specimen listbox</h2><div id="feature" data-module="ornament-ring-navigator.mjs"><div data-keys role="listbox" aria-label="Specimen picker"></div></div></section>
+    <footer><span>Школа форшлага</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./ornament-ring-desk.mjs"></script>
+</body>
+</html>

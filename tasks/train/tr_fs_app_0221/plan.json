@@ -1,0 +1,152 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_claim_labels_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_claim_labels.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_stamp_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_claim_labels.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/claim-labels.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-claim-labels.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run Example ./...",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_claim_labels.go",
+            "edits": [
+              {
+                "oldText": "\t\tif len(choices) >= 1 {\n",
+                "newText": "\t\tif len(choices) == 1 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_stamp_copy.go",
+            "edits": [
+              {
+                "oldText": "\t\ts.retain(item.Label, raw, item.Amount)\n",
+                "newText": "\t\ts.retain(item.Label, item.Source, item.Amount)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-claim-labels.mjs",
+            "edits": [
+              {
+                "oldText": "  if(v<0)return 'No allocation';const people=source.trim().split(/\\s+/).length-1;return (v)+' unresolved';\n",
+                "newText": "  if(v<0)return 'No allocation';const people=source.trim().split(/\\s+/).length-1;return (people-v)+' unresolved';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/claim-labels.mjs && node --check ui/visual-claim-labels.mjs && node ui/claim-labels.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_claim_labels.go.\nОбновил book_stamp_copy.go и представление «Claim choices» в visual-claim-labels.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

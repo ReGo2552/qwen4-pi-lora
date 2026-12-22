@@ -1,0 +1,138 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain-clipboard.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/label-chain-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/label-chain-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const map=new Map(words(a).map(k=>{const [key,val]=k.split(\"=\");return [key,val.startsWith(\"@\")?val.slice(1).split(\",\"):val];}));return {map,queries:words(b)};",
+                "newText": "  const map=new Map(words(a).map(k=>{const [key,val]=k.split(\"=\");return [key,val.startsWith(\"@\")?val.slice(1).split(\",\"):val.replaceAll(\"_\",\" \")];}));return {map,queries:words(b)};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/label-chain-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  function name(k,trail){if(trail.has(k)||!m.map.has(k))return \"\";const text=m.map.get(k);if(typeof text===\"string\")return text;const path=new Set(trail);path.add(k);return Array.from(new Set(text)).map(next=>name(next,path)).filter(Boolean).join(\" \");}return m.queries.map(k=>name(k,new Set())||\"-\").join(\"/\");",
+                "newText": "  function name(k,trail){if(trail.has(k)||!m.map.has(k))return \"\";const text=m.map.get(k);if(typeof text===\"string\")return text;const path=new Set(trail);path.add(k);return text.map(next=>name(next,path)).filter(Boolean).join(\" \");}return m.queries.map(k=>name(k,new Set())||\"-\").join(\"/\");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/label-chain-clipboard.mjs",
+            "edits": [
+              {
+                "oldText": "    report.value=(now===saved)?'equal':'different';",
+                "newText": "    report.value=(now.answer===saved.answer)?'equal':'different';"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check label-chain-inputs.mjs && node --check label-chain-engine.mjs && node --check label-chain-clipboard.mjs && node --check label-chain-desk.mjs && node label-chain-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил label-chain-clipboard.mjs для «Редактор доступного имени».\nПроверил обработку полей в label-chain-inputs.mjs и расчёт в label-chain-engine.mjs.\nПроверки node --check и label-chain-smoke.mjs прошли."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0236",
+  "category": "fullstack",
+  "tags": [
+    "stage-merge",
+    "event-copy",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Lighting desk merge. Each whitespace token P:V or Q:V is a new intensity 0..100 from controller P or Q. Tokens htp and ltp change the monitor rule. HTP displays the greater CURRENT intensity; LTP displays the intensity of the controller that changed most recently, even when it decreased. Re-sending an unchanged intensity does NOT take control. Initial mode HTP, both controls zero. Return final displayed intensity. Listen once must open EventSource, consume the application’s named snapshot, render its full table and show the actual event id before closing. Reading never creates an observation. The \"Travel\" readout must show the sum of absolute neighbouring movements in intake order. Keep labels, tickets, the embedded page and endpoint /desk/stage-merge. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

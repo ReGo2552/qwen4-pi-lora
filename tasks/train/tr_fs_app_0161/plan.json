@@ -1,0 +1,152 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_photo_raters_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_photo_raters.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_seal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_photo_raters.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/photo-raters.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-photo-raters.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run Example ./...",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_photo_raters.go",
+            "edits": [
+              {
+                "oldText": "\tchance := r0*c1 + r1*c0\n",
+                "newText": "\tchance := r0*c0 + r1*c1\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_seal.go",
+            "edits": [
+              {
+                "oldText": "\ts.locked[label] = true\n",
+                "newText": "\ts.locked[label] = !s.locked[label]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-photo-raters.mjs",
+            "edits": [
+              {
+                "oldText": "  const votes=source.trim().split(/\\s+/).filter(w=>/^[01][01]$/.test(w));const agree=votes.filter(p=>p[0]!==p[1]).length;return agree+'/'+votes.length+' agree; '+v+' permille';\n",
+                "newText": "  const votes=source.trim().split(/\\s+/).filter(w=>/^[01][01]$/.test(w));const agree=votes.filter(p=>p[0]===p[1]).length;return agree+'/'+votes.length+' agree; '+v+' permille';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/photo-raters.mjs && node --check ui/visual-photo-raters.mjs && node ui/photo-raters.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_photo_raters.go.\nОбновил book_seal.go и представление «Observed agreement» в visual-photo-raters.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

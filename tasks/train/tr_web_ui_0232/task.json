@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0232",
+  "category": "web",
+  "tags": [
+    "rollup-box",
+    "repair_ui",
+    "comparison"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Render a roll-up region at one instant: a cue is active on [start,end), and rows inside it are numbered id.1, id.2, etc. Take active cues in source order. The region shows only the final cap rows of the concatenation, including a partial oldest cue if necessary. A zero-height region prints a dash. Pin a comparison specimen. Evaluating a new working sample must not change the pin. Swap exchanges the pinned and evaluated samples and restores their inputs."
+}

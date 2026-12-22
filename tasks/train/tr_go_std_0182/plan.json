@@ -1,0 +1,128 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hole_cursor_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_hole_cursor_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_hole_cursor.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_hole_cursor.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_hole_cursor.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tif o.k == \"P\" {\n\t\t\t\to.n = max(0, min(o.n, d.Size)-o.p)\n\t\t\t}\n\t\tcase \"H\", \"D\":\n",
+                "newText": "\t\t\t}\n\t\t\tif o.k == \"P\" {\n\t\t\t\to.n = min(o.n, max(0, d.Size-o.p))\n\t\t\t}\n\t\tcase \"H\", \"D\":\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_hole_cursor.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tq++\n\t\t\t}\n\t\t\tif q < len(data) || (q == len(data) && o.p == len(data) && o.k == \"H\") {\n\t\t\t\tout = append(out, strconv.Itoa(q))\n\t\t\t} else {\n",
+                "newText": "\t\t\t\tq++\n\t\t\t}\n\t\t\tif q < len(data) || (q == len(data) && o.p < len(data) && o.k == \"H\") {\n\t\t\t\tout = append(out, strconv.Itoa(q))\n\t\t\t} else {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "command_driver.go",
+            "edits": [
+              {
+                "oldText": "\t\tif r.Report != \"\" {\n\t\t\tfor _, token := range strings.Split(r.Report, \",\") {\n\t\t\t\tif token == \"-\" || token == \"0\" {\n\t\t\t\t\tvalues = append(values, nil)\n\t\t\t\t\tcontinue\n",
+                "newText": "\t\tif r.Report != \"\" {\n\t\t\tfor _, token := range strings.Split(r.Report, \",\") {\n\t\t\t\tif token == \"-\" {\n\t\t\t\t\tvalues = append(values, nil)\n\t\t\t\t\tcontinue\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_hole_cursor.go, analyze_hole_cursor.go, command_driver.go.\nFixed punch length interpretation and the implicit hole at end of file. The seekjson CLI distinguishes offset zero, missing seeks and empty query lists.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

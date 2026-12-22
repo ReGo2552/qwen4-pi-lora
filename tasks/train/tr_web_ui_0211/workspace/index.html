@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./score-brackets.css">
+  <title>Скобы скрытых станов</title>
+</head>
+<body>
+  <main id="score-brackets">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / score-brackets</span>
+        <h1>Скобы скрытых станов</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В редакторе оркестровой страницы станы нумеруются сверху с единицы. Включённый стан имеет слово show, выключенный hide. Скобу группы с включительными границами рисуй только если осталось минимум два ВИДИМЫХ стана. Укажи видимые (сжатые) номера первого и последнего стана группы и её тип, сохраняя порядок запросов. Формат shape@start-end через пробел, для пустого списка дефис.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Состояния станов show/hide</label>
+          <textarea id="one" rows="2" spellcheck="false">show hide show show</textarea>
+          <label for="two">Группы start:end:shape</label>
+          <textarea id="two" rows="2" spellcheck="false">1:3:brace 2:3:line 3:4:bracket</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Capture / Step / Rewind</h2><div id="feature" data-module="score-brackets-pilot.mjs"><button type="button" data-do="capture">Capture</button>
+<button type="button" data-do="rewind">Rewind</button>
+<button type="button" data-do="step">Step</button>
+<output data-clock aria-label="Reel position"></output></div></section>
+    <footer><span>Скобы скрытых станов</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./score-brackets-desk.mjs"></script>
+</body>
+</html>

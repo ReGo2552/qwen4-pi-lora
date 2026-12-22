@@ -1,0 +1,408 @@
+[
+  {
+    "label": "stage_mode_index-1",
+    "input": {
+      "listing": "100755 obj510 0\tsheet 1\u0000120000 obj522 2\ttabs\tone\u0000120000 obj503 3\tlib/a\u0000100755 obj530 0\tmoved\u0000100644 obj523 3\ttabs\tone\u0000100644 obj502 2\tlib/a\u0000100755 obj521 1\ttabs\tone\u0000120000 obj501 1\tlib/a\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2, 3],
+        "selected": ["obj503", "link"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj530", "exec"]
+      },
+      {
+        "path": "sheet 1",
+        "stages": [0],
+        "selected": ["obj510", "exec"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2, 3],
+        "selected": ["obj523", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-3",
+    "input": {
+      "listing": "100755 obj601 1\tlib/a\u0000100755 obj623 3\ttabs\tone\u0000120000 obj603 3\tlib/a\u0000100755 obj630 0\tmoved\u0000100644 obj622 2\ttabs\tone\u0000120000 obj602 2\tlib/a\u0000120000 obj621 1\ttabs\tone\u0000160000 obj610 0\tsheet 2\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2, 3],
+        "selected": ["obj602", "link"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj630", "exec"]
+      },
+      {
+        "path": "sheet 2",
+        "stages": [0],
+        "selected": ["obj610", "gitlink"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2, 3],
+        "selected": ["obj622", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-4",
+    "input": {
+      "listing": "160000 obj122 2\ttabs\tone\u0000120000 obj101 1\tlib/a\u0000160000 obj121 1\ttabs\tone\u0000160000 obj110 0\tsheet 0\u0000160000 obj130 0\tmoved\u0000100755 obj102 2\tlib/a\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": null
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj130", "gitlink"]
+      },
+      {
+        "path": "sheet 0",
+        "stages": [0],
+        "selected": ["obj110", "gitlink"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": null
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-18",
+    "input": {
+      "listing": "100644 obj822 2\ttabs\tone\u0000100644 obj821 1\ttabs\tone\u0000100644 obj810 0\tsheet 2\u0000160000 obj802 2\tlib/a\u0000100755 obj801 1\tlib/a\u0000100644 obj830 0\tmoved\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj802", "gitlink"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj830", "file"]
+      },
+      {
+        "path": "sheet 2",
+        "stages": [0],
+        "selected": ["obj810", "file"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj822", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-6",
+    "input": {
+      "listing": "120000 obj230 0\tmoved\u0000100644 obj210 0\tsheet 1\u0000100644 obj222 2\ttabs\tone\u0000160000 obj201 1\tlib/a\u0000100644 obj202 2\tlib/a\u0000100644 obj221 1\ttabs\tone\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj201", "gitlink"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj230", "link"]
+      },
+      {
+        "path": "sheet 1",
+        "stages": [0],
+        "selected": ["obj210", "file"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj221", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-24",
+    "input": {
+      "listing": "100644 obj022 2\ttabs\tone\u0000120000 obj001 1\tlib/a\u0000160000 obj010 0\tsheet 0\u0000100644 obj021 1\ttabs\tone\u0000100755 obj002 2\tlib/a\u0000100644 obj030 0\tmoved\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj002", "exec"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj030", "file"]
+      },
+      {
+        "path": "sheet 0",
+        "stages": [0],
+        "selected": ["obj010", "gitlink"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj022", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-8",
+    "input": {
+      "listing": "100644 obj330 0\tmoved\u0000160000 obj302 2\tlib/a\u0000100644 obj322 2\ttabs\tone\u0000160000 obj310 0\tsheet 2\u0000100755 obj301 1\tlib/a\u0000160000 obj321 1\ttabs\tone\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj301", "exec"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj330", "file"]
+      },
+      {
+        "path": "sheet 2",
+        "stages": [0],
+        "selected": ["obj310", "gitlink"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj321", "gitlink"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-27",
+    "input": {
+      "listing": "160000 obj730 0\tmoved\u0000100755 obj723 3\ttabs\tone\u0000100755 obj701 1\tlib/a\u0000100755 obj703 3\tlib/a\u0000160000 obj722 2\ttabs\tone\u0000120000 obj702 2\tlib/a\u0000120000 obj721 1\ttabs\tone\u0000160000 obj710 0\tsheet 4\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2, 3],
+        "selected": ["obj702", "link"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj730", "gitlink"]
+      },
+      {
+        "path": "sheet 4",
+        "stages": [0],
+        "selected": ["obj710", "gitlink"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2, 3],
+        "selected": ["obj722", "gitlink"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-10",
+    "input": {
+      "listing": "160000 obj430 0\tmoved\u0000100644 obj401 1\tlib/a\u0000100644 obj402 2\tlib/a\u0000120000 obj421 1\ttabs\tone\u0000120000 obj422 2\ttabs\tone\u0000100755 obj410 0\tsheet 3\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj401", "file"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj430", "gitlink"]
+      },
+      {
+        "path": "sheet 3",
+        "stages": [0],
+        "selected": ["obj410", "exec"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj421", "link"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-31",
+    "input": {
+      "listing": "100755 obj901 1\tlib/a\u0000120000 obj902 2\tlib/a\u0000100644 obj922 2\ttabs\tone\u0000100755 obj921 1\ttabs\tone\u0000100644 obj910 0\tsheet 1\u0000120000 obj923 3\ttabs\tone\u0000120000 obj903 3\tlib/a\u0000160000 obj930 0\tmoved\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2, 3],
+        "selected": ["obj902", "link"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj930", "gitlink"]
+      },
+      {
+        "path": "sheet 1",
+        "stages": [0],
+        "selected": ["obj910", "file"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2, 3],
+        "selected": ["obj922", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-12",
+    "input": {
+      "listing": "120000 obj530 0\tmoved\u0000120000 obj510 0\tsheet 4\u0000100644 obj521 1\ttabs\tone\u0000100755 obj522 2\ttabs\tone\u0000160000 obj501 1\tlib/a\u0000100755 obj502 2\tlib/a\u0000",
+      "prefer": "base"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj501", "gitlink"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj530", "link"]
+      },
+      {
+        "path": "sheet 4",
+        "stages": [0],
+        "selected": ["obj510", "link"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj521", "file"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-34",
+    "input": {
+      "listing": "160000 obj521 1\ttabs\tone\u0000120000 obj530 0\tmoved\u0000100644 obj501 1\tlib/a\u0000160000 obj522 2\ttabs\tone\u0000160000 obj502 2\tlib/a\u0000100755 obj510 0\tsheet 0\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj502", "gitlink"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj530", "link"]
+      },
+      {
+        "path": "sheet 0",
+        "stages": [0],
+        "selected": ["obj510", "exec"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj522", "gitlink"]
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-14",
+    "input": {
+      "listing": "100644 obj622 2\ttabs\tone\u0000100755 obj602 2\tlib/a\u0000120000 obj630 0\tmoved\u0000120000 obj610 0\tsheet 0\u0000100644 obj621 1\ttabs\tone\u0000100644 obj601 1\tlib/a\u0000",
+      "prefer": "theirs"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": null
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj630", "link"]
+      },
+      {
+        "path": "sheet 0",
+        "stages": [0],
+        "selected": ["obj610", "link"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": null
+      }
+    ]
+  },
+  {
+    "label": "stage_mode_index-42",
+    "input": {
+      "listing": "160000 obj902 2\tlib/a\u0000100644 obj901 1\tlib/a\u0000160000 obj922 2\ttabs\tone\u0000100644 obj930 0\tmoved\u0000160000 obj921 1\ttabs\tone\u0000100755 obj910 0\tsheet 4\u0000",
+      "prefer": "ours"
+    },
+    "expected": [
+      {
+        "path": "lib/a",
+        "stages": [1, 2],
+        "selected": ["obj902", "gitlink"]
+      },
+      {
+        "path": "moved",
+        "stages": [0],
+        "selected": ["obj930", "file"]
+      },
+      {
+        "path": "sheet 4",
+        "stages": [0],
+        "selected": ["obj910", "exec"]
+      },
+      {
+        "path": "tabs\tone",
+        "stages": [1, 2],
+        "selected": ["obj922", "gitlink"]
+      }
+    ]
+  }
+]

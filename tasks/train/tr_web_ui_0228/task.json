@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0228",
+  "category": "web",
+  "tags": [
+    "flip-stack",
+    "build_component",
+    "pilot"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "The top of the display is the RIGHT end of its printed stack. For each valid integer size k between 2 and the current height, lift the upper k discs together and reverse them. Invalid sizes do nothing. Return the resulting bottom-to-top disc names separated by a slash; duplicate colours remain separate discs. Capture a reel of sample results. Rewind shows the first still; Step cycles through every captured sample including the last, without consuming it. Build the missing flip-stack-pilot.mjs component for the empty section and connect it. The lift diagram tracks identities even for duplicate colours: x is the original zero-based bottom index, y is the final bottom index, and the label is the colour. Emit bottom-to-top. Right/Left and Home/End select a point, showing label @ x,y."
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "label": "dance-progression-private-opening",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"], ["P2a", "P2b"]],
+      "calls": ["swap", "trade", "return", "return", "swap", "swap", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P1b", "P0a"], ["P0b", "P2a"], ["P2b", "P1a"]],
+      "route": [[1, 0], [1, 1], [1, 1], [1, 1], [1, 1], [1, 0], [1, 1], [0, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-duet",
+    "input": {
+      "lines": [["P3a", "P3b"], ["P2a", "P2b"], ["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["return", "wheel", "trade", "pass", "wheel", "return", "pass", "wheel", "swap", "return"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2b", "P3a"], ["P1b", "P0a"], ["P3b", "P2a"], ["P0b", "P1a"]],
+      "route": [[3, 0], [0, 0], [3, 0], [0, 0], [1, 0], [0, 0], [1, 0], [2, 0], [1, 0], [1, 1], [1, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-third-pass",
+    "input": {
+      "lines": [["P2a", "P2b"], ["P4a", "P4b"], ["P1a", "P1b"], ["P3a", "P3b"], ["P0a", "P0b"]],
+      "calls": ["pass", "swap", "pass", "pass", "pass", "return", "wheel", "swap"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P3a", "P3b"], ["P0a", "P0b"], ["P4a", "P4b"], ["P1a", "P1b"], ["P2a", "P2b"]],
+      "route": [[4, 0], [4, 0], [4, 1], [3, 1], [2, 1], [1, 1], [1, 1], [1, 1], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-revised",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["pass", "trade", "pass", "wheel", "swap", "pass", "trade", "return"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0b", "P0a"], ["P1b", "P1a"]],
+      "route": [[1, 0], [0, 0], [1, 0], [1, 0], [0, 0], [0, 1], [1, 1], [0, 1], [0, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-page-five",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P4a", "P4b"], ["P5a", "P5b"], ["P1a", "P1b"], ["P3a", "P3b"], ["P2a", "P2b"]],
+      "calls": ["swap", "swap", "trade", "trade", "pass", "return", "trade", "pass", "pass", "swap", "wheel"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P3b", "P1a"], ["P0b", "P2a"], ["P2b", "P4a"], ["P4b", "P5a"], ["P1b", "P3a"], ["P5b", "P0a"]],
+      "route": [[0, 0], [0, 1], [0, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [5, 1], [5, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-margin",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P1a", "P1b"], ["P2a", "P2b"]],
+      "calls": ["pass", "wheel", "trade", "return", "return", "wheel", "pass", "swap", "wheel", "pass", "return", "swap"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2a", "P2b"], ["P0a", "P0b"], ["P1a", "P1b"]],
+      "route": [[0, 0], [1, 0], [0, 0], [2, 0], [0, 0], [1, 0], [0, 0], [0, 0], [0, 1], [0, 1], [1, 1], [1, 1], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-second-proof",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P1a", "P1b"]],
+      "calls": ["return", "wheel", "return", "trade", "wheel", "pass", "return", "pass", "trade"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0a", "P1b"], ["P1a", "P0b"]],
+      "route": [[0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [1, 0], [1, 0], [0, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-countercase",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P1a", "P1b"], ["P5a", "P5b"], ["P4a", "P4b"], ["P3a", "P3b"], ["P2a", "P2b"]],
+      "calls": ["pass", "trade", "trade", "pass", "pass", "trade", "pass", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0a", "P0b"], ["P5a", "P5b"], ["P1a", "P1b"], ["P3a", "P3b"], ["P4a", "P4b"], ["P2a", "P2b"]],
+      "route": [[0, 0], [1, 0], [4, 0], [1, 0], [2, 0], [3, 0], [2, 0], [1, 0], [0, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-return",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P2a", "P2b"], ["P4a", "P4b"], ["P0a", "P0b"], ["P3a", "P3b"]],
+      "calls": ["return", "pass", "pass", "pass", "pass", "return", "wheel"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P4a", "P0b"], ["P0a", "P3b"], ["P1a", "P2b"], ["P2a", "P4b"], ["P3a", "P1b"]],
+      "route": [[3, 0], [4, 0], [4, 0], [3, 0], [2, 0], [1, 0], [2, 0], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-corner",
+    "input": {
+      "lines": [["P2a", "P2b"], ["P1a", "P1b"], ["P0a", "P0b"], ["P3a", "P3b"]],
+      "calls": ["pass", "wheel", "wheel", "pass", "wheel", "wheel", "wheel"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2a", "P1b"], ["P3a", "P3b"], ["P1a", "P2b"], ["P0a", "P0b"]],
+      "route": [[2, 0], [3, 0], [2, 0], [1, 0], [2, 0], [1, 0], [0, 0], [3, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-archive",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["pass", "return", "wheel", "pass", "trade", "return", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P1a", "P0b"], ["P0a", "P1b"]],
+      "route": [[1, 0], [0, 0], [1, 0], [0, 0], [0, 0], [1, 0], [0, 0], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-transposed",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["pass", "trade", "swap", "wheel", "pass", "wheel", "swap", "swap", "trade", "swap", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "route": [[1, 0], [0, 0], [1, 0], [1, 1], [1, 1], [1, 1], [1, 1], [1, 0], [1, 1], [0, 1], [0, 0], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-wide",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P2a", "P2b"], ["P3a", "P3b"], ["P1a", "P1b"]],
+      "calls": ["trade", "return", "return", "trade", "pass", "swap", "pass", "return", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2b", "P2a"], ["P3b", "P1a"], ["P0b", "P0a"], ["P1b", "P3a"]],
+      "route": [[0, 0], [3, 0], [0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 1], [3, 1], [2, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-insert",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P4a", "P4b"], ["P3a", "P3b"], ["P1a", "P1b"], ["P2a", "P2b"]],
+      "calls": ["swap", "trade", "wheel", "trade", "trade", "wheel", "return", "wheel", "trade", "wheel"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2b", "P0a"], ["P0b", "P4a"], ["P4b", "P3a"], ["P3b", "P1a"], ["P1b", "P2a"]],
+      "route": [[0, 0], [0, 1], [4, 1], [4, 1], [0, 1], [4, 1], [4, 1], [4, 1], [4, 1], [0, 1], [0, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-narrow",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P1a", "P1b"]],
+      "calls": ["swap", "pass", "pass", "trade", "pass", "return", "wheel", "swap", "pass", "wheel", "wheel", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0a", "P0b"], ["P1a", "P1b"]],
+      "route": [[0, 0], [0, 1], [1, 1], [1, 1], [0, 1], [1, 1], [1, 1], [1, 1], [1, 0], [1, 0], [0, 0], [1, 0], [0, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-followup",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["trade", "trade", "pass", "swap", "wheel", "return", "swap", "swap", "trade", "return"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0b", "P1a"], ["P1b", "P0a"]],
+      "route": [[1, 0], [0, 0], [1, 0], [0, 0], [0, 1], [0, 1], [0, 1], [0, 0], [0, 1], [1, 1], [1, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-backward",
+    "input": {
+      "lines": [["P3a", "P3b"], ["P5a", "P5b"], ["P2a", "P2b"], ["P1a", "P1b"], ["P4a", "P4b"], ["P0a", "P0b"]],
+      "calls": ["trade", "return", "pass", "trade", "swap", "pass", "trade", "return", "pass", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P4b", "P1a"], ["P0b", "P5a"], ["P5b", "P0a"], ["P1b", "P2a"], ["P2b", "P3a"], ["P3b", "P4a"]],
+      "route": [[5, 0], [0, 0], [1, 0], [0, 0], [5, 0], [5, 1], [5, 1], [0, 1], [0, 1], [1, 1], [2, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-second-copy",
+    "input": {
+      "lines": [["P3a", "P3b"], ["P2a", "P2b"], ["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["pass", "trade", "trade", "return", "swap", "swap", "trade", "wheel", "swap", "return", "pass", "return"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P3b", "P3a"], ["P2b", "P1a"], ["P0b", "P2a"], ["P1b", "P0a"]],
+      "route": [[3, 0], [2, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 0], [0, 0], [3, 0], [3, 1], [3, 1], [3, 1], [3, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-alternate",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["trade", "wheel", "pass", "trade", "pass", "swap", "pass", "pass", "wheel"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0b", "P0a"], ["P1b", "P1a"]],
+      "route": [[1, 0], [0, 0], [1, 0], [0, 0], [1, 0], [1, 0], [1, 1], [0, 1], [0, 1], [0, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-extended",
+    "input": {
+      "lines": [["P2a", "P2b"], ["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["pass", "trade", "swap", "return", "return", "wheel", "wheel"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0b", "P0a"], ["P2b", "P2a"], ["P1b", "P1a"]],
+      "route": [[2, 0], [2, 0], [0, 0], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1]]
+    }
+  },
+  {
+    "label": "dance-progression-private-recheck",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P2a", "P2b"], ["P0a", "P0b"]],
+      "calls": ["return", "return", "pass", "return", "pass", "pass", "return", "pass", "wheel", "return", "return"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2a", "P0b"], ["P0a", "P1b"], ["P1a", "P2b"]],
+      "route": [[2, 0], [0, 0], [1, 0], [0, 0], [1, 0], [2, 0], [2, 0], [0, 0], [0, 0], [2, 0], [0, 0], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-paired",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P4a", "P4b"], ["P5a", "P5b"], ["P2a", "P2b"], ["P0a", "P0b"], ["P3a", "P3b"]],
+      "calls": ["pass", "trade", "pass", "swap", "trade", "swap", "return", "return", "pass", "pass", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P2a", "P3b"], ["P0a", "P2b"], ["P3a", "P0b"], ["P5a", "P4b"], ["P1a", "P5b"], ["P4a", "P1b"]],
+      "route": [[4, 0], [5, 0], [0, 0], [0, 0], [0, 1], [5, 1], [5, 0], [0, 0], [1, 0], [0, 0], [0, 0], [1, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-review",
+    "input": {
+      "lines": [["P0a", "P0b"], ["P1a", "P1b"]],
+      "calls": ["return", "wheel", "wheel", "pass", "wheel", "wheel", "pass", "trade", "pass", "wheel", "wheel", "pass"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0a", "P1b"], ["P1a", "P0b"]],
+      "route": [[0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [0, 0]]
+    }
+  },
+  {
+    "label": "dance-progression-private-late",
+    "input": {
+      "lines": [["P1a", "P1b"], ["P0a", "P0b"]],
+      "calls": ["trade", "swap", "trade", "trade", "swap", "trade", "trade", "swap"],
+      "lead": "P0a"
+    },
+    "expected": {
+      "rows": [["P0b", "P0a"], ["P1b", "P1a"]],
+      "route": [[1, 0], [0, 0], [0, 1], [1, 1], [0, 1], [0, 0], [1, 0], [0, 0], [0, 1]]
+    }
+  }
+]

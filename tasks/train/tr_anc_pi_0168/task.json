@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0168",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "serial-calendar",
+    "js",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Fix the spreadsheet date importer. Inputs are nonnegative serial numbers in one of two date systems. In the 1900 system day 0 is 1899-12-31; the fictitious day 60 is 1900-02-29, and day 61 is 1900-03-01. In the 1904 system day 0 is 1904-01-01, with no fictitious day. Round the fractional day to the nearest minute, rounding halves up. If the result is 1440 minutes, advance to the next serial day before converting the date. Return strings in YYYY-MM-DD HH:MM format without applying any time zone. Keep the public CLI in using-serial-calendar.md."
+}

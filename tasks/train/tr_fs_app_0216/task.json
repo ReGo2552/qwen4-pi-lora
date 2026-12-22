@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0216",
+  "category": "fullstack",
+  "tags": [
+    "burst-staircase",
+    "seal",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Paper strength staircase. Start the paper test at the first positive integer level. Each following character in the second word is N (sheet held) or B (sheet burst). Two consecutive N at the current level raise the next level by one and clear that streak. B lowers it by one (not below one) and always clears the streak. Report the level for the NEXT sheet, not that of the last sheet tested. Seal toggles a lock on the selected label only. Captures for a sealed label are ignored until unsealed; other labels continue to work. The \"Longest plateau\" readout must show the longest consecutive equal-value run in intake order. Keep labels, tickets, the embedded page and endpoint /desk/burst-staircase. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

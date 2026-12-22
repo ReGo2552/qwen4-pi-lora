@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0245",
+  "category": "web",
+  "tags": [
+    "saddle-edges",
+    "repair_ui",
+    "pinboard"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Repair an isoline inspector for one grid cell. Label boundary sides N,E,S,W clockwise. A corner is high at or above the level; a side is crossed if its ends differ. If two sides cross, emit their side names in clockwise order. With four crossings, if the mean corner height is at least the level, connect around each LOW corner, otherwise connect around each HIGH corner. For every chosen corner list its preceding and following side in that order, with corners enumerated NW, NE, SE, SW. Use dash when no crossing exists. Keep two evaluated specimen cards on a board. Move (drop or keyboard-accessible button) swaps occupied slots rather than discarding the old target. Use restores both fields. Plot each boundary crossing on the unit square with NW=(0,0), NE=(1,0), SE=(1,1), SW=(0,1). Use linear interpolation, round coordinates to three decimal places and label the points N,E,S,W in edge order. Right/Left and Home/End select a point, showing label @ x,y."
+}

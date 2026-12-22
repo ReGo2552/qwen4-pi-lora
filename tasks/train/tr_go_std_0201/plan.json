@@ -1,0 +1,138 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "color_layers_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_color_layers_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_color_layers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_color_layers.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_color_layers.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tfor _, l := range d.Layers {\n\t\tif len(l) != 2 || l[0] < 0 || l[0] > 65535 || l[1] < 0 || (l[1] != 65534 && l[1] >= len(d.Palette)) {\n\t\t\treturn d, fmt.Errorf(\"layer index\")\n\t\t}\n",
+                "newText": "\t}\n\tfor _, l := range d.Layers {\n\t\tif len(l) != 2 || l[0] < 0 || l[0] > 65535 || l[1] < 0 || (l[1] != 65535 && l[1] >= len(d.Palette)) {\n\t\t\treturn d, fmt.Errorf(\"layer index\")\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_color_layers.go",
+            "edits": [
+              {
+                "oldText": "    \tif l[1] != 65535 {\n\t\t\tc := strings.ToLower(doc.Palette[l[1]])\n\t\t\trgba = c[6:8] + c[4:6] + c[2:4] + c[0:2]\n\t\t}\n\t\tif rgba[6:] == \"00\" {\n",
+                "newText": "\t\tif l[1] != 65535 {\n\t\t\tc := strings.ToLower(doc.Palette[l[1]])\n\t\t\trgba = c[4:6] + c[2:4] + c[0:2] + c[6:8]\n\t\t}\n\t\tif rgba[6:] == \"00\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_color_layers.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_color_layers.go",
+            "edits": [
+              {
+                "oldText": "\t\tif l[1] != 65535 {\n\t\t\tc := strings.ToLower(doc.Palette[l[1]])\n\t\t\trgba = c[6:8] + c[4:6] + c[2:4] + c[0:2]\n\t\t}\n\t\tif rgba[6:] == \"00\" {\n",
+                "newText": "\t\tif l[1] != 65535 {\n\t\t\tc := strings.ToLower(doc.Palette[l[1]])\n\t\t\trgba = c[4:6] + c[2:4] + c[0:2] + c[6:8]\n\t\t}\n\t\tif rgba[6:] == \"00\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_color_layers.go, analyze_color_layers.go.\nВосстановлен специальный индекс foreground, альфа остаётся на последней позиции после перестановки каналов.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

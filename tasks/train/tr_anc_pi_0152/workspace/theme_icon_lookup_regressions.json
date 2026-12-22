@@ -1,0 +1,274 @@
+[
+  {
+    "label": "theme_icon_lookup-12",
+    "input": {
+      "size": 32,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": false}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 15, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d1",
+      4
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-2",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": []},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 23, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "base",
+      "one",
+      17
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-1",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 17, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-3",
+    "input": {
+      "size": 22,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": false}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 29, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d0",
+      6
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-9",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 14, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      39
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-13",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 21, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-6",
+    "input": {
+      "size": 32,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": false}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": false}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 30, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d2",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-19",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "paper-large", "type": "Fixed", "s": 64, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 23, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "paper-large",
+      44
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-28",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": false}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 26, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-8",
+    "input": {
+      "size": 22,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": []},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 25, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "base",
+      "one",
+      3
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-26",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": []},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 14, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "base",
+      "one",
+      11
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-37",
+    "input": {
+      "size": 20,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 29, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-15",
+    "input": {
+      "size": 22,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": true}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": false}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 16, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d0",
+      6
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-32",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": []},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 16, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "base",
+      "one",
+      9
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-46",
+    "input": {
+      "size": 25,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": [{"id": "d0", "type": "Fixed", "s": 16, "min": 11, "max": 20, "threshold": 3, "available": false}, {"id": "d3", "type": "Fixed", "s": 48, "min": 43, "max": 52, "threshold": 3, "available": false}, {"id": "d2", "type": "Threshold", "s": 32, "min": 27, "max": 36, "threshold": 3, "available": true}, {"id": "d1", "type": "Scalable", "s": 24, "min": 19, "max": 28, "threshold": 3, "available": true}]},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 15, "available": true}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "paper",
+      "d1",
+      0
+    ]
+  },
+  {
+    "label": "theme_icon_lookup-17",
+    "input": {
+      "size": 40,
+      "start": "paper",
+      "themes": {
+        "paper": {"inherits": ["base", "fallback"], "dirs": []},
+        "base": {"inherits": ["fallback"], "dirs": [{"id": "one", "type": "Fixed", "s": 28, "available": false}]},
+        "fallback": {"inherits": [], "dirs": [{"id": "fallback32", "type": "Fixed", "s": 32, "available": true}]}
+      }
+    },
+    "expected": [
+      "fallback",
+      "fallback32",
+      8
+    ]
+  }
+]

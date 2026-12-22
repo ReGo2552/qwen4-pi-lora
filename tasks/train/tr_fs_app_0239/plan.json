@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_scene_button_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_scene_button.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_tsv_summary.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_scene_button.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/scene-button.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-scene-button.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_scene_button.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif _, ok := takes[k]; !ok {\n\t\t\t\ttakes[k] = shot{a, b}\n\t\t\t}\n",
+                "newText": "\t\t\ttakes[k] = shot{a, b}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-scene-button.mjs",
+            "edits": [
+              {
+                "oldText": "  let best=0; for(let i=1;i<xs.length;i++) best=Math.max(best,xs[i-1]-xs[i]); return best;\n",
+                "newText": "  let best=0; for(let i=1;i<xs.length;i++) best=Math.max(best,xs[i]-xs[i-1]); return best;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/scene-button.mjs && node --check ui/visual-scene-button.mjs && node ui/scene-button.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the reading in calibrate_scene_button.go.\nvisual-scene-button.mjs reports the corrected largest rise.\nGo vet, race tests and the JS smoke test passed."
+    }
+  ]
+}

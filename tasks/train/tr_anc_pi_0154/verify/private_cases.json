@@ -1,0 +1,312 @@
+[
+  {
+    "label": "drum_chokes-2",
+    "input": {
+      "hits": [{"t": 4, "id": "h0", "group": null, "ring": 3}, {"t": 4, "id": "h1", "group": "hat", "ring": 5}, {"t": 1, "id": "h2", "group": "wood", "ring": 2}, {"t": 5, "id": "h3", "group": "hat", "ring": 3}, {"t": 4, "id": "h4", "group": null, "ring": 1}, {"t": 4, "id": "h5", "group": null, "ring": 3}, {"t": 4, "id": "h6", "group": "wood", "ring": 1}, {"t": 6, "id": "h7", "group": null, "ring": 4}],
+      "stop": 6
+    },
+    "expected": [
+      ["h2", 1, 3],
+      ["h0", 4, 6],
+      ["h1", 4, 5],
+      ["h4", 4, 5],
+      ["h5", 4, 6],
+      ["h6", 4, 5],
+      ["h3", 5, 6]
+    ]
+  },
+  {
+    "label": "drum_chokes-4",
+    "input": {
+      "hits": [{"t": 2, "id": "h0", "group": null, "ring": 6}, {"t": 1, "id": "h1", "group": "wood", "ring": 4}, {"t": 3, "id": "h2", "group": null, "ring": 4}, {"t": 1, "id": "h3", "group": "hat", "ring": 3}, {"t": 6, "id": "h4", "group": null, "ring": 2}, {"t": 6, "id": "h5", "group": "wood", "ring": 3}, {"t": 0, "id": "h6", "group": "hat", "ring": 5}, {"t": 6, "id": "h7", "group": null, "ring": 1}],
+      "stop": 8
+    },
+    "expected": [
+      ["h6", 0, 1],
+      ["h1", 1, 5],
+      ["h3", 1, 4],
+      ["h0", 2, 8],
+      ["h2", 3, 7],
+      ["h4", 6, 8],
+      ["h5", 6, 8],
+      ["h7", 6, 7]
+    ]
+  },
+  {
+    "label": "drum_chokes-6",
+    "input": {
+      "hits": [{"t": 3, "id": "h0", "group": null, "ring": 6}, {"t": 5, "id": "h1", "group": "hat", "ring": 6}, {"t": 0, "id": "h2", "group": "hat", "ring": 1}, {"t": 2, "id": "h3", "group": "wood", "ring": 2}, {"t": 0, "id": "h4", "group": "wood", "ring": 3}, {"t": 4, "id": "h5", "group": "hat", "ring": 5}, {"t": 4, "id": "h6", "group": "wood", "ring": 4}, {"t": 2, "id": "h7", "group": "hat", "ring": 6}],
+      "stop": 10
+    },
+    "expected": [
+      ["h2", 0, 1],
+      ["h4", 0, 2],
+      ["h3", 2, 4],
+      ["h7", 2, 4],
+      ["h0", 3, 9],
+      ["h5", 4, 5],
+      ["h6", 4, 8],
+      ["h1", 5, 10]
+    ]
+  },
+  {
+    "label": "drum_chokes-8",
+    "input": {
+      "hits": [{"t": 1, "id": "h0", "group": "wood", "ring": 4}, {"t": 6, "id": "h1", "group": "wood", "ring": 1}, {"t": 0, "id": "h2", "group": "wood", "ring": 6}, {"t": 0, "id": "h3", "group": "wood", "ring": 2}, {"t": 2, "id": "h4", "group": null, "ring": 2}, {"t": 3, "id": "h5", "group": "wood", "ring": 6}, {"t": 3, "id": "h6", "group": "hat", "ring": 3}, {"t": 2, "id": "h7", "group": "hat", "ring": 6}],
+      "stop": 6
+    },
+    "expected": [
+      ["h2", 0, 0],
+      ["h3", 0, 1],
+      ["h0", 1, 3],
+      ["h4", 2, 4],
+      ["h7", 2, 3],
+      ["h5", 3, 6],
+      ["h6", 3, 6]
+    ]
+  },
+  {
+    "label": "drum_chokes-10",
+    "input": {
+      "hits": [{"t": 0, "id": "h0", "group": "hat", "ring": 6}, {"t": 6, "id": "h1", "group": "hat", "ring": 3}, {"t": 4, "id": "h2", "group": "wood", "ring": 4}, {"t": 6, "id": "h3", "group": "wood", "ring": 5}, {"t": 6, "id": "h4", "group": "wood", "ring": 4}, {"t": 5, "id": "h5", "group": "hat", "ring": 5}, {"t": 3, "id": "h6", "group": null, "ring": 5}, {"t": 0, "id": "h7", "group": null, "ring": 6}],
+      "stop": 8
+    },
+    "expected": [
+      ["h0", 0, 5],
+      ["h7", 0, 6],
+      ["h6", 3, 8],
+      ["h2", 4, 6],
+      ["h5", 5, 6],
+      ["h1", 6, 8],
+      ["h3", 6, 6],
+      ["h4", 6, 8]
+    ]
+  },
+  {
+    "label": "drum_chokes-12",
+    "input": {
+      "hits": [{"t": 3, "id": "h0", "group": "hat", "ring": 3}, {"t": 4, "id": "h1", "group": "hat", "ring": 2}, {"t": 4, "id": "h2", "group": "wood", "ring": 2}, {"t": 6, "id": "h3", "group": null, "ring": 1}, {"t": 4, "id": "h4", "group": "hat", "ring": 2}, {"t": 1, "id": "h5", "group": null, "ring": 1}, {"t": 2, "id": "h6", "group": null, "ring": 4}, {"t": 4, "id": "h7", "group": "hat", "ring": 4}],
+      "stop": 10
+    },
+    "expected": [
+      ["h5", 1, 2],
+      ["h6", 2, 6],
+      ["h0", 3, 4],
+      ["h1", 4, 4],
+      ["h2", 4, 6],
+      ["h4", 4, 4],
+      ["h7", 4, 8],
+      ["h3", 6, 7]
+    ]
+  },
+  {
+    "label": "drum_chokes-14",
+    "input": {
+      "hits": [{"t": 0, "id": "h0", "group": "hat", "ring": 3}, {"t": 0, "id": "h1", "group": "hat", "ring": 5}, {"t": 6, "id": "h2", "group": null, "ring": 3}, {"t": 0, "id": "h3", "group": "wood", "ring": 3}, {"t": 1, "id": "h4", "group": null, "ring": 4}, {"t": 3, "id": "h5", "group": "wood", "ring": 2}, {"t": 0, "id": "h6", "group": "hat", "ring": 4}, {"t": 3, "id": "h7", "group": "wood", "ring": 1}],
+      "stop": 6
+    },
+    "expected": [
+      ["h0", 0, 0],
+      ["h1", 0, 0],
+      ["h3", 0, 3],
+      ["h6", 0, 4],
+      ["h4", 1, 5],
+      ["h5", 3, 3],
+      ["h7", 3, 4]
+    ]
+  },
+  {
+    "label": "drum_chokes-16",
+    "input": {
+      "hits": [{"t": 4, "id": "h0", "group": "wood", "ring": 1}, {"t": 0, "id": "h1", "group": null, "ring": 1}, {"t": 3, "id": "h2", "group": "wood", "ring": 2}, {"t": 6, "id": "h3", "group": "wood", "ring": 2}, {"t": 2, "id": "h4", "group": "hat", "ring": 3}, {"t": 0, "id": "h5", "group": null, "ring": 3}, {"t": 3, "id": "h6", "group": "hat", "ring": 2}, {"t": 4, "id": "h7", "group": null, "ring": 6}],
+      "stop": 8
+    },
+    "expected": [
+      ["h1", 0, 1],
+      ["h5", 0, 3],
+      ["h4", 2, 3],
+      ["h2", 3, 4],
+      ["h6", 3, 5],
+      ["h0", 4, 5],
+      ["h7", 4, 8],
+      ["h3", 6, 8]
+    ]
+  },
+  {
+    "label": "drum_chokes-18",
+    "input": {
+      "hits": [{"t": 4, "id": "h0", "group": "hat", "ring": 4}, {"t": 0, "id": "h1", "group": null, "ring": 1}, {"t": 0, "id": "h2", "group": "hat", "ring": 6}, {"t": 6, "id": "h3", "group": null, "ring": 1}, {"t": 1, "id": "h4", "group": null, "ring": 4}, {"t": 1, "id": "h5", "group": "hat", "ring": 2}, {"t": 2, "id": "h6", "group": null, "ring": 2}, {"t": 3, "id": "h7", "group": null, "ring": 6}],
+      "stop": 10
+    },
+    "expected": [
+      ["h1", 0, 1],
+      ["h2", 0, 1],
+      ["h4", 1, 5],
+      ["h5", 1, 3],
+      ["h6", 2, 4],
+      ["h7", 3, 9],
+      ["h0", 4, 8],
+      ["h3", 6, 7]
+    ]
+  },
+  {
+    "label": "drum_chokes-20",
+    "input": {
+      "hits": [{"t": 2, "id": "h0", "group": "wood", "ring": 2}, {"t": 4, "id": "h1", "group": "hat", "ring": 6}, {"t": 0, "id": "h2", "group": "hat", "ring": 1}, {"t": 2, "id": "h3", "group": null, "ring": 1}, {"t": 1, "id": "h4", "group": "wood", "ring": 3}, {"t": 0, "id": "h5", "group": "hat", "ring": 1}, {"t": 6, "id": "h6", "group": "hat", "ring": 4}, {"t": 4, "id": "h7", "group": "wood", "ring": 4}],
+      "stop": 6
+    },
+    "expected": [
+      ["h2", 0, 0],
+      ["h5", 0, 1],
+      ["h4", 1, 2],
+      ["h0", 2, 4],
+      ["h3", 2, 3],
+      ["h1", 4, 6],
+      ["h7", 4, 6]
+    ]
+  },
+  {
+    "label": "drum_chokes-22",
+    "input": {
+      "hits": [{"t": 4, "id": "h0", "group": "hat", "ring": 6}, {"t": 3, "id": "h1", "group": "wood", "ring": 4}, {"t": 2, "id": "h2", "group": "hat", "ring": 5}, {"t": 1, "id": "h3", "group": "hat", "ring": 4}, {"t": 4, "id": "h4", "group": null, "ring": 5}, {"t": 4, "id": "h5", "group": "hat", "ring": 5}, {"t": 4, "id": "h6", "group": "wood", "ring": 2}, {"t": 3, "id": "h7", "group": "wood", "ring": 3}],
+      "stop": 8
+    },
+    "expected": [
+      ["h3", 1, 2],
+      ["h2", 2, 4],
+      ["h1", 3, 3],
+      ["h7", 3, 4],
+      ["h0", 4, 4],
+      ["h4", 4, 8],
+      ["h5", 4, 8],
+      ["h6", 4, 6]
+    ]
+  },
+  {
+    "label": "drum_chokes-24",
+    "input": {
+      "hits": [{"t": 2, "id": "h0", "group": null, "ring": 2}, {"t": 5, "id": "h1", "group": null, "ring": 4}, {"t": 4, "id": "h2", "group": "hat", "ring": 5}, {"t": 0, "id": "h3", "group": "hat", "ring": 6}, {"t": 1, "id": "h4", "group": "wood", "ring": 5}, {"t": 0, "id": "h5", "group": "hat", "ring": 1}, {"t": 2, "id": "h6", "group": null, "ring": 1}, {"t": 1, "id": "h7", "group": null, "ring": 5}],
+      "stop": 10
+    },
+    "expected": [
+      ["h3", 0, 0],
+      ["h5", 0, 1],
+      ["h4", 1, 6],
+      ["h7", 1, 6],
+      ["h0", 2, 4],
+      ["h6", 2, 3],
+      ["h2", 4, 9],
+      ["h1", 5, 9]
+    ]
+  },
+  {
+    "label": "drum_chokes-26",
+    "input": {
+      "hits": [{"t": 5, "id": "h0", "group": "wood", "ring": 3}, {"t": 6, "id": "h1", "group": "hat", "ring": 6}, {"t": 6, "id": "h2", "group": "wood", "ring": 6}, {"t": 6, "id": "h3", "group": "hat", "ring": 6}, {"t": 0, "id": "h4", "group": "wood", "ring": 3}, {"t": 0, "id": "h5", "group": "wood", "ring": 6}, {"t": 6, "id": "h6", "group": null, "ring": 1}, {"t": 4, "id": "h7", "group": "hat", "ring": 2}],
+      "stop": 6
+    },
+    "expected": [
+      ["h4", 0, 0],
+      ["h5", 0, 5],
+      ["h7", 4, 6],
+      ["h0", 5, 6]
+    ]
+  },
+  {
+    "label": "drum_chokes-28",
+    "input": {
+      "hits": [{"t": 0, "id": "h0", "group": null, "ring": 2}, {"t": 3, "id": "h1", "group": null, "ring": 4}, {"t": 2, "id": "h2", "group": "wood", "ring": 2}, {"t": 4, "id": "h3", "group": "wood", "ring": 3}, {"t": 3, "id": "h4", "group": "hat", "ring": 5}, {"t": 4, "id": "h5", "group": "wood", "ring": 1}, {"t": 2, "id": "h6", "group": null, "ring": 4}, {"t": 2, "id": "h7", "group": "hat", "ring": 5}],
+      "stop": 8
+    },
+    "expected": [
+      ["h0", 0, 2],
+      ["h2", 2, 4],
+      ["h6", 2, 6],
+      ["h7", 2, 3],
+      ["h1", 3, 7],
+      ["h4", 3, 8],
+      ["h3", 4, 4],
+      ["h5", 4, 5]
+    ]
+  },
+  {
+    "label": "drum_chokes-30",
+    "input": {
+      "hits": [{"t": 3, "id": "h0", "group": "wood", "ring": 1}, {"t": 5, "id": "h1", "group": null, "ring": 6}, {"t": 4, "id": "h2", "group": "hat", "ring": 3}, {"t": 5, "id": "h3", "group": null, "ring": 2}, {"t": 5, "id": "h4", "group": null, "ring": 5}, {"t": 0, "id": "h5", "group": "wood", "ring": 2}, {"t": 4, "id": "h6", "group": "wood", "ring": 4}, {"t": 4, "id": "h7", "group": "hat", "ring": 6}],
+      "stop": 10
+    },
+    "expected": [
+      ["h5", 0, 2],
+      ["h0", 3, 4],
+      ["h2", 4, 4],
+      ["h6", 4, 8],
+      ["h7", 4, 10],
+      ["h1", 5, 10],
+      ["h3", 5, 7],
+      ["h4", 5, 10]
+    ]
+  },
+  {
+    "label": "drum_chokes-32",
+    "input": {
+      "hits": [{"t": 2, "id": "h0", "group": "hat", "ring": 1}, {"t": 3, "id": "h1", "group": "hat", "ring": 1}, {"t": 1, "id": "h2", "group": "hat", "ring": 5}, {"t": 4, "id": "h3", "group": "hat", "ring": 6}, {"t": 5, "id": "h4", "group": "hat", "ring": 1}, {"t": 1, "id": "h5", "group": "hat", "ring": 5}, {"t": 5, "id": "h6", "group": "hat", "ring": 1}, {"t": 5, "id": "h7", "group": "wood", "ring": 6}],
+      "stop": 6
+    },
+    "expected": [
+      ["h2", 1, 1],
+      ["h5", 1, 2],
+      ["h0", 2, 3],
+      ["h1", 3, 4],
+      ["h3", 4, 5],
+      ["h4", 5, 5],
+      ["h6", 5, 6],
+      ["h7", 5, 6]
+    ]
+  },
+  {
+    "label": "drum_chokes-34",
+    "input": {
+      "hits": [{"t": 0, "id": "h0", "group": "wood", "ring": 6}, {"t": 5, "id": "h1", "group": "hat", "ring": 4}, {"t": 6, "id": "h2", "group": null, "ring": 4}, {"t": 2, "id": "h3", "group": "wood", "ring": 2}, {"t": 6, "id": "h4", "group": null, "ring": 2}, {"t": 1, "id": "h5", "group": "hat", "ring": 2}, {"t": 4, "id": "h6", "group": "wood", "ring": 4}, {"t": 6, "id": "h7", "group": "wood", "ring": 4}],
+      "stop": 8
+    },
+    "expected": [
+      ["h0", 0, 2],
+      ["h5", 1, 3],
+      ["h3", 2, 4],
+      ["h6", 4, 6],
+      ["h1", 5, 8],
+      ["h2", 6, 8],
+      ["h4", 6, 8],
+      ["h7", 6, 8]
+    ]
+  },
+  {
+    "label": "drum_chokes-36",
+    "input": {
+      "hits": [{"t": 1, "id": "h0", "group": "wood", "ring": 6}, {"t": 3, "id": "h1", "group": null, "ring": 6}, {"t": 2, "id": "h2", "group": null, "ring": 5}, {"t": 3, "id": "h3", "group": null, "ring": 2}, {"t": 3, "id": "h4", "group": "wood", "ring": 5}, {"t": 4, "id": "h5", "group": "wood", "ring": 4}, {"t": 5, "id": "h6", "group": "wood", "ring": 1}, {"t": 3, "id": "h7", "group": "hat", "ring": 2}],
+      "stop": 10
+    },
+    "expected": [
+      ["h0", 1, 3],
+      ["h2", 2, 7],
+      ["h1", 3, 9],
+      ["h3", 3, 5],
+      ["h4", 3, 4],
+      ["h7", 3, 5],
+      ["h5", 4, 5],
+      ["h6", 5, 6]
+    ]
+  },
+  {
+    "label": "edge-proof-154-1",
+    "input": {
+      "stop": 5,
+      "hits": [{"id": "h0", "t": 2, "group": "hat", "ring": 5}, {"id": "h1", "t": 2, "group": "hat", "ring": 4}, {"id": "free", "t": 2, "group": null, "ring": 1}, {"id": "late", "t": 5, "group": "hat", "ring": 8}]
+    },
+    "expected": [
+      ["h0", 2, 2],
+      ["h1", 2, 5],
+      ["free", 2, 3]
+    ]
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_go_cup_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_go_cup.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_personal_best.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_go_cup.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/go-cup.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-go-cup.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_go_cup.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tfree[p] = true\n",
+                "newText": "\t\t\t\tfree[q] = true\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_personal_best.go",
+            "edits": [
+              {
+                "oldText": "\t} else if score >= s.rows[idx].Amount {\n",
+                "newText": "\t} else if score > s.rows[idx].Amount {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-go-cup.mjs",
+            "edits": [
+              {
+                "oldText": "  if(v===0)return 'Atari';if(v===1)return 'Atari';return v+' liberties';\n",
+                "newText": "  if(v===0)return 'Captured';if(v===1)return 'Atari';return v+' liberties';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/go-cup.mjs && node --check ui/visual-go-cup.mjs && node ui/go-cup.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_go_cup.go.\nОбновил book_personal_best.go и представление «Chain status» в visual-go-cup.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./path-return.css">
+  <title>Текущая точка контура</title>
+</head>
+<body>
+  <main id="path-return">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / path-return</span>
+        <h1>Текущая точка контура</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>У инспектора SVG абсолютная M начинает новый подконтур и запоминает его начальную точку. Относительные l, h и v сдвигают текущую точку. z возвращает курсор к последней M (начальная точка действует до первой M). Покажи координаты ПОСЛЕ каждой команды через пробел как x,y. Знаковые компоненты не теряй.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Начальная точка x y</label>
+          <textarea id="one" rows="2" spellcheck="false">0 0</textarea>
+          <label for="two">Сжатые команды M:x,y l:x,y h:n v:n z</label>
+          <textarea id="two" rows="2" spellcheck="false">M:4,2 h:-2 v:3 z l:1,-1</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Stamp / Back / Forward</h2><div id="feature" data-module="path-return-stages.mjs"><button data-do="stamp">Stamp</button><button data-do="back">Back</button>
+<button data-do="forward">Forward</button><output data-revision></output></div></section>
+    <footer><span>Текущая точка контура</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./path-return-desk.mjs"></script>
+</body>
+</html>

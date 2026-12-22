@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./dense-cells.css">
+  <title>Полоса авторазмещения Grid</title>
+</head>
+<body>
+  <main id="dense-cells">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / dense-cells</span>
+        <h1>Полоса авторазмещения Grid</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Разложи элементы шириной в целое число ячеек в бесконечном ряду строк фиксированной ширины. Ширину ограничивай от 1 до числа столбцов. Не переноси отдельную плашку на две строки. В dense перебирай свободные окна с начала для каждого элемента; в sparse — от позиции за предыдущим элементом. Напечатай позиции левого края как r:c (с нуля) по порядку ввода.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Ширины плашек</label>
+          <textarea id="one" rows="2" spellcheck="false">3 2 1</textarea>
+          <label for="two">Число столбцов и dense/sparse</label>
+          <textarea id="two" rows="2" spellcheck="false">4 dense</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Open / Accept / Cancel</h2><div id="feature" data-module="dense-cells-transaction.mjs"><button type="button" data-do="open">Open draft</button>
+<dialog data-dialog><label>Second parameter<input data-stage></label>
+<div><button type="button" data-do="accept">Accept</button>
+<button type="button" data-do="cancel">Cancel</button></div></dialog></div></section>
+    <footer><span>Полоса авторазмещения Grid</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./dense-cells-desk.mjs"></script>
+</body>
+</html>

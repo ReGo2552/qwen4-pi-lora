@@ -1,0 +1,113 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' author_aliases-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "author_aliases.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mailmap_rules.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "shortlog_people.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_author_aliases_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_author_aliases_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "author_aliases_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mailmap_rules.py",
+            "edits": [
+              {
+                "oldText": "        target=by_mail.get(low,by_pair.get((name,low)))",
+                "newText": "        target=by_pair.get((name,low),by_mail.get(low))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "shortlog_people.py",
+            "edits": [
+              {
+                "oldText": "    return sorted(rows,key=lambda row:(row[0],row[1],-row[2]))",
+                "newText": "    return sorted(rows,key=lambda row:(-row[2],row[0],row[1]))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_author_aliases_*.py\" -q && sh review-author-aliases.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "mailmap_rules.py: Точное совпадение имени и адреса имеет приоритет.\nshortlog_people.py: Ведомость shortlog сортирует по числу записей до имён.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

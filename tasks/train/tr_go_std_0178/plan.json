@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "double_out_visit_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_double_out_visit_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_double_out_visit.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_double_out_visit.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_double_out_visit.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tv.score = 25\n\t\t\tcase \"DB\":\n\t\t\t\tv = shot{50, false}\n\t\t\tdefault:\n\t\t\t\tif len(p) < 2 {\n",
+                "newText": "\t\t\t\tv.score = 25\n\t\t\tcase \"DB\":\n\t\t\t\tv = shot{50, true}\n\t\t\tdefault:\n\t\t\t\tif len(p) < 2 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_double_out_visit.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tn := left - s.score\n\t\t\tif n < 0 || n == 1 || n == 0 && !s.double {\n\t\t\t\tleft = max(left, entry-entry)\n\t\t\t\tbreak\n\t\t\t}\n",
+                "newText": "\t\t\tn := left - s.score\n\t\t\tif n < 0 || n == 1 || n == 0 && !s.double {\n\t\t\t\tleft = entry\n\t\t\t\tbreak\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_double_out_visit.go, analyze_double_out_visit.go.\nИсправлены double bull и откат всего визита при переборе.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

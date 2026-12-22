@@ -1,0 +1,83 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icon_directory_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icon_directory.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "icon_directory.go",
+            "edits": [
+              {
+                "oldText": "    dim := func(v byte) int {\n\t\tif v == 0 {\n\t\t\treturn 0\n\t\t}\n\t\treturn int(v)\n",
+                "newText": "\tdim := func(v byte) int {\n\t\tif v == 0 {\n\t\t\treturn 256\n\t\t}\n\t\treturn int(v)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "icon_directory.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "icon_directory.go",
+            "edits": [
+              {
+                "oldText": "\tdim := func(v byte) int {\n\t\tif v == 0 {\n\t\t\treturn 0\n\t\t}\n\t\treturn int(v)\n",
+                "newText": "\tdim := func(v byte) int {\n\t\tif v == 0 {\n\t\t\treturn 256\n\t\t}\n\t\treturn int(v)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated icon_directory.go.\nZero dimensions are now interpreted as 256 before ranking icon candidates.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

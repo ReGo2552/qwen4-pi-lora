@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flv_tag_clock_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "flv_tag_clock.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "flv_tag_clock.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn \"\", fmt.Errorf(\"bad previous-tag size\")\n\t\t}\n\t\tts := uint32(b[7])<<16 | u24(b[4:])\n\t\tout = append(out, fmt.Sprintf(\"%d@%d+%d\", typ, ts, n))\n\t\tb = b[15+n:]\n",
+                "newText": "\t\t\treturn \"\", fmt.Errorf(\"bad previous-tag size\")\n\t\t}\n\t\tts := uint32(b[7])<<24 | u24(b[4:])\n\t\tout = append(out, fmt.Sprintf(\"%d@%d+%d\", typ, ts, n))\n\t\tb = b[15+n:]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: flv_tag_clock.go.\nВременная метка собирается из младших 24 и старших 8 бит.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

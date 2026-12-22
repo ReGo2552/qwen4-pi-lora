@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./transfer-policy.css">
+  <title>Политика DropEffect</title>
+</head>
+<body>
+  <main id="transfer-policy">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / transfer-policy</span>
+        <h1>Политика DropEffect</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Стенд локального редактора согласует операцию перетаскивания. Источник разрешает подмножество copy/move/link, заданное стандартным словом effectAllowed: одиночное имя, copyLink, copyMove, linkMove, all, uninitialized или none. Зона перечисляет разрешённые ею операции в собственном порядке предпочтения. В auto выбирай первую разрешённую одновременно источником и зоной. Явный выбор исполняй только если он разрешён обоими; иначе none, без подстановки замены. Покажи результат каждой зоны.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">effectAllowed источника</label>
+          <textarea id="one" rows="2" spellcheck="false">copyMove</textarea>
+          <label for="two">Зоны action+action&gt;выбор или &gt;auto</label>
+          <textarea id="two" rows="2" spellcheck="false">move+copy&gt;auto link&gt;copy copy+link&gt;move</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Проба переноса</h2><div id="feature" data-module="transfer-policy-drag-surface.mjs"></div></section>
+    <footer><span>Политика DropEffect</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./transfer-policy-desk.mjs"></script>
+</body>
+</html>

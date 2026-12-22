@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0239",
+  "category": "fullstack",
+  "tags": [
+    "scene-button",
+    "tsv-summary",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Costume continuity marks. Scenes are logged in filming order, not script order, as scene:before:after tokens. Buttons before and after the scene are nonnegative counts. A reshoot of the same integer scene replaces its old pair. Sort surviving scenes by script number. Count boundaries where the previous after count differs from the next before count; do not infer missing scenes or compare the first scene to zero. Export summary returns a note of label<TAB>reading lines in alphabetic label order; equal labels retain arrival order. Export is non-mutating. The \"Largest rise\" readout must show the largest positive adjacent rise in intake order, or zero. Keep labels, tickets, the embedded page and endpoint /desk/scene-button. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

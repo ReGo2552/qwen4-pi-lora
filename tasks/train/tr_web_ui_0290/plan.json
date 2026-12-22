@@ -1,0 +1,143 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transfer-policy-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transfer-policy-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transfer-policy-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transfer-policy-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transfer-policy-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/transfer-policy-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const source=a.trim();const options=source===\"all\"||source===\"uninitialized\"?[\"copy\",\"move\",\"link\"]:((source.match(/copy|move|link/gi)||[]).map(v=>v));const probes=words(b).map(s=>{const [allowed,pick]=s.split(\">\");return {allowed:allowed.split(\"+\"),pick};});return {options,probes};",
+                "newText": "  const source=a.trim();const options=source===\"all\"||source===\"uninitialized\"?[\"copy\",\"move\",\"link\"]:((source.match(/copy|move|link/gi)||[]).map(v=>v.toLowerCase()));const probes=words(b).map(s=>{const [allowed,pick]=s.split(\">\");return {allowed:allowed.split(\"+\"),pick};});return {options,probes};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node transfer-policy-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/transfer-policy-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.probes.map(({allowed,pick})=>{const common=allowed.filter(k=>m.options.includes(k));return pick===\"auto\"?(common[0]||\"none\"):(m.options.includes(pick)?pick:\"none\");}).join(\" \");",
+                "newText": "  return m.probes.map(({allowed,pick})=>{const common=allowed.filter(k=>m.options.includes(k));return pick===\"auto\"?(common[0]||\"none\"):(common.includes(pick)?pick:\"none\");}).join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/transfer-policy-drag-surface.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button data-source draggable=\\\"true\\\">Перетащить объект</button><label>Операция<select data-choice><option>auto</option><option>copy</option><option>move</option><option>link</option></select></label><div data-zones></div><output data-drop role=\\\"status\\\"></output>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const src=part.querySelector('[data-source]'),menu=part.querySelector('[data-choice]'),host=part.querySelector('[data-zones]'),out=part.querySelector('[data-drop]');\n  src.ondragstart=e=>{if(e.dataTransfer){e.dataTransfer.effectAllowed=work.snapshot().a.trim();e.dataTransfer.setData('text/plain','local sample');}};\n  function operation(s,rule){\n   const [zone,base]=rule.split('>'),opts=zone.split('+');\n   const supplied=s.a.trim(),types=/^(all|uninitialized)$/.test(supplied)?['copy','move','link']:(supplied.match(/copy|move|link/gi)||[]).map(k=>k.toLowerCase());\n   const valid=opts.filter(k=>types.includes(k)),pick=menu.value==='auto'?base:menu.value;\n   return pick==='auto'?(valid[0]||'none'):valid.includes(pick)?pick:'none';\n  }\n  function render(){\n   const s=work.snapshot(),rules=s.b.trim().split(/\\s+/).filter(Boolean);out.value='';\n   host.replaceChildren(...rules.map((rule,i)=>{\n    const area=document.createElement('div'),probe=document.createElement('button');area.dataset.zone=String(i);probe.textContent=rule;\n    const preview=()=>{const result=operation(s,rule);out.value=result;return result;};probe.onclick=preview;\n    area.ondragover=e=>{e.preventDefault();const kind=preview();if(e.dataTransfer)e.dataTransfer.dropEffect=kind;};\n    area.ondrop=e=>{e.preventDefault();preview();};\n    area.append(probe);return area;\n   }));\n  }\n  work.subscribe(render);render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/transfer-policy-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './transfer-policy-drag-surface.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check transfer-policy-inputs.mjs && node --check transfer-policy-engine.mjs && node --check transfer-policy-drag-surface.mjs && node --check transfer-policy-desk.mjs && node transfer-policy-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил transfer-policy-drag-surface.mjs для «Политика DropEffect».\nПроверил обработку полей в transfer-policy-inputs.mjs и расчёт в transfer-policy-engine.mjs.\nПроверки node --check и transfer-policy-smoke.mjs прошли."
+    }
+  ]
+}

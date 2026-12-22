@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0152",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "theme-icon-lookup",
+    "jq",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Fix the local icon-theme chooser. For a Fixed directory the supported interval is [s,s], for Scalable [min,max], and for Threshold [s-threshold,s+threshold], inclusive. Within the first theme in depth-first inheritance order that has any available icon, choose the directory closest to size by interval distance, with original directory order as tie-break. Do not mix the distances of different themes. Resolve inheritance cycles by visiting each theme once. Return [theme,id,distance], or null. Keep the public CLI in using-theme-icon-lookup.md."
+}

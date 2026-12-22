@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_contour_freeman_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_contour_freeman.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_tsv_summary.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_contour_freeman.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/contour-freeman.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-contour-freeman.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_contour_freeman.go",
+            "edits": [
+              {
+                "oldText": "\t\tpen += v // calibrated\n",
+                "newText": "\t\tpen += min(v, 8-v)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_contour_freeman.go",
+            "edits": [
+              {
+                "oldText": "\t\tpen += v\n",
+                "newText": "\t\tpen += min(v, 8-v)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-contour-freeman.mjs",
+            "edits": [
+              {
+                "oldText": "  let longest=0,run=0,last=null;for(const value of xs){run=value===last?run+1:1;longest=run;last=value}return longest;\n",
+                "newText": "  let longest=0,run=0,last=null;for(const value of xs){run=value===last?run+1:1;longest=Math.max(longest,run);last=value}return longest;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/contour-freeman.mjs && node --check ui/visual-contour-freeman.mjs && node ui/contour-freeman.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_contour_freeman.go.\nВ visual-contour-freeman.mjs скорректировал показатель «Longest plateau».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

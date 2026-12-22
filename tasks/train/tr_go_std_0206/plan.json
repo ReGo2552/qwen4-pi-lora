@@ -1,0 +1,139 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "timeline_repeat_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_timeline_repeat_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "command_driver_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_timeline_repeat.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_timeline_repeat.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_timeline_repeat.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif d.StartNumber == 0 {\n\t\td.StartNumber = 0\n\t}\n\tfor _, s := range d.Timeline {\n",
+                "newText": "\t}\n\tif d.StartNumber == 0 {\n\t\td.StartNumber = 1\n\t}\n\tfor _, s := range d.Timeline {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_timeline_repeat.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t\treturn \"\", fmt.Errorf(\"unbounded intermediate repeat\")\n\t\t\t\t}\n\t\t\t\tbound = max(bound, *next.T)\n\t\t\t}\n\t\t\tif bound <= at || (bound-at)%s.D != 0 {\n",
+                "newText": "\t\t\t\t\treturn \"\", fmt.Errorf(\"unbounded intermediate repeat\")\n\t\t\t\t}\n\t\t\t\tbound = *next.T\n\t\t\t}\n\t\t\tif bound <= at || (bound-at)%s.D != 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "command_driver.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t\treturn fmt.Errorf(\"invalid segment receipt %q\", seg)\n\t\t\t\t}\n\t\t\t\tif n := len(blocks); n > 0 && blocks[n-1][1] <= start {\n\t\t\t\t\tblocks[n-1][1] = start + length\n\t\t\t\t} else {\n",
+                "newText": "\t\t\t\t\treturn fmt.Errorf(\"invalid segment receipt %q\", seg)\n\t\t\t\t}\n\t\t\t\tif n := len(blocks); n > 0 && blocks[n-1][1] == start {\n\t\t\t\t\tblocks[n-1][1] = start + length\n\t\t\t\t} else {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_timeline_repeat.go, analyze_timeline_repeat.go, command_driver.go.\nImplicit numbering starts at one, and an open repeat uses the next explicit timestamp before the period end. Coverage output now retains positive gaps instead of merging every consecutive segment number.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

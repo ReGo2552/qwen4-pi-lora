@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./paint-highlights.css">
+  <title>Порядок подсветок</title>
+</head>
+<body>
+  <main id="paint-highlights">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / paint-highlights</span>
+        <h1>Порядок подсветок</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В редакторе наложений повторный set меняет приоритет, но не порядковый номер регистрации. После del и нового set выдай следующий номер. Среди активных и зарегистрированных подсветок выдавай имена снизу вверх: сначала меньший приоритет, при равенстве — более ранняя регистрация. Повторные ID в запросе не дублируй.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Команды set:id:приоритет или del:id</label>
+          <textarea id="one" rows="2" spellcheck="false">set:a:1 set:b:1 set:a:1 set:c:-1</textarea>
+          <label for="two">Список активных ID на точке</label>
+          <textarea id="two" rows="2" spellcheck="false">b a a c</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Capture / Step / Rewind</h2><div id="feature" data-module="paint-highlights-pilot.mjs"><button type="button" data-do="capture">Capture</button>
+<button type="button" data-do="rewind">Rewind</button>
+<button type="button" data-do="step">Step</button>
+<output data-clock aria-label="Reel position"></output></div></section>
+    <footer><span>Порядок подсветок</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./paint-highlights-desk.mjs"></script>
+</body>
+</html>

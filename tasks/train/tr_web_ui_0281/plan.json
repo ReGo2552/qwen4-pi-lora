@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/branch-visibility-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/branch-visibility-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/branch-visibility-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/branch-visibility-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/branch-visibility-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/branch-visibility-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const nodes=words(a).map(s=>{const [key,d,f]=s.split(\":\");return {key,d:+d,f};});const start=nodes.findIndex(t=>t.key===b.trim());const root=start>=0?nodes[start]:null;let end=start+1;while(root&&end<nodes.length&&nodes[end].d>=root.d)end++;return {items:root?nodes.slice(start,end):[]};",
+                "newText": "  const nodes=words(a).map(s=>{const [key,d,f]=s.split(\":\");return {key,d:+d,f};});const start=nodes.findIndex(t=>t.key===b.trim());const root=start>=0?nodes[start]:null;let end=start+1;while(root&&end<nodes.length&&nodes[end].d>root.d)end++;return {items:root?nodes.slice(start,end):[]};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/branch-visibility-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const visible=[];let cut=Infinity;for(const x of m.items){if(x.d>cut)continue;cut=Infinity;if(x.f!==\"keep\")cut=x.d;if(x.f===\"keep\")visible.push(x.key);}return visible.join(\"/\")||\"-\";",
+                "newText": "  const visible=[];let cut=Infinity;for(const x of m.items){if(x.d>cut)continue;cut=Infinity;if(x.f===\"prune\")cut=x.d;if(x.f===\"keep\")visible.push(x.key);}return visible.join(\"/\")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/branch-visibility-subtree-switch.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<label>Root<select data-root></select></label><nav data-crumbs aria-label=\\\"Ancestors\\\"></nav>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const menu=part.querySelector('[data-root]'),nav=part.querySelector('[data-crumbs]');\n  function render(){\n   const s=work.snapshot(),rows=s.a.trim().split(/\\s+/).map(item=>item.split(':')),anc=[];let chain=[];\n   menu.replaceChildren(...rows.map(([k,d])=>new Option('·'.repeat(Number(d))+k,k)));\n   menu.value=s.b.trim();\n   for(const [k,d] of rows){anc.length=Number(d);anc.push(k);if(k===s.b.trim()){chain=anc.slice();break;}}\n   nav.replaceChildren(...chain.map(k=>{const btn=document.createElement('button');btn.textContent=k;btn.dataset.crumb=k;\n   btn.onclick=()=>work.restore({...work.snapshot(),b:k});return btn;}));\n  }\n  menu.onchange=()=>work.restore({...work.snapshot(),b:menu.value});\n  work.subscribe(render);render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/branch-visibility-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './branch-visibility-subtree-switch.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check branch-visibility-inputs.mjs && node --check branch-visibility-engine.mjs && node --check branch-visibility-subtree-switch.mjs && node --check branch-visibility-desk.mjs && node branch-visibility-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил branch-visibility-subtree-switch.mjs для «Обход дерева макета».\nПроверил обработку полей в branch-visibility-inputs.mjs и расчёт в branch-visibility-engine.mjs.\nПроверки node --check и branch-visibility-smoke.mjs прошли."
+    }
+  ]
+}

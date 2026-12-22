@@ -1,0 +1,210 @@
+[
+  {
+    "label": "pattern-proof-opening",
+    "input": {
+      "word": "lettuce",
+      "patterns": ["le2t", "5te", "s1s", "r2.", "te2", "1pr", ".re1", "ss3l", "et2t", "t1t", "tt3e"],
+      "left": 1,
+      "right": 0
+    },
+    "expected": {
+      "cuts": [],
+      "parts": ["lettuce"]
+    }
+  },
+  {
+    "label": "pattern-proof-duet",
+    "input": {
+      "word": "RATTLE",
+      "patterns": ["le2t", "e3r.", "5te", "s1s", "te2", "t1t", "te3r", "1le", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [4],
+      "parts": ["RATT", "LE"]
+    }
+  },
+  {
+    "label": "pattern-proof-third-pass",
+    "input": {
+      "word": "TELLER",
+      "patterns": ["le2t", "1le", ".re1", "te3r", "ss3l", "5te", "1pr", "s1s", "re4t", "te2", "t1t", "r2.", "pre2", "e3r.", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [3, 5],
+      "parts": ["TEL", "LE", "R"]
+    }
+  },
+  {
+    "label": "pattern-proof-revised",
+    "input": {
+      "word": "teeter",
+      "patterns": ["te2", "ss3l", "et2t", "le2t", ".re1", "s1s", "t1t", "1le", "r2.", "5te", "t1t", "tt3e"],
+      "left": 2,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [3],
+      "parts": ["tee", "ter"]
+    }
+  },
+  {
+    "label": "pattern-proof-page-five",
+    "input": {
+      "word": "letterpress",
+      "patterns": ["et2t", "1le", "le2t", "te3r", "te2", "ss3l", "pre2", "e3r.", "t1er", "re4t", "er1p", "t1t", "5te", "t1t", "tt3e"],
+      "left": 2,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [3, 4, 5, 6],
+      "parts": ["let", "t", "e", "r", "press"]
+    }
+  },
+  {
+    "label": "pattern-proof-margin",
+    "input": {
+      "word": "RATTLE",
+      "patterns": ["le2t", "t1er", "te3r", "er1p", "re4t", "s1s", ".re1", "5te", "t1t", "e3r.", "pre2", "1pr", "1le", "r2.", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [4],
+      "parts": ["RATT", "LE"]
+    }
+  },
+  {
+    "label": "pattern-proof-second-proof",
+    "input": {
+      "word": "lettuce",
+      "patterns": ["pre2", ".re1", "r2.", "e3r.", "5te", "t1er", "re4t", "s1s", "ss3l", "te3r", "1le", "er1p", "t1t", "tt3e"],
+      "left": 1,
+      "right": 0
+    },
+    "expected": {
+      "cuts": [3],
+      "parts": ["let", "tuce"]
+    }
+  },
+  {
+    "label": "pattern-proof-countercase",
+    "input": {
+      "word": "RATTLE",
+      "patterns": ["r2.", "et2t", ".re1", "te2", "le2t", "ss3l", "1pr", "t1t", "er1p", "t1er", "pre2", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [],
+      "parts": ["RATTLE"]
+    }
+  },
+  {
+    "label": "pattern-proof-return",
+    "input": {
+      "word": "pressletter",
+      "patterns": [".re1", "et2t", "te2", "ss3l", "1pr", "er1p", "t1t", "1le", "te3r", "e3r.", "5te", "t1er", "t1t", "tt3e"],
+      "left": 1,
+      "right": 2
+    },
+    "expected": {
+      "cuts": [5, 8, 9],
+      "parts": ["press", "let", "t", "er"]
+    }
+  },
+  {
+    "label": "pattern-proof-corner",
+    "input": {
+      "word": "reteller",
+      "patterns": [".re1", "1le", "t1t", "te3r", "re4t", "1pr", "le2t", "5te", "ss3l", "er1p", "t1er", "te2", "t1t", "tt3e"],
+      "left": 1,
+      "right": 0
+    },
+    "expected": {
+      "cuts": [2, 5],
+      "parts": ["re", "tel", "ler"]
+    }
+  },
+  {
+    "label": "pattern-proof-archive",
+    "input": {
+      "word": "reteller",
+      "patterns": ["le2t", "pre2", "re4t", "1le", "te2", "te3r", "s1s", "ss3l", "t1er", "5te", "1pr", "t1t", "r2.", ".re1", "e3r.", "t1t", "tt3e"],
+      "left": 1,
+      "right": 0
+    },
+    "expected": {
+      "cuts": [2, 5, 7],
+      "parts": ["re", "tel", "le", "r"]
+    }
+  },
+  {
+    "label": "pattern-proof-transposed",
+    "input": {
+      "word": "reteller",
+      "patterns": ["re4t", "pre2", "t1er", "te3r", "s1s", "te2", "t1t", "et2t", "ss3l", "t1t", "tt3e"],
+      "left": 1,
+      "right": 0
+    },
+    "expected": {
+      "cuts": [],
+      "parts": ["reteller"]
+    }
+  },
+  {
+    "label": "pattern-proof-wide",
+    "input": {
+      "word": "settler",
+      "patterns": ["le2t", "1le", "r2.", "e3r.", "5te", "te2", "s1s", "te3r", "er1p", "pre2", "ss3l", "t1er", "et2t", "t1t", "re4t", "1pr", "t1t", "tt3e"],
+      "left": 2,
+      "right": 2
+    },
+    "expected": {
+      "cuts": [4],
+      "parts": ["sett", "ler"]
+    }
+  },
+  {
+    "label": "pattern-proof-insert",
+    "input": {
+      "word": "RATTLE",
+      "patterns": ["1le", "e3r.", "te3r", "t1er", "1pr", "ss3l", "s1s", "le2t", "pre2", ".re1", "r2.", "te2", "et2t", "re4t", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [4],
+      "parts": ["RATT", "LE"]
+    }
+  },
+  {
+    "label": "pattern-proof-narrow",
+    "input": {
+      "word": "TELLER",
+      "patterns": ["s1s", ".re1", "re4t", "t1t", "r2.", "le2t", "pre2", "5te", "e3r.", "er1p", "et2t", "1pr", "te2", "t1er", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [5],
+      "parts": ["TELLE", "R"]
+    }
+  },
+  {
+    "label": "pattern-proof-followup",
+    "input": {
+      "word": "TELLER",
+      "patterns": [".re1", "er1p", "1le", "te3r", "1pr", "et2t", "5te", "ss3l", "t1t", "t4t"],
+      "left": 0,
+      "right": 1
+    },
+    "expected": {
+      "cuts": [3],
+      "parts": ["TEL", "LER"]
+    }
+  }
+]

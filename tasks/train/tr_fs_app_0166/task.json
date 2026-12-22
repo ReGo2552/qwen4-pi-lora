@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0166",
+  "category": "fullstack",
+  "tags": [
+    "rounders-bases",
+    "inverted-table",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Rounders diamond. Model four bases for a school game. Start with empty bases. Hits are integers 1..4. Each hit advances ALL existing runners by that many bases and places the batter the same distance from home; reaching or passing fourth scores one run. A zero ends this half-inning and clears bases, but never erases earlier runs. Default view sorts by reading ascending, then intake ticket ascending. Reverse view temporarily reverses reading order, not tie order, and must not affect a subsequent GET. The \"Positive variation\" readout must show the sum of only positive differences between successive tickets. Keep labels, tickets, the embedded page and endpoint /desk/rounders-bases. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

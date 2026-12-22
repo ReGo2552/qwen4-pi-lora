@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' tangent_plate-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tangent_plate.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "celestial_basis.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "camera_plane.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tangent_plate_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tangent_plate_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_tangent_plate_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tangent_plate_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "celestial_basis.py",
+            "edits": [
+              {
+                "oldText": "    north=[-math.sin(b)*math.cos(a),-math.sin(b)*math.sin(a),math.sin(b)]\n    front=vec(*request[\"center\"])",
+                "newText": "    north=[-math.sin(b)*math.cos(a),-math.sin(b)*math.sin(a),math.cos(b)]\n    front=vec(*request[\"center\"])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "camera_plane.py",
+            "edits": [
+              {
+                "oldText": "        x,y=e,n",
+                "newText": "        x,y=e/z,n/z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_tangent_plate_*.py\" -q && sh review-tangent-plate.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "celestial_basis.py: Celestial north now follows the reference latitude.\ncamera_plane.py: Coordinates use the perspective divisor before page rotation.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

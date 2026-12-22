@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/events.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/replica.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rackfocus_report.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transport.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/inbox_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readout_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/packets_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transport_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/rackfocus_report.go",
+            "edits": [
+              {
+                "oldText": "\t\t} else if a, ok := start[id]; e.Kind == 1 && ok {\n\t\t\tout[e.Lane] += abs(e.Value - a)\n\t\t\tstart[id] = e.Value\n\t\t}\n\t}\n",
+                "newText": "\t\t} else if a, ok := start[id]; e.Kind == 1 && ok {\n\t\t\tout[e.Lane] += abs(e.Value - a)\n\t\t\tdelete(start, id)\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/transport.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn false\n\t}\n\tfor _, e := range o.source.Events() {\n\t\tp.known[e.Key()] = true\n\t}\n",
+                "newText": "\t\treturn false\n\t}\n\tfor _, e := range p.active.events {\n\t\tp.known[e.Key()] = true\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed rackfocus_report.go, transport.go.\nReplica reconciliation and the chronological projection now respect the packet contract.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

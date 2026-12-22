@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./survey-polygon.css">
+  <title>Рамка геоборда</title>
+</head>
+<body>
+  <main id="survey-polygon">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / survey-polygon</span>
+        <h1>Рамка геоборда</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>У геоборда первое кольцо описывает внешнюю границу, остальные — отверстия. Для каждого кольца применяй формулу площади ориентированного многоугольника, но при вычитании дыр не учитывай направление обхода. Умножь площадь на квадрат масштаба деления. Все кольца простые и дыры не пересекаются. Выведи с одной дробной цифрой.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Кольца x,y через пробел и /</label>
+          <textarea id="one" rows="2" spellcheck="false">0,0 0,4 4,4 4,0 / 1,1 2,1 2,2 1,2</textarea>
+          <label for="two">Масштаб деления</label>
+          <textarea id="two" rows="2" spellcheck="false">2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Vertex editor</h2><div id="feature" data-module="survey-polygon-vertex-step.mjs"></div></section>
+    <footer><span>Рамка геоборда</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./survey-polygon-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "screen_origin_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_screen_origin_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_screen_origin.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_screen_origin.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_screen_origin.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\n\tif d.Width < 1 || d.Height < 1 || d.Width > 512 || d.Height > 512 || d.Descriptor&^0x20 != 0 {\n\t\treturn d, fmt.Errorf(\"unsupported header\")\n\t}\n",
+                "newText": "\t}\n\n\tif d.Width < 1 || d.Height < 1 || d.Width > 512 || d.Height > 512 || d.Descriptor&^0x30 != 0 {\n\t\treturn d, fmt.Errorf(\"unsupported header\")\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_screen_origin.go",
+            "edits": [
+              {
+                "oldText": "    \t\t}\n\t\t\tp := 3 * (sy*doc.Width + sx)\n\t\t\trow = append(row, fmt.Sprintf(\"%02x%02x%02x\", doc.pixels[p], doc.pixels[p+1], doc.pixels[p+2]))\n\t\t}\n\t\trows[y] = strings.Join(row, \" \")\n",
+                "newText": "\t\t\t}\n\t\t\tp := 3 * (sy*doc.Width + sx)\n\t\t\trow = append(row, fmt.Sprintf(\"%02x%02x%02x\", doc.pixels[p+2], doc.pixels[p+1], doc.pixels[p]))\n\t\t}\n\t\trows[y] = strings.Join(row, \" \")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_screen_origin.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_screen_origin.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tp := 3 * (sy*doc.Width + sx)\n\t\t\trow = append(row, fmt.Sprintf(\"%02x%02x%02x\", doc.pixels[p], doc.pixels[p+1], doc.pixels[p+2]))\n\t\t}\n\t\trows[y] = strings.Join(row, \" \")\n",
+                "newText": "\t\t\t}\n\t\t\tp := 3 * (sy*doc.Width + sx)\n\t\t\trow = append(row, fmt.Sprintf(\"%02x%02x%02x\", doc.pixels[p+2], doc.pixels[p+1], doc.pixels[p]))\n\t\t}\n\t\trows[y] = strings.Join(row, \" \")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_screen_origin.go, analyze_screen_origin.go.\nRight-origin scanlines are mirrored independently of the vertical origin, and reserved descriptor bits are rejected.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

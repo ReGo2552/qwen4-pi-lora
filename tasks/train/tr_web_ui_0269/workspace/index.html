@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./matrix-stack.css">
+  <title>Стек трансформаций Canvas</title>
+</head>
+<body>
+  <main id="matrix-stack">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / matrix-stack</span>
+        <h1>Стек трансформаций Canvas</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В миниатюре Canvas есть только сдвиг и масштаб. Начни с единичной матрицы. Команды дописываются СПРАВА к текущему преобразованию, поэтому t:dx,dy внутри действующего масштаба сдвигает координаты уже на масштабированные dx,dy. save/restore сохраняют и возвращают целую матрицу; лишний restore ничего не меняет. На каждом mark покажи преобразованную исходную точку x,y.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Начальная точка x y</label>
+          <textarea id="one" rows="2" spellcheck="false">1 2</textarea>
+          <label for="two">save restore t:dx,dy s:sx,sy mark</label>
+          <textarea id="two" rows="2" spellcheck="false">s:2,3 save t:-1,2 mark restore mark</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Two sockets and transferable sample</h2><div id="feature" data-module="matrix-stack-pinboard.mjs"><div class="slots"><div data-socket="0"><button data-do="save0">Save A</button><button data-do="use0">Use A</button></div>
+<div data-socket="1"><button data-do="save1">Save B</button><button data-do="use1">Use B</button></div></div>
+<button data-do="exchange">Move</button></div></section>
+    <footer><span>Стек трансформаций Canvas</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./matrix-stack-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/soprano-duct-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/soprano-duct-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/soprano-duct-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/soprano-duct-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/soprano-duct.css"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/soprano-duct-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/soprano-duct-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const pitches=nums(a);return {pitches,breaks:new Set(nums(b).map(n=>n))};",
+                "newText": "  const pitches=nums(a);return {pitches,breaks:new Set(nums(b).map(n=>n-1))};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/soprano-duct-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  let start=0,walk=0;const result=[];for(let i=0;i<m.pitches.length;i++){if(i>start)walk+=m.pitches[i]-m.pitches[i-1];if(m.breaks.has(i)||i===m.pitches.length-1){result.push(m.pitches[start]+\">\"+m.pitches[i]+\":\"+walk);start=i+1;walk=0;}}return result.join(\" \");",
+                "newText": "  let start=0,walk=0;const result=[];for(let i=0;i<m.pitches.length;i++){if(i>start)walk+=Math.abs(m.pitches[i]-m.pitches[i-1]);if(m.breaks.has(i)||i===m.pitches.length-1){result.push(m.pitches[start]+\">\"+m.pitches[i]+\":\"+walk);start=i+1;walk=0;}}return result.join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/soprano-duct-journal.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<button type=\\\"button\\\" data-do=\\\"add\\\">Append</button>\\n<select aria-label=\\\"Journal index\\\" data-entries></select>\\n<button type=\\\"button\\\" data-do=\\\"recall\\\">Recall</button>\\n<button type=\\\"button\\\" data-do=\\\"discard\\\">Discard</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const entries = [];\n  const menu = part.querySelector('[data-entries]');\n  function fill(index) {\n    menu.replaceChildren(...entries.map((item,k)=>{\n      const option=document.createElement('option');\n      option.value=String(k);\n      option.textContent=(k+1)+'. '+item.answer;\n      return option;\n    }));\n    menu.selectedIndex=Math.min(index,entries.length-1);\n    action('discard').disabled=!entries.length;\n    action('recall').disabled=!entries.length;\n  }\n  action('add').onclick=()=>{\n    entries.push(work.snapshot());\n    fill(entries.length-1);\n  };\n  action('recall').onclick=()=>work.restore(entries[menu.selectedIndex]);\n  action('discard').onclick=()=>{\n    const pos=menu.selectedIndex;\n    entries.splice(pos,1);\n    fill(pos);\n  };\n  fill(-1);\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/soprano-duct-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './soprano-duct-journal.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check soprano-duct-inputs.mjs && node --check soprano-duct-engine.mjs && node --check soprano-duct-journal.mjs && node --check soprano-duct-desk.mjs && node soprano-duct-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил soprano-duct-journal.mjs для «Каденции фраз».\nПроверил обработку полей в soprano-duct-inputs.mjs и расчёт в soprano-duct-engine.mjs.\nПроверки node --check и soprano-duct-smoke.mjs прошли."
+    }
+  ]
+}

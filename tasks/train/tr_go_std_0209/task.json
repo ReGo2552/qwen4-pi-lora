@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0209",
+  "category": "go",
+  "tags": [
+    "list_ordinals",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the print-preview ordinal generator for nested HTML ordered lists. This normalized JSON models one list with Reversed, optional numeric Start, and Items containing optional Value and an optional Child list. Compute the default reversed start from the direct item count only, not descendants. A Value resets that item’s counter, including zero and negatives, and its siblings continue from there in the list’s direction. A nested list starts its own sequence. Emit dotted ordinal paths in preorder separated by spaces. Limit depth to 12 and absolute input values to 1000000."
+}

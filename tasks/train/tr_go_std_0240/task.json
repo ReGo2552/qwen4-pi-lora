@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0240",
+  "category": "go",
+  "tags": [
+    "xlfd_face",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the X11 XLFD label inspector. A canonical name starts with a dash and has exactly 14 dash-separated components after it. An empty add-style name is valid and must not shift later fields. Report family (field 2), weight (3), pixel size (7), point size in tenths (8) and registry-encoding (13-14). Pixel and point sizes may be * or decimal; convert a numeric point size to units with exactly one decimal digit. Reject a blank family, nonnumeric sizes, and aliases without all the fields."
+}

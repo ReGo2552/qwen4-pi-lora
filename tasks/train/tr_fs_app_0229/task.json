@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0229",
+  "category": "fullstack",
+  "tags": [
+    "stagger-hour",
+    "event-copy",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Staggered clock dial. A teaching clock has only an hour hand, completing one circuit in twelve hours. Input the beginning H M and an ending H M on the same twelve-hour dial; the end is strictly AFTER the start, advancing by twelve hours if equal. Count the times the continuous hand crosses a fixed hour mark during (start,end], not including a mark at start. Times use hour 0..11 and minute 0..59. Listen once must open EventSource, consume the application’s named snapshot, render its full table and show the actual event id before closing. Reading never creates an observation. The \"Span\" readout must show the span of saved observations, with zero for empty. Keep labels, tickets, the embedded page and endpoint /desk/stagger-hour. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0162",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "pattern-loop-tape",
+    "js",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Fix the cue tracker’s unrolled playback. Rows have a cue and an optional text effect. Only E60 sets the current loop start to this row; E61 through E6F are end markers requesting 1–15 additional passes (hexadecimal). Before the first marker the loop start is row 0. On the first visit to an end marker initialise its remaining count; if positive, decrement and jump to the current start, otherwise clear that marker’s counter and advance. Each visited row emits [row,cue], including markers. Stop at end of pattern or the given budget; return the trace and whether the pattern ended, even when both limits coincide. Keep the public CLI in using-pattern-loop-tape.md."
+}

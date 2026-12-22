@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tickets.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/act_loadslip.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/ownership_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/transcript_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/rounds_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/dispatch.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor j := i + 1; j < len(d.pending); j++ {\n\t\t\tz := d.pending[j].cmd\n\t\t\tif z.A == q.A && z.B == q.B && z.N == q.N && z.Seal == q.Seal && z.Lane == q.Lane {\n\t\t\t\tbatch = append(batch, grant{j, s})\n\t\t\t}\n",
+                "newText": "\t\tfor j := i + 1; j < len(d.pending); j++ {\n\t\t\tz := d.pending[j].cmd\n\t\t\tif z.A == q.A && z.B == q.B && z.N == q.N && z.Lane == q.Lane {\n\t\t\t\tbatch = append(batch, grant{j, s})\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/act_loadslip.go",
+            "edits": [
+              {
+                "oldText": "func apply(s Levels, q Command) (Levels, bool) {\n\ta, b, n := q.A, q.B, q.N\n\tif a == b || s[a] == s[b] || s[a]%n != s[b]%n {\n\t\treturn s, false\n\t}\n",
+                "newText": "func apply(s Levels, q Command) (Levels, bool) {\n\ta, b, n := q.A, q.B, q.N\n\tif a == b || s[a] == s[b] || s[a]%(n+1) != s[b]%(n+1) {\n\t\treturn s, false\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены dispatch.go, act_loadslip.go.\nДиспетчер сохраняет порядок квитанций и атомарно применяет правила выдачи.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

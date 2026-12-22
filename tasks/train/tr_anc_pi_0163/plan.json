@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-onset-slices.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "vowel_centers.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "onset_split.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_onset_slices.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "onset_slices_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "vowel_centers.mjs",
+            "edits": [
+              {
+                "oldText": "    if(kinds.has(tokens[i]) && i>0) centers.push(i);",
+                "newText": "    if(kinds.has(tokens[i])) centers.push(i);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "onset_split.mjs",
+            "edits": [
+              {
+                "oldText": "      if(legal.has(JSON.stringify(tokens.slice(k,next)))) {begin=k;}",
+                "newText": "      if(legal.has(JSON.stringify(tokens.slice(k,next)))) {begin=k;break;}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check vowel_centers.mjs && node --check onset_split.mjs && node --check onset_slices.mjs && sh smoke-onset-slices.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "vowel_centers.mjs: Начальная гласная тоже образует ядро.\nonset_split.mjs: В следующий слог переходит длиннейший допустимый онсет.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

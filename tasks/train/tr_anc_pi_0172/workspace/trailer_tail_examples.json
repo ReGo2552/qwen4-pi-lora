@@ -1,0 +1,212 @@
+[
+  {
+    "label": "trailer-tail-opening",
+    "input": {
+      "message": "Title: 19\n\nEarlier: paragraph\n\nAck: one\n  continued 1\nTag: first\nTag: second\n one tail\n",
+      "keys": [
+        "ack",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "one continued 1"
+      ],
+      [
+        "first",
+        "second one tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-duet",
+    "input": {
+      "message": "Title: 86\n\nEarlier: paragraph\n\nReviewed-by: film\n  continued 5\nTag: first\nTag: second\n film tail\n",
+      "keys": [
+        "reviewed-by",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "film continued 5"
+      ],
+      [
+        "first",
+        "second film tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-third-pass",
+    "input": {
+      "message": "Title: 153\n\nEarlier: paragraph\n\nPair-With: one\n  continued 0\nTag: first\nTag: second\n one tail\n",
+      "keys": [
+        "pair-with",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "one continued 0"
+      ],
+      [
+        "first",
+        "second one tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-revised",
+    "input": {
+      "message": "Title: 220\n\nEarlier: paragraph\n\nAck: one\n  continued 4\nTag: first\nTag: second\n one tail\n",
+      "keys": [
+        "ack",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "one continued 4"
+      ],
+      [
+        "first",
+        "second one tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-page-five",
+    "input": {
+      "message": "Title: 287\n\nEarlier: paragraph\n\nAck: one\n  continued 8\nTag: first\nTag: second\n one tail\n",
+      "keys": [
+        "ack",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "one continued 8"
+      ],
+      [
+        "first",
+        "second one tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-margin",
+    "input": {
+      "message": "Title: 354\n\nEarlier: paragraph\n\nReviewed-by: one\n  continued 3\nTag: first\nTag: second\n one tail\n",
+      "keys": [
+        "reviewed-by",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "one continued 3"
+      ],
+      [
+        "first",
+        "second one tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-second-proof",
+    "input": {
+      "message": "Title: 421\n\nEarlier: paragraph\n\nAck: film\n  continued 7\nTag: first\nTag: second\n film tail\n",
+      "keys": [
+        "ack",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "film continued 7"
+      ],
+      [
+        "first",
+        "second film tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-countercase",
+    "input": {
+      "message": "Title: 488\n\nEarlier: paragraph\n\nReviewed-by: film\n  continued 2\nTag: first\nTag: second\n film tail\n",
+      "keys": [
+        "reviewed-by",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "film continued 2"
+      ],
+      [
+        "first",
+        "second film tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-return",
+    "input": {
+      "message": "Title: 555\n\nEarlier: paragraph\n\nReviewed-by: book\n  continued 6\nTag: first\nTag: second\n book tail\n",
+      "keys": [
+        "reviewed-by",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "book continued 6"
+      ],
+      [
+        "first",
+        "second book tail"
+      ],
+      []
+    ]
+  },
+  {
+    "label": "trailer-tail-corner",
+    "input": {
+      "message": "Title: 622\n\nEarlier: paragraph\n\nPair-With: one\n  continued 1\nTag: first\nTag: second\n one tail\n",
+      "keys": [
+        "pair-with",
+        "tag",
+        "missing"
+      ]
+    },
+    "expected": [
+      [
+        "one continued 1"
+      ],
+      [
+        "first",
+        "second one tail"
+      ],
+      []
+    ]
+  }
+]

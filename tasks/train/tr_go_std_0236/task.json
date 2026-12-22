@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0236",
+  "category": "go",
+  "tags": [
+    "icon_directory",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair candidate selection in a preview of ICO directory headers (payloads are not supplied). The first line is a desired square edge, 1..256, the second is a hex header plus exactly N sixteen-byte directory entries, icon type 1, N>=1. A zero width/height byte means 256. Ignore nonsquare entries. Prefer the smallest square at least as large as the target; if none qualifies, use the largest smaller square. Among equal sizes select greatest bit depth, then earliest directory index. Return zero-based index:edge:bpp. Do not follow file offsets."
+}

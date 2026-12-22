@@ -1,0 +1,342 @@
+[
+  {
+    "label": "cell_displays-1",
+    "input": {
+      "cells": [
+        [["show", "A", "old2"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old0"], ["text", "line 1"], ["clear", true], ["update", "A", "new8"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old2",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-3",
+    "input": {
+      "cells": [
+        [["show", "A", "old1"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new7"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true], ["text", "end"]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "end"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-5",
+    "input": {
+      "cells": [
+        [["show", "A", "old0"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old3"], ["text", "line 1"], ["clear", true], ["update", "A", "new6"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old2",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-7",
+    "input": {
+      "cells": [
+        [["show", "A", "old1"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old3"], ["text", "line 1"], ["clear", true], ["update", "A", "new5"]],
+        [["update", "A", "r2"], ["show", "A", "old0"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old0",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-9",
+    "input": {
+      "cells": [
+        [["show", "A", "old2"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new4"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true], ["text", "end"]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "end"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-11",
+    "input": {
+      "cells": [
+        [["show", "A", "old0"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new3"]],
+        [["update", "A", "r2"], ["show", "A", "old0"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old0",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-13",
+    "input": {
+      "cells": [
+        [["show", "A", "old0"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old0"], ["text", "line 1"], ["clear", true], ["update", "A", "new2"]],
+        [["update", "A", "r2"], ["show", "A", "old1"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old1",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-15",
+    "input": {
+      "cells": [
+        [["show", "A", "old1"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new1"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true], ["text", "end"]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "end"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-17",
+    "input": {
+      "cells": [
+        [["show", "A", "old3"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new0"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old2",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-19",
+    "input": {
+      "cells": [
+        [["show", "A", "old0"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new8"]],
+        [["update", "A", "r2"], ["show", "A", "old3"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old3",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-21",
+    "input": {
+      "cells": [
+        [["show", "A", "old0"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old1"], ["text", "line 1"], ["clear", true], ["update", "A", "new7"]],
+        [["update", "A", "r2"], ["show", "A", "old2"], ["text", "line 2"], ["show", "B", "other"], ["clear", true], ["text", "end"]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "end"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-23",
+    "input": {
+      "cells": [
+        [["show", "A", "old1"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old3"], ["text", "line 1"], ["clear", true], ["update", "A", "new6"]],
+        [["update", "A", "r2"], ["show", "A", "old1"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old1",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-25",
+    "input": {
+      "cells": [
+        [["show", "A", "old3"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new5"]],
+        [["update", "A", "r2"], ["show", "A", "old1"], ["text", "line 2"], ["show", "B", "other"], ["clear", true]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "old1",
+        "line 2",
+        "other"
+      ]
+    ]
+  },
+  {
+    "label": "cell_displays-27",
+    "input": {
+      "cells": [
+        [["show", "A", "old1"], ["text", "line 0"]],
+        [["update", "A", "r1"], ["show", "A", "old2"], ["text", "line 1"], ["clear", true], ["update", "A", "new4"]],
+        [["update", "A", "r2"], ["show", "A", "old1"], ["text", "line 2"], ["show", "B", "other"], ["clear", true], ["text", "end"]]
+      ]
+    },
+    "expected": [
+      [
+        "r2",
+        "line 0"
+      ],
+      [
+        "r2",
+        "line 1"
+      ],
+      [
+        "end"
+      ]
+    ]
+  }
+]

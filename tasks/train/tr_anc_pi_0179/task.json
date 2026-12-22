@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0179",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "epub-text-slots",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Resolve simplified EPUB-style references from the supplied tree. Even path component 2*k chooses element child k (one-based); odd 2*k+1 selects the concatenation of text siblings after exactly k element children, ignoring comment objects. An odd component must terminate the path. For each [path,offset], return the text suffix starting at that UTF-16 code-unit boundary; an empty valid slot at offset 0 returns an empty string. Return null for an invalid path, out-of-bounds offset, or an offset inside a surrogate pair. Comments do not open new text slots. The batch API and existing CLI reports in epub_text_slots-contract.md must remain compatible."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0126",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "tabstop-proof",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Repair the single-line editor template proof. Recognise $n and ${n:default} (plain text; no nesting). A backslash quotes the following character. For each positive stop use an explicit value if present, otherwise the first declared default, including defaults appearing after a bare reference. All mirrors for a stop share its text. $0 inserts nothing and marks the terminal caret (if absent use end of text). Return text, caret and selection ranges [start,end] in Unicode code points grouped by ascending numeric stop, including empty ranges. The batch API and existing CLI reports in tabstop_proof-contract.md must remain compatible."
+}

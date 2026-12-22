@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0219",
+  "category": "fullstack",
+  "tags": [
+    "rain-compass",
+    "local-rewind",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Storm-sector log. Eight sensor sectors run clockwise 0..7. The first integer is a positive rain threshold, the next eight are counts at those sectors. Return the length of the longest CONTIGUOUS arc whose counts all reach that threshold, wrapping past north but never counting any sector twice. A dry compass gives 0. Remove latest deletes the most recent row for the selected label, not necessarily the last row in the journal. An unknown label changes nothing. The \"Summit ties\" readout must show the number of observations sharing the maximum (zero when empty). Keep labels, tickets, the embedded page and endpoint /desk/rain-compass. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

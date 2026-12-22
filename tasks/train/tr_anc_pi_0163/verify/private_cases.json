@@ -1,0 +1,313 @@
+[
+  {
+    "label": "onset_slices-4",
+    "input": {
+      "tokens": ["a", "s", "i", "o", "o", "o", "r", "s", "l", "s", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["a"],
+      ["s", "i"],
+      ["o"],
+      ["o"],
+      ["o", "r", "s", "l"],
+      ["s", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-3",
+    "input": {
+      "tokens": ["s", "a", "l", "o", "a", "p", "s", "s", "r", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["s", "a"],
+      ["l", "o"],
+      ["a", "p", "s", "s"],
+      ["r", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-9",
+    "input": {
+      "tokens": ["a", "l", "l", "r", "p", "p", "a", "s", "p", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["a", "l", "l", "r", "p"],
+      ["p", "a", "s"],
+      ["p", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-7",
+    "input": {
+      "tokens": ["s", "i", "t", "l", "a", "s", "s", "a", "t", "a", "i", "p", "o", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["s", "i", "t"],
+      ["l", "a", "s"],
+      ["s", "a"],
+      ["t", "a"],
+      ["i"],
+      ["p", "o"],
+      ["a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-16",
+    "input": {
+      "tokens": ["o", "p", "p", "p", "o", "i", "r", "l", "s", "l", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["o", "p", "p"],
+      ["p", "o"],
+      ["i", "r", "l", "s"],
+      ["l", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-10",
+    "input": {
+      "tokens": ["p", "p", "s", "a", "a", "o", "a", "i", "o", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["p", "p", "s", "a"],
+      ["a"],
+      ["o"],
+      ["a"],
+      ["i"],
+      ["o"],
+      ["t", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-24",
+    "input": {
+      "tokens": ["a", "s", "o", "t", "p", "p", "r", "i", "p", "s", "p", "l", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["a"],
+      ["s", "o", "t", "p", "p"],
+      ["r", "i", "p", "s", "p"],
+      ["l", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-13",
+    "input": {
+      "tokens": ["p", "t", "s", "r", "s", "r", "s", "t", "s", "t", "o", "i", "a", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["p", "t", "s", "r", "s", "r", "s", "t", "s", "t", "o"],
+      ["i"],
+      ["a"],
+      ["a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-26",
+    "input": {
+      "tokens": ["a", "a", "t", "i", "p", "t", "o", "l", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["a"],
+      ["a"],
+      ["t", "i", "p"],
+      ["t", "o", "l"],
+      ["a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-15",
+    "input": {
+      "tokens": ["s", "l", "a", "l", "p", "o", "r", "t", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["s", "l", "a", "l"],
+      ["p", "o", "r", "t"],
+      ["t", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-30",
+    "input": {
+      "tokens": ["i", "i", "p", "r", "a", "s", "p", "l", "s", "l", "i", "s", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["i"],
+      ["i", "p"],
+      ["r", "a", "s", "p", "l", "s"],
+      ["l", "i"],
+      ["s", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-19",
+    "input": {
+      "tokens": ["t", "a", "i", "s", "i", "s", "s", "p", "s", "r", "o", "l", "l", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["t", "a"],
+      ["i"],
+      ["s", "i", "s", "s", "p", "s"],
+      ["r", "o", "l"],
+      ["l", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-40",
+    "input": {
+      "tokens": ["a", "r", "i", "o", "l", "i", "a", "l", "s", "l", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["a"],
+      ["r", "i"],
+      ["o"],
+      ["l", "i"],
+      ["a", "l", "s"],
+      ["l", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-21",
+    "input": {
+      "tokens": ["t", "r", "a", "t", "p", "i", "s", "o", "p", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["t", "r", "a", "t"],
+      ["p", "i"],
+      ["s", "o"],
+      ["p", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-45",
+    "input": {
+      "tokens": ["o", "a", "o", "a", "l", "p", "l", "l", "a", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["o"],
+      ["a"],
+      ["o"],
+      ["a", "l", "p", "l"],
+      ["l", "a"],
+      ["a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-23",
+    "input": {
+      "tokens": ["s", "o", "s", "a", "o", "a", "p", "l", "l", "s", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["t"], ["r"], ["t", "r"]]
+    },
+    "expected": [
+      ["s", "o", "s"],
+      ["a"],
+      ["o"],
+      ["a", "p", "l", "l", "s"],
+      ["t", "a", "s"],
+      ["t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-49",
+    "input": {
+      "tokens": ["a", "i", "l", "a", "t", "l", "o", "o", "i", "o", "t", "r", "t", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["a"],
+      ["i"],
+      ["l", "a", "t"],
+      ["l", "o"],
+      ["o"],
+      ["i"],
+      ["o", "t", "r"],
+      ["t", "a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "onset_slices-28",
+    "input": {
+      "tokens": ["t", "r", "i", "i", "l", "o", "r", "l", "a", "o", "a", "s", "t", "r", "i"],
+      "vowels": ["a", "i", "o"],
+      "onsets": [[], ["p"], ["t"], ["s"], ["r"], ["l"], ["t", "r"], ["s", "t", "r"]]
+    },
+    "expected": [
+      ["t", "r", "i"],
+      ["i"],
+      ["l", "o", "r"],
+      ["l", "a"],
+      ["o"],
+      ["a"],
+      ["s", "t", "r", "i"]
+    ]
+  },
+  {
+    "label": "edge-proof-163-1",
+    "input": {
+      "tokens": ["ch", "a", "sh", "t", "o", "k"],
+      "vowels": ["a", "o"],
+      "onsets": [["sh", "t"], ["t"]]
+    },
+    "expected": [
+      ["ch", "a"],
+      ["sh", "t", "o", "k"]
+    ]
+  },
+  {
+    "label": "edge-proof-163-2",
+    "input": {
+      "tokens": ["s", "k"],
+      "vowels": ["i"],
+      "onsets": [[]]
+    },
+    "expected": []
+  }
+]

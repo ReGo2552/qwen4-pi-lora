@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-paced-cursor.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "metric_lengths.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "distance_cursor.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_paced_cursor.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paced_cursor_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "metric_lengths.mjs",
+            "edits": [
+              {
+                "oldText": "    ends.push(ends.at(-1)+Math.abs(dx)+Math.abs(dy));",
+                "newText": "    ends.push(ends.at(-1)+Math.hypot(dx,dy));"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "distance_cursor.mjs",
+            "edits": [
+              {
+                "oldText": "    const t=target/ends[j];",
+                "newText": "    const t=(target-ends[j-1])/(ends[j]-ends[j-1]);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check metric_lengths.mjs && node --check distance_cursor.mjs && node --check paced_cursor.mjs && sh smoke-paced-cursor.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "metric_lengths.mjs: Segment lengths use the display’s Euclidean metric.\ndistance_cursor.mjs: Interpolation subtracts the distance of all completed segments.\nThe smoke suite and catalog replay passed."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0163",
+  "category": "fullstack",
+  "tags": [
+    "ring-crossdate",
+    "two-per-lane",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Wood ring crossdate. Two digit strings separated by a slash give ring widths (0..9) in a reference plank and a smaller sample, oldest first. Slide the whole sample along the reference. For each adjacent pair in the sample compare its direction of change to that in the reference: matching nonzero directions score +1, opposite nonzero directions -1, a flat pair scores zero. Return the 0-based offset maximizing the score, with the earliest offset on a tie; a too-short reference or sample shorter than two yields -1. Keep the latest two observations PER LABEL. A third evicts the earliest for that label, preserving global order of surviving rows. Trim lane keeps only that label’s last item. The \"Summit ties\" readout must show the number of observations sharing the maximum (zero when empty). Keep labels, tickets, the embedded page and endpoint /desk/ring-crossdate. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. In the selected reading show the ACTUAL reference substring aligned at the winning offset, not the sample’s digits; say No fit for -1. The ticket selector and the row buttons must select the same inspection card."
+}

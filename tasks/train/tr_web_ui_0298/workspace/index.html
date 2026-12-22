@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./iso-picker.css">
+  <title>Isometric tile coordinates</title>
+</head>
+<body>
+  <main id="iso-picker">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / iso-picker</span>
+        <h1>Isometric tile coordinates</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Use a diamond tile grid whose integer intersections project to x=ox+(u−v)×w/2 and y=oy+(u+v)×h/2. For each click invert the transformation to fractional u,v then floor both, including for negative positions. Show containing tile indices u,v separated by spaces. The origin may be shifted.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">OriginX originY tileWidth tileHeight</label>
+          <textarea id="one" rows="2" spellcheck="false">10 5 40 20</textarea>
+          <label for="two">Screen x,y points</label>
+          <textarea id="two" rows="2" spellcheck="false">10,5 9,5 30,15</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Open / Accept / Cancel</h2><div id="feature" data-module="iso-picker-transaction.mjs"><button type="button" data-do="open">Open draft</button>
+<dialog data-dialog><label>Second parameter<input data-stage></label>
+<div><button type="button" data-do="accept">Accept</button>
+<button type="button" data-do="cancel">Cancel</button></div></dialog></div></section>
+    <footer><span>Isometric tile coordinates</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./iso-picker-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./meter-bands.css">
+  <title>Native meter colour zones</title>
+</head>
+<body>
+  <main id="meter-bands">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / meter-bands</span>
+        <h1>Native meter colour zones</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Implement a meter lab: clamp each value to [min,max]. Its zone is low for value &lt; low, high for value &gt; high, otherwise middle (boundaries included). The optimum has the same zone rule. Report good in the optimum zone, bad ONLY if the low and high zones are opposite, and warn otherwise. Bounds satisfy min ≤ low ≤ high ≤ max. For each probe show clampedValue:class.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Min low high max optimum</label>
+          <textarea id="one" rows="2" spellcheck="false">0 3 6 10 2</textarea>
+          <label for="two">Probe values</label>
+          <textarea id="two" rows="2" spellcheck="false">-4 3 6 7 11</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Probe meters</h2><div id="feature" data-module="meter-bands-meter-probes.mjs"></div></section>
+    <footer><span>Native meter colour zones</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./meter-bands-desk.mjs"></script>
+</body>
+</html>

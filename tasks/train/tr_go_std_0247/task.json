@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0247",
+  "category": "go",
+  "tags": [
+    "isbn_bridge",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the library catalogue migration from ISBN-10 to ISBN-13. Ignore hyphens and ASCII spaces. Validate the ten-position weighted sum (weights 10 to 1); upper or lower X represents ten only in the final position. Drop that original check digit, prepend 978, and recompute the new decimal check digit with alternating 1 and 3 from the left. Return the uninterrupted 13 digits. A wrong old check digit is an error, never silently replaced."
+}

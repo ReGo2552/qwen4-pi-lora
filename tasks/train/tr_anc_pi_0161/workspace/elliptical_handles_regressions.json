@@ -1,0 +1,422 @@
+[
+  {
+    "label": "elliptical_handles-1",
+    "input": {
+      "from": [
+        2,
+        -8
+      ],
+      "to": [
+        7,
+        -5
+      ],
+      "radii": [
+        4,
+        5
+      ],
+      "phi": 0,
+      "large": false,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        3.25256,
+        -3.25147
+      ],
+      "radii": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-5",
+    "input": {
+      "from": [
+        -8,
+        5
+      ],
+      "to": [
+        1,
+        14
+      ],
+      "radii": [
+        6,
+        3
+      ],
+      "phi": 90,
+      "large": true,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        -3.5,
+        9.5
+      ],
+      "radii": [
+        10.06231,
+        5.03115
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-3",
+    "input": {
+      "from": [
+        -3,
+        2
+      ],
+      "to": [
+        6,
+        7
+      ],
+      "radii": [
+        8,
+        6
+      ],
+      "phi": 0,
+      "large": false,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        -1.90056,
+        7.94307
+      ],
+      "radii": [
+        8,
+        6
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-7",
+    "input": {
+      "from": [
+        -4,
+        5
+      ],
+      "to": [
+        5,
+        17
+      ],
+      "radii": [
+        2,
+        5
+      ],
+      "phi": 45,
+      "large": false,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        0.5,
+        11
+      ],
+      "radii": [
+        7.43673,
+        18.59183
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-13",
+    "input": {
+      "from": [
+        -8,
+        -5
+      ],
+      "to": [
+        -5,
+        -1
+      ],
+      "radii": [
+        3,
+        4
+      ],
+      "phi": 20,
+      "large": false,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        -8.05378,
+        -1.15866
+      ],
+      "radii": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-9",
+    "input": {
+      "from": [
+        3,
+        1
+      ],
+      "to": [
+        12,
+        12
+      ],
+      "radii": [
+        5,
+        4
+      ],
+      "phi": 0,
+      "large": false,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        7.5,
+        6.5
+      ],
+      "radii": [
+        8.21679,
+        6.57343
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-24",
+    "input": {
+      "from": [
+        2,
+        -3
+      ],
+      "to": [
+        14,
+        8
+      ],
+      "radii": [
+        8,
+        9
+      ],
+      "phi": 0,
+      "large": false,
+      "sweep": false
+    },
+    "expected": {
+      "center": [
+        9.27885,
+        0.73432
+      ],
+      "radii": [
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-11",
+    "input": {
+      "from": [
+        -8,
+        3
+      ],
+      "to": [
+        5,
+        4
+      ],
+      "radii": [
+        2,
+        1
+      ],
+      "phi": 20,
+      "large": true,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        -1.5,
+        3.5
+      ],
+      "radii": [
+        7.1918,
+        3.5959
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-27",
+    "input": {
+      "from": [
+        -3,
+        1
+      ],
+      "to": [
+        0,
+        9
+      ],
+      "radii": [
+        5,
+        7
+      ],
+      "phi": 20,
+      "large": false,
+      "sweep": true
+    },
+    "expected": {
+      "center": [
+        -4.84668,
+        7.72919
+      ],
+      "radii": [
+        5,
+        7
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-14",
+    "input": {
+      "from": [
+        -5,
+        -2
+      ],
+      "to": [
+        1,
+        0
+      ],
+      "radii": [
+        1,
+        9
+      ],
+      "phi": 45,
+      "large": true,
+      "sweep": false
+    },
+    "expected": {
+      "center": [
+        -2,
+        -1
+      ],
+      "radii": [
+        2.83279,
+        25.4951
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-38",
+    "input": {
+      "from": [
+        0,
+        7
+      ],
+      "to": [
+        8,
+        16
+      ],
+      "radii": [
+        9,
+        7
+      ],
+      "phi": 45,
+      "large": true,
+      "sweep": false
+    },
+    "expected": {
+      "center": [
+        -0.02164,
+        14.80883
+      ],
+      "radii": [
+        9,
+        7
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-16",
+    "input": {
+      "from": [
+        6,
+        -8
+      ],
+      "to": [
+        7,
+        4
+      ],
+      "radii": [
+        1,
+        8
+      ],
+      "phi": 90,
+      "large": false,
+      "sweep": false
+    },
+    "expected": {
+      "center": [
+        6.5,
+        -2
+      ],
+      "radii": [
+        6.00033,
+        48.0026
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-40",
+    "input": {
+      "from": [
+        2,
+        -1
+      ],
+      "to": [
+        9,
+        7
+      ],
+      "radii": [
+        5,
+        9
+      ],
+      "phi": 90,
+      "large": false,
+      "sweep": false
+    },
+    "expected": {
+      "center": [
+        9.19836,
+        2.00121
+      ],
+      "radii": [
+        5,
+        9
+      ]
+    }
+  },
+  {
+    "label": "elliptical_handles-18",
+    "input": {
+      "from": [
+        -1,
+        6
+      ],
+      "to": [
+        0,
+        15
+      ],
+      "radii": [
+        1,
+        2
+      ],
+      "phi": 0,
+      "large": false,
+      "sweep": false
+    },
+    "expected": {
+      "center": [
+        -0.5,
+        10.5
+      ],
+      "radii": [
+        2.30489,
+        4.60977
+      ]
+    }
+  }
+]

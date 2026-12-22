@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0196",
+  "category": "go",
+  "tags": [
+    "alternative_links",
+    "stdlib",
+    "multifile",
+    "recovery"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair an offline alternatives-group simulator. Commands: INSTALL name priority [slave=value ...], REMOVE name, PICK name, AUTO, SHOW. An install replaces that candidate and its complete slave set. In auto mode pick maximum signed priority, breaking ties by lexicographically smallest name. A manual selection survives later installs and upgrades; removing it re-enters auto mode. SHOW writes mode:name followed by sorted slave=value words of the selected candidate only; empty group prints auto:-. Ignore blank lines and lines whose first nonspace character is #. Missing candidates and duplicate slave keys are errors."
+}

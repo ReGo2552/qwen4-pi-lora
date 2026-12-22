@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0211",
+  "category": "go",
+  "tags": [
+    "screen_origin",
+    "stdlib",
+    "multifile",
+    "recovery"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the TGA preview importer for unpacked 24-bit truecolor images. The JSON header has Width, Height, Descriptor and BGR (hex bytes in storage order); axis-origin bits 4 and 5 are the only descriptor bits supported. Bit 4 means samples start on the right, bit 5 starts at the top. Convert to top-left RGB display order, listing lowercase rrggbb separated by spaces and / between rows. Reject inconsistent pixel counts, reserved bits, dimensions outside 1..512 and malformed hex. Do not write an image file."
+}

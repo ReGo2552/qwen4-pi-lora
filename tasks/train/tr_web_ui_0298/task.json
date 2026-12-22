@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0298",
+  "category": "web",
+  "tags": [
+    "iso-picker",
+    "repair_ui",
+    "transaction"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Use a diamond tile grid whose integer intersections project to x=ox+(u−v)×w/2 and y=oy+(u+v)×h/2. For each click invert the transformation to fractional u,v then floor both, including for negative positions. Show containing tile indices u,v separated by spaces. The origin may be shifted. Open snapshots the current computation into a dialog. Edit the second parameter in the dialog draft. Cancel leaves the source untouched; Accept commits that draft value to the working sample."
+}

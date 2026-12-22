@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0252",
+  "category": "web",
+  "tags": [
+    "shuttle-court",
+    "repair_ui",
+    "pinboard"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Singles uses rally scoring. Each rally increments its winner's own points and hands the next serve to that player. Their next serving court is right when THEIR new score is even and left otherwise. Ignore tokens other than A or B. Print winner:R or winner:L after each valid rally. Keep two evaluated specimen cards on a board. Move (drop or keyboard-accessible button) swaps occupied slots rather than discarding the old target. Use restores both fields."
+}

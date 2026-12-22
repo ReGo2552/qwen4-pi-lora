@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0167",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "arc-consistency",
+    "constraint-workers",
+    "fontstacks"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent checker for type-foundry nick patterns. Rotate the left four-bit nick profile left by K%4. At least 4-N%5 bit positions must match the right profile. Book.Options stores four-bit codes as 16-bit domain masks. Each directed Link names Left, Right, K, N. Resolve computes the arc-consistent fixed point: a retained code needs support for every incident constraint; on self-links both ends denote one identical code. Do not solve the global assignment problem. Run independent checks concurrently; never mutate caller-owned inputs. Join on Observer failure and return its cause without a partial answer. Edge presentation order and worker count must not affect the result."
+}

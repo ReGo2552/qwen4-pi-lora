@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0238",
+  "category": "web",
+  "tags": [
+    "frame-cohort",
+    "repair_ui",
+    "pinboard"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Callbacks requested while a frame is running belong to the next frame, never the active snapshot. A when rule enqueues its target EACH time the named callback runs, preserving registration order and duplicate requests. A cancel command removes all pending callbacks of that name. Print each tick's executed names joined by commas, or dash for an empty tick; separate ticks with a slash. Keep two evaluated specimen cards on a board. Move (drop or keyboard-accessible button) swaps occupied slots rather than discarding the old target. Use restores both fields."
+}

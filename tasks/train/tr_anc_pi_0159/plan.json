@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-cell-displays.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cell_events.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "display_registry.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_cell_displays.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cell_displays_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cell_events.jq",
+            "edits": [
+              {
+                "oldText": " | {count:($cells|length),events:[$cells | to_entries[] | .key as $cell | (.value|reverse)[] |",
+                "newText": " | {count:($cells|length),events:[$cells | to_entries[] | .key as $cell | .value[] |"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "display_registry.jq",
+            "edits": [
+              {
+                "oldText": "       .views[$e.cell] |= map(if .id==$e.a then .val=$e.b else . end)",
+                "newText": "       .views |= map(map(if .id==$e.a then .val=$e.b else . end))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-cell-displays.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "cell_events.jq: События каждой ячейки подаются по времени их записи.\ndisplay_registry.jq: Обновление ID распространяется и на живые выводы предыдущих ячеек.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

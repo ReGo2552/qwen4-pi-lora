@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0136",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "relief-peaks",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "An artist needs topographic prominence labels on a miniature relief. Join equal-height cells by 4-neighbour adjacency into plateaus. A plateau is a summit iff none of its adjacent cells is higher; its ID is the lexicographically smallest [row,col] in it. For each summit find the highest possible bottleneck level on any path to a strictly higher cell, falling back to floor if there is none. Report [row,col,height,saddle,prominence] sorted by summit ID. Equal-height summits are not higher destinations. The batch API and existing CLI reports in relief_peaks-contract.md must remain compatible."
+}

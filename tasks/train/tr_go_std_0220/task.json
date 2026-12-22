@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0220",
+  "category": "go",
+  "tags": [
+    "repeat_columns",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the -column flag value used by an offline export command. Every occurrence carries exactly one CSV record and appends its fields (including quoted commas and explicitly empty fields) to earlier occurrences, preserving their order. A malformed record must not partially append to the existing list. The test driver takes a JSON array of command-line arguments and returns a JSON array of selected names; reject trailing positionals and unknown flags."
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "frame_disposal_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_frame_disposal_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_frame_disposal.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_frame_disposal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_frame_disposal.go",
+            "edits": [
+              {
+                "oldText": "\t\tf := &d.Frames[i]\n\t\tif f.Blend == \"\" {\n\t\t\tf.Blend = \"over\"\n\t\t}\n\t\tif f.Dispose == \"\" {\n",
+                "newText": "\t\tf := &d.Frames[i]\n\t\tif f.Blend == \"\" {\n\t\t\tf.Blend = \"source\"\n\t\t}\n\t\tif f.Dispose == \"\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_frame_disposal.go",
+            "edits": [
+              {
+                "oldText": "\tvar frames []string\n\tfor _, f := range doc.Frames {\n\t\tbefore := canvas\n\t\tfor j := 0; j < len(f.Pixels); j++ {\n\t\t\tif f.Blend == \"source\" || f.Pixels[j] != '.' {\n",
+                "newText": "\tvar frames []string\n\tfor _, f := range doc.Frames {\n\t\tbefore := bytes.Clone(canvas)\n\t\tfor j := 0; j < len(f.Pixels); j++ {\n\t\t\tif f.Blend == \"source\" || f.Pixels[j] != '.' {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_frame_disposal.go, analyze_frame_disposal.go.\nПустой Blend теперь означает source; previous восстанавливает холст до кадра.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

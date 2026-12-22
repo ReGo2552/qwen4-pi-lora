@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0165",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "paced-cursor",
+    "js",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "The animator previews a polyline at constant distance speed in a non-square display metric. Segment length is hypot(dx*axes[0],dy*axes[1]); repeated adjacent points take zero time. For each fraction in [0,1], locate the position by cumulative length, interpolate original unscaled coordinates, and return [x,y] rounded to five decimals. Return the first point for a path of total length zero; fraction 1 gives the last endpoint. Do not assign equal time to every drawn segment. Keep the public CLI in using-paced-cursor.md."
+}

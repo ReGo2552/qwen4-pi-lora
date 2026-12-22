@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0216",
+  "category": "go",
+  "tags": [
+    "redirect_receipt",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the offline redirect inspector. A fixture transport emits redirects /0 → /1 → … → /N, each with a printable body. A client with a follow budget K must stop at the current response, preserving that status and readable body, if following would exceed K. Use the standard Client mechanism rather than inspecting fixture internals from the redirect hook. Input is two small integers N K. Return status, body, and number of RoundTrip calls. Never access a network socket."
+}

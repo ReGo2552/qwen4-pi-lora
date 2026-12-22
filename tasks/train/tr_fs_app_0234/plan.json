@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_proof_latency_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_proof_latency.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_dry_run.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_proof_latency.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/proof-latency.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-proof-latency.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_proof_latency.go",
+            "edits": [
+              {
+                "oldText": "\t\tcase \"revise\":\n\t\t\topens[a[1]] = t\n",
+                "newText": "\t\tcase \"revise\":\n\t\t\tif live {\n\t\t\t\topens[a[1]] = t\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_dry_run.go",
+            "edits": [
+              {
+                "oldText": "\tif len(s.rows) > 0 {\n\t\ts.rows[0].Source = raw\n\t}\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-proof-latency.mjs",
+            "edits": [
+              {
+                "oldText": "  const live=new Set();for(const t of source.trim().split(/\\s+/)){const [op,name,time]=t.split(':');if(!name||!/^\\d+$/.test(time??''))continue;if(op==='open')live.add(name);if(op==='pass')live.add(name)}return live.size?[...live].sort().join(','):'Finished';\n",
+                "newText": "  const live=new Set();for(const t of source.trim().split(/\\s+/)){const [op,name,time]=t.split(':');if(!name||!/^\\d+$/.test(time??''))continue;if(op==='open')live.add(name);if(op==='pass')live.delete(name)}return live.size?[...live].sort().join(','):'Finished';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/proof-latency.mjs && node --check ui/visual-proof-latency.mjs && node ui/proof-latency.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_proof_latency.go.\nОбновил book_dry_run.go и представление «Open proofs» в visual-proof-latency.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

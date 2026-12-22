@@ -1,0 +1,113 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' path_tolerance-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "path_tolerance.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "segment_metric.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "polyline_partition.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_path_tolerance_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_path_tolerance_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "path_tolerance_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "segment_metric.py",
+            "edits": [
+              {
+                "oldText": "        t=Fraction((px-ax)*dx+(py-ay)*dy,norm)",
+                "newText": "        t=max(0,min(1,Fraction((px-ax)*dx+(py-ay)*dy,norm)))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "polyline_partition.py",
+            "edits": [
+              {
+                "oldText": "            pending.append((a,middle))",
+                "newText": "            pending.extend([(a,middle),(middle,b)])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_path_tolerance_*.py\" -q && sh review-path-tolerance.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "segment_metric.py: Метрическая проекция ограничена концами отрезка.\npolyline_partition.py: Обе стороны выбранной точки продолжают уточнение.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

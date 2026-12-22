@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0192",
+  "category": "go",
+  "tags": [
+    "case_sections",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair a tiny TeX-like expansion preview, without executing TeX. Tokens are whitespace-separated. IF n opens a case, OR starts the next numbered arm, ELSE the optional default, END closes it. Zero-based arm n is selected; a negative/out-of-range selector takes ELSE, or emits nothing if absent. Nested syntax must balance even in inactive branches. Reject OR after ELSE, duplicated ELSE, orphan control tokens, and missing selectors. Strip whole-line percent comments before tokenizing. Return emitted words joined by one space."
+}

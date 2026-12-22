@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "case_sections_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_case_sections_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_case_sections.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_case_sections.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_case_sections.go",
+            "edits": [
+              {
+                "oldText": "\tvar words []string\n\tfor _, line := range strings.Split(raw, \"\\n\") {\n\t\tif strings.HasPrefix(line, \"%\") {\n\t\t\tcontinue\n\t\t}\n",
+                "newText": "\tvar words []string\n\tfor _, line := range strings.Split(raw, \"\\n\") {\n\t\tif strings.HasPrefix(strings.TrimSpace(line), \"%\") {\n\t\t\tcontinue\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_case_sections.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ts := scope{parent: active, sel: t.n}\n\t\t\tstack = append(stack, s)\n\t\t\tactive = s.sel == 0\n\t\tcase \"OR\", \"ELSE\":\n\t\t\tif len(stack) == 0 {\n",
+                "newText": "\t\t\ts := scope{parent: active, sel: t.n}\n\t\t\tstack = append(stack, s)\n\t\t\tactive = s.parent && s.sel == 0\n\t\tcase \"OR\", \"ELSE\":\n\t\t\tif len(stack) == 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_case_sections.go, analyze_case_sections.go.\nRestored line comments and parent activity when entering a nested case.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

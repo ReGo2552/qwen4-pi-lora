@@ -1,0 +1,144 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/plate.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/window.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/develop.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/clothpleat_rule.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readcontact.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tiles_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proofs_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/readcontact_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/develop.go",
+            "edits": [
+              {
+                "oldText": "\tvar workers sync.WaitGroup\n\tfor _, part := range parts {\n\t\tpart := band{parts[0].first, part.past}\n\t\tworkers.Add(1)\n\t\tgo func() {\n",
+                "newText": "\tvar workers sync.WaitGroup\n\tfor _, part := range parts {\n\t\tpart := part\n\t\tworkers.Add(1)\n\t\tgo func() {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/clothpleat_rule.go",
+            "edits": [
+              {
+                "oldText": "func transform(c, g, tick, row, col int, near func(int, int) int) int {\n\td := []vector{{0, 1}, {1, 1}, {1, 0}, {1, -1}}[g&3]\n\treturn min(15, abs(near(d[0], d[1])+near(-d[0], -d[1])-c))\n}\n",
+                "newText": "func transform(c, g, tick, row, col int, near func(int, int) int) int {\n\td := []vector{{0, 1}, {1, 1}, {1, 0}, {1, -1}}[g&3]\n\treturn min(15, abs(near(d[0], d[1])+near(-d[0], -d[1])-2*c))\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/readcontact.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\twg.Wait()\n\tfor i := len(results) - 1; i >= 0; i-- {\n\t\tif results[i] != nil {\n\t\t\treturn results[i]\n\t\t}\n\t}\n",
+                "newText": "\t}\n\twg.Wait()\n\tfor _, r := range results {\n\t\tif r != nil {\n\t\t\treturn r\n\t\t}\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены develop.go, clothpleat_rule.go, readcontact.go.\nБарьер между кадрами и правило пересчёта ячеек согласованы с проверками.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

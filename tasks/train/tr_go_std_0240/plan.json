@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "xlfd_face_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "xlfd_face.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "xlfd_face.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn \"\", fmt.Errorf(\"not an XLFD\")\n\t}\n\tf := strings.FieldsFunc(s, func(r rune) bool { return r == '-' })\n\tif len(f) != 14 || f[1] == \"\" {\n\t\treturn \"\", fmt.Errorf(\"expected 14 fixed fields\")\n",
+                "newText": "\t\treturn \"\", fmt.Errorf(\"not an XLFD\")\n\t}\n\tf := strings.Split(s, \"-\")\n\tif len(f) != 14 || f[1] == \"\" {\n\t\treturn \"\", fmt.Errorf(\"expected 14 fixed fields\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated xlfd_face.go.\nBlank optional style no longer changes positional field offsets.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

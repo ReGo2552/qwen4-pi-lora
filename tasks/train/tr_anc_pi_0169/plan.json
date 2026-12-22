@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-catalog-plurals.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "exact_keys.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "adjusted_text.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_catalog_plurals.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "catalog_plurals_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "exact_keys.mjs",
+            "edits": [
+              {
+                "oldText": "  const rows=numbers.map(n=>({raw:n,adjusted:n-offset,exact:\"=\"+(n-offset)}));",
+                "newText": "  const rows=numbers.map(n=>({raw:n,adjusted:n-offset,exact:\"=\"+n}));"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "adjusted_text.mjs",
+            "edits": [
+              {
+                "oldText": "    const category=adjusted===1?\"one\":\"other\";",
+                "newText": "    const category=Math.abs(adjusted)===1?\"one\":\"other\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check exact_keys.mjs && node --check adjusted_text.mjs && node --check catalog_plurals.mjs && sh smoke-catalog-plurals.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "exact_keys.mjs: Точное условие проверяется по исходному числу.\nadjusted_text.mjs: Выбор one учитывает модуль скорректированного значения.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

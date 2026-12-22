@@ -1,0 +1,155 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' hex_floor_log-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hex_floor_log.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "axial_walks.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "floor_generations.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_hex_floor_log_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_hex_floor_log_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_hex_floor_log_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "hex_floor_log_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "axial_walks.py",
+            "edits": [
+              {
+                "oldText": "        dark.add((q,r))",
+                "newText": "        dark.symmetric_difference_update({(q,r)})"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -c 'from hex_floor_log import hex_floor_log as run; from test_hex_floor_log_cases import BOOK; row=BOOK[0]; assert run(row[\"input\"]) == row[\"expected\"], row[\"label\"]'",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "floor_generations.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "floor_generations.py",
+            "edits": [
+              {
+                "oldText": "        dark={p for p,n in neighbours.items() if n==2 and p in dark or n==1}",
+                "newText": "        dark={p for p,n in neighbours.items() if n==2 or n==1 and p in dark}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "hex_floor_log.py",
+            "edits": [
+              {
+                "oldText": "    centers = [(q+int(r/2),r) for q,r in field[\"dark\"]]",
+                "newText": "    centers = [(q+r//2,r) for q,r in field[\"dark\"]]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_hex_floor_log_*.py\" -q && sh review-hex-floor-log.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "axial_walks.py: Повторная дорожка меняет цвет той же плитки обратно.\nfloor_generations.py: Следующее поколение целиком определяется предыдущим соседством.\nhex_floor_log.py: Рамка экранных координат учитывает отрицательные нечётные ряды.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

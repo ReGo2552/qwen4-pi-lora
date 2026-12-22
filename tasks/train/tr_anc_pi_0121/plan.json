@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' pattern_proof-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pattern_proof.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pattern_slots.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "weighted_hyphens.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_pattern_proof_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_pattern_proof_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_pattern_proof_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "pattern_proof_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "pattern_slots.py",
+            "edits": [
+              {
+                "oldText": "                weights[0] = int(symbol)",
+                "newText": "                weights[-1] = int(symbol)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "weighted_hyphens.py",
+            "edits": [
+              {
+                "oldText": "                scores[slot] = weight",
+                "newText": "                scores[slot] = max(scores[slot], weight)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_pattern_proof_*.py\" -q && sh review-pattern-proof.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "pattern_slots.py: Цифра задаёт вес текущей щели в шаблоне.\nweighted_hyphens.py: Совпадения объединяются по максимуму до выбора нечётных границ.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

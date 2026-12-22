@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0244",
+  "category": "go",
+  "tags": [
+    "posix_zone_card",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Fix the two-offset summary in a POSIX TZ card reader. Supported profile: STDoffset optionally followed by DST and an optional daylight offset, without transition rules. Zone names are 3+ ASCII letters or a nonempty <quoted name>. Offsets are [+|-]HH[:MM[:SS]], HH<=24, minutes and seconds <60. The POSIX offset is what must be added to local time to obtain UTC, so print seconds EAST of UTC with the opposite sign. If no daylight offset is explicit it is one hour east of standard. Return STD=east[;DST=east]. Reject invalid suffixes."
+}

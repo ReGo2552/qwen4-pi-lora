@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./repeat-space.css">
+  <title>План облицовки фона</title>
+</head>
+<body>
+  <main id="repeat-space">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / repeat-space</span>
+        <h1>План облицовки фона</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Исправь раскладку фонового мотива. В режиме space при двух и более целых копиях первая и последняя касаются краёв, прочие стоят через равный интервал; для одной или нуля копий нарисуй одну со смещением из второго поля. В режиме round округляй отношение ширин к ближайшему целому (половину вверх), минимум одна копия, затем равномерно растягивай мотив до заполнения. Выведи начальные координаты с одной цифрой после точки.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Ширина панели и мотива</label>
+          <textarea id="one" rows="2" spellcheck="false">11 3</textarea>
+          <label for="two">Режим и смещение</label>
+          <textarea id="two" rows="2" spellcheck="false">space 2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Capture / Step / Rewind</h2><div id="feature" data-module="repeat-space-pilot.mjs"><button type="button" data-do="capture">Capture</button>
+<button type="button" data-do="rewind">Rewind</button>
+<button type="button" data-do="step">Step</button>
+<output data-clock aria-label="Reel position"></output></div></section>
+    <footer><span>План облицовки фона</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./repeat-space-desk.mjs"></script>
+</body>
+</html>

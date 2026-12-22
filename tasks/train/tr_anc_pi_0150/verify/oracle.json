@@ -1,0 +1,233 @@
+[
+  {
+    "label": "serial-matcher-private-opening",
+    "input": {
+      "needle": "abab",
+      "chunks": ["bbababa", "b", "ab", "aba", "b"]
+    },
+    "expected": {
+      "starts": [2, 4, 6, 8, 10],
+      "tails": [3, 2, 2, 3, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-duet",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["bbaababa", "", "aa", "baaa", ""]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [1, 1, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-third-pass",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["ababbaba", "bab", "b", "aba", "b"]
+    },
+    "expected": {
+      "starts": [2, 9],
+      "tails": [1, 2, 3, 1, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-revised",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["bba", "aba", "baaa", "baa", "a"]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [1, 1, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-page-five",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["bba", "abab", "", "aa", "abaaa"]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [1, 0, 0, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-margin",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["ab", "babab", "ab", "baba", "b"]
+    },
+    "expected": {
+      "starts": [0, 7],
+      "tails": [2, 2, 2, 1, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-second-proof",
+    "input": {
+      "needle": "abab",
+      "chunks": ["bbab", "aba", "babab", "ab", ""]
+    },
+    "expected": {
+      "starts": [2, 4, 6, 8, 10],
+      "tails": [2, 3, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-countercase",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["bbaabab", "a", "aab", "aaa", ""]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [0, 1, 3, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-return",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["", "ababbabababb", "aba", "b", ""]
+    },
+    "expected": {
+      "starts": [2, 9],
+      "tails": [0, 3, 1, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-corner",
+    "input": {
+      "needle": "aba",
+      "chunks": ["bb", "ab", "a", "baab", "aab"]
+    },
+    "expected": {
+      "starts": [2, 4, 7],
+      "tails": [0, 2, 1, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-archive",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["aab", "aba", "aa", "baaa", ""]
+    },
+    "expected": {
+      "starts": [0, 6],
+      "tails": [3, 1, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-transposed",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["abbaba", "", "bab", "", "babab"]
+    },
+    "expected": {
+      "starts": [0, 7],
+      "tails": [1, 1, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-wide",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["bba", "bba", "bababbab", "a", "b"]
+    },
+    "expected": {
+      "starts": [2, 9],
+      "tails": [1, 4, 2, 1, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-insert",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["bb", "aabab", "aa", "", "abaaa"]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [0, 0, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-narrow",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["", "b", "bab", "ba", "bababbabab"]
+    },
+    "expected": {
+      "starts": [2, 9],
+      "tails": [0, 0, 2, 4, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-followup",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["a", "ab", "abaa", "aba", "aa"]
+    },
+    "expected": {
+      "starts": [0, 6],
+      "tails": [1, 3, 2, 1, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-backward",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["b", "b", "aabab", "aaabaaa", ""]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [0, 0, 0, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-second-copy",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["aba", "bba", "ba", "", "babbabab"]
+    },
+    "expected": {
+      "starts": [2, 9],
+      "tails": [1, 4, 1, 1, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-alternate",
+    "input": {
+      "needle": "abab",
+      "chunks": ["a", "b", "ababababa", "b", ""]
+    },
+    "expected": {
+      "starts": [0, 2, 4, 6, 8],
+      "tails": [1, 2, 3, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-extended",
+    "input": {
+      "needle": "aaba",
+      "chunks": ["", "aba", "ababaaa", "baaa", ""]
+    },
+    "expected": {
+      "starts": [2, 8],
+      "tails": [0, 1, 2, 2, 2]
+    }
+  },
+  {
+    "label": "serial-matcher-private-recheck",
+    "input": {
+      "needle": "abbab",
+      "chunks": ["", "ab", "bababab", "ba", "bab"]
+    },
+    "expected": {
+      "starts": [0, 7],
+      "tails": [0, 2, 2, 4, 2]
+    }
+  }
+]

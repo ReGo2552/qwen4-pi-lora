@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "example_manifest_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "example_manifest.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "example_manifest.go",
+            "edits": [
+              {
+                "oldText": "\tvar out []string\n\tfor _, it := range items {\n\t\tif it.Output == \"\" {\n\t\t\tcontinue\n\t\t}\n",
+                "newText": "\tvar out []string\n\tfor _, it := range items {\n\t\tif it.Output == \"\" && !it.EmptyOutput {\n\t\t\tcontinue\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: example_manifest.go.\nЯвно пустой ожидаемый вывод не путается с отсутствием примера для запуска.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

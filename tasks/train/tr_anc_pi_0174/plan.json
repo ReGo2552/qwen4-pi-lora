@@ -1,0 +1,113 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' warning_capture-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "warning_capture.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "filter_order.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "once_registry.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_warning_capture_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_warning_capture_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "warning_capture_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "filter_order.py",
+            "edits": [
+              {
+                "oldText": "                mode=action",
+                "newText": "                mode=action\n                break"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "once_registry.py",
+            "edits": [
+              {
+                "oldText": "        key=(\"once\",line,kind,text) if mode==\"once\" else (\"default\",*entry)",
+                "newText": "        key=(\"once\",kind,text) if mode==\"once\" else (\"default\",*entry)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_warning_capture_*.py\" -q && sh review-warning-capture.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "filter_order.py: Первое совпавшее правило останавливает поиск.\nonce_registry.py: Ключ once не зависит от строки или модуля источника.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

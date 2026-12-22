@@ -1,0 +1,154 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "strip_predictor_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_strip_predictor_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_strip_predictor.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_strip_predictor.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_strip_predictor.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif d.Predictor == 0 {\n\t\td.Predictor = 2\n\t}\n\tif d.Predictor != 1 && d.Predictor != 2 {\n",
+                "newText": "\t}\n\tif d.Predictor == 0 {\n\t\td.Predictor = 1\n\t}\n\tif d.Predictor != 1 && d.Predictor != 2 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_strip_predictor.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor start := 0; start < len(data); start += row {\n\t\t\tif doc.Predictor == 2 {\n\t\t\t\tfor j := max(doc.Channels, start); j < start+row; j++ {\n\t\t\t\t\tdata[j] += data[j-doc.Channels]\n\t\t\t\t}\n",
+                "newText": "\t\tfor start := 0; start < len(data); start += row {\n\t\t\tif doc.Predictor == 2 {\n\t\t\t\tfor j := start + doc.Channels; j < start+row; j++ {\n\t\t\t\t\tdata[j] += data[j-doc.Channels]\n\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "preview_room.go",
+            "edits": [
+              {
+                "oldText": "    \treturn 0, fmt.Errorf(\"incomplete or absent pixel\")\n\t}\n\treturn scanline[pixel+component], nil\n}\n",
+                "newText": "\t\treturn 0, fmt.Errorf(\"incomplete or absent pixel\")\n\t}\n\treturn scanline[pixel*channels+component], nil\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "preview_room.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn 0, fmt.Errorf(\"incomplete or absent pixel\")\n\t}\n\treturn scanline[pixel+component], nil\n}\n",
+                "newText": "\t\treturn 0, fmt.Errorf(\"incomplete or absent pixel\")\n\t}\n\treturn scanline[pixel*channels+component], nil\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_strip_predictor.go, analyze_strip_predictor.go, preview_room.go.\nУчтены пропущенный тег Predictor и сброс горизонтального предиктора на каждой строке. Проверена поканальная выборка пикселя из принятого снимка.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

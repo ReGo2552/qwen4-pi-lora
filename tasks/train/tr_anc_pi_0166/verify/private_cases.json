@@ -1,0 +1,191 @@
+[
+  {
+    "label": "ring_stitch-8",
+    "input": {
+      "ways": [{"id": "0", "nodes": ["C", "F", "B"]}, {"id": "2", "nodes": ["E", "A", "C"]}, {"id": "6", "nodes": ["I", "H"]}, {"id": "1", "nodes": ["E", "B"]}, {"id": "5", "nodes": ["I", "G", "J"]}, {"id": "7", "nodes": ["H", "D", "J"]}]
+    },
+    "expected": [
+      ["A", "C", "F", "B", "E"],
+      ["D", "H", "I", "G", "J"]
+    ]
+  },
+  {
+    "label": "ring_stitch-19",
+    "input": {
+      "ways": [{"id": "7", "nodes": ["F", "B", "I"]}, {"id": "0", "nodes": ["A", "C", "E"]}, {"id": "5", "nodes": ["I", "H", "G"]}, {"id": "1", "nodes": ["D", "A"]}, {"id": "6", "nodes": ["G", "F"]}, {"id": "2", "nodes": ["E", "J", "D"]}]
+    },
+    "expected": [
+      ["A", "C", "E", "J", "D"],
+      ["B", "F", "G", "H", "I"]
+    ]
+  },
+  {
+    "label": "ring_stitch-2",
+    "input": {
+      "ways": [{"id": "2", "nodes": ["F", "C", "H"]}, {"id": "5", "nodes": ["B", "I", "D"]}, {"id": "0", "nodes": ["H", "A", "G"]}, {"id": "7", "nodes": ["E", "J", "B"]}, {"id": "6", "nodes": ["E", "D"]}, {"id": "1", "nodes": ["F", "G"]}]
+    },
+    "expected": [
+      ["A", "G", "F", "C", "H"],
+      ["B", "I", "D", "E", "J"]
+    ]
+  },
+  {
+    "label": "ring_stitch-10",
+    "input": {
+      "ways": [{"id": "5", "nodes": ["C", "H", "E"]}, {"id": "7", "nodes": ["E", "A", "J"]}, {"id": "0", "nodes": ["I", "F", "B"]}, {"id": "6", "nodes": ["C", "J"]}, {"id": "1", "nodes": ["D", "B"]}, {"id": "2", "nodes": ["D", "G", "I"]}]
+    },
+    "expected": [
+      ["A", "E", "H", "C", "J"],
+      ["B", "D", "G", "I", "F"]
+    ]
+  },
+  {
+    "label": "ring_stitch-32",
+    "input": {
+      "ways": [{"id": "1", "nodes": ["I", "J"]}, {"id": "2", "nodes": ["G", "F", "I"]}, {"id": "0", "nodes": ["J", "C", "G"]}, {"id": "6", "nodes": ["B", "A"]}, {"id": "5", "nodes": ["A", "D", "H"]}, {"id": "7", "nodes": ["H", "E", "B"]}]
+    },
+    "expected": [
+      ["A", "B", "E", "H", "D"],
+      ["C", "G", "F", "I", "J"]
+    ]
+  },
+  {
+    "label": "ring_stitch-6",
+    "input": {
+      "ways": [{"id": "5", "nodes": ["J", "A", "I"]}, {"id": "2", "nodes": ["H", "C", "D"]}, {"id": "0", "nodes": ["H", "E", "F"]}, {"id": "7", "nodes": ["B", "G", "J"]}, {"id": "6", "nodes": ["I", "B"]}, {"id": "1", "nodes": ["F", "D"]}]
+    },
+    "expected": [
+      ["A", "I", "B", "G", "J"],
+      ["C", "D", "F", "E", "H"]
+    ]
+  },
+  {
+    "label": "ring_stitch-12",
+    "input": {
+      "ways": [{"id": "2", "nodes": ["J", "B", "I"]}, {"id": "1", "nodes": ["I", "F"]}, {"id": "7", "nodes": ["C", "G", "A"]}, {"id": "5", "nodes": ["E", "H", "A"]}, {"id": "0", "nodes": ["F", "D", "J"]}, {"id": "6", "nodes": ["E", "C"]}]
+    },
+    "expected": [
+      ["A", "G", "C", "E", "H"],
+      ["B", "I", "F", "D", "J"]
+    ]
+  },
+  {
+    "label": "ring_stitch-14",
+    "input": {
+      "ways": [{"id": "6", "nodes": ["F", "D"]}, {"id": "2", "nodes": ["C", "E", "I"]}, {"id": "1", "nodes": ["C", "H"]}, {"id": "5", "nodes": ["G", "A", "F"]}, {"id": "7", "nodes": ["G", "B", "D"]}, {"id": "0", "nodes": ["I", "J", "H"]}]
+    },
+    "expected": [
+      ["A", "F", "D", "B", "G"],
+      ["C", "E", "I", "J", "H"]
+    ]
+  },
+  {
+    "label": "ring_stitch-15",
+    "input": {
+      "ways": [{"id": "6", "nodes": ["E", "F"]}, {"id": "0", "nodes": ["G", "I", "B"]}, {"id": "7", "nodes": ["E", "C", "H"]}, {"id": "1", "nodes": ["D", "G"]}, {"id": "2", "nodes": ["D", "A", "B"]}, {"id": "5", "nodes": ["F", "J", "H"]}]
+    },
+    "expected": [
+      ["A", "B", "I", "G", "D"],
+      ["C", "E", "F", "J", "H"]
+    ]
+  },
+  {
+    "label": "ring_stitch-34",
+    "input": {
+      "ways": [{"id": "0", "nodes": ["J", "A", "F"]}, {"id": "6", "nodes": ["D", "G"]}, {"id": "1", "nodes": ["C", "J"]}, {"id": "2", "nodes": ["F", "I", "C"]}, {"id": "7", "nodes": ["G", "B", "E"]}, {"id": "5", "nodes": ["D", "H", "E"]}]
+    },
+    "expected": [
+      ["A", "F", "I", "C", "J"],
+      ["B", "E", "H", "D", "G"]
+    ]
+  },
+  {
+    "label": "ring_stitch-17",
+    "input": {
+      "ways": [{"id": "6", "nodes": ["J", "G"]}, {"id": "2", "nodes": ["D", "H", "E"]}, {"id": "5", "nodes": ["G", "F", "C"]}, {"id": "1", "nodes": ["E", "A"]}, {"id": "7", "nodes": ["J", "I", "C"]}, {"id": "0", "nodes": ["D", "B", "A"]}]
+    },
+    "expected": [
+      ["A", "B", "D", "H", "E"],
+      ["C", "F", "G", "J", "I"]
+    ]
+  },
+  {
+    "label": "ring_stitch-47",
+    "input": {
+      "ways": [{"id": "5", "nodes": ["I", "H", "F"]}, {"id": "6", "nodes": ["E", "I"]}, {"id": "0", "nodes": ["D", "A", "B"]}, {"id": "2", "nodes": ["G", "C", "B"]}, {"id": "1", "nodes": ["G", "D"]}, {"id": "7", "nodes": ["E", "J", "F"]}]
+    },
+    "expected": [
+      ["A", "B", "C", "G", "D"],
+      ["E", "I", "H", "F", "J"]
+    ]
+  },
+  {
+    "label": "ring_stitch-20",
+    "input": {
+      "ways": [{"id": "6", "nodes": ["H", "C"]}, {"id": "1", "nodes": ["B", "G"]}, {"id": "2", "nodes": ["B", "F", "I"]}, {"id": "5", "nodes": ["A", "J", "C"]}, {"id": "7", "nodes": ["A", "E", "H"]}, {"id": "0", "nodes": ["G", "D", "I"]}]
+    },
+    "expected": [
+      ["A", "E", "H", "C", "J"],
+      ["B", "F", "I", "D", "G"]
+    ]
+  },
+  {
+    "label": "ring_stitch-52",
+    "input": {
+      "ways": [{"id": "1", "nodes": ["F", "H"]}, {"id": "7", "nodes": ["A", "D", "J"]}, {"id": "0", "nodes": ["H", "C", "G"]}, {"id": "2", "nodes": ["F", "B", "G"]}, {"id": "6", "nodes": ["A", "E"]}, {"id": "5", "nodes": ["E", "I", "J"]}]
+    },
+    "expected": [
+      ["A", "D", "J", "I", "E"],
+      ["B", "F", "H", "C", "G"]
+    ]
+  },
+  {
+    "label": "ring_stitch-22",
+    "input": {
+      "ways": [{"id": "7", "nodes": ["D", "J", "I"]}, {"id": "0", "nodes": ["E", "A", "F"]}, {"id": "6", "nodes": ["D", "H"]}, {"id": "1", "nodes": ["E", "B"]}, {"id": "2", "nodes": ["F", "G", "B"]}, {"id": "5", "nodes": ["I", "C", "H"]}]
+    },
+    "expected": [
+      ["A", "E", "B", "G", "F"],
+      ["C", "H", "D", "J", "I"]
+    ]
+  },
+  {
+    "label": "ring_stitch-58",
+    "input": {
+      "ways": [{"id": "0", "nodes": ["C", "F", "I"]}, {"id": "6", "nodes": ["E", "J"]}, {"id": "5", "nodes": ["B", "D", "E"]}, {"id": "1", "nodes": ["I", "A"]}, {"id": "7", "nodes": ["J", "H", "B"]}, {"id": "2", "nodes": ["C", "G", "A"]}]
+    },
+    "expected": [
+      ["A", "G", "C", "F", "I"],
+      ["B", "D", "E", "J", "H"]
+    ]
+  },
+  {
+    "label": "ring_stitch-25",
+    "input": {
+      "ways": [{"id": "2", "nodes": ["E", "J", "C"]}, {"id": "0", "nodes": ["E", "H", "A"]}, {"id": "7", "nodes": ["D", "I", "G"]}, {"id": "1", "nodes": ["A", "C"]}, {"id": "5", "nodes": ["D", "B", "F"]}, {"id": "6", "nodes": ["G", "F"]}]
+    },
+    "expected": [
+      ["A", "C", "J", "E", "H"],
+      ["B", "D", "I", "G", "F"]
+    ]
+  },
+  {
+    "label": "ring_stitch-64",
+    "input": {
+      "ways": [{"id": "0", "nodes": ["F", "A", "B"]}, {"id": "6", "nodes": ["D", "J"]}, {"id": "7", "nodes": ["D", "C", "I"]}, {"id": "5", "nodes": ["I", "H", "J"]}, {"id": "1", "nodes": ["F", "E"]}, {"id": "2", "nodes": ["E", "G", "B"]}]
+    },
+    "expected": [
+      ["A", "B", "G", "E", "F"],
+      ["C", "D", "J", "H", "I"]
+    ]
+  },
+  {
+    "label": "edge-proof-166-1",
+    "input": {
+      "ways": [{"id": "x", "nodes": ["D", "A", "B"]}, {"id": "y", "nodes": ["D", "C", "B"]}]
+    },
+    "expected": [
+      ["A", "B", "C", "D"]
+    ]
+  }
+]

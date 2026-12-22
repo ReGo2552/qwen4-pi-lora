@@ -1,0 +1,362 @@
+[
+  {
+    "label": "epub-text-slots-opening",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["sun", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 3], 0],
+        [[4, 1], 1],
+        [[1], 3],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "suna😀",
+      "una😀",
+      "na😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "ail",
+      "",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-duet",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["sun", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 3], 0],
+        [[4, 1], 2],
+        [[1], 2],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "suna😀",
+      "una😀",
+      "na😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "il",
+      "e",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-third-pass",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["song", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 1], 8],
+        [[2, 3], 0],
+        [[4, 1], 3],
+        [[1], 1],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "songa😀",
+      "onga😀",
+      "nga😀",
+      "ga😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "l",
+      "re",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-revised",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["é", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 3], 0],
+        [[4, 1], 4],
+        [[1], 0],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "éa😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "",
+      "pre",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-page-five",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["sun", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 3], 0],
+        [[4, 1], 5],
+        [[1], 3],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "suna😀",
+      "una😀",
+      "na😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      null,
+      "",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-margin",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["é", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 3], 0],
+        [[4, 1], 0],
+        [[1], 2],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "éa😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "tail",
+      "e",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-second-proof",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["oak", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 3], 0],
+        [[4, 1], 1],
+        [[1], 1],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "oaka😀",
+      "aka😀",
+      "ka😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "ail",
+      "re",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-countercase",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["sun", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 3], 0],
+        [[4, 1], 2],
+        [[1], 0],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "suna😀",
+      "una😀",
+      "na😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "il",
+      "pre",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-return",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["é", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 3], 0],
+        [[4, 1], 3],
+        [[1], 3],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "éa😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "l",
+      "",
+      ""
+    ]
+  },
+  {
+    "label": "epub-text-slots-corner",
+    "input": {
+      "tree": {
+        "tag": "body",
+        "children": ["pre", {"tag": "p", "children": ["oak", {"comment": "ignore"}, "a😀", {"tag": "b", "children": ["B"]}, "end", "!"]}, {"comment": "note"}, {"tag": "p", "children": ["tail"]}, "after"]
+      },
+      "queries": [
+        [[2, 1], 0],
+        [[2, 1], 1],
+        [[2, 1], 2],
+        [[2, 1], 3],
+        [[2, 1], 4],
+        [[2, 1], 5],
+        [[2, 1], 6],
+        [[2, 1], 7],
+        [[2, 3], 0],
+        [[4, 1], 4],
+        [[1], 2],
+        [[3], 0]
+      ]
+    },
+    "expected": [
+      "oaka😀",
+      "aka😀",
+      "ka😀",
+      "a😀",
+      "😀",
+      null,
+      "",
+      null,
+      "end!",
+      "",
+      "e",
+      ""
+    ]
+  }
+]

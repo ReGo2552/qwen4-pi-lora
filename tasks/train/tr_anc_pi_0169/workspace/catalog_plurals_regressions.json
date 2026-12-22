@@ -1,0 +1,677 @@
+[
+  {
+    "label": "catalog_plurals-3",
+    "input": {
+      "offset": 1,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        28,
+        2
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "one",
+        "text": "Only -1 copy"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 2 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 27 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-1",
+    "input": {
+      "offset": 3,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        14,
+        4
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack -3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack -2 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (-1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 11 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-2",
+    "input": {
+      "offset": 0,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        23,
+        1
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (2)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 23 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-7",
+    "input": {
+      "offset": 1,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        2
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "one",
+        "text": "Only -1 copy"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 2 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 7 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-9",
+    "input": {
+      "offset": 3,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        15,
+        4
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack -3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack -2 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (-1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 12 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-10",
+    "input": {
+      "offset": 0,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (2)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 4 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-11",
+    "input": {
+      "offset": 1,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        22,
+        2
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "one",
+        "text": "Only -1 copy"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 2 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 21 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-17",
+    "input": {
+      "offset": 3,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        20,
+        4
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack -3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack -2 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (-1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 17 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-21",
+    "input": {
+      "offset": 0,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        22,
+        1
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (2)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 22 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-15",
+    "input": {
+      "offset": 1,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        2
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "one",
+        "text": "Only -1 copy"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 2 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 8 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-22",
+    "input": {
+      "offset": 3,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        26,
+        4
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack -3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack -2 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (-1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 23 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-26",
+    "input": {
+      "offset": 0,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        16,
+        1
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (2)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 16 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-18",
+    "input": {
+      "offset": 1,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        2
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "one",
+        "text": "Only -1 copy"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 2 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 5 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (1)"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-31",
+    "input": {
+      "offset": 3,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        4
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack -3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack -2 groups"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (-1)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 4 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  },
+  {
+    "label": "catalog_plurals-38",
+    "input": {
+      "offset": 0,
+      "numbers": [
+        0,
+        1,
+        2,
+        3,
+        15,
+        1
+      ],
+      "messages": {
+        "one": "Only # copy",
+        "other": "Pack # groups",
+        "=2": "Two exactly (#)"
+      }
+    },
+    "expected": [
+      {
+        "key": "other",
+        "text": "Pack 0 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      },
+      {
+        "key": "=2",
+        "text": "Two exactly (2)"
+      },
+      {
+        "key": "other",
+        "text": "Pack 3 groups"
+      },
+      {
+        "key": "other",
+        "text": "Pack 15 groups"
+      },
+      {
+        "key": "one",
+        "text": "Only 1 copy"
+      }
+    ]
+  }
+]

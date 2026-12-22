@@ -1,0 +1,197 @@
+[
+  {
+    "label": "diorama-painter-opening",
+    "input": {
+      "root": "r",
+      "nodes": {"rll": ["x", 1, "rlll", "rllr"], "rlr": ["y", 2, "rlrl", "rlrr"], "rl": ["x", 2, "rll", "rlr"], "rrl": ["x", 2, "rrll", "rrlr"], "rrr": ["y", -2, "rrrl", "rrrr"], "rr": ["y", 2, "rrl", "rrr"], "r": ["x", 2, "rl", "rr"]},
+      "eye": [0, 3],
+      "hidden": ["rrlr", "rlrl"]
+    },
+    "expected": {
+      "order": ["rrll", "rrrl", "rrrr", "rlrr", "rllr", "rlll"],
+      "joins": [["rrll", "rrrl"], ["rrrl", "rrrr"], ["rrrr", "rlrr"], ["rlrr", "rllr"], ["rllr", "rlll"]]
+    }
+  },
+  {
+    "label": "diorama-painter-duet",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["y", 3, "rll", "rlr"], "rr": ["x", -2, "rrl", "rrr"], "r": ["x", 2, "rl", "rr"]},
+      "eye": [3, 1],
+      "hidden": ["rrr", "rll"]
+    },
+    "expected": {
+      "order": ["rlr", "rrl"],
+      "joins": [["rlr", "rrl"]]
+    }
+  },
+  {
+    "label": "diorama-painter-third-pass",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["y", 0, "rll", "rlr"], "rr": ["x", 1, "rrl", "rrr"], "r": ["x", 0, "rl", "rr"]},
+      "eye": [-2, 2],
+      "hidden": ["rrl", "rrr"]
+    },
+    "expected": {
+      "order": ["rll", "rlr"],
+      "joins": [["rll", "rlr"]]
+    }
+  },
+  {
+    "label": "diorama-painter-revised",
+    "input": {
+      "root": "r",
+      "nodes": {"rll": ["y", 2, "rlll", "rllr"], "rlr": ["y", 1, "rlrl", "rlrr"], "rl": ["x", 0, "rll", "rlr"], "rrl": ["y", 3, "rrll", "rrlr"], "rrr": ["x", -1, "rrrl", "rrrr"], "rr": ["x", 2, "rrl", "rrr"], "r": ["y", -2, "rl", "rr"]},
+      "eye": [-1, 3],
+      "hidden": ["rllr", "rrlr"]
+    },
+    "expected": {
+      "order": ["rlrl", "rlrr", "rlll", "rrrl", "rrrr", "rrll"],
+      "joins": [["rlrl", "rlrr"], ["rlrr", "rlll"], ["rlll", "rrrl"], ["rrrl", "rrrr"], ["rrrr", "rrll"]]
+    }
+  },
+  {
+    "label": "diorama-painter-page-five",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["x", 1, "rll", "rlr"], "rr": ["y", 3, "rrl", "rrr"], "r": ["x", 3, "rl", "rr"]},
+      "eye": [1, 3],
+      "hidden": ["rrr", "rll"]
+    },
+    "expected": {
+      "order": ["rrl", "rlr"],
+      "joins": [["rrl", "rlr"]]
+    }
+  },
+  {
+    "label": "diorama-painter-margin",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["x", 3, "rll", "rlr"], "rr": ["x", 3, "rrl", "rrr"], "r": ["y", 3, "rl", "rr"]},
+      "eye": [-2, 3],
+      "hidden": ["rlr", "rrr"]
+    },
+    "expected": {
+      "order": ["rll", "rrl"],
+      "joins": [["rll", "rrl"]]
+    }
+  },
+  {
+    "label": "diorama-painter-second-proof",
+    "input": {
+      "root": "r",
+      "nodes": {"rll": ["x", 1, "rlll", "rllr"], "rlr": ["x", -2, "rlrl", "rlrr"], "rl": ["y", -2, "rll", "rlr"], "rrl": ["y", -1, "rrll", "rrlr"], "rrr": ["y", 3, "rrrl", "rrrr"], "rr": ["x", 0, "rrl", "rrr"], "r": ["x", 0, "rl", "rr"]},
+      "eye": [-2, -3],
+      "hidden": ["rrlr", "rrrr"]
+    },
+    "expected": {
+      "order": ["rrrl", "rrll", "rlrl", "rlrr", "rllr", "rlll"],
+      "joins": [["rrrl", "rrll"], ["rrll", "rlrl"], ["rlrl", "rlrr"], ["rlrr", "rllr"], ["rllr", "rlll"]]
+    }
+  },
+  {
+    "label": "diorama-painter-countercase",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["x", 3, "rll", "rlr"], "rr": ["x", 3, "rrl", "rrr"], "r": ["x", -1, "rl", "rr"]},
+      "eye": [-1, -3],
+      "hidden": ["rll", "rlr"]
+    },
+    "expected": {
+      "order": ["rrr", "rrl"],
+      "joins": [["rrr", "rrl"]]
+    }
+  },
+  {
+    "label": "diorama-painter-return",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["x", 0, "rll", "rlr"], "rr": ["y", -1, "rrl", "rrr"], "r": ["y", 0, "rl", "rr"]},
+      "eye": [-2, -1],
+      "hidden": ["rll", "rlr"]
+    },
+    "expected": {
+      "order": ["rrl", "rrr"],
+      "joins": [["rrl", "rrr"]]
+    }
+  },
+  {
+    "label": "diorama-painter-corner",
+    "input": {
+      "root": "r",
+      "nodes": {"rll": ["y", 2, "rlll", "rllr"], "rlr": ["y", 1, "rlrl", "rlrr"], "rl": ["y", 0, "rll", "rlr"], "rrl": ["x", 0, "rrll", "rrlr"], "rrr": ["x", 0, "rrrl", "rrrr"], "rr": ["x", 1, "rrl", "rrr"], "r": ["y", 1, "rl", "rr"]},
+      "eye": [1, -1],
+      "hidden": ["rrrr", "rrll"]
+    },
+    "expected": {
+      "order": ["rrlr", "rrrl", "rlrr", "rlrl", "rllr", "rlll"],
+      "joins": [["rrlr", "rrrl"], ["rrrl", "rlrr"], ["rlrr", "rlrl"], ["rlrl", "rllr"], ["rllr", "rlll"]]
+    }
+  },
+  {
+    "label": "diorama-painter-archive",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["y", 2, "rll", "rlr"], "rr": ["y", 0, "rrl", "rrr"], "r": ["x", 2, "rl", "rr"]},
+      "eye": [2, 3],
+      "hidden": ["rrl", "rll"]
+    },
+    "expected": {
+      "order": ["rlr", "rrr"],
+      "joins": [["rlr", "rrr"]]
+    }
+  },
+  {
+    "label": "diorama-painter-transposed",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["y", 1, "rll", "rlr"], "rr": ["x", -2, "rrl", "rrr"], "r": ["x", 1, "rl", "rr"]},
+      "eye": [-2, 2],
+      "hidden": ["rrl", "rrr"]
+    },
+    "expected": {
+      "order": ["rll", "rlr"],
+      "joins": [["rll", "rlr"]]
+    }
+  },
+  {
+    "label": "diorama-painter-wide",
+    "input": {
+      "root": "r",
+      "nodes": {"rll": ["y", 3, "rlll", "rllr"], "rlr": ["x", -2, "rlrl", "rlrr"], "rl": ["x", 1, "rll", "rlr"], "rrl": ["y", -2, "rrll", "rrlr"], "rrr": ["y", -2, "rrrl", "rrrr"], "rr": ["x", 1, "rrl", "rrr"], "r": ["x", 0, "rl", "rr"]},
+      "eye": [2, 3],
+      "hidden": ["rrrr", "rrrl"]
+    },
+    "expected": {
+      "order": ["rlll", "rllr", "rlrl", "rlrr", "rrll", "rrlr"],
+      "joins": [["rlll", "rllr"], ["rllr", "rlrl"], ["rlrl", "rlrr"], ["rlrr", "rrll"], ["rrll", "rrlr"]]
+    }
+  },
+  {
+    "label": "diorama-painter-insert",
+    "input": {
+      "root": "r",
+      "nodes": {"rll": ["x", -1, "rlll", "rllr"], "rlr": ["y", 1, "rlrl", "rlrr"], "rl": ["x", -1, "rll", "rlr"], "rrl": ["y", 2, "rrll", "rrlr"], "rrr": ["y", -2, "rrrl", "rrrr"], "rr": ["x", 2, "rrl", "rrr"], "r": ["x", 0, "rl", "rr"]},
+      "eye": [-1, -3],
+      "hidden": ["rrrr", "rlrr"]
+    },
+    "expected": {
+      "order": ["rrrl", "rrlr", "rrll", "rlll", "rllr", "rlrl"],
+      "joins": [["rrrl", "rrlr"], ["rrlr", "rrll"], ["rrll", "rlll"], ["rlll", "rllr"], ["rllr", "rlrl"]]
+    }
+  },
+  {
+    "label": "diorama-painter-narrow",
+    "input": {
+      "root": "r",
+      "nodes": {"rl": ["y", 3, "rll", "rlr"], "rr": ["y", 3, "rrl", "rrr"], "r": ["y", -1, "rl", "rr"]},
+      "eye": [1, -3],
+      "hidden": ["rrl", "rll"]
+    },
+    "expected": {
+      "order": ["rrr", "rlr"],
+      "joins": [["rrr", "rlr"]]
+    }
+  }
+]

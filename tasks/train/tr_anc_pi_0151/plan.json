@@ -1,0 +1,104 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-subpath-proof.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "export_routes.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "conditional_target.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_subpath_proof.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "subpath_proof_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "export_routes.jq",
+            "edits": [
+              {
+                "oldText": "  | {chosen:(sort_by([(.exact|not),(.prefix|length),.order])|first),active:$req.active};",
+                "newText": "  | {chosen:(sort_by([(.exact|not),-(.prefix|length),.order])|first),active:$req.active};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "conditional_target.jq",
+            "edits": [
+              {
+                "oldText": "      else $match.path end",
+                "newText": "      else ($match.path|split(\"*\")|join($c.star)) end"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-subpath-proof.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "export_routes.jq: Точный подпуть и самый длинный подходящий шаблон ранжируются корректно.\nconditional_target.jq: Целевая запись использует захваченный суффикс подпути.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

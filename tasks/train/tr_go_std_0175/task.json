@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0175",
+  "category": "go",
+  "tags": [
+    "record_overlays",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the flat COBOL copybook layout calculator. Fields have Name, Bytes, optional Occurs (zero when absent, then exactly one occurrence), and an optional Redefines earlier name. Place overlays at the original start, even through overlay aliases. Ordinary fields begin at the greatest exclusive end seen anywhere, not at the last record. Enforce unique nonempty names, positive byte widths and no forward references. Return comma-separated name@start:size entries in declaration order followed by ;size=N. Use units at most 1,000,000 per dimension."
+}

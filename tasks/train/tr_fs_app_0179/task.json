@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0179",
+  "category": "fullstack",
+  "tags": [
+    "grey-run-pain",
+    "personal-best",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Brush lift estimate. A plotter draws each nonblank row independently. Each contiguous run of dark '#' pixels costs one lift, except that gaps of ONE '.' may be crossed without lifting when both adjacent pixels are dark. A gap of two or more dots separates runs. Rows are slash-separated; no bridging between rows. Return total lifts. Keep the strictly best numeric value per label. Replace the previous row in place, keep its original input on a tie, and clear only the selected label with Clear best. The \"Reversals\" readout must show the number of reversals in successive nonzero changes; plateaus do not reset direction. Keep labels, tickets, the embedded page and endpoint /desk/grey-run-pain. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

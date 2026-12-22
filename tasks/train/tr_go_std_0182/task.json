@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0182",
+  "category": "go",
+  "tags": [
+    "hole_cursor",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair the sparse-file probe (no host file operations). Size is in bytes, no more than 4096. Commands W start len and P start len respectively allocate or punch a half-open range, both clipped at EOF without changing Size. H pos seeks the first hole, D pos the first allocated byte; return comma-separated positions, with \"-\" for ENXIO. At EOF both H and D return \"-\"; a successful H from within the last data run returns Size, the virtual EOF hole. Offsets and lengths may be zero but not negative. An untouched file consists entirely of holes. Also repair Drive's -format=seekjson export: for each successful argument encode a JSON array of integer offsets and null for each missing target (-). Offset zero is a valid number. An input without queries yields [], not null. A rejected document is a null row."
+}

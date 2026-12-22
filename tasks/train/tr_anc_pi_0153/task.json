@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0153",
+  "category": "anchor",
+  "language": "ru",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "citation-materializer",
+    "jq",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "Архив цитат разворачивает crossref для ключей из order. Иди вверх через records до записи без crossref; оборванная ссылка даёт error=missing, цикл — error=cycle. В успешной записи наследуются все поля, кроме служебного crossref: дочернее значение перекрывает родителя даже при null, 0 или пустой строке. Верни по объекту {key,fields} или {key,error} на каждый запрошенный ключ, сохранив повторы. Сохрани совместимость с CLI из using-citation-materializer.md."
+}

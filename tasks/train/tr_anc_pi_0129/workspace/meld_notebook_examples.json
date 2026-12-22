@@ -1,0 +1,352 @@
+[
+  {
+    "label": "meld-notebook-opening",
+    "input": {
+      "tiles": [
+        "a3",
+        "c9",
+        "a8",
+        "b5",
+        "a8",
+        "a3",
+        "c9",
+        "c7",
+        "c8",
+        "a3",
+        "c8",
+        "c7",
+        "b5",
+        "b5"
+      ]
+    },
+    "expected": [
+      "a8"
+    ]
+  },
+  {
+    "label": "meld-notebook-duet",
+    "input": {
+      "tiles": [
+        "b5",
+        "a5",
+        "a6",
+        "b6",
+        "b5",
+        "c1",
+        "b7",
+        "a4",
+        "a5",
+        "b5",
+        "c1",
+        "a5",
+        "b5",
+        "a5"
+      ]
+    },
+    "expected": [
+      "c1"
+    ]
+  },
+  {
+    "label": "meld-notebook-third-pass",
+    "input": {
+      "tiles": [
+        "a7",
+        "c6",
+        "b6",
+        "c1",
+        "a7",
+        "b7",
+        "c9",
+        "a7",
+        "a6",
+        "c1",
+        "a7",
+        "c6",
+        "b8",
+        "a8"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "label": "meld-notebook-revised",
+    "input": {
+      "tiles": [
+        "b3",
+        "a9",
+        "c7",
+        "c6",
+        "b4",
+        "a8",
+        "c7",
+        "c6",
+        "a2",
+        "a2",
+        "b2",
+        "c7",
+        "a7",
+        "a2"
+      ]
+    },
+    "expected": [
+      "c6"
+    ]
+  },
+  {
+    "label": "meld-notebook-page-five",
+    "input": {
+      "tiles": [
+        "b6",
+        "b4",
+        "b5",
+        "c4",
+        "c4",
+        "a6",
+        "b2",
+        "b2",
+        "b6",
+        "a4",
+        "b6",
+        "a5",
+        "b6",
+        "b2"
+      ]
+    },
+    "expected": [
+      "c4"
+    ]
+  },
+  {
+    "label": "meld-notebook-margin",
+    "input": {
+      "tiles": [
+        "b5",
+        "c7",
+        "b4",
+        "b3",
+        "c9",
+        "b5",
+        "c4",
+        "b5",
+        "c4",
+        "b5",
+        "c7",
+        "b4",
+        "c4",
+        "c7"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "label": "meld-notebook-second-proof",
+    "input": {
+      "tiles": [
+        "b3",
+        "b3",
+        "b9",
+        "b7",
+        "b3",
+        "a8",
+        "a8",
+        "b8",
+        "c3",
+        "c2",
+        "a1",
+        "c1",
+        "a1",
+        "a1"
+      ]
+    },
+    "expected": [
+      "a8"
+    ]
+  },
+  {
+    "label": "meld-notebook-countercase",
+    "input": {
+      "tiles": [
+        "b5",
+        "a9",
+        "c7",
+        "b5",
+        "a4",
+        "c6",
+        "b5",
+        "a3",
+        "c5",
+        "b3",
+        "a2",
+        "b3",
+        "a9",
+        "b3"
+      ]
+    },
+    "expected": [
+      "a9"
+    ]
+  },
+  {
+    "label": "meld-notebook-return",
+    "input": {
+      "tiles": [
+        "c3",
+        "a2",
+        "b8",
+        "c9",
+        "b8",
+        "c9",
+        "c3",
+        "a2",
+        "c8",
+        "c3",
+        "c3",
+        "c7",
+        "c2",
+        "c1"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "label": "meld-notebook-corner",
+    "input": {
+      "tiles": [
+        "b4",
+        "b2",
+        "a8",
+        "b2",
+        "a9",
+        "a1",
+        "a7",
+        "b4",
+        "a1",
+        "a3",
+        "b4",
+        "a2",
+        "b2",
+        "a4"
+      ]
+    },
+    "expected": [
+      "a1"
+    ]
+  },
+  {
+    "label": "meld-notebook-archive",
+    "input": {
+      "tiles": [
+        "a7",
+        "a4",
+        "a4",
+        "a1",
+        "a1",
+        "c2",
+        "a7",
+        "a6",
+        "a7",
+        "c3",
+        "a1",
+        "c4",
+        "a7",
+        "a8"
+      ]
+    },
+    "expected": [
+      "a4"
+    ]
+  },
+  {
+    "label": "meld-notebook-transposed",
+    "input": {
+      "tiles": [
+        "c3",
+        "b6",
+        "c2",
+        "a6",
+        "c3",
+        "b6",
+        "a6",
+        "c3",
+        "c1",
+        "c6",
+        "b6",
+        "c9",
+        "c3",
+        "c5"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "label": "meld-notebook-wide",
+    "input": {
+      "tiles": [
+        "b3",
+        "a3",
+        "b8",
+        "c2",
+        "a3",
+        "a2",
+        "a2",
+        "b3",
+        "c1",
+        "a2",
+        "b3",
+        "c3",
+        "b7",
+        "b9"
+      ]
+    },
+    "expected": [
+      "a3"
+    ]
+  },
+  {
+    "label": "meld-notebook-insert",
+    "input": {
+      "tiles": [
+        "c7",
+        "b3",
+        "b3",
+        "c2",
+        "b3",
+        "c7",
+        "c8",
+        "c6",
+        "c2",
+        "b5",
+        "c6",
+        "b5",
+        "b5",
+        "c5"
+      ]
+    },
+    "expected": [
+      "c2"
+    ]
+  },
+  {
+    "label": "meld-notebook-narrow",
+    "input": {
+      "tiles": [
+        "b2",
+        "c3",
+        "c2",
+        "b2",
+        "c2",
+        "a1",
+        "a1",
+        "c6",
+        "c9",
+        "c5",
+        "c7",
+        "a1",
+        "c4",
+        "c2"
+      ]
+    },
+    "expected": []
+  }
+]

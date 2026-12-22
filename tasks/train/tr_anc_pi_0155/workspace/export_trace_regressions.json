@@ -1,0 +1,372 @@
+[
+  {
+    "label": "export_trace-1",
+    "input": {
+      "ops": [
+        ["bind", "sheet"],
+        ["bind", "_private"],
+        ["bind", "pane"],
+        ["set", ["pane", "sheet", "pane"]],
+        ["append", "catalog"],
+        ["extend", ["sheet", "catalog"]],
+        ["hide", "sheet"],
+        ["bind", "view"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "pane",
+        "sheet",
+        "pane",
+        "catalog",
+        "sheet",
+        "catalog"
+      ],
+      "missing": [
+        "sheet",
+        "catalog",
+        "sheet",
+        "catalog"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-2",
+    "input": {
+      "ops": [
+        ["bind", "sheet"],
+        ["bind", "_private"],
+        ["bind", "pane"],
+        ["set", ["pane", "sheet", "pane"]],
+        ["append", "catalog"],
+        ["extend", ["sheet", "catalog"]],
+        ["drop_all"],
+        ["bind", "catalog"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "pane",
+        "sheet"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-4",
+    "input": {
+      "ops": [
+        ["bind", "sheet"],
+        ["bind", "_private"],
+        ["bind", "pane"],
+        ["set", ["pane", "sheet", "pane"]],
+        ["append", "catalog"],
+        ["extend", ["sheet", "catalog"]]
+      ]
+    },
+    "expected": {
+      "names": [
+        "pane",
+        "sheet",
+        "pane",
+        "catalog",
+        "sheet",
+        "catalog"
+      ],
+      "missing": [
+        "catalog",
+        "catalog"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-10",
+    "input": {
+      "ops": [
+        ["bind", "sheet"],
+        ["bind", "_private"],
+        ["bind", "view"],
+        ["set", ["view", "sheet", "view"]],
+        ["append", "catalog"],
+        ["extend", ["sheet", "catalog"]],
+        ["drop_all"],
+        ["bind", "catalog"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "sheet",
+        "view"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-7",
+    "input": {
+      "ops": [
+        ["bind", "view"],
+        ["bind", "_private"],
+        ["bind", "pane"],
+        ["set", ["pane", "view", "pane"]],
+        ["append", "catalog"],
+        ["extend", ["view", "catalog"]],
+        ["hide", "view"],
+        ["bind", "sheet"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "pane",
+        "view",
+        "pane",
+        "catalog",
+        "view",
+        "catalog"
+      ],
+      "missing": [
+        "view",
+        "catalog",
+        "view",
+        "catalog"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-18",
+    "input": {
+      "ops": [
+        ["bind", "view"],
+        ["bind", "_private"],
+        ["bind", "pane"],
+        ["set", ["pane", "view", "pane"]],
+        ["append", "catalog"],
+        ["extend", ["view", "catalog"]],
+        ["drop_all"],
+        ["bind", "catalog"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "pane",
+        "view"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-9",
+    "input": {
+      "ops": [
+        ["bind", "pane"],
+        ["bind", "_private"],
+        ["bind", "sheet"],
+        ["set", ["sheet", "pane", "sheet"]],
+        ["append", "catalog"],
+        ["extend", ["pane", "catalog"]],
+        ["hide", "pane"],
+        ["bind", "view"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "sheet",
+        "pane",
+        "sheet",
+        "catalog",
+        "pane",
+        "catalog"
+      ],
+      "missing": [
+        "pane",
+        "catalog",
+        "pane",
+        "catalog"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-23",
+    "input": {
+      "ops": [
+        ["bind", "catalog"],
+        ["bind", "_private"],
+        ["bind", "pane"],
+        ["set", ["pane", "catalog", "pane"]],
+        ["append", "sheet"],
+        ["extend", ["catalog", "sheet"]],
+        ["drop_all"],
+        ["bind", "sheet"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "pane",
+        "sheet"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-12",
+    "input": {
+      "ops": [
+        ["bind", "view"],
+        ["bind", "_private"],
+        ["bind", "sheet"],
+        ["set", ["sheet", "view", "sheet"]],
+        ["append", "pane"],
+        ["extend", ["view", "pane"]]
+      ]
+    },
+    "expected": {
+      "names": [
+        "sheet",
+        "view",
+        "sheet",
+        "pane",
+        "view",
+        "pane"
+      ],
+      "missing": [
+        "pane",
+        "pane"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-28",
+    "input": {
+      "ops": [
+        ["bind", "view"],
+        ["bind", "_private"],
+        ["bind", "catalog"],
+        ["set", ["catalog", "view", "catalog"]],
+        ["append", "sheet"],
+        ["extend", ["view", "sheet"]],
+        ["drop_all"],
+        ["bind", "sheet"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "sheet",
+        "view"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-15",
+    "input": {
+      "ops": [
+        ["bind", "pane"],
+        ["bind", "_private"],
+        ["bind", "catalog"],
+        ["set", ["catalog", "pane", "catalog"]],
+        ["append", "view"],
+        ["extend", ["pane", "view"]],
+        ["hide", "pane"],
+        ["bind", "sheet"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "pane",
+        "catalog",
+        "view",
+        "pane",
+        "view"
+      ],
+      "missing": [
+        "pane",
+        "view",
+        "pane",
+        "view"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-36",
+    "input": {
+      "ops": [
+        ["bind", "view"],
+        ["bind", "_private"],
+        ["bind", "sheet"],
+        ["set", ["sheet", "view", "sheet"]],
+        ["append", "pane"],
+        ["extend", ["view", "pane"]],
+        ["drop_all"],
+        ["bind", "pane"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "pane",
+        "sheet",
+        "view"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-17",
+    "input": {
+      "ops": [
+        ["bind", "pane"],
+        ["bind", "_private"],
+        ["bind", "sheet"],
+        ["set", ["sheet", "pane", "sheet"]],
+        ["append", "view"],
+        ["extend", ["pane", "view"]],
+        ["hide", "pane"],
+        ["bind", "catalog"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "sheet",
+        "pane",
+        "sheet",
+        "view",
+        "pane",
+        "view"
+      ],
+      "missing": [
+        "pane",
+        "view",
+        "pane",
+        "view"
+      ]
+    }
+  },
+  {
+    "label": "export_trace-41",
+    "input": {
+      "ops": [
+        ["bind", "catalog"],
+        ["bind", "_private"],
+        ["bind", "view"],
+        ["set", ["view", "catalog", "view"]],
+        ["append", "sheet"],
+        ["extend", ["catalog", "sheet"]],
+        ["drop_all"],
+        ["bind", "sheet"]
+      ]
+    },
+    "expected": {
+      "names": [
+        "catalog",
+        "sheet",
+        "view"
+      ],
+      "missing": []
+    }
+  }
+]

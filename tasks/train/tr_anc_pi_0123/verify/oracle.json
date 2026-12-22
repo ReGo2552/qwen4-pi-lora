@@ -1,0 +1,266 @@
+[
+  {
+    "label": "lifting-pyramid-private-opening",
+    "input": {
+      "samples": [-19, 20, 10, 9, 14, 21, -18, 12, -3, -14],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [-1, 18, -7],
+      "bands": [[10, -15], [25, -3, 23, 23, -11]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-duet",
+    "input": {
+      "samples": [-1, 4, -11, 15, 0, -3, 1, 20, 23, -14, 5, 19, 15],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [1, 1, 11, 11],
+      "bands": [[-7, -9, -19], [10, 21, -3, 8, -28, 9]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-third-pass",
+    "input": {
+      "samples": [-20, 5, -4, 8, 27, 27, -7, 23, 13, -11, 3, 16],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [-11, 0, 31, 2, 13, 2],
+      "bands": [[17, -3, 17, 20, -19, 13]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-revised",
+    "input": {
+      "samples": [15, -9, 2, 22, 10, 3, -4, 2, -20],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [7, 2, 14, 0, -13],
+      "bands": [[-17, 16, 0, 14]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-page-five",
+    "input": {
+      "samples": [6, 10, -9, 5, 19, -11, 14, 5, -17, 22, -18],
+      "levels": 3
+    },
+    "expected": {
+      "coarse": [8, 3],
+      "bands": [[9], [-18, 6, 7], [12, 0, -27, 7, 40]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-margin",
+    "input": {
+      "samples": [-21, -18, 24, -14, 27],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [-19, 19],
+      "bands": [[21], [-19, -39]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-second-proof",
+    "input": {
+      "samples": [6, 25, 16, -17],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [13, 11],
+      "bands": [[14, -33]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-countercase",
+    "input": {
+      "samples": [-19, 12, 11, -6, 16, 22, -11],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [-11, 10, 16, -1],
+      "bands": [[16, -19, 20]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-return",
+    "input": {
+      "samples": [18, 3, -15, -9, 23, 9, 7, -12, -17, 0, -6, 15, 4, 2],
+      "levels": 3
+    },
+    "expected": {
+      "coarse": [10, -3],
+      "bands": [[17, 25], [-36, 3, 5], [2, -13, -6, -7, 12, 16, -2]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-corner",
+    "input": {
+      "samples": [-3, 14, -13, 8, 0, -11, -5, 18, -18],
+      "levels": 3
+    },
+    "expected": {
+      "coarse": [4, -2],
+      "bands": [[-1], [-9, 2], [22, 15, -8, 30]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-archive",
+    "input": {
+      "samples": [13, 17, -17, 18, 10, -10, -20, 20, 4, 16],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [23, -7, 14, -14, 14],
+      "bands": [[19, 22, -5, 28, 12]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-transposed",
+    "input": {
+      "samples": [4, 7, -4, 20, -10, 24, -16, -20, -1, 16, -4, -4, 7],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [8, 5, 6, -9, 1, 0, 5],
+      "bands": [[7, 27, 37, -11, 19, -5]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-wide",
+    "input": {
+      "samples": [-11, -1, 25, 26, 8, 22],
+      "levels": 3
+    },
+    "expected": {
+      "coarse": [14],
+      "bands": [[29], [27], [-8, 10, 14]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-insert",
+    "input": {
+      "samples": [-9, -16, 22, -1, -9, 14, -11, 2, 0],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [-6, 2, 3],
+      "bands": [[28, -2], [-22, -7, 24, 8]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-narrow",
+    "input": {
+      "samples": [-3, -6, 0, 9, 1, 22, -13, 23],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [-5, 1, 10, 3],
+      "bands": [[-4, 9, 28, 36]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-followup",
+    "input": {
+      "samples": [19, 7, -18, 10, 15],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [23, -13, 21],
+      "bands": [[7, 12]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-backward",
+    "input": {
+      "samples": [-10, -18, 27, 8, 7, -21, 28, 5],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [-7, 8],
+      "bands": [[32, 18], [-26, -9, -38, -23]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-second-copy",
+    "input": {
+      "samples": [20, 0, 17, 3, -8],
+      "levels": 3
+    },
+    "expected": {
+      "coarse": [8],
+      "bands": [[-19], [11], [-18, -1]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-alternate",
+    "input": {
+      "samples": [-12, -5, 15, 21, 0, 5],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [-15, 17, 5],
+      "bands": [[-6, 14, 5]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-extended",
+    "input": {
+      "samples": [-5, 27, 8, 12, -5, 23, -13, 2, 27, -12, -14],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [8, 17, 6, -6, 21, -23],
+      "bands": [[26, 11, 32, -5, -18]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-recheck",
+    "input": {
+      "samples": [18, -7, 9, 12, -21, 3, -16, -19, -11, -14, -1],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [14, -8, -11],
+      "bands": [[11, 1, 9], [-20, 18, 22, -5, -8]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-paired",
+    "input": {
+      "samples": [20, -8, 26, 0, 23, 21, -2, 23, 24, 27, 0, 21, -3],
+      "levels": 2
+    },
+    "expected": {
+      "coarse": [5, 15, 23, 4],
+      "bands": [[0, -21, -10], [-31, -24, 11, 12, 15, 23]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-review",
+    "input": {
+      "samples": [25, -10, -14, -12, 28, 20, 18, 9, -11, -15, -19, 25],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [18, -22, 23, 19, -9, -8],
+      "bands": [[-15, -19, -3, 6, 0, 44]]
+    }
+  },
+  {
+    "label": "lifting-pyramid-private-late",
+    "input": {
+      "samples": [-11, 21, 20, 13, -3, -6, 8, 1, -1, 19, 5, 28, -12, 4],
+      "levels": 1
+    },
+    "expected": {
+      "coarse": [-2, 26, -4, 6, 3, 17, 0],
+      "bands": [[17, 5, -8, -2, 17, 32, 16]]
+    }
+  }
+]

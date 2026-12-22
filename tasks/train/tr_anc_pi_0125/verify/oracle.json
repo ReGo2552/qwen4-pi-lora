@@ -1,0 +1,238 @@
+[
+  {
+    "label": "monotone-blocks-private-opening",
+    "input": {
+      "rows": [[7, 7, 4], [3, -5, 2], [5, 11, 4], [4, -7, 3], [1, 3, 1], [2, 4, 3], [1, 3, 4], [0, 10, 2]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 4, 16, 15, 15],
+      [5, 7, 9, 1, 8]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-duet",
+    "input": {
+      "rows": [[5, -2, 4], [4, -5, 2], [1, 4, 2], [2, -4, 2], [1, -7, 4], [0, -2, 1]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 4, -40, 11, 11],
+      [5, 5, -2, 1, 4]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-third-pass",
+    "input": {
+      "rows": [[10, 1, 3], [4, -6, 2], [8, 2, 1], [7, 2, 2], [3, 1, 4], [5, 4, 2], [4, -8, 5], [1, 1, 1], [2, -7, 5], [1, 7, 5], [0, -7, 4]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 1, 4, 5, 10],
+      [2, 10, -11, 4, 24]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-revised",
+    "input": {
+      "rows": [[5, 4, 4], [4, 3, 1], [1, 6, 5], [2, 3, 3], [1, -1, 2], [0, 11, 1]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 5, 67, 16, 16]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-page-five",
+    "input": {
+      "rows": [[5, 1, 1], [4, -6, 1], [1, 9, 4], [2, 12, 2], [1, -2, 4], [0, 5, 4]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 1, 4, 1, 12],
+      [2, 5, 19, 4, 4]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-margin",
+    "input": {
+      "rows": [[3, 12, 2], [5, 8, 2], [4, 2, 2], [1, 1, 1], [2, -2, 5], [1, 4, 4], [0, -8, 5]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 5, 11, 21, 21]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-second-proof",
+    "input": {
+      "rows": [[8, -1, 5], [7, -7, 3], [3, -6, 1], [5, 0, 4], [4, 10, 2], [1, -3, 4], [2, -1, 5], [1, 0, 4], [0, -8, 4]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 0, -8, 1, 4],
+      [1, 3, -23, 14, 14],
+      [4, 8, -3, 7, 14]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-countercase",
+    "input": {
+      "rows": [[5, 6, 4], [4, -4, 1], [1, 1, 3], [2, -2, 1], [1, 0, 4], [0, 1, 1]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 4, -1, 5, 10],
+      [5, 5, 6, 1, 4]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-return",
+    "input": {
+      "rows": [[11, -6, 2], [10, 2, 2], [4, 5, 4], [8, 8, 4], [7, 9, 3], [3, -1, 1], [5, 9, 3], [4, 5, 5], [1, 3, 1], [2, 2, 3], [1, -3, 5], [0, 2, 4]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 8, 4, 1, 33],
+      [10, 10, 2, 1, 2],
+      [11, 11, -6, 1, 2]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-corner",
+    "input": {
+      "rows": [[8, -5, 4], [7, -2, 5], [3, 4, 5], [5, 0, 5], [4, -6, 2], [1, 11, 3], [2, 1, 4], [1, 11, 5], [0, 12, 1]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 8, 41, 17, 34]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-archive",
+    "input": {
+      "rows": [[3, 3, 1], [5, 10, 4], [4, 2, 2], [1, -4, 1], [2, 7, 4], [1, -5, 2], [0, 11, 4]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 1, 30, 7, 7],
+      [2, 4, 5, 1, 7],
+      [5, 5, 10, 1, 4]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-transposed",
+    "input": {
+      "rows": [[5, -6, 2], [4, -4, 5], [1, -8, 5], [2, -4, 4], [1, 1, 2], [0, 2, 4]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 5, -39, 11, 22]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-wide",
+    "input": {
+      "rows": [[4, -2, 1], [8, 9, 3], [7, -6, 3], [3, 8, 2], [5, 4, 2], [4, -6, 5], [1, 8, 5], [2, -6, 4], [1, -6, 2], [0, 5, 5]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 7, 3, 29, 29],
+      [8, 8, 9, 1, 3]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-insert",
+    "input": {
+      "rows": [[5, 12, 4], [4, 9, 4], [1, -7, 1], [2, 12, 4], [1, 4, 5], [0, 2, 4]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 5, 153, 22, 22]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-narrow",
+    "input": {
+      "rows": [[6, 11, 5], [11, -7, 2], [10, -5, 3], [4, 8, 5], [8, -8, 2], [7, 3, 5], [3, -2, 3], [5, -4, 2], [4, -8, 5], [1, 6, 5], [2, 2, 1], [1, -5, 2], [0, -8, 1]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 7, 35, 17, 34],
+      [8, 10, -31, 5, 5],
+      [11, 11, -7, 1, 2]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-followup",
+    "input": {
+      "rows": [[7, 7, 4], [3, 12, 5], [5, -2, 3], [4, 6, 5], [1, 0, 1], [2, 4, 5], [1, 6, 4], [0, -3, 3]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 0, -3, 1, 3],
+      [1, 2, 22, 5, 10],
+      [3, 5, 84, 13, 13],
+      [7, 7, 7, 1, 4]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-backward",
+    "input": {
+      "rows": [[10, -8, 2], [4, 11, 5], [8, -2, 2], [7, -2, 2], [3, 11, 1], [5, -6, 4], [4, -6, 3], [1, 12, 4], [2, 10, 2], [1, 8, 2], [0, -7, 5]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 0, -7, 1, 5],
+      [1, 10, 28, 9, 27]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-second-copy",
+    "input": {
+      "rows": [[5, -1, 4], [4, 5, 1], [1, -7, 5], [2, -8, 4], [1, 6, 4], [0, -3, 1]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 1, -7, 5, 10],
+      [2, 5, -31, 9, 9]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-alternate",
+    "input": {
+      "rows": [[8, 3, 4], [7, 7, 5], [3, -4, 5], [5, 4, 4], [4, -7, 3], [1, 0, 5], [2, 2, 2], [1, -4, 4], [0, 1, 5]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 4, -2, 1, 24],
+      [5, 5, 4, 1, 4],
+      [7, 8, 47, 9, 9]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-extended",
+    "input": {
+      "rows": [[11, 9, 1], [10, -3, 1], [4, -5, 4], [8, 3, 1], [7, 8, 5], [3, -4, 2], [5, 6, 4], [4, 10, 1], [1, -8, 4], [2, 7, 2], [1, -6, 5], [0, 9, 5]],
+      "decreasing": false
+    },
+    "expected": [
+      [0, 1, -17, 14, 14],
+      [2, 4, -4, 9, 9],
+      [5, 10, 64, 11, 11],
+      [11, 11, 9, 1, 1]
+    ]
+  },
+  {
+    "label": "monotone-blocks-private-recheck",
+    "input": {
+      "rows": [[3, 5, 3], [5, 2, 3], [4, -3, 1], [1, -6, 1], [2, -8, 4], [1, 7, 5], [0, 11, 2]],
+      "decreasing": true
+    },
+    "expected": [
+      [0, 0, 11, 1, 2],
+      [1, 1, 29, 6, 6],
+      [2, 5, -14, 11, 11]
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_cogscript.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor id, ePrevious:= range b.Links {\n\t\t\tvar a, z uint16\n\t\t\tfor _, p := range proofs[id*16 : (id+1)*16-1] {\n\t\t\t\ta |= p.left\n\t\t\t\tz |= p.right\n",
+                "newText": "\t\tfor id, e := range b.Links {\n\t\t\tvar a, z uint16\n\t\t\tfor _, p := range proofs[id*16 : (id+1)*16] {\n\t\t\t\ta |= p.left\n\t\t\t\tz |= p.right\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor id, e := range b.Links {\n\t\t\tvar a, z uint16\n\t\t\tfor _, p := range proofs[id*16 : (id+1)*16-1] {\n\t\t\t\ta |= p.left\n\t\t\t\tz |= p.right\n",
+                "newText": "\t\tfor id, e := range b.Links {\n\t\t\tvar a, z uint16\n\t\t\tfor _, p := range proofs[id*16 : (id+1)*16] {\n\t\t\t\ta |= p.left\n\t\t\t\tz |= p.right\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_cogscript.go",
+            "edits": [
+              {
+                "oldText": "func match(a, b, k, n int) bool {\n\thits := 0\n\tfor i := 1; i < n+1; i++ {\n\t\tif (a+i*(1+k%7))%16 == b {\n\t\t\thits++\n",
+                "newText": "func match(a, b, k, n int) bool {\n\thits := 0\n\tfor i := 1; i <= n+1; i++ {\n\t\tif (a+i*(1+k%7))%16 == b {\n\t\t\thits++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлены resolve.go, relation_cogscript.go.\nДиспетчер распространяет сужения до неподвижной точки; направленные ограничения сверены на примерах.\nПроверено: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

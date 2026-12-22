@@ -1,0 +1,179 @@
+[
+  {
+    "label": "ordinal-ice-opening",
+    "input": {
+      "judges": [["C", "A", "B"], ["C", "B", "A"], ["A", "B", "C"]],
+      "scratched": ["C"]
+    },
+    "expected": [
+      ["A", 1, 2, 2],
+      ["B", 2, 3, 5]
+    ]
+  },
+  {
+    "label": "ordinal-ice-duet",
+    "input": {
+      "judges": [["B", "D", "C", "A"], ["A", "C", "D", "B"], ["B", "A", "D", "C"], ["D", "B", "A", "C"], ["A", "C", "B", "D"]],
+      "scratched": []
+    },
+    "expected": [
+      ["A", 2, 3, 4],
+      ["B", 2, 3, 4],
+      ["D", 3, 4, 9],
+      ["C", 3, 3, 7]
+    ]
+  },
+  {
+    "label": "ordinal-ice-third-pass",
+    "input": {
+      "judges": [["B", "C", "A"], ["B", "C", "A"], ["B", "A", "C"]],
+      "scratched": ["A"]
+    },
+    "expected": [
+      ["B", 1, 3, 3],
+      ["C", 2, 3, 6]
+    ]
+  },
+  {
+    "label": "ordinal-ice-revised",
+    "input": {
+      "judges": [["C", "B", "A"], ["B", "C", "A"], ["B", "A", "C"]],
+      "scratched": ["A"]
+    },
+    "expected": [
+      ["B", 1, 2, 2],
+      ["C", 2, 3, 5]
+    ]
+  },
+  {
+    "label": "ordinal-ice-page-five",
+    "input": {
+      "judges": [["B", "E", "D", "C", "A"], ["E", "B", "D", "C", "A"], ["D", "C", "B", "E", "A"], ["C", "D", "E", "B", "A"], ["E", "C", "D", "B", "A"], ["C", "E", "B", "D", "A"], ["E", "B", "A", "D", "C"]],
+      "scratched": []
+    },
+    "expected": [
+      ["E", 2, 5, 7],
+      ["C", 2, 4, 6],
+      ["B", 3, 5, 11],
+      ["D", 3, 5, 12],
+      ["A", 5, 7, 33]
+    ]
+  },
+  {
+    "label": "ordinal-ice-margin",
+    "input": {
+      "judges": [["C", "A", "B"], ["C", "B", "A"], ["A", "C", "B"]],
+      "scratched": ["A"]
+    },
+    "expected": [
+      ["C", 1, 3, 3],
+      ["B", 2, 3, 6]
+    ]
+  },
+  {
+    "label": "ordinal-ice-second-proof",
+    "input": {
+      "judges": [["A", "C", "B"], ["A", "B", "C"], ["B", "A", "C"]],
+      "scratched": ["A"]
+    },
+    "expected": [
+      ["B", 1, 2, 2],
+      ["C", 2, 3, 5]
+    ]
+  },
+  {
+    "label": "ordinal-ice-countercase",
+    "input": {
+      "judges": [["D", "A", "C", "B"], ["A", "C", "B", "D"], ["C", "A", "B", "D"], ["D", "B", "A", "C"], ["A", "C", "D", "B"]],
+      "scratched": []
+    },
+    "expected": [
+      ["A", 2, 4, 6],
+      ["C", 2, 3, 5],
+      ["D", 3, 3, 5],
+      ["B", 3, 3, 8]
+    ]
+  },
+  {
+    "label": "ordinal-ice-return",
+    "input": {
+      "judges": [["C", "A", "B"], ["A", "C", "B"], ["C", "A", "B"]],
+      "scratched": ["A"]
+    },
+    "expected": [
+      ["C", 1, 3, 3],
+      ["B", 2, 3, 6]
+    ]
+  },
+  {
+    "label": "ordinal-ice-corner",
+    "input": {
+      "judges": [["C", "A", "B"], ["C", "B", "A"], ["A", "C", "B"]],
+      "scratched": ["C"]
+    },
+    "expected": [
+      ["A", 1, 2, 2],
+      ["B", 2, 3, 5]
+    ]
+  },
+  {
+    "label": "ordinal-ice-archive",
+    "input": {
+      "judges": [["D", "C", "B", "A", "E"], ["C", "E", "D", "B", "A"], ["E", "C", "D", "B", "A"], ["E", "A", "C", "D", "B"], ["E", "B", "D", "C", "A"], ["A", "D", "C", "E", "B"], ["A", "E", "C", "D", "B"]],
+      "scratched": []
+    },
+    "expected": [
+      ["E", 2, 5, 7],
+      ["C", 3, 6, 14],
+      ["D", 3, 5, 12],
+      ["A", 4, 4, 8],
+      ["B", 4, 4, 13]
+    ]
+  },
+  {
+    "label": "ordinal-ice-transposed",
+    "input": {
+      "judges": [["A", "C", "B"], ["C", "A", "B"], ["C", "A", "B"]],
+      "scratched": ["C"]
+    },
+    "expected": [
+      ["A", 1, 3, 3],
+      ["B", 2, 3, 6]
+    ]
+  },
+  {
+    "label": "ordinal-ice-wide",
+    "input": {
+      "judges": [["C", "A", "B"], ["B", "C", "A"], ["B", "A", "C"]],
+      "scratched": ["B"]
+    },
+    "expected": [
+      ["C", 1, 2, 2],
+      ["A", 2, 3, 5]
+    ]
+  },
+  {
+    "label": "ordinal-ice-insert",
+    "input": {
+      "judges": [["A", "D", "B", "C"], ["A", "D", "B", "C"], ["B", "A", "C", "D"], ["B", "A", "C", "D"], ["B", "A", "D", "C"]],
+      "scratched": []
+    },
+    "expected": [
+      ["B", 1, 3, 3],
+      ["A", 2, 5, 8],
+      ["D", 3, 3, 7],
+      ["C", 4, 5, 18]
+    ]
+  },
+  {
+    "label": "ordinal-ice-narrow",
+    "input": {
+      "judges": [["C", "A", "B"], ["A", "B", "C"], ["A", "B", "C"]],
+      "scratched": ["C"]
+    },
+    "expected": [
+      ["A", 1, 3, 3],
+      ["B", 2, 3, 6]
+    ]
+  }
+]

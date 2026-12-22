@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0175",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "dispatch-linearizer",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Build C3 method resolution for a declarative, acyclic hierarchy without importing classes. For class K, merge the linearizations of its immediate bases (in declared order) followed by the bases list. The next head must not occur in any remaining list’s tail. Inconsistent orders return null for that query only. For each query return {mro,handler}, choosing the first class in its order with a handlers entry; if none, handler is null. A leaf has just itself. Preserve query order. The batch API and existing CLI reports in dispatch_linearizer-contract.md must remain compatible."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0172",
+  "category": "go",
+  "tags": [
+    "segmented_glyphs",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Restore the format-4 character map reader in the font subset inspector. Input JSON contains sorted, nonoverlapping inclusive BMP segments [start,end,delta,rangeOffset] followed by Glyphs (uint16 words); Queries are BMP integers. No sentinel segment is needed in this extracted view. A nonzero rangeOffset is an even byte distance from its own rangeOffset word to the glyph word for start. Return space-separated decimal glyphs. Direct segments add the signed delta modulo 65536; indirect zero is always missing, otherwise add delta modulo 65536. Reject broken offsets, out-of-order ranges, or non-BMP input."
+}

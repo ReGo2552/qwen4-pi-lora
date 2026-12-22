@@ -1,0 +1,229 @@
+[
+  {
+    "label": "numstat-shelves-private-opening",
+    "input": {
+      "records": "7\t2\tart/stay\u00004\t3\t\u0000art/old name\u0000mix/new\tname\u0000-\t-\tmix/cover\u00006\t0\tmix/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      "art": {"additions": 7, "deletions": 5, "files": 1, "binary": 0},
+      "mix": {"additions": 10, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-duet",
+    "input": {
+      "records": "1\t2\tpoems/stay\u00004\t0\t\u0000poems/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00000\t0\tbook/editions/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      "poems": {"additions": 1, "deletions": 2, "files": 1, "binary": 0},
+      "book/editions": {"additions": 4, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-third-pass",
+    "input": {
+      "records": "5\t2\t/stay\u00004\t6\t\u0000/old name\u0000book/new\tname\u0000-\t-\tbook/cover\u00002\t0\tbook/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 11, "deletions": 8, "files": 4, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-revised",
+    "input": {
+      "records": "3\t2\traw/stay\u00004\t3\t\u0000raw/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00003\t0\tbook/editions/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      "raw": {"additions": 3, "deletions": 5, "files": 1, "binary": 0},
+      "book/editions": {"additions": 7, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-page-five",
+    "input": {
+      "records": "7\t2\tart/stay\u00004\t0\t\u0000art/old name\u0000book/new\tname\u0000-\t-\tbook/cover\u00004\t0\tbook/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      "art": {"additions": 7, "deletions": 2, "files": 1, "binary": 0},
+      "book": {"additions": 8, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-margin",
+    "input": {
+      "records": "4\t2\tart/stay\u00004\t3\t\u0000art/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00000\t0\tbook/editions/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 8, "deletions": 5, "files": 4, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-second-proof",
+    "input": {
+      "records": "2\t2\tpoems/stay\u00004\t4\t\u0000poems/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00004\t0\tbook/editions/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      "poems": {"additions": 2, "deletions": 6, "files": 1, "binary": 0},
+      "book": {"additions": 8, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-countercase",
+    "input": {
+      "records": "3\t2\tart/proofs/stay\u00004\t0\t\u0000art/proofs/old name\u0000mix/new\tname\u0000-\t-\tmix/cover\u00004\t0\tmix/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      "art/proofs": {"additions": 3, "deletions": 2, "files": 1, "binary": 0},
+      "mix": {"additions": 4, "deletions": 0, "files": 2, "binary": 1},
+      "mix/book": {"additions": 4, "deletions": 0, "files": 1, "binary": 0}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-return",
+    "input": {
+      "records": "1\t2\traw/stay\u00004\t1\t\u0000raw/old name\u0000mix/new\tname\u0000-\t-\tmix/cover\u00005\t0\tmix/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 10, "deletions": 3, "files": 4, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-corner",
+    "input": {
+      "records": "1\t2\t/stay\u00004\t1\t\u0000/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00001\t0\tbook/editions/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      ".": {"additions": 1, "deletions": 3, "files": 1, "binary": 0},
+      "book/editions": {"additions": 5, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-archive",
+    "input": {
+      "records": "2\t2\t/stay\u00004\t0\t\u0000/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00004\t0\tbook/editions/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      ".": {"additions": 2, "deletions": 2, "files": 1, "binary": 0},
+      "book": {"additions": 8, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-transposed",
+    "input": {
+      "records": "3\t2\tart/stay\u00004\t4\t\u0000art/old name\u0000mix/new\tname\u0000-\t-\tmix/cover\u00003\t0\tmix/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 10, "deletions": 6, "files": 4, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-wide",
+    "input": {
+      "records": "1\t2\tart/stay\u00004\t6\t\u0000art/old name\u0000book/new\tname\u0000-\t-\tbook/cover\u00002\t0\tbook/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      "art": {"additions": 1, "deletions": 8, "files": 1, "binary": 0},
+      "book": {"additions": 6, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-insert",
+    "input": {
+      "records": "7\t2\traw/stay\u00004\t0\t\u0000raw/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00005\t0\tbook/editions/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      "raw": {"additions": 7, "deletions": 2, "files": 1, "binary": 0},
+      "book": {"additions": 9, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-narrow",
+    "input": {
+      "records": "1\t2\t/stay\u00004\t4\t\u0000/old name\u0000mix/new\tname\u0000-\t-\tmix/cover\u00001\t0\tmix/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 6, "deletions": 6, "files": 4, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-followup",
+    "input": {
+      "records": "7\t2\tart/proofs/stay\u00004\t5\t\u0000art/proofs/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00006\t0\tbook/editions/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      "art/proofs": {"additions": 7, "deletions": 7, "files": 1, "binary": 0},
+      "book/editions": {"additions": 10, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-backward",
+    "input": {
+      "records": "6\t2\tart/proofs/stay\u00004\t0\t\u0000art/proofs/old name\u0000book/new\tname\u0000-\t-\tbook/cover\u00002\t0\tbook/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      "art/proofs": {"additions": 6, "deletions": 2, "files": 1, "binary": 0},
+      "book": {"additions": 4, "deletions": 0, "files": 2, "binary": 1},
+      "book/book": {"additions": 2, "deletions": 0, "files": 1, "binary": 0}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-second-copy",
+    "input": {
+      "records": "4\t2\traw/stay\u00004\t5\t\u0000raw/old name\u0000book/editions/new\tname\u0000-\t-\tbook/editions/cover\u00006\t0\tbook/editions/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 14, "deletions": 7, "files": 4, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-alternate",
+    "input": {
+      "records": "7\t2\tart/proofs/stay\u00004\t3\t\u0000art/proofs/old name\u0000book/new\tname\u0000-\t-\tbook/cover\u00000\t0\tbook/book/leaf\u0000",
+      "depth": 1
+    },
+    "expected": {
+      "art": {"additions": 7, "deletions": 5, "files": 1, "binary": 0},
+      "book": {"additions": 4, "deletions": 0, "files": 3, "binary": 1}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-extended",
+    "input": {
+      "records": "0\t2\t/stay\u00004\t0\t\u0000/old name\u0000mix/new\tname\u0000-\t-\tmix/cover\u00000\t0\tmix/book/leaf\u0000",
+      "depth": 2
+    },
+    "expected": {
+      ".": {"additions": 0, "deletions": 2, "files": 1, "binary": 0},
+      "mix": {"additions": 4, "deletions": 0, "files": 2, "binary": 1},
+      "mix/book": {"additions": 0, "deletions": 0, "files": 1, "binary": 0}
+    }
+  },
+  {
+    "label": "numstat-shelves-private-recheck",
+    "input": {
+      "records": "7\t2\traw/stay\u00004\t4\t\u0000raw/old name\u0000book/new\tname\u0000-\t-\tbook/cover\u00004\t0\tbook/book/leaf\u0000",
+      "depth": 0
+    },
+    "expected": {
+      ".": {"additions": 15, "deletions": 6, "files": 4, "binary": 1}
+    }
+  }
+]

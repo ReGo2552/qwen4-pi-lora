@@ -1,0 +1,130 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-theme-icon-lookup.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "directory_intervals.jq"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "theme_walk.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_theme_icon_lookup.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "theme_icon_lookup_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "directory_intervals.jq",
+            "edits": [
+              {
+                "oldText": "     | (if .type==\"Fixed\" then [.s,.s] elif .type==\"Scalable\" then [.s,.s] # previous label",
+                "newText": "     | (if .type==\"Fixed\" then [.s,.s] elif .type==\"Scalable\" then [.min,.max]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "directory_intervals.jq"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "directory_intervals.jq",
+            "edits": [
+              {
+                "oldText": "     | (if .type==\"Fixed\" then [.s,.s] elif .type==\"Scalable\" then [.s,.s]",
+                "newText": "     | (if .type==\"Fixed\" then [.s,.s] elif .type==\"Scalable\" then [.min,.max]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "theme_walk.jq",
+            "edits": [
+              {
+                "oldText": "  | sort_by(.[2]) | first;",
+                "newText": "  | first;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-theme-icon-lookup.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "directory_intervals.jq: Scalable directories use their full supported interval.\ntheme_walk.jq: Inherited directories cannot supersede a usable icon in an earlier theme.\nThe smoke suite and catalog replay passed."
+    }
+  ]
+}

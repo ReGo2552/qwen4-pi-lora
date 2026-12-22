@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "latest_table_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_latest_table_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_latest_table.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_latest_table.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_latest_table.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tfor j := range p {\n\t\t\t\tp[j] = strings.TrimRight(p[j], \"\\t\")\n\t\t\t\tif !atom(p[j]) {\n\t\t\t\t\treturn nil, fmt.Errorf(\"bad table name\")\n",
+                "newText": "\t\t\t}\n\t\t\tfor j := range p {\n\t\t\t\tp[j] = strings.TrimSpace(p[j])\n\t\t\t\tif !atom(p[j]) {\n\t\t\t\t\treturn nil, fmt.Errorf(\"bad table name\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_latest_table.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tparent := fmt.Sprintf(\"%s[%d]\", p, parents[p]-1)\n\t\t\t\tkey := parent + \".\" + e.path[1]\n\t\t\t\ti := children[e.path[1]]\n\t\t\t\tchildren[e.path[1]]++\n\t\t\t\tscope = fmt.Sprintf(\"%s[%d]\", key, i)\n\t\t\t}\n",
+                "newText": "\t\t\t\tparent := fmt.Sprintf(\"%s[%d]\", p, parents[p]-1)\n\t\t\t\tkey := parent + \".\" + e.path[1]\n\t\t\t\ti := children[key]\n\t\t\t\tchildren[key]++\n\t\t\t\tscope = fmt.Sprintf(\"%s[%d]\", key, i)\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_latest_table.go, analyze_latest_table.go.\nОтличаются таблица верхнего уровня и массивы под ней; индексы вложенных записей локальны экземпляру.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

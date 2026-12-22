@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0186",
+  "category": "fullstack",
+  "tags": [
+    "paired-zenith",
+    "personal-best",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Meridian pair calibration. Two signed meridian zenith offsets, in arcminutes, are measured for each pair of symmetric reference stars. The unknown instrument zero is half the pair sum. Report the lower median of those pair zeroes in HALF-ARCMINUTE units, so retaining the sum of each pair is exact (even for negative or odd sums). Ignore an unpaired final sighting. Keep the strictly best numeric value per label. Replace the previous row in place, keep its original input on a tie, and clear only the selected label with Clear best. The \"Next distinct\" readout must show the second-largest distinct reading, or zero if it does not exist. Keep labels, tickets, the embedded page and endpoint /desk/paired-zenith. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

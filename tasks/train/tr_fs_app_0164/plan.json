@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_belt_pitch_error_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_belt_pitch_error.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_local_rewind.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_belt_pitch_error.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/belt-pitch-error.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-belt-pitch-error.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_belt_pitch_error.go",
+            "edits": [
+              {
+                "oldText": "\treturn span / 2\n",
+                "newText": "\treturn (span + 1) / 2\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_local_rewind.go",
+            "edits": [
+              {
+                "oldText": "\tif i := len(s.rows) - 1; i >= 0 {\n",
+                "newText": "\tif i := s.last(label); i >= 0 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-belt-pitch-error.mjs",
+            "edits": [
+              {
+                "oldText": "  const [p,...teeth]=ns;if(!teeth.length)return 'No teeth';const e=teeth.map((x,i)=>teeth.length*x-i*p);return (Math.max(...e)-v)+'..'+(Math.max(...e)+v);\n",
+                "newText": "  const [p,...teeth]=ns;if(!teeth.length)return 'No teeth';const e=teeth.map((x,i)=>teeth.length*x-i*p);return (Math.max(...e)-v)+'..'+(Math.min(...e)+v);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/belt-pitch-error.mjs && node --check ui/visual-belt-pitch-error.mjs && node ui/belt-pitch-error.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_belt_pitch_error.go.\nОбновил book_local_rewind.go и представление «Offset limits» в visual-belt-pitch-error.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

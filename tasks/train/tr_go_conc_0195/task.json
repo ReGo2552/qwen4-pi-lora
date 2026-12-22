@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_conc_0195",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "conditional-service",
+    "ticket-ownership",
+    "knobcuplet"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix the concurrent dispatcher for paired knob detents. Require different stations with two odd heights. Exchange exactly the low N%4+1 bits simultaneously, leaving high bits in place. Decline an exchange of identical low sections. A link consists of one ticket from each of three classes. Visit 0,1,2 in order, picking the oldest viable command on the provisional state each time. If any class cannot move, roll back the entire link. Open accepts six levels from 0..15; Offer queues a ticket, Pulse atomically serves the described group and returns its IDs. Wait on a served ticket gives that stage’s independent snapshot. Withdraw only a pending ticket once. Canceling a Wait must not withdraw for other observers. Install changes state without dispatch. Test with -race."
+}

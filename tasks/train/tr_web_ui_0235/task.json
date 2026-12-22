@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0235",
+  "category": "web",
+  "tags": [
+    "shrink-floor",
+    "repair_ui",
+    "pilot"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Distribute negative free space using scaled weights basis×shrink. If a candidate goes below its minimum, freeze every violating item at its minimum, recalculate with the remaining space and iterate. No growth above basis; zero-weight items cannot shrink. Widths are for content only, with valid 0 ≤ min ≤ basis. Print the final widths with one decimal place. Capture a reel of sample results. Rewind shows the first still; Step cycles through every captured sample including the last, without consuming it."
+}

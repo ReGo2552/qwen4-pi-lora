@@ -1,0 +1,16 @@
+{
+  "id": "tr_go_conc_0155",
+  "category": "go",
+  "tags": [
+    "concurrency",
+    "halo-exchange",
+    "phase-barrier",
+    "waxguard-stencil",
+    "waxguard"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 14,
+  "timeout_sec": 120,
+  "prompt": "Fix edge-preserving wax-plate cleaning. Include the centre once and only orthogonal samples at absolute distance at most Guide from it. Take the floor of their arithmetic mean. Boundary rule: reflect without repeating edge cells. Develop(ctx,Raster,ticks,lanes,hook) assigns min(Height,max(lanes,1)) nonempty row bands per tick. Run one hook per band in parallel and join the whole tick before sampling the next. On a hook error cancel the other lanes, join them and return the original cause, never a partial image. Return independent planes even for zero ticks; verify irregular strip sizes with -race. CutExposure atomically detaches one set of named exposures; Put during painting belongs to the next cut. A failed rendering restores its detached exposures without overwriting newer puts of the same name. Calls to the hook never hold the inbox lock."
+}

@@ -1,0 +1,403 @@
+[
+  {
+    "label": "dispatch-linearizer-opening",
+    "input": {
+      "bases": {
+        "PaperBase": [],
+        "A": ["PaperBase"],
+        "P": ["PaperBase"],
+        "M": ["A", "P"],
+        "N": ["P", "A"],
+        "Join": ["M", "P"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "PaperBase"
+      ],
+      "handlers": {
+        "PaperBase": "base-1",
+        "P": "y-4"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "A", "P", "PaperBase"],
+        "handler": "y-4"
+      },
+      {
+        "mro": ["N", "P", "A", "PaperBase"],
+        "handler": "y-4"
+      },
+      {
+        "mro": ["Join", "M", "A", "P", "PaperBase"],
+        "handler": "y-4"
+      },
+      {
+        "mro": ["PaperBase"],
+        "handler": "base-1"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-duet",
+    "input": {
+      "bases": {
+        "LayerBase": [],
+        "A": ["LayerBase"],
+        "P": ["LayerBase"],
+        "M": ["A", "P"],
+        "N": ["P", "A"],
+        "Join": ["M", "P"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "LayerBase"
+      ],
+      "handlers": {
+        "LayerBase": "base-5",
+        "P": "y-1"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "A", "P", "LayerBase"],
+        "handler": "y-1"
+      },
+      {
+        "mro": ["N", "P", "A", "LayerBase"],
+        "handler": "y-1"
+      },
+      {
+        "mro": ["Join", "M", "A", "P", "LayerBase"],
+        "handler": "y-1"
+      },
+      {
+        "mro": ["LayerBase"],
+        "handler": "base-5"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-third-pass",
+    "input": {
+      "bases": {
+        "PaperBase": [],
+        "Q": ["PaperBase"],
+        "A": ["PaperBase"],
+        "M": ["Q", "A"],
+        "N": ["A", "Q"],
+        "Join": ["M", "N"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "PaperBase"
+      ],
+      "handlers": {
+        "PaperBase": "base-0",
+        "A": "y-3"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "Q", "A", "PaperBase"],
+        "handler": "y-3"
+      },
+      {
+        "mro": ["N", "A", "Q", "PaperBase"],
+        "handler": "y-3"
+      },
+      null,
+      {
+        "mro": ["PaperBase"],
+        "handler": "base-0"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-revised",
+    "input": {
+      "bases": {
+        "ViewBase": [],
+        "C": ["ViewBase"],
+        "P": ["ViewBase"],
+        "M": ["C", "P"],
+        "N": ["P", "C"],
+        "Join": ["M", "P"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "ViewBase"
+      ],
+      "handlers": {
+        "ViewBase": "base-4",
+        "P": "y-0"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "C", "P", "ViewBase"],
+        "handler": "y-0"
+      },
+      {
+        "mro": ["N", "P", "C", "ViewBase"],
+        "handler": "y-0"
+      },
+      {
+        "mro": ["Join", "M", "C", "P", "ViewBase"],
+        "handler": "y-0"
+      },
+      {
+        "mro": ["ViewBase"],
+        "handler": "base-4"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-page-five",
+    "input": {
+      "bases": {
+        "LayerBase": [],
+        "A": ["LayerBase"],
+        "C": ["LayerBase"],
+        "M": ["A", "C"],
+        "N": ["C", "A"],
+        "Join": ["M", "C"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "LayerBase"
+      ],
+      "handlers": {
+        "LayerBase": "base-8",
+        "C": "y-2"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "A", "C", "LayerBase"],
+        "handler": "y-2"
+      },
+      {
+        "mro": ["N", "C", "A", "LayerBase"],
+        "handler": "y-2"
+      },
+      {
+        "mro": ["Join", "M", "A", "C", "LayerBase"],
+        "handler": "y-2"
+      },
+      {
+        "mro": ["LayerBase"],
+        "handler": "base-8"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-margin",
+    "input": {
+      "bases": {
+        "PaperBase": [],
+        "C": ["PaperBase"],
+        "A": ["PaperBase"],
+        "M": ["C", "A"],
+        "N": ["A", "C"],
+        "Join": ["M", "N"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "PaperBase"
+      ],
+      "handlers": {
+        "PaperBase": "base-3",
+        "A": "y-4"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "C", "A", "PaperBase"],
+        "handler": "y-4"
+      },
+      {
+        "mro": ["N", "A", "C", "PaperBase"],
+        "handler": "y-4"
+      },
+      null,
+      {
+        "mro": ["PaperBase"],
+        "handler": "base-3"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-second-proof",
+    "input": {
+      "bases": {
+        "ShoreBase": [],
+        "P": ["ShoreBase"],
+        "C": ["ShoreBase"],
+        "M": ["P", "C"],
+        "N": ["C", "P"],
+        "Join": ["M", "C"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "ShoreBase"
+      ],
+      "handlers": {
+        "ShoreBase": "base-7",
+        "C": "y-1"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "P", "C", "ShoreBase"],
+        "handler": "y-1"
+      },
+      {
+        "mro": ["N", "C", "P", "ShoreBase"],
+        "handler": "y-1"
+      },
+      {
+        "mro": ["Join", "M", "P", "C", "ShoreBase"],
+        "handler": "y-1"
+      },
+      {
+        "mro": ["ShoreBase"],
+        "handler": "base-7"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-countercase",
+    "input": {
+      "bases": {
+        "LayerBase": [],
+        "A": ["LayerBase"],
+        "P": ["LayerBase"],
+        "M": ["A", "P"],
+        "N": ["P", "A"],
+        "Join": ["M", "P"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "LayerBase"
+      ],
+      "handlers": {
+        "LayerBase": "base-2",
+        "P": "y-3"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "A", "P", "LayerBase"],
+        "handler": "y-3"
+      },
+      {
+        "mro": ["N", "P", "A", "LayerBase"],
+        "handler": "y-3"
+      },
+      {
+        "mro": ["Join", "M", "A", "P", "LayerBase"],
+        "handler": "y-3"
+      },
+      {
+        "mro": ["LayerBase"],
+        "handler": "base-2"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-return",
+    "input": {
+      "bases": {
+        "ViewBase": [],
+        "C": ["ViewBase"],
+        "Q": ["ViewBase"],
+        "M": ["C", "Q"],
+        "N": ["Q", "C"],
+        "Join": ["M", "N"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "ViewBase"
+      ],
+      "handlers": {
+        "ViewBase": "base-6",
+        "Q": "y-0"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "C", "Q", "ViewBase"],
+        "handler": "y-0"
+      },
+      {
+        "mro": ["N", "Q", "C", "ViewBase"],
+        "handler": "y-0"
+      },
+      null,
+      {
+        "mro": ["ViewBase"],
+        "handler": "base-6"
+      }
+    ]
+  },
+  {
+    "label": "dispatch-linearizer-corner",
+    "input": {
+      "bases": {
+        "ShoreBase": [],
+        "P": ["ShoreBase"],
+        "A": ["ShoreBase"],
+        "M": ["P", "A"],
+        "N": ["A", "P"],
+        "Join": ["M", "A"]
+      },
+      "queries": [
+        "M",
+        "N",
+        "Join",
+        "ShoreBase"
+      ],
+      "handlers": {
+        "ShoreBase": "base-1",
+        "A": "y-2"
+      }
+    },
+    "expected": [
+      {
+        "mro": ["M", "P", "A", "ShoreBase"],
+        "handler": "y-2"
+      },
+      {
+        "mro": ["N", "A", "P", "ShoreBase"],
+        "handler": "y-2"
+      },
+      {
+        "mro": ["Join", "M", "P", "A", "ShoreBase"],
+        "handler": "y-2"
+      },
+      {
+        "mro": ["ShoreBase"],
+        "handler": "base-1"
+      }
+    ]
+  }
+]

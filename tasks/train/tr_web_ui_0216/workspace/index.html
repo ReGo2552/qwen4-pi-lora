@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./reed-stops.css">
+  <title>Регистр фальштона</title>
+</head>
+<body>
+  <main id="reed-stops">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / reed-stops</span>
+        <h1>Регистр фальштона</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В конструкторе фантазийного духового инструмента клапан имеет две разные поправки open:closed. Ступени первого поля задают исходные высоты. Для каждой маски из 0/1 по порядку клапанов (0 открыт) добавь сумму соответствующих поправок ко всем высотам. Во втором поле сначала идут пары через пробел, после / маски через пробел. Варинты разделяй точкой с запятой, высоты запятыми.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Ступени в полутонах</label>
+          <textarea id="one" rows="2" spellcheck="false">60 64</textarea>
+          <label for="two">Клапаны: группы через /</label>
+          <textarea id="two" rows="2" spellcheck="false">0:-2 1:-1 / 00 10 11</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Stamp / Back / Forward</h2><div id="feature" data-module="reed-stops-stages.mjs"></div></section>
+    <footer><span>Регистр фальштона</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./reed-stops-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./chroma-blocks.css">
+  <title>Четвертная хрома</title>
+</head>
+<body>
+  <main id="chroma-blocks">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / chroma-blocks</span>
+        <h1>Четвертная хрома</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>Студийный просмотровщик строит карту 4:2:0 для одного канала. С заданной клетки x,y разбей остаток прямоугольника на блоки 2×2 вправо и вниз. У неполного края не дополняй нулями: округляй среднее только присутствующих отсчётов до ближайшего целого. Вход — числа через запятую, ряды через /. Выход в той же записи. Начало за краем — дефис.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Сетка уровней по рядам</label>
+          <textarea id="one" rows="2" spellcheck="false">1,2,9/3,6,9/8,9,7</textarea>
+          <label for="two">Начало сетки x y</label>
+          <textarea id="two" rows="2" spellcheck="false">0 0</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Imprint / Compare</h2><div id="feature" data-module="chroma-blocks-clipboard.mjs"><button data-do="imprint">Imprint</button><button data-do="check">Compare</button>
+<output data-match aria-label="Comparison result"></output><details><summary>Source</summary><pre data-source></pre></details></div></section>
+    <footer><span>Четвертная хрома</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./chroma-blocks-desk.mjs"></script>
+</body>
+</html>

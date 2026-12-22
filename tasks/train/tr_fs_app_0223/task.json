@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0223",
+  "category": "fullstack",
+  "tags": [
+    "patch-normal",
+    "seal",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Half-normal listening patchbay. Three patchbay channels are normalled to source levels A,B,C. Each following command is either outI:J, inI:J or clearI, with I and J in 0..2. outI:J only monitors channel I at output J and does NOT break its normalled input. inI:J replaces channel I’s input with raw source J until clearI. Read output 0 after the sequence, following its last monitor target through that target's input patch (without recursion). Start with identity mappings. Seal toggles a lock on the selected label only. Captures for a sealed label are ignored until unsealed; other labels continue to work. The \"Reversals\" readout must show the number of reversals in successive nonzero changes; plateaus do not reset direction. Keep labels, tickets, the embedded page and endpoint /desk/patch-normal. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. Label output 0 with the RAW source letter (A, B or C) feeding the monitored channel and its reading, for example B=5. Patching the monitor is not a change to the input normals. The ticket selector and the row buttons must select the same inspection card."
+}

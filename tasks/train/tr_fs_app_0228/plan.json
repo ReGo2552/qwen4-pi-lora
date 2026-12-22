@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_parcel_reading_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_parcel_reading.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_inverted_table.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_parcel_reading.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/parcel-reading.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-parcel-reading.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_parcel_reading.go",
+            "edits": [
+              {
+                "oldText": "\treturn extra + missing\n",
+                "newText": "\treturn max(extra, missing)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-parcel-reading.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!xs.length)return 0;const base=xs[0];return xs.reduce((sum,value)=>sum+value-base,0);\n",
+                "newText": "  if(!xs.length)return 0;const base=xs[0];return xs.reduce((sum,value)=>sum+Math.max(0,value-base),0);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/parcel-reading.mjs && node --check ui/visual-parcel-reading.mjs && node ui/parcel-reading.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_parcel_reading.go.\nВ visual-parcel-reading.mjs скорректировал показатель «Excess».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

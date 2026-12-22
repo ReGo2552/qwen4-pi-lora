@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_pinhole_stacks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_pinhole_stacks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_inverted_table.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_pinhole_stacks.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/pinhole-stacks.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-pinhole-stacks.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_pinhole_stacks.go",
+            "edits": [
+              {
+                "oldText": "\t\tev[c+r]--\n",
+                "newText": "\t\tev[c+r+1]--\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-pinhole-stacks.mjs",
+            "edits": [
+              {
+                "oldText": "  if(!xs.length)return 0; return Math.max(...xs)-Math.min(0,...xs);\n",
+                "newText": "  if(!xs.length)return 0; return Math.max(...xs)-Math.min(...xs);\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/pinhole-stacks.mjs && node --check ui/visual-pinhole-stacks.mjs && node ui/pinhole-stacks.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_pinhole_stacks.go.\nВ visual-pinhole-stacks.mjs скорректировал показатель «Span».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

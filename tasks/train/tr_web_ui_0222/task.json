@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0222",
+  "category": "web",
+  "tags": [
+    "lace-clues",
+    "build_component",
+    "bookmark"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "On a rectangular loop puzzle, horizontal edge H:r:c is the top of cell r,c and vertical V:r:c its left. Count distinct drawn edges around each numbered cell. Emit the signed surplus (drawn minus clue), in row order, skipping dots. Duplicate markings describe one physical edge. Outside edges still touch border cells. Use a URL fragment for the chosen reference specimen, not its draft text. Reference links, a manual hash change and Back must all load the correct sample. Build the missing lace-clues-bookmark.mjs component for the empty section and connect it. The board diagram shows the physical midpoint of every distinct edge in input order. Use column for x and row for y. A horizontal edge is labelled H and a vertical one V. Right/Left and Home/End select a point, showing label @ x,y."
+}

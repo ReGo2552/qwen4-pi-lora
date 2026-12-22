@@ -1,0 +1,288 @@
+[
+  {
+    "label": "heap-proof-private-opening",
+    "input": {
+      "objects": {"K": ["L", "B", "G"], "L": [], "B": [], "E": ["A"], "A": [], "I": ["F"], "C": ["H"], "G": [], "H": ["C"], "F": [], "D": [], "J": []},
+      "roots": ["K"],
+      "ephemerons": [["L", "F", "J"], ["L", "A", "I"], ["L", "B", "E"], ["C", "B", "H"], ["L", "H", "C"]],
+      "weak": [["G", "peer", "H"], ["K", "clip", "A"], ["C", "lost", "J"], ["G", "empty", null], ["L", "last", "J"]]
+    },
+    "expected": {
+      "live": ["A", "B", "E", "F", "G", "I", "J", "K", "L"],
+      "cleared": [["G", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-duet",
+    "input": {
+      "objects": {"D": ["B", "F", "L"], "B": [], "F": [], "G": ["I"], "I": [], "C": ["H"], "E": ["J"], "L": ["K"], "J": ["E"], "H": [], "K": [], "A": []},
+      "roots": ["D"],
+      "ephemerons": [["B", "H", "A"], ["B", "I", "C"], ["B", "F", "G"], ["E", "F", "J"], ["B", "J", "E"], ["K", "A", "E"]],
+      "weak": [["L", "peer", "J"], ["D", "clip", "I"], ["E", "lost", "A"], ["L", "empty", null], ["B", "last", "A"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-third-pass",
+    "input": {
+      "objects": {"K": ["F", "B", "C"], "F": [], "B": [], "I": ["A"], "A": [], "J": ["D"], "E": ["L"], "C": ["H"], "L": ["E"], "D": [], "H": [], "G": []},
+      "roots": ["K"],
+      "ephemerons": [["F", "D", "G"], ["F", "A", "J"], ["F", "B", "I"], ["E", "B", "L"], ["F", "L", "E"]],
+      "weak": [["C", "peer", "L"], ["K", "clip", "A"], ["E", "lost", "G"], ["C", "empty", null], ["F", "last", "G"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "F", "G", "H", "I", "J", "K"],
+      "cleared": [["C", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-revised",
+    "input": {
+      "objects": {"K": ["F", "E", "H"], "F": [], "E": [], "C": ["A"], "A": [], "L": ["B"], "I": ["D"], "H": ["G"], "D": ["I"], "B": [], "G": [], "J": []},
+      "roots": ["K"],
+      "ephemerons": [["F", "B", "J"], ["F", "A", "L"], ["F", "E", "C"], ["I", "E", "D"], ["F", "D", "I"], ["G", "J", "I"]],
+      "weak": [["H", "peer", "D"], ["K", "clip", "A"], ["I", "lost", "J"], ["H", "empty", null], ["F", "last", "J"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-page-five",
+    "input": {
+      "objects": {"K": ["L", "C", "D"], "L": [], "C": [], "I": ["B"], "B": [], "J": ["E"], "F": ["H"], "D": [], "H": ["F"], "E": [], "G": [], "A": []},
+      "roots": ["K"],
+      "ephemerons": [["L", "E", "A"], ["L", "B", "J"], ["L", "C", "I"], ["F", "C", "H"], ["L", "H", "F"], ["G", "A", "F"]],
+      "weak": [["D", "peer", "H"], ["K", "clip", "B"], ["F", "lost", "A"], ["D", "empty", null], ["L", "last", "A"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "I", "J", "K", "L"],
+      "cleared": [["D", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-margin",
+    "input": {
+      "objects": {"J": ["E", "I", "F"], "E": [], "I": [], "G": ["D"], "D": [], "H": ["B"], "K": ["C"], "F": ["L"], "C": ["K"], "B": [], "L": [], "A": []},
+      "roots": ["J"],
+      "ephemerons": [["E", "B", "A"], ["E", "D", "H"], ["E", "I", "G"], ["K", "I", "C"], ["E", "C", "K"], ["L", "A", "K"]],
+      "weak": [["F", "peer", "C"], ["J", "clip", "D"], ["K", "lost", "A"], ["F", "empty", null], ["E", "last", "A"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-second-proof",
+    "input": {
+      "objects": {"H": ["B", "K", "E"], "B": [], "K": [], "D": ["A"], "A": [], "I": ["C"], "J": ["L"], "E": ["G"], "L": ["J"], "C": [], "G": [], "F": []},
+      "roots": ["H"],
+      "ephemerons": [["B", "C", "F"], ["B", "A", "I"], ["B", "K", "D"], ["J", "K", "L"], ["B", "L", "J"]],
+      "weak": [["E", "peer", "L"], ["H", "clip", "A"], ["J", "lost", "F"], ["E", "empty", null], ["B", "last", "F"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K"],
+      "cleared": [["E", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-countercase",
+    "input": {
+      "objects": {"D": ["K", "G", "F"], "K": [], "G": [], "A": ["L"], "L": [], "J": ["C"], "B": ["H"], "F": ["I"], "H": ["B"], "C": [], "I": [], "E": []},
+      "roots": ["D"],
+      "ephemerons": [["K", "C", "E"], ["K", "L", "J"], ["K", "G", "A"], ["B", "G", "H"], ["K", "H", "B"], ["I", "E", "B"]],
+      "weak": [["F", "peer", "H"], ["D", "clip", "L"], ["B", "lost", "E"], ["F", "empty", null], ["K", "last", "E"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-return",
+    "input": {
+      "objects": {"L": ["H", "C", "K"], "H": [], "C": [], "A": ["F"], "F": [], "E": ["B"], "I": ["D"], "K": [], "D": ["I"], "B": [], "J": [], "G": []},
+      "roots": ["L"],
+      "ephemerons": [["H", "B", "G"], ["H", "F", "E"], ["H", "C", "A"], ["I", "C", "D"], ["H", "D", "I"]],
+      "weak": [["K", "peer", "D"], ["L", "clip", "F"], ["I", "lost", "G"], ["K", "empty", null], ["H", "last", "G"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "E", "F", "G", "H", "K", "L"],
+      "cleared": [["K", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-corner",
+    "input": {
+      "objects": {"C": ["G", "E", "A"], "G": [], "E": [], "B": ["F"], "F": [], "L": ["H"], "K": ["I"], "A": ["D"], "I": ["K"], "H": [], "D": [], "J": []},
+      "roots": ["C"],
+      "ephemerons": [["G", "H", "J"], ["G", "F", "L"], ["G", "E", "B"], ["K", "E", "I"], ["G", "I", "K"], ["D", "J", "K"]],
+      "weak": [["A", "peer", "I"], ["C", "clip", "F"], ["K", "lost", "J"], ["A", "empty", null], ["G", "last", "J"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-archive",
+    "input": {
+      "objects": {"I": ["D", "B", "G"], "D": [], "B": [], "A": ["L"], "L": [], "E": ["H"], "K": ["J"], "G": ["F"], "J": ["K"], "H": [], "F": [], "C": []},
+      "roots": ["I"],
+      "ephemerons": [["D", "H", "C"], ["D", "L", "E"], ["D", "B", "A"], ["K", "B", "J"], ["D", "J", "K"]],
+      "weak": [["G", "peer", "J"], ["I", "clip", "L"], ["K", "lost", "C"], ["G", "empty", null], ["D", "last", "C"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "L"],
+      "cleared": [["G", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-transposed",
+    "input": {
+      "objects": {"D": ["L", "A", "G"], "L": [], "A": [], "H": ["K"], "K": [], "C": ["B"], "I": ["J"], "G": ["E"], "J": ["I"], "B": [], "E": [], "F": []},
+      "roots": ["D"],
+      "ephemerons": [["L", "B", "F"], ["L", "K", "C"], ["L", "A", "H"], ["I", "A", "J"], ["L", "J", "I"], ["E", "F", "I"]],
+      "weak": [["G", "peer", "J"], ["D", "clip", "K"], ["I", "lost", "F"], ["G", "empty", null], ["L", "last", "F"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-wide",
+    "input": {
+      "objects": {"G": ["B", "E", "C"], "B": [], "E": [], "H": ["L"], "L": [], "J": ["K"], "F": ["D"], "C": [], "D": ["F"], "K": [], "I": [], "A": []},
+      "roots": ["G"],
+      "ephemerons": [["B", "K", "A"], ["B", "L", "J"], ["B", "E", "H"], ["F", "E", "D"], ["B", "D", "F"], ["I", "A", "F"]],
+      "weak": [["C", "peer", "D"], ["G", "clip", "L"], ["F", "lost", "A"], ["C", "empty", null], ["B", "last", "A"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "E", "G", "H", "J", "K", "L"],
+      "cleared": [["C", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-insert",
+    "input": {
+      "objects": {"D": ["C", "B", "F"], "C": [], "B": [], "I": ["A"], "A": [], "H": ["G"], "L": ["J"], "F": ["K"], "J": ["L"], "G": [], "K": [], "E": []},
+      "roots": ["D"],
+      "ephemerons": [["C", "G", "E"], ["C", "A", "H"], ["C", "B", "I"], ["L", "B", "J"], ["C", "J", "L"], ["K", "E", "L"]],
+      "weak": [["F", "peer", "J"], ["D", "clip", "A"], ["L", "lost", "E"], ["F", "empty", null], ["C", "last", "E"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-narrow",
+    "input": {
+      "objects": {"B": ["L", "E", "K"], "L": [], "E": [], "F": ["I"], "I": [], "D": ["H"], "G": ["J"], "K": ["A"], "J": ["G"], "H": [], "A": [], "C": []},
+      "roots": ["B"],
+      "ephemerons": [["L", "H", "C"], ["L", "I", "D"], ["L", "E", "F"], ["G", "E", "J"], ["L", "J", "G"]],
+      "weak": [["K", "peer", "J"], ["B", "clip", "I"], ["G", "lost", "C"], ["K", "empty", null], ["L", "last", "C"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "H", "I", "K", "L"],
+      "cleared": [["K", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-followup",
+    "input": {
+      "objects": {"A": ["D", "E", "I"], "D": [], "E": [], "F": ["L"], "L": [], "H": ["G"], "C": ["J"], "I": ["B"], "J": ["C"], "G": [], "B": [], "K": []},
+      "roots": ["A"],
+      "ephemerons": [["D", "G", "K"], ["D", "L", "H"], ["D", "E", "F"], ["C", "E", "J"], ["D", "J", "C"], ["B", "K", "C"]],
+      "weak": [["I", "peer", "J"], ["A", "clip", "L"], ["C", "lost", "K"], ["I", "empty", null], ["D", "last", "K"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-backward",
+    "input": {
+      "objects": {"E": ["L", "K", "C"], "L": [], "K": [], "G": ["D"], "D": [], "F": ["B"], "A": ["H"], "C": [], "H": ["A"], "B": [], "J": [], "I": []},
+      "roots": ["E"],
+      "ephemerons": [["L", "B", "I"], ["L", "D", "F"], ["L", "K", "G"], ["A", "K", "H"], ["L", "H", "A"]],
+      "weak": [["C", "peer", "H"], ["E", "clip", "D"], ["A", "lost", "I"], ["C", "empty", null], ["L", "last", "I"]]
+    },
+    "expected": {
+      "live": ["B", "C", "D", "E", "F", "G", "I", "K", "L"],
+      "cleared": [["C", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-second-copy",
+    "input": {
+      "objects": {"K": ["G", "F", "J"], "G": [], "F": [], "D": ["I"], "I": [], "E": ["H"], "B": ["L"], "J": ["C"], "L": ["B"], "H": [], "C": [], "A": []},
+      "roots": ["K"],
+      "ephemerons": [["G", "H", "A"], ["G", "I", "E"], ["G", "F", "D"], ["B", "F", "L"], ["G", "L", "B"], ["C", "A", "B"]],
+      "weak": [["J", "peer", "L"], ["K", "clip", "I"], ["B", "lost", "A"], ["J", "empty", null], ["G", "last", "A"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-alternate",
+    "input": {
+      "objects": {"E": ["C", "L", "B"], "C": [], "L": [], "F": ["K"], "K": [], "A": ["I"], "D": ["J"], "B": ["G"], "J": ["D"], "I": [], "G": [], "H": []},
+      "roots": ["E"],
+      "ephemerons": [["C", "I", "H"], ["C", "K", "A"], ["C", "L", "F"], ["D", "L", "J"], ["C", "J", "D"]],
+      "weak": [["B", "peer", "J"], ["E", "clip", "K"], ["D", "lost", "H"], ["B", "empty", null], ["C", "last", "H"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "E", "F", "G", "H", "I", "K", "L"],
+      "cleared": [["B", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-extended",
+    "input": {
+      "objects": {"I": ["B", "E", "D"], "B": [], "E": [], "L": ["C"], "C": [], "H": ["J"], "A": ["G"], "D": ["F"], "G": ["A"], "J": [], "F": [], "K": []},
+      "roots": ["I"],
+      "ephemerons": [["B", "J", "K"], ["B", "C", "H"], ["B", "E", "L"], ["A", "E", "G"], ["B", "G", "A"], ["F", "K", "A"]],
+      "weak": [["D", "peer", "G"], ["I", "clip", "C"], ["A", "lost", "K"], ["D", "empty", null], ["B", "last", "K"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  },
+  {
+    "label": "heap-proof-private-recheck",
+    "input": {
+      "objects": {"L": ["D", "K", "B"], "D": [], "K": [], "F": ["J"], "J": [], "I": ["E"], "A": ["C"], "B": [], "C": ["A"], "E": [], "H": [], "G": []},
+      "roots": ["L"],
+      "ephemerons": [["D", "E", "G"], ["D", "J", "I"], ["D", "K", "F"], ["A", "K", "C"], ["D", "C", "A"], ["H", "G", "A"]],
+      "weak": [["B", "peer", "C"], ["L", "clip", "J"], ["A", "lost", "G"], ["B", "empty", null], ["D", "last", "G"]]
+    },
+    "expected": {
+      "live": ["B", "D", "E", "F", "G", "I", "J", "K", "L"],
+      "cleared": [["B", "peer"]]
+    }
+  },
+  {
+    "label": "heap-proof-private-paired",
+    "input": {
+      "objects": {"I": ["E", "H", "B"], "E": [], "H": [], "A": ["J"], "J": [], "L": ["D"], "K": ["C"], "B": ["G"], "C": ["K"], "D": [], "G": [], "F": []},
+      "roots": ["I"],
+      "ephemerons": [["E", "D", "F"], ["E", "J", "L"], ["E", "H", "A"], ["K", "H", "C"], ["E", "C", "K"], ["G", "F", "K"]],
+      "weak": [["B", "peer", "C"], ["I", "clip", "J"], ["K", "lost", "F"], ["B", "empty", null], ["E", "last", "F"]]
+    },
+    "expected": {
+      "live": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+      "cleared": []
+    }
+  }
+]

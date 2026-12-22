@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "release_overlay_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_release_overlay_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_release_overlay.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_release_overlay.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_release_overlay.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, row := range strings.Split(strings.ReplaceAll(d.Manifest, \"\\r\\n\", \"\\n\"), \"\\n\") {\n\t\tif row == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tif row[0] == ' ' {\n",
+                "newText": "\tfor _, row := range strings.Split(strings.ReplaceAll(d.Manifest, \"\\r\\n\", \"\\n\"), \"\\n\") {\n\t\tif row == \"\" {\n\t\t\tbreak\n\t\t}\n\t\tif row[0] == ' ' {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_release_overlay.go",
+            "edits": [
+              {
+                "oldText": "\t\tver, name, ok := strings.Cut(suffix, \"/\")\n\t\tn, e := strconv.Atoi(ver)\n\t\tif !ok || e != nil || strconv.Itoa(n) != ver || name != doc.Request || n < 9 || n > doc.Runtime || n == rank {\n\t\t\tcontinue\n\t\t}\n",
+                "newText": "\t\tver, name, ok := strings.Cut(suffix, \"/\")\n\t\tn, e := strconv.Atoi(ver)\n\t\tif !ok || e != nil || strconv.Itoa(n) != ver || name != doc.Request || n < 9 || n > doc.Runtime || n <= rank {\n\t\t\tcontinue\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_release_overlay.go, analyze_release_overlay.go.\nСекции манифеста изолированы; выбор версии больше не зависит от порядка записей.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

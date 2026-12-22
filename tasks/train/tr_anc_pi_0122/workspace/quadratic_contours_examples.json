@@ -1,0 +1,177 @@
+[
+  {
+    "label": "quadratic-contours-opening",
+    "input": {
+      "outlines": [[[-6, 9, false], [-6, -6, true], [10, 1, true], [6, -5, false]], [[-3, 5, true], [-6, -2, false], [5, -7, false], [6, 1, false], [9, 4, false]], [[3, 7, false], [9, 3, true], [7, 4, true], [0, -2, true], [-5, 4, true], [4, 8, true]]],
+      "offset": [-1, -1]
+    },
+    "expected": [
+      [["M", -2, 2], ["Q", -14, 16, -14, -14], ["L", 18, 0], ["Q", 10, -12, -2, 2], ["Z"]],
+      [["M", -8, 8], ["Q", -14, -6, -3, -11], ["Q", 8, -16, 9, -8], ["Q", 10, 0, 13, 3], ["Q", 16, 6, -8, 8], ["Z"]],
+      [["M", 6, 14], ["Q", 4, 12, 16, 4], ["L", 12, 6], ["L", -2, -6], ["L", -12, 6], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-duet",
+    "input": {
+      "outlines": [[[10, 6, false], [7, -3, false], [7, 3, true], [6, -2, true], [3, -1, true]]],
+      "offset": [-3, 1]
+    },
+    "expected": [
+      [["M", 0, 0], ["Q", 14, 14, 11, 5], ["Q", 8, -4, 8, 8], ["L", 6, -2], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-third-pass",
+    "input": {
+      "outlines": [[[9, -6, false], [2, 5, true], [4, 5, false], [10, 8, true], [0, -1, false]]],
+      "offset": [3, 1]
+    },
+    "expected": [
+      [["M", 15, -5], ["Q", 24, -10, 10, 12], ["Q", 14, 12, 26, 18], ["Q", 6, 0, 15, -5], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-revised",
+    "input": {
+      "outlines": [[[-5, 8, false], [10, -2, true], [5, 8, true]], [[-2, 0, false], [2, 5, true], [2, -5, true], [3, -8, true]]],
+      "offset": [2, 2]
+    },
+    "expected": [
+      [["M", 14, 20], ["Q", -6, 20, 24, 0], ["Z"]],
+      [["M", 10, -12], ["Q", 0, 4, 8, 14], ["L", 8, -6], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-page-five",
+    "input": {
+      "outlines": [[[1, -1, false], [2, 4, true], [9, -2, true], [4, -1, true], [-1, 4, true], [6, -2, false]], [[-4, -2, false], [10, 1, true], [-6, 2, false], [-4, -3, false], [1, 2, true], [4, -6, true], [10, 8, false]]],
+      "offset": [0, -2]
+    },
+    "expected": [
+      [["M", 7, -7], ["Q", 2, -6, 4, 4], ["L", 18, -8], ["L", 8, -6], ["L", -2, 4], ["Q", 12, -8, 7, -7], ["Z"]],
+      [["M", 6, 2], ["Q", -8, -8, 20, -2], ["Q", -12, 0, -10, -5], ["Q", -8, -10, 2, 0], ["L", 8, -16], ["Q", 20, 12, 6, 2], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-margin",
+    "input": {
+      "outlines": [[[6, 2, false], [5, 6, true], [4, 5, true]], [[-1, -2, true], [-5, 6, true], [-3, 0, false], [8, 5, false]]],
+      "offset": [-1, -1]
+    },
+    "expected": [
+      [["M", 6, 8], ["Q", 10, 2, 8, 10], ["Z"]],
+      [["M", -4, -6], ["L", -12, 10], ["Q", -8, -2, 3, 3], ["Q", 14, 8, -4, -6], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-second-proof",
+    "input": {
+      "outlines": [[[2, 7, false], [9, 0, true], [10, 6, false]], [[1, 4, true], [-3, 1, true], [-6, 2, true], [-1, 7, true]]],
+      "offset": [-2, -1]
+    },
+    "expected": [
+      [["M", 8, 11], ["Q", 0, 12, 14, -2], ["Q", 16, 10, 8, 11], ["Z"]],
+      [["M", -2, 6], ["L", -10, 0], ["L", -16, 2], ["L", -6, 12], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-countercase",
+    "input": {
+      "outlines": [[[-6, 2, false], [-3, -3, true], [10, -1, false], [-2, 2, true], [-1, 4, true], [-3, -7, true], [4, 7, true]], [[0, -3, true], [6, -4, true]], [[8, 0, true], [9, -5, false], [-3, 2, true]]],
+      "offset": [-3, 0]
+    },
+    "expected": [
+      [["M", 2, 14], ["Q", -18, 4, -12, -6], ["Q", 14, -2, -10, 4], ["L", -8, 8], ["L", -12, -14], ["Z"]],
+      [["M", -6, -6], ["L", 6, -8], ["Z"]],
+      [["M", 10, 0], ["Q", 12, -10, -12, 4], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-return",
+    "input": {
+      "outlines": [[[0, -2, false], [-3, -4, false]]],
+      "offset": [1, 2]
+    },
+    "expected": [
+      [["M", -1, -2], ["Q", 2, 0, -1, -2], ["Q", -4, -4, -1, -2], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-corner",
+    "input": {
+      "outlines": [[[2, -6, false], [10, -7, true], [8, 6, false], [8, 7, false], [10, 3, true]]],
+      "offset": [2, -1]
+    },
+    "expected": [
+      [["M", 24, 4], ["Q", 8, -14, 24, -16], ["Q", 20, 10, 20, 11], ["Q", 20, 12, 24, 4], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-archive",
+    "input": {
+      "outlines": [[[3, -7, false], [3, -8, true], [7, -8, true], [4, -4, true], [-1, -7, true], [-6, 7, false]], [[-1, -7, false], [-6, 0, true], [-5, -5, true], [0, 0, false], [2, 3, true], [3, 1, true], [-3, -6, true]]],
+      "offset": [3, 0]
+    },
+    "expected": [
+      [["M", 3, 0], ["Q", 12, -14, 12, -16], ["L", 20, -16], ["L", 14, -8], ["L", 4, -14], ["Q", -6, 14, 3, 0], ["Z"]],
+      [["M", 0, -12], ["Q", 4, -14, -6, 0], ["L", -4, -10], ["Q", 6, 0, 10, 6], ["L", 12, 2], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-transposed",
+    "input": {
+      "outlines": [[[0, 0, false], [-2, 9, true], [-3, -4, true], [7, -2, true], [3, 6, true]]],
+      "offset": [-1, -2]
+    },
+    "expected": [
+      [["M", 4, 8], ["Q", -2, -4, -6, 14], ["L", -8, -12], ["L", 12, -8], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-wide",
+    "input": {
+      "outlines": [[[-3, 8, false], [4, 8, true], [6, 1, true], [6, 3, false]], [[9, -6, true], [8, 1, true], [-6, 8, true], [3, -4, true], [3, 3, true]], [[-2, -6, true], [2, 9, false], [3, -6, false], [6, -2, true], [7, 7, true], [2, 7, false]]],
+      "offset": [2, 1]
+    },
+    "expected": [
+      [["M", 7, 13], ["Q", -2, 18, 12, 18], ["L", 16, 4], ["Q", 16, 8, 7, 13], ["Z"]],
+      [["M", 22, -10], ["L", 20, 4], ["L", -8, 18], ["L", 10, -6], ["L", 10, 8], ["Z"]],
+      [["M", 0, -10], ["Q", 8, 20, 9, 5], ["Q", 10, -10, 16, -2], ["L", 18, 16], ["Q", 8, 16, 0, -10], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-insert",
+    "input": {
+      "outlines": [[[0, 3, false], [3, -4, false], [0, -5, true]], [[7, 3, true], [-4, 7, true], [-3, 6, true], [-4, 1, false]]],
+      "offset": [-3, 2]
+    },
+    "expected": [
+      [["M", -6, -6], ["Q", -6, 10, -3, 3], ["Q", 0, -4, -6, -6], ["Z"]],
+      [["M", 8, 10], ["L", -14, 18], ["L", -12, 16], ["Q", -14, 6, 8, 10], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-narrow",
+    "input": {
+      "outlines": [[[0, -1, false], [-1, -5, true], [-2, 4, false], [3, 5, true], [9, 9, true], [-5, 3, true], [8, 3, false]], [[8, -1, true], [-5, 0, false]], [[-5, 4, false], [-4, 7, true], [4, -4, true]]],
+      "offset": [-1, 1]
+    },
+    "expected": [
+      [["M", 6, 4], ["Q", -2, 0, -4, -8], ["Q", -6, 10, 4, 12], ["L", 16, 20], ["L", -12, 8], ["Q", 14, 8, 6, 4], ["Z"]],
+      [["M", 14, 0], ["Q", -12, 2, 14, 0], ["Z"]],
+      [["M", 6, -6], ["Q", -12, 10, -10, 16], ["Z"]]
+    ]
+  },
+  {
+    "label": "quadratic-contours-followup",
+    "input": {
+      "outlines": [[[4, -1, false], [-4, 9, true], [0, -2, true]], [[-1, 1, true], [-5, 0, true], [6, -2, true], [-3, -1, true]]],
+      "offset": [1, 1]
+    },
+    "expected": [
+      [["M", 2, -2], ["Q", 10, 0, -6, 20], ["Z"]],
+      [["M", 0, 4], ["L", -8, 2], ["L", 14, -2], ["L", -4, 0], ["Z"]]
+    ]
+  }
+]

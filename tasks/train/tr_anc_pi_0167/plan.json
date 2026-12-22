@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "using-oware-relay.md"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "house_walk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "harvest_verdict.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_oware_relay.py",
+            "limit": 56
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "oware_relay_regressions.json",
+            "limit": 46
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "house_walk.mjs",
+            "edits": [
+              {
+                "oldText": "    if(last===0) continue;",
+                "newText": "    if(last===pit) continue;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "sh smoke-oware-relay.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "harvest_verdict.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "harvest_verdict.mjs",
+            "edits": [
+              {
+                "oldText": "  const taken=harvest;",
+                "newText": "  const taken=harvest===side?0:harvest;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check house_walk.mjs && node --check harvest_verdict.mjs && node --check oware_relay.mjs && sh smoke-oware-relay.sh",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "house_walk.mjs: При повторном круге исходная лунка не получает семени.\nharvest_verdict.mjs: Сбор всей стороны соперника отменяется без отката посева.\nДымовые тесты и прогон каталога прошли."
+    }
+  ]
+}

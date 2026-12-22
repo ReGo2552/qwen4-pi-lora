@@ -1,0 +1,128 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "bearoff_turn_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_bearoff_turn_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_bearoff_turn.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_bearoff_turn.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_bearoff_turn.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tif a == b {\n\t\td.orders = [][]int{{a, a}}\n\t} else {\n\t\td.orders = [][]int{{a, b}, {b, a}}\n",
+                "newText": "\t}\n\tif a == b {\n\t\td.orders = [][]int{{a, a, a, a}}\n\t} else {\n\t\td.orders = [][]int{{a, b}, {b, a}}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_bearoff_turn.go",
+            "edits": [
+              {
+                "oldText": "\tvar visit func([]int, []int, int, int)\n\tvisit = func(board, remain []int, used, total int) {\n\t\tif used > bestN || (used == bestN && total < bestSum) {\n\t\t\tbestN, bestSum = used, total\n\t\t}\n",
+                "newText": "\tvar visit func([]int, []int, int, int)\n\tvisit = func(board, remain []int, used, total int) {\n\t\tif used > bestN || (used == bestN && total > bestSum) {\n\t\t\tbestN, bestSum = used, total\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "manifest_scan.go",
+            "edits": [
+              {
+                "oldText": "\t\t\treturn \"\", fmt.Errorf(\"malformed score in %q\", row.Relative)\n\t\t}\n\t\tif pips > maxPips || pips == maxPips && (moves > maxMoves || moves == maxMoves && row.Relative < file) {\n\t\t\tfile, maxMoves, maxPips = row.Relative, moves, pips\n\t\t}\n",
+                "newText": "\t\t\treturn \"\", fmt.Errorf(\"malformed score in %q\", row.Relative)\n\t\t}\n\t\tif moves > maxMoves || moves == maxMoves && (pips > maxPips || pips == maxPips && row.Relative < file) {\n\t\t\tfile, maxMoves, maxPips = row.Relative, moves, pips\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_bearoff_turn.go, analyze_bearoff_turn.go, manifest_scan.go.\nДубли разворачиваются до четырёх ходов, при одинаковой длине выбирается максимальная сумма. Сводная таблица сравнивает число законных ходов до суммы кубиков.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "record_overlays_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_record_overlays_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_record_overlays.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_record_overlays.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_record_overlays.go",
+            "edits": [
+              {
+                "oldText": "\t\tv := &d.Fields[i]\n\t\tif v.Occurs == 0 {\n\t\t\tv.Occurs = v.Bytes\n\t\t}\n\t\tif v.Name == \"\" || known[v.Name] || v.Bytes < 1 || v.Bytes > 1000000 || v.Occurs < 1 || v.Occurs > 1000000 {\n",
+                "newText": "\t\tv := &d.Fields[i]\n\t\tif v.Occurs == 0 {\n\t\t\tv.Occurs = 1\n\t\t}\n\t\tif v.Name == \"\" || known[v.Name] || v.Bytes < 1 || v.Bytes > 1000000 || v.Occurs < 1 || v.Occurs > 1000000 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_record_overlays.go",
+            "edits": [
+              {
+                "oldText": "\t\toffset[v.Name] = start\n\t\tsize := int64(v.Bytes) * int64(v.Occurs)\n\t\tend = start + size\n\t\tlist = append(list, fmt.Sprintf(\"%s@%d:%d\", v.Name, start, size))\n\t}\n",
+                "newText": "\t\toffset[v.Name] = start\n\t\tsize := int64(v.Bytes) * int64(v.Occurs)\n\t\tend = max(end, start+size)\n\t\tlist = append(list, fmt.Sprintf(\"%s@%d:%d\", v.Name, start, size))\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_record_overlays.go, analyze_record_overlays.go.\nDefault occurrence count and high-water layout are restored, including shrinking redefinitions.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

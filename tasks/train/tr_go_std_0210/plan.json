@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "facet_sections_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_facet_sections_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_facet_sections.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_facet_sections.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_facet_sections.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\n\tif d.Level <= -10000 || d.Level > 10000 {\n\t\treturn d, fmt.Errorf(\"level range\")\n\t}\n",
+                "newText": "\t}\n\n\tif d.Level < -10000 || d.Level > 10000 {\n\t\treturn d, fmt.Errorf(\"level range\")\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_facet_sections.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcontinue\n\t\t}\n\t\tif a.text() > b.text() {\n\t\t\ta, b = b, a\n\t\t}\n",
+                "newText": "\t\t\tcontinue\n\t\t}\n\t\tif cmp > 0 || cmp == 0 && a.y.Cmp(b.y) > 0 {\n\t\t\ta, b = b, a\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_facet_sections.go, analyze_facet_sections.go.\nУчитываются вершины на нижней границе; сортировка концов использует рациональные числа вместо строк.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

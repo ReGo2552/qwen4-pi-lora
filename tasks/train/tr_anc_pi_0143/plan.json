@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' dance_progression-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dance_progression.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paired_lines.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "contra_calls.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dance_progression_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dance_progression_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dance_progression_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dance_progression_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "paired_lines.py",
+            "edits": [
+              {
+                "oldText": "        if cue!=\"trade\":",
+                "newText": "        if cue==\"pass\":"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "contra_calls.py",
+            "edits": [
+              {
+                "oldText": "            step=-1 if cue==\"wheel\" else 1",
+                "newText": "            step=1 if cue==\"wheel\" else -1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_dance_progression_*.py\" -q && sh review-dance-progression.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "paired_lines.py: Only a pass now advances the pairing parity.\ncontra_calls.py: A wheel advances the left-hand line toward the caller.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0248",
+  "category": "web",
+  "tags": [
+    "cloud-ceiling",
+    "repair_ui",
+    "clipboard"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 15,
+  "timeout_sec": 150,
+  "prompt": "Show the lowest ceiling among BKN, OVC or VV layers with a numeric height above the station. Other sky amounts, missing heights (///) and a clear sky do not create a ceiling. Parse the three-digit layer height as hundreds of feet, including 000. Output height AGL and elevation MSL separated by a slash, or none. Keep an imprint of a result, including the pair of input strings. Compare calculated result values, not object identity; recomputing the same specimen must display equal. For each eligible numeric ceiling layer, plot its source index (x), height above mean sea level (y) and amount label. Keep source order; do not throw away higher qualifying layers in this view. Right/Left and Home/End select a point, showing label @ x,y."
+}

@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' heap_proof-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "heap_proof.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "object_edges.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ephemeron_rounds.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_heap_proof_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_heap_proof_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_heap_proof_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "heap_proof_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "object_edges.py",
+            "edits": [
+              {
+                "oldText": "            weak.append((owner,slot,target))\n            if target in objects:edges[owner].add(target)",
+                "newText": "            weak.append((owner,slot,target))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ephemeron_rounds.py",
+            "edits": [
+              {
+                "oldText": "        if not candidates:break\n        retain(candidates)\n        break",
+                "newText": "        if not candidates:break\n        retain(candidates)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_heap_proof_*.py\" -q && sh review-heap-proof.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "object_edges.py: Weak slots remain observable without turning into strong edges.\nephemeron_rounds.py: Retaining conditional values now repeats through newly reachable keys.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

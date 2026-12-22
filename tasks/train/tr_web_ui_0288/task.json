@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0288",
+  "category": "web",
+  "tags": [
+    "disclosure-banks",
+    "build_component",
+    "disclosure-live"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Repair an inspector for named disclosure panels. Opening one closes every other currently open member of its nonempty group, never panels in other groups. Entries labelled - are ungrouped and independent. An explicit open on an open panel is idempotent. Unknown IDs are ignored. Show the final open IDs in declaration order or dash. Build live details/summary panels. User activation appends a single open or close operation; updating a named group must not append synthetic operations or close ungrouped panels. Build the missing disclosure-banks-disclosure-live.mjs component for the empty section and connect it."
+}

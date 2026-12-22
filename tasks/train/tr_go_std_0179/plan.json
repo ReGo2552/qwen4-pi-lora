@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cribbage_core_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_cribbage_core_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_cribbage_core.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_cribbage_core.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_cribbage_core.go",
+            "edits": [
+              {
+                "oldText": "\tfor _, r := range strings.Fields(strings.ToUpper(raw)) {\n\t\tif r == \"10\" {\n\t\t\tr = \"J\"\n\t\t}\n\t\tif len(r) != 1 {\n",
+                "newText": "\tfor _, r := range strings.Fields(strings.ToUpper(raw)) {\n\t\tif r == \"10\" {\n\t\t\tr = \"T\"\n\t\t}\n\t\tif len(r) != 1 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_cribbage_core.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t}\n\t\t\tif size == maxrun {\n\t\t\t\truns = size\n\t\t\t}\n\t\t}\n",
+                "newText": "\t\t\t}\n\t\t\tif size == maxrun {\n\t\t\t\truns += size\n\t\t\t}\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_cribbage_core.go, analyze_cribbage_core.go.\nRank normalization now keeps face identities, and duplicate ranks correctly multiply the longest runs.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

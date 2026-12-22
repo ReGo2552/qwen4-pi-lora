@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_mid_side_headroom_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_mid_side_headroom.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_local_rewind.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_mid_side_headroom.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/mid-side-headroom.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-mid-side-headroom.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_mid_side_headroom.go",
+            "edits": [
+              {
+                "oldText": "\t\tif max(abs(m+s), abs(m-s)) >= limit {\n",
+                "newText": "\t\tif max(abs(m+s), abs(m-s)) > limit {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_local_rewind.go",
+            "edits": [
+              {
+                "oldText": "\t\ts.exclude(i)\n",
+                "newText": "\t\ts.exclude(i)\n\t\ts.counter++\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-mid-side-headroom.mjs",
+            "edits": [
+              {
+                "oldText": "  for(let k=1;k+1<ns.length;k+=2){const m=ns[k],s=ns[k+1], limit=ns[0];const side=(Math.abs(m+s)>=limit?'L':'')+(Math.abs(m-s)>limit?'R':'');if(side)return ((k+1)/2)+':'+side}return 'Clear';\n",
+                "newText": "  for(let k=1;k+1<ns.length;k+=2){const m=ns[k],s=ns[k+1], limit=ns[0];const side=(Math.abs(m+s)>limit?'L':'')+(Math.abs(m-s)>limit?'R':'');if(side)return ((k+1)/2)+':'+side}return 'Clear';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/mid-side-headroom.mjs && node --check ui/visual-mid-side-headroom.mjs && node ui/mid-side-headroom.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_mid_side_headroom.go.\nОбновил book_local_rewind.go и представление «First clipped side» в visual-mid-side-headroom.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

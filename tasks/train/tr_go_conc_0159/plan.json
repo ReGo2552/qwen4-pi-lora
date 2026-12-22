@@ -1,0 +1,106 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/plate.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/window.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/develop.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/spiralribbon_rule.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/tiles_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/proofs_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/develop.go",
+            "edits": [
+              {
+                "oldText": "\t\treturn Raster{}, err\n\t}\n\tcur := input\n\tnext := make([]int, len(cur.Pixels))\n\tparts := cuts(input.Height, lanes)\n",
+                "newText": "\t\treturn Raster{}, err\n\t}\n\tcur := input.cloned()\n\tnext := make([]int, len(cur.Pixels))\n\tparts := cuts(input.Height, lanes)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/spiralribbon_rule.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t}\n\tif votes > 1+g%4 {\n\t\treturn q\n\t}\n",
+                "newText": "\t\t}\n\t}\n\tif votes >= 1+g%4 {\n\t\treturn q\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed develop.go, spiralribbon_rule.go.\nTile ownership, the phase barrier and local transfers now match the proof frames.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

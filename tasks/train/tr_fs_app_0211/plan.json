@@ -1,0 +1,152 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_grain_fold_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_grain_fold.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_inverted_table.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_grain_fold.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/grain-fold.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-grain-fold.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go test -race -timeout 10s -count=1 -run Example ./...",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_grain_fold.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tflip[i] = -s\n",
+                "newText": "\t\t\tflip[len(layers)-1-i] = -s\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_inverted_table.go",
+            "edits": [
+              {
+                "oldText": "\tsquashed := snap.Rows[:0]\n\tfor _, r := range snap.Rows {\n\t\tif len(squashed) == 0 || r.Amount != squashed[len(squashed)-1].Amount {\n\t\t\tsquashed = append(squashed, r)\n\t\t}\n\t}\n\tsnap.Rows = squashed\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-grain-fold.mjs",
+            "edits": [
+              {
+                "oldText": "  const folds=(source.match(/[L]/g)??[]).length;return (2**folds)+' layers; '+v+' joints';\n",
+                "newText": "  const folds=(source.match(/[LR]/g)??[]).length;return (2**folds)+' layers; '+v+' joints';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/grain-fold.mjs && node --check ui/visual-grain-fold.mjs && node ui/grain-fold.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_grain_fold.go.\nОбновил book_inverted_table.go и представление «Laminate book» в visual-grain-fold.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

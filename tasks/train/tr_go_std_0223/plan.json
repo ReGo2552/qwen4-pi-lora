@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "launcher_split_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "launcher_split.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "launcher_split.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tcase r == '\"' || r == '\\'':\n\t\t\t\tquote = r\n\t\t\t\tword = w.Len() > 0\n\t\t\tcase r == ' ' || r == '\\t':\n\t\t\t\tif word {\n",
+                "newText": "\t\t\tcase r == '\"' || r == '\\'':\n\t\t\t\tquote = r\n\t\t\t\tword = true\n\t\t\tcase r == ' ' || r == '\\t':\n\t\t\t\tif word {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated launcher_split.go.\nEmpty quoted options survive, and direct-interpreter arguments stay unsplit.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

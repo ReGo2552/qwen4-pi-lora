@@ -1,0 +1,298 @@
+[
+  {
+    "label": "author-aliases-private-opening",
+    "input": {
+      "map": [{"old": [null, "sky@local"], "new": ["Sky", "ray@local"]}, {"old": ["Draft", "sky@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "SKY@LOCAL"], ["Sky", "sky@local"], ["Sky", "sky@local"], ["Draft", "sky@local"], ["Ray", "ray@local"], ["Solo", "10026@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Sky", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "10026@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-duet",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "ray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Ray", "ray@local"], ["Solo", "10160@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Leaf", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "10160@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-third-pass",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "day@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Day", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Day", "day@local"], ["Solo", "10093@example"]]
+    },
+    "expected": [
+      ["Doc Day", "doc@local", 2],
+      ["Ink", "day@local", 2],
+      ["Day", "day@local", 1],
+      ["Solo", "10093@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-revised",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "ray@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Ray", "ray@local"], ["Solo", "10227@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Ink", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "10227@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-page-five",
+    "input": {
+      "map": [{"old": [null, "tide@local"], "new": ["Tide", "ray@local"]}, {"old": ["Draft", "tide@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "TIDE@LOCAL"], ["Tide", "tide@local"], ["Tide", "tide@local"], ["Draft", "tide@local"], ["Ray", "ray@local"], ["Solo", "10294@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Tide", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "10294@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-margin",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "ray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Ray", "ray@local"], ["Solo", "10964@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Leaf", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "10964@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-second-proof",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "gray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Gray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Gray", "gray@local"], ["Solo", "10361@example"]]
+    },
+    "expected": [
+      ["Doc Gray", "doc@local", 2],
+      ["Leaf", "gray@local", 2],
+      ["Gray", "gray@local", 1],
+      ["Solo", "10361@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-countercase",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "ray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Ray", "ray@local"], ["Solo", "11031@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Leaf", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "11031@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-return",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "day@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Day", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Day", "day@local"], ["Solo", "10428@example"]]
+    },
+    "expected": [
+      ["Doc Day", "doc@local", 2],
+      ["Leaf", "day@local", 2],
+      ["Day", "day@local", 1],
+      ["Solo", "10428@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-corner",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "ray@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Ray", "ray@local"], ["Solo", "11567@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Ink", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "11567@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-archive",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "gray@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Gray", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Gray", "gray@local"], ["Solo", "10495@example"]]
+    },
+    "expected": [
+      ["Doc Gray", "doc@local", 2],
+      ["Ink", "gray@local", 2],
+      ["Gray", "gray@local", 1],
+      ["Solo", "10495@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-transposed",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "ray@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Ray", "ray@local"], ["Solo", "12639@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Ink", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "12639@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-wide",
+    "input": {
+      "map": [{"old": [null, "sky@local"], "new": ["Sky", "ray@local"]}, {"old": ["Draft", "sky@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "SKY@LOCAL"], ["Sky", "sky@local"], ["Sky", "sky@local"], ["Draft", "sky@local"], ["Ray", "ray@local"], ["Solo", "10562@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Sky", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "10562@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-insert",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "ray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Ray", "ray@local"], ["Solo", "13309@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Leaf", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "13309@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-narrow",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "day@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Day", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Day", "day@local"], ["Solo", "10629@example"]]
+    },
+    "expected": [
+      ["Doc Day", "doc@local", 2],
+      ["Ink", "day@local", 2],
+      ["Day", "day@local", 1],
+      ["Solo", "10629@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-followup",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "ray@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Ray", "ray@local"], ["Solo", "13577@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Ink", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "13577@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-backward",
+    "input": {
+      "map": [{"old": [null, "sky@local"], "new": ["Sky", "gray@local"]}, {"old": ["Draft", "sky@local"], "new": ["Doc Gray", "doc@local"]}],
+      "commits": [["Draft", "SKY@LOCAL"], ["Sky", "sky@local"], ["Sky", "sky@local"], ["Draft", "sky@local"], ["Gray", "gray@local"], ["Solo", "10696@example"]]
+    },
+    "expected": [
+      ["Doc Gray", "doc@local", 2],
+      ["Sky", "gray@local", 2],
+      ["Gray", "gray@local", 1],
+      ["Solo", "10696@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-second-copy",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "ray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Ray", "ray@local"], ["Solo", "14515@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Leaf", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "14515@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-alternate",
+    "input": {
+      "map": [{"old": [null, "tide@local"], "new": ["Tide", "day@local"]}, {"old": ["Draft", "tide@local"], "new": ["Doc Day", "doc@local"]}],
+      "commits": [["Draft", "TIDE@LOCAL"], ["Tide", "tide@local"], ["Tide", "tide@local"], ["Draft", "tide@local"], ["Day", "day@local"], ["Solo", "10763@example"]]
+    },
+    "expected": [
+      ["Doc Day", "doc@local", 2],
+      ["Tide", "day@local", 2],
+      ["Day", "day@local", 1],
+      ["Solo", "10763@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-extended",
+    "input": {
+      "map": [{"old": [null, "leaf@local"], "new": ["Leaf", "ray@local"]}, {"old": ["Draft", "leaf@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "LEAF@LOCAL"], ["Leaf", "leaf@local"], ["Leaf", "leaf@local"], ["Draft", "leaf@local"], ["Ray", "ray@local"], ["Solo", "15118@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Leaf", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "15118@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-recheck",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "day@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Day", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Day", "day@local"], ["Solo", "10830@example"]]
+    },
+    "expected": [
+      ["Doc Day", "doc@local", 2],
+      ["Ink", "day@local", 2],
+      ["Day", "day@local", 1],
+      ["Solo", "10830@example", 1]
+    ]
+  },
+  {
+    "label": "author-aliases-private-paired",
+    "input": {
+      "map": [{"old": [null, "ink@local"], "new": ["Ink", "ray@local"]}, {"old": ["Draft", "ink@local"], "new": ["Doc Ray", "doc@local"]}],
+      "commits": [["Draft", "INK@LOCAL"], ["Ink", "ink@local"], ["Ink", "ink@local"], ["Draft", "ink@local"], ["Ray", "ray@local"], ["Solo", "15386@example"]]
+    },
+    "expected": [
+      ["Doc Ray", "doc@local", 2],
+      ["Ink", "ray@local", 2],
+      ["Ray", "ray@local", 1],
+      ["Solo", "15386@example", 1]
+    ]
+  },
+  {
+    "label": "edge-proof-171-1",
+    "input": {
+      "map": [{"old": [null, "alias@local.invalid"], "new": [null, "old@local.invalid"]}, {"old": [null, "old@local.invalid"], "new": ["Renamed", "new@local.invalid"]}],
+      "commits": [["P", "ALIAS@local.invalid"], ["P", "alias@local.invalid"]]
+    },
+    "expected": [
+      ["P", "old@local.invalid", 2]
+    ]
+  }
+]

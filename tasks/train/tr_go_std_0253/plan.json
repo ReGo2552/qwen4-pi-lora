@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sniff_and_keep_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "sniff_and_keep.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "sniff_and_keep.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\tprefix = prefix[:n]\n\treturn http.DetectContentType(prefix), io.MultiReader(r, bytes.NewReader(prefix)), nil\n}\n\n",
+                "newText": "\t}\n\tprefix = prefix[:n]\n\treturn http.DetectContentType(prefix), io.MultiReader(bytes.NewReader(prefix), r), nil\n}\n\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: sniff_and_keep.go.\nПрочитанный префикс снова доступен потребителю до ещё не прочитанного хвоста.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_eclipse_clock_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_eclipse_clock.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_seal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_eclipse_clock.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/eclipse-clock.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-eclipse-clock.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_eclipse_clock.go",
+            "edits": [
+              {
+                "oldText": "\t\tif r < 0 {\n",
+                "newText": "\t\tif r < 0 {\n\t\t\tq--\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "book_seal.go",
+            "edits": [
+              {
+                "oldText": "\t\ts.counter++\n",
+                "newText": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-eclipse-clock.mjs",
+            "edits": [
+              {
+                "oldText": "  const duration=Math.max(0,ns[4]-ns[3]);return (v)+' of '+duration+' clear';\n",
+                "newText": "  const duration=Math.max(0,ns[4]-ns[3]);return (duration-v)+' of '+duration+' clear';\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/eclipse-clock.mjs && node --check ui/visual-eclipse-clock.mjs && node ui/eclipse-clock.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_eclipse_clock.go.\nОбновил book_seal.go и представление «Visible minutes» в visual-eclipse-clock.mjs.\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' domino_proofline-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "domino_proofline.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_incidence.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "complete_trail.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_domino_proofline_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_domino_proofline_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_domino_proofline_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "domino_proofline_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tile_incidence.py",
+            "edits": [
+              {
+                "oldText": "            incident.setdefault(b,[])  # old input convention",
+                "newText": "            incident.setdefault(b,[]).append((label,a))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tile_incidence.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "tile_incidence.py",
+            "edits": [
+              {
+                "oldText": "            incident.setdefault(b,[])",
+                "newText": "            incident.setdefault(b,[]).append((label,a))"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "complete_trail.py",
+            "edits": [
+              {
+                "oldText": "                return full",
+                "newText": "                if full is not None:\n                    return full"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_domino_proofline_*.py\" -q && sh review-domino-proofline.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "tile_incidence.py: Оборотная сторона плитки доступна с обоих концов.\ncomplete_trail.py: Тупиковая ветвь не отбрасывает оставшиеся продолжения.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

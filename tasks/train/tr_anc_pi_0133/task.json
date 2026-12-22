@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0133",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "gesture-lattice",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Repair the label decoder for drawing gestures. start[state] is a log-score before the first observation; each emit row contributes the chosen state’s score. A transition is allowed only if its directed arc exists (for repeated arcs keep the maximum weight). Maximise the total score; break ties by the lexicographically smallest complete state sequence, not by the last state. Empty observation list gives [0,[]]; unreachable sequence gives null. Export [score,path]. The batch API and existing CLI reports in gesture_lattice-contract.md must remain compatible. For --state-runs, replace a winning path with its maximal adjacent runs [state,begin,end) (one row formatted [state,begin,end] per run). Keep null for unreachable observations and [] for an empty path."
+}

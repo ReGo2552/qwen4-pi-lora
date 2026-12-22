@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' numstat_shelves-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "numstat_shelves.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "nul_diff_records.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "directory_churn.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_numstat_shelves_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_numstat_shelves_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_numstat_shelves_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "numstat_shelves_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "nul_diff_records.py",
+            "edits": [
+              {
+                "oldText": "            old,new = cols[i+1],cols[i]",
+                "newText": "            old,new = cols[i],cols[i+1]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "directory_churn.py",
+            "edits": [
+              {
+                "oldText": "            dst[\"deletions\"] += int(d)",
+                "newText": "            counter(old)[\"deletions\"] += int(d)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_numstat_shelves_*.py\" -q && sh review-numstat-shelves.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "nul_diff_records.py: NUL-имена переименования разбираются в порядке до и после.\ndirectory_churn.py: Списание строк относится к прежней полке.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

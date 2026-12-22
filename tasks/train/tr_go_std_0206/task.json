@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0206",
+  "category": "go",
+  "tags": [
+    "timeline_repeat",
+    "stdlib",
+    "multifile",
+    "recovery"
+  ],
+  "difficulty": "hard",
+  "language": "en",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Repair a bounded DASH SegmentTimeline expansion in timescale units (no URLs). A zero StartNumber means the default 1. S entries contain optional absolute T, D>0, and R repeats in addition to the first occurrence. Implicit T follows the previous segment. R=-1 expands until exactly the next explicit T or, on the last entry, End. The boundary must be divisible by D; implicit successors to -1, backwards times, overflowing End or more than 1000 segments are errors. A positive gap from explicit T is valid. Return number@time+duration separated by commas. Keep Drive's -format=coverage CLI export: each accepted document produces a JSON list of maximal contiguous [start,end] intervals. Adjacent segments coalesce; a positive gap must start another interval. Empty timelines produce [], rejected documents null. Do not lose gaps when numbering remains consecutive."
+}

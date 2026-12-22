@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0173",
+  "category": "go",
+  "tags": [
+    "frame_disposal",
+    "stdlib",
+    "multifile"
+  ],
+  "difficulty": "hard",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь просмотр превью APNG в однострочном пиксельном формате. Width от 1 до 128, Frames: X, Pixels (A–Z или . для прозрачного), Blend (source либо over), Dispose (none, background, previous). Отсутствующий Blend по контракту source. Начни с прозрачного холста. Для каждого кадра сначала покажи результат отрисовки, затем выполни Dispose только в области кадра; previous возвращает снимок ДО рисования. Over не рисует точки, source рисует их. Выдай снимки через /, не принимай кадры за границей."
+}

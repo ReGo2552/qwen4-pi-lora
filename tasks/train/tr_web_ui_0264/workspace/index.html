@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./container-axis.css">
+  <title>Выбор query-контейнера</title>
+</head>
+<body>
+  <main id="container-axis">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / container-axis</span>
+        <h1>Выбор query-контейнера</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В макете type=size обслуживает обе оси, type=inline только ширину w. Тип none не обслуживает запросы. Для каждой пары имя:ось найди БЛИЖАЙШЕГО допустимого предка; * означает любое имя. Если ближайший тёзка не поддерживает ось, ищи дальше. Печатай размеры в очередности запросов либо дефис.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Предки снаружи внутрь имя:тип:ширина:высота</label>
+          <textarea id="one" rows="2" spellcheck="false">pane:size:90:60 pane:inline:40:20</textarea>
+          <label for="two">Запросы имя:ось</label>
+          <textarea id="two" rows="2" spellcheck="false">pane:w pane:h *:h</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Append / Recall / Discard</h2><div id="feature" data-module="container-axis-journal.mjs"><button type="button" data-do="add">Append</button>
+<select aria-label="Journal index" data-entries></select>
+<button type="button" data-do="recall">Recall</button>
+<button type="button" data-do="discard">Discard</button></div></section>
+    <footer><span>Выбор query-контейнера</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./container-axis-desk.mjs"></script>
+</body>
+</html>

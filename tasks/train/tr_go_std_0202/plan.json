@@ -1,0 +1,116 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "indirect_nodes_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_indirect_nodes_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_indirect_nodes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_indirect_nodes.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_indirect_nodes.go",
+            "edits": [
+              {
+                "oldText": "\t\"io\"\n\t\"strings\"\n\t\"unicode/utf8\"\n)\n\n",
+                "newText": "\t\"io\"\n\t\"strings\"\n)\n\n"
+              },
+              {
+                "oldText": "\t\t}\n\t\tnames[v.Name] = true\n\t\tlast = v.Base + utf8.RuneCountInString(v.Body)\n\t}\n\tfor _, pos := range d.Tags {\n",
+                "newText": "\t\t}\n\t\tnames[v.Name] = true\n\t\tlast = v.Base + len(v.Body)\n\t}\n\tfor _, pos := range d.Tags {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_indirect_nodes.go",
+            "edits": [
+              {
+                "oldText": "\tvar rows []string\n\tfor _, p := range doc.Tags {\n\t\tj := sort.Search(len(doc.Parts), func(i int) bool { return doc.Parts[i].Base >= p }) - 1\n\t\tif j < 0 {\n\t\t\treturn \"\", fmt.Errorf(\"tag before first file\")\n",
+                "newText": "\tvar rows []string\n\tfor _, p := range doc.Tags {\n\t\tj := sort.Search(len(doc.Parts), func(i int) bool { return doc.Parts[i].Base > p }) - 1\n\t\tif j < 0 {\n\t\t\treturn \"\", fmt.Errorf(\"tag before first file\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated decode_indirect_nodes.go, analyze_indirect_nodes.go.\nParts use byte offsets rather than rune counts; an exact directory boundary now selects the new file.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

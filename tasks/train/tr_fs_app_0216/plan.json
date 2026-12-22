@@ -1,0 +1,125 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_burst_staircase_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_burst_staircase.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_seal.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_burst_staircase.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/burst-staircase.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-burst-staircase.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_burst_staircase.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\tlevel = max(1, level-1)\n",
+                "newText": "\t\t\t\tlevel = max(1, level-1)\n\t\t\t\tstreak = 0\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-burst-staircase.mjs",
+            "edits": [
+              {
+                "oldText": "  let longest=0,run=0,last=null;for(const value of xs){run=value===last?run+1:1;longest=run;last=value}return longest;\n",
+                "newText": "  let longest=0,run=0,last=null;for(const value of xs){run=value===last?run+1:1;longest=Math.max(longest,run);last=value}return longest;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/burst-staircase.mjs && node --check ui/visual-burst-staircase.mjs && node ui/burst-staircase.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed the reading in calibrate_burst_staircase.go.\nvisual-burst-staircase.mjs reports the corrected longest plateau.\nGo vet, race tests and the JS smoke test passed."
+    }
+  ]
+}

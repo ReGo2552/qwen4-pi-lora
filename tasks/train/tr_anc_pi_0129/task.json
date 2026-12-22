@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0129",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "meld-notebook",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "Validate a fourteen-tile teaching hand (suits a,b,c; ranks 1–9). Report every distinct choice for the pair that leaves exactly four melds. A meld is three identical tiles or three consecutive ranks in one suit; use every supplied copy exactly once. Input is a teaching multiset and may contain more than four copies of a kind. Return qualifying pair names in suit/rank order, not decompositions. Preserve duplicate counts and try alternative triplet/run partitions when both apply. The batch API and existing CLI reports in meld_notebook-contract.md must remain compatible."
+}

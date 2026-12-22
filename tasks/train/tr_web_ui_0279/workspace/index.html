@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./emblem-deck.css">
+  <title>Колода общих знаков</title>
+</head>
+<body>
+  <main id="emblem-deck">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / emblem-deck</span>
+        <h1>Колода общих знаков</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В карточной головоломке пара допустима, когда у разных карт ровно один ОБЩИЙ различный значок. Повторы одного значка на карте не влияют. Дай сам значок, если он единственный; иначе invalid. Запрос карты с собой или вне колоды также invalid. Карты нумеруются с нуля.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Карточки через /, значки через пробел</label>
+          <textarea id="one" rows="2" spellcheck="false">a a x/a y/z</textarea>
+          <label for="two">Индексы пар i:j</label>
+          <textarea id="two" rows="2" spellcheck="false">0:1 2:2 0:2</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Compare two cards</h2><div id="feature" data-module="emblem-deck-card-selector.mjs"></div></section>
+    <footer><span>Колода общих знаков</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./emblem-deck-desk.mjs"></script>
+</body>
+</html>

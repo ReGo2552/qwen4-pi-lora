@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' serial_matcher-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serial_matcher.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "failure_ladder.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "chunk_occurrences.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_serial_matcher_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_serial_matcher_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_serial_matcher_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serial_matcher_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "failure_ladder.py",
+            "edits": [
+              {
+                "oldText": "        fail[i]=max(0,k-1)",
+                "newText": "        fail[i]=k"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "chunk_occurrences.py",
+            "edits": [
+              {
+                "oldText": "                matched=0",
+                "newText": "                matched=fail[-1]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "serial_matcher.py",
+            "edits": [
+              {
+                "oldText": "        owner = bisect_right(ends,begin)",
+                "newText": "        owner = bisect_right(ends,final)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_serial_matcher_*.py\" -q && sh review-serial-matcher.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "failure_ladder.py: Таблица неудач сохраняет полную длину собственной границы.\nchunk_occurrences.py: После совпадения указатель оставляет перекрывающийся хвост.\nserial_matcher.py: Совпадение принадлежит чанку, в котором оно завершилось.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

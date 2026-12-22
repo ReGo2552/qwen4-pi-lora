@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "repeat_columns_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "repeat_columns.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "repeat_columns.go",
+            "edits": [
+              {
+                "oldText": "\t}\n\trow := rows[0]\n\t*v = append((*v)[:0], row...)\n\treturn nil\n}\n",
+                "newText": "\t}\n\trow := rows[0]\n\t*v = append(*v, row...)\n\treturn nil\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated repeat_columns.go.\nRepeated CSV-valued flags now accumulate in order rather than replacing earlier selections.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "redirect_receipt_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "redirect_receipt.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "redirect_receipt.go",
+            "edits": [
+              {
+                "oldText": "    return func(_ *http.Request, via []*http.Request) error {\n\t\tif len(via) > n {\n\t\t\treturn fmt.Errorf(\"redirect budget exhausted\")\n\t\t}\n\t\treturn nil\n",
+                "newText": "\treturn func(_ *http.Request, via []*http.Request) error {\n\t\tif len(via) > n {\n\t\t\treturn http.ErrUseLastResponse\n\t\t}\n\t\treturn nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "redirect_receipt.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "redirect_receipt.go",
+            "edits": [
+              {
+                "oldText": "\treturn func(_ *http.Request, via []*http.Request) error {\n\t\tif len(via) > n {\n\t\t\treturn fmt.Errorf(\"redirect budget exhausted\")\n\t\t}\n\t\treturn nil\n",
+                "newText": "\treturn func(_ *http.Request, via []*http.Request) error {\n\t\tif len(via) > n {\n\t\t\treturn http.ErrUseLastResponse\n\t\t}\n\t\treturn nil\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated redirect_receipt.go.\nThe redirect hook now returns the standard sentinel, so the final redirect response remains readable.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "morton_tiles_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "morton_tiles.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "morton_tiles.go",
+            "edits": [
+              {
+                "oldText": "    \t\tfor i := 0; i < d; i++ {\n\t\t\t\tc |= ((x >> i) & 1) << (2 * i)\n\t\t\t\tc |= ((y >> i) & 1) << (2 * i)\n\t\t\t}\n\t\t\tout = append(out, strconv.FormatUint(c, 10))\n",
+                "newText": "\t\t\tfor i := 0; i < d; i++ {\n\t\t\t\tc |= ((x >> i) & 1) << (2 * i)\n\t\t\t\tc |= ((y >> i) & 1) << (2*i + 1)\n\t\t\t}\n\t\t\tout = append(out, strconv.FormatUint(c, 10))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "morton_tiles.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "morton_tiles.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tfor i := 0; i < d; i++ {\n\t\t\t\tc |= ((x >> i) & 1) << (2 * i)\n\t\t\t\tc |= ((y >> i) & 1) << (2 * i)\n\t\t\t}\n\t\t\tout = append(out, strconv.FormatUint(c, 10))\n",
+                "newText": "\t\t\tfor i := 0; i < d; i++ {\n\t\t\t\tc |= ((x >> i) & 1) << (2 * i)\n\t\t\t\tc |= ((y >> i) & 1) << (2*i + 1)\n\t\t\t}\n\t\t\tout = append(out, strconv.FormatUint(c, 10))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: morton_tiles.go.\nУ младших битов x и y теперь разные позиции в адресе тайла.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

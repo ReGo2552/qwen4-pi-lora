@@ -1,0 +1,202 @@
+[
+  {
+    "label": "export_trace-3",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "view"], ["set", ["view", "pane", "view"]], ["append", "catalog"], ["extend", ["pane", "catalog"]], ["hide", "pane"], ["bind", "sheet"]]
+    },
+    "expected": {
+      "names": ["view", "pane", "view", "catalog", "pane", "catalog"],
+      "missing": ["pane", "catalog", "pane", "catalog"]
+    }
+  },
+  {
+    "label": "export_trace-6",
+    "input": {
+      "ops": [["bind", "sheet"], ["bind", "_private"], ["bind", "pane"], ["set", ["pane", "sheet", "pane"]], ["append", "view"], ["extend", ["sheet", "view"]], ["drop_all"], ["bind", "view"]]
+    },
+    "expected": {
+      "names": ["pane", "sheet", "view"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-5",
+    "input": {
+      "ops": [["bind", "catalog"], ["bind", "_private"], ["bind", "sheet"], ["set", ["sheet", "catalog", "sheet"]], ["append", "view"], ["extend", ["catalog", "view"]], ["hide", "catalog"], ["bind", "pane"]]
+    },
+    "expected": {
+      "names": ["sheet", "catalog", "sheet", "view", "catalog", "view"],
+      "missing": ["catalog", "view", "catalog", "view"]
+    }
+  },
+  {
+    "label": "export_trace-14",
+    "input": {
+      "ops": [["bind", "view"], ["bind", "_private"], ["bind", "sheet"], ["set", ["sheet", "view", "sheet"]], ["append", "catalog"], ["extend", ["view", "catalog"]], ["drop_all"], ["bind", "catalog"]]
+    },
+    "expected": {
+      "names": ["catalog", "sheet", "view"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-8",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "view"], ["set", ["view", "pane", "view"]], ["append", "catalog"], ["extend", ["pane", "catalog"]]]
+    },
+    "expected": {
+      "names": ["view", "pane", "view", "catalog", "pane", "catalog"],
+      "missing": ["catalog", "catalog"]
+    }
+  },
+  {
+    "label": "export_trace-22",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "catalog"], ["set", ["catalog", "pane", "catalog"]], ["append", "view"], ["extend", ["pane", "view"]], ["drop_all"], ["bind", "view"]]
+    },
+    "expected": {
+      "names": ["catalog", "pane", "view"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-11",
+    "input": {
+      "ops": [["bind", "view"], ["bind", "_private"], ["bind", "catalog"], ["set", ["catalog", "view", "catalog"]], ["append", "sheet"], ["extend", ["view", "sheet"]], ["hide", "view"], ["bind", "pane"]]
+    },
+    "expected": {
+      "names": ["catalog", "view", "catalog", "sheet", "view", "sheet"],
+      "missing": ["view", "sheet", "view", "sheet"]
+    }
+  },
+  {
+    "label": "export_trace-25",
+    "input": {
+      "ops": [["bind", "view"], ["bind", "_private"], ["bind", "pane"], ["set", ["pane", "view", "pane"]], ["append", "sheet"], ["extend", ["view", "sheet"]], ["drop_all"], ["bind", "sheet"]]
+    },
+    "expected": {
+      "names": ["pane", "sheet", "view"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-13",
+    "input": {
+      "ops": [["bind", "sheet"], ["bind", "_private"], ["bind", "view"], ["set", ["view", "sheet", "view"]], ["append", "catalog"], ["extend", ["sheet", "catalog"]], ["hide", "sheet"], ["bind", "pane"]]
+    },
+    "expected": {
+      "names": ["view", "sheet", "view", "catalog", "sheet", "catalog"],
+      "missing": ["sheet", "catalog", "sheet", "catalog"]
+    }
+  },
+  {
+    "label": "export_trace-29",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "catalog"], ["set", ["catalog", "pane", "catalog"]], ["append", "sheet"], ["extend", ["pane", "sheet"]], ["drop_all"], ["bind", "sheet"]]
+    },
+    "expected": {
+      "names": ["catalog", "pane", "sheet"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-16",
+    "input": {
+      "ops": [["bind", "sheet"], ["bind", "_private"], ["bind", "view"], ["set", ["view", "sheet", "view"]], ["append", "pane"], ["extend", ["sheet", "pane"]]]
+    },
+    "expected": {
+      "names": ["view", "sheet", "view", "pane", "sheet", "pane"],
+      "missing": ["pane", "pane"]
+    }
+  },
+  {
+    "label": "export_trace-39",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "view"], ["set", ["view", "pane", "view"]], ["append", "sheet"], ["extend", ["pane", "sheet"]], ["drop_all"], ["bind", "sheet"]]
+    },
+    "expected": {
+      "names": ["pane", "sheet", "view"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-19",
+    "input": {
+      "ops": [["bind", "catalog"], ["bind", "_private"], ["bind", "view"], ["set", ["view", "catalog", "view"]], ["append", "sheet"], ["extend", ["catalog", "sheet"]], ["hide", "catalog"], ["bind", "pane"]]
+    },
+    "expected": {
+      "names": ["view", "catalog", "view", "sheet", "catalog", "sheet"],
+      "missing": ["catalog", "sheet", "catalog", "sheet"]
+    }
+  },
+  {
+    "label": "export_trace-44",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "sheet"], ["set", ["sheet", "pane", "sheet"]], ["append", "view"], ["extend", ["pane", "view"]], ["drop_all"], ["bind", "view"]]
+    },
+    "expected": {
+      "names": ["pane", "sheet", "view"],
+      "missing": []
+    }
+  },
+  {
+    "label": "export_trace-21",
+    "input": {
+      "ops": [["bind", "sheet"], ["bind", "_private"], ["bind", "catalog"], ["set", ["catalog", "sheet", "catalog"]], ["append", "view"], ["extend", ["sheet", "view"]], ["hide", "sheet"], ["bind", "pane"]]
+    },
+    "expected": {
+      "names": ["catalog", "sheet", "catalog", "view", "sheet", "view"],
+      "missing": ["sheet", "view", "sheet", "view"]
+    }
+  },
+  {
+    "label": "export_trace-26",
+    "input": {
+      "ops": [["bind", "sheet"], ["bind", "_private"], ["bind", "catalog"], ["set", ["catalog", "sheet", "catalog"]], ["append", "pane"], ["extend", ["sheet", "pane"]]]
+    },
+    "expected": {
+      "names": ["catalog", "sheet", "catalog", "pane", "sheet", "pane"],
+      "missing": ["pane", "pane"]
+    }
+  },
+  {
+    "label": "export_trace-30",
+    "input": {
+      "ops": [["bind", "catalog"], ["bind", "_private"], ["bind", "sheet"], ["set", ["sheet", "catalog", "sheet"]], ["append", "pane"], ["extend", ["catalog", "pane"]]]
+    },
+    "expected": {
+      "names": ["sheet", "catalog", "sheet", "pane", "catalog", "pane"],
+      "missing": ["pane", "pane"]
+    }
+  },
+  {
+    "label": "export_trace-32",
+    "input": {
+      "ops": [["bind", "pane"], ["bind", "_private"], ["bind", "catalog"], ["set", ["catalog", "pane", "catalog"]], ["append", "sheet"], ["extend", ["pane", "sheet"]], ["hide", "pane"], ["bind", "view"]]
+    },
+    "expected": {
+      "names": ["catalog", "pane", "catalog", "sheet", "pane", "sheet"],
+      "missing": ["pane", "sheet", "pane", "sheet"]
+    }
+  },
+  {
+    "label": "edge-proof-155-1",
+    "input": {
+      "ops": [["bind", "visible"], ["set", []]]
+    },
+    "expected": {
+      "names": [],
+      "missing": []
+    }
+  },
+  {
+    "label": "edge-proof-155-2",
+    "input": {
+      "ops": [["bind", "b"], ["bind", "_private"], ["set", ["x", "x", "b"]], ["drop_all"]]
+    },
+    "expected": {
+      "names": ["b"],
+      "missing": []
+    }
+  }
+]

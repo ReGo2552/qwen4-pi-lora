@@ -1,0 +1,116 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/book.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workers.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/resolve.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/relation_calmrotor.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/dispatch_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/workbooks_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/resolve.go",
+            "edits": [
+              {
+                "oldText": "\tfor id, e := range b.Links {\n\t\tinc[e.Left] = append(inc[e.Left], id)\n\t\tif e.Right == e.Left {\n\t\t\tinc[e.Right] = append(inc[e.Right], id)\n\t\t}\n",
+                "newText": "\tfor id, e := range b.Links {\n\t\tinc[e.Left] = append(inc[e.Left], id)\n\t\tif e.Right != e.Left {\n\t\t\tinc[e.Right] = append(inc[e.Right], id)\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/relation_calmrotor.go",
+            "edits": [
+              {
+                "oldText": "package calmrotor\n\nfunc match(a, b, k, n int) bool { req := (a << (k % 4)) & 15; return b&req == 0 && pop(b&^req) == n%4 }\n",
+                "newText": "package calmrotor\n\nfunc match(a, b, k, n int) bool {\n\treq := (a << (k % 4)) & 15\n\treturn b&req == req && pop(b&^req) == n%4\n}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed resolve.go, relation_calmrotor.go.\nThe dispatch loop now settles every supported code and honours the directed rule.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0233",
+  "category": "fullstack",
+  "tags": [
+    "rubric-numerals",
+    "local-rewind",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "hard",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Caption numeral proof. An archive caption gives a positive Roman numeral in canonical subtractive form, 1..3999. A second red-ink proof forbids all subtraction; 4 is IIII, 9 is VIIII in every place. Return the number of EXTRA letters needed in the additive proof. The input may be lowercase or include surrounding whitespace. Do not expand an already additive pair such as VI. Remove latest deletes the most recent row for the selected label, not necessarily the last row in the journal. An unknown label changes nothing. The \"Excess\" readout must show the total positive excess above the earliest surviving reading. Keep labels, tickets, the embedded page and endpoint /desk/rubric-numerals. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check. Show the complete red-ink additive proof, not just its length. Subtractive pairs must be expanded at every magnitude; ordinary Roman letters and their order remain unchanged. The ticket selector and the row buttons must select the same inspection card."
+}

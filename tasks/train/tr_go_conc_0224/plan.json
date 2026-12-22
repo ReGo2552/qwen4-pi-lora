@@ -1,0 +1,112 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/codes.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/service-card.md"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/reticlecost_motion.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/query.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/panel_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/examples_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/reticlecost_motion.go",
+            "edits": [
+              {
+                "oldText": "\tcase 2:\n\t\tif true {\n\t\t\treturn State{((x + 1) % 4), ((z + d) % 4), ((z + 1) % 4)}, true\n\t\t}\n\tcase 3:\n",
+                "newText": "\tcase 2:\n\t\tif true {\n\t\t\treturn State{((x + 1) % 4), ((y + d) % 4), ((z + 1) % 4)}, true\n\t\t}\n\tcase 3:\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/query.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor v, row := range g {\n\t\t\tfor op, n := range row {\n\t\t\t\tif n >= 0 && op < cap {\n\t\t\t\t\tm[v] = append(m[v], n)\n\t\t\t\t}\n",
+                "newText": "\t\tfor v, row := range g {\n\t\t\tfor op, n := range row {\n\t\t\t\tif n >= 0 && op <= cap {\n\t\t\t\t\tm[v] = append(m[v], n)\n\t\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./..."
+          }
+        }
+      ]
+    },
+    {
+      "content": "Fixed reticlecost_motion.go, query.go.\nThe motion card and parallel search report now agree with the recorded bench cases.\nPassed: go vet ./... && go test -race -timeout 10s -count=1 ./...."
+    }
+  ]
+}

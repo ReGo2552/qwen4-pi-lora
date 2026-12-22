@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cause_tree_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cause_tree.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cause_tree.go",
+            "edits": [
+              {
+                "oldText": "\nfunc CancelLabel(c context.Context) string {\n\tif e := c.Err(); e != nil {\n\t\treturn e.Error()\n\t}\n",
+                "newText": "\nfunc CancelLabel(c context.Context) string {\n\tif e := context.Cause(c); e != nil {\n\t\treturn e.Error()\n\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: cause_tree.go.\nДиагностика теперь сохраняет первую пользовательскую причину для каждого контекста.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

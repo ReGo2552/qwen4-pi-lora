@@ -1,0 +1,134 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' ordinal_ice-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ordinal_ice.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "scratched_ballots.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "majority_tables.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ordinal_ice_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ordinal_ice_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_ordinal_ice_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ordinal_ice_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "scratched_ballots.py",
+            "edits": [
+              {
+                "oldText": "        for pos,name in ((i,name) for i,name in enumerate(card,1) if name not in gone):",
+                "newText": "        for pos,name in enumerate(active,1):"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "majority_tables.py",
+            "edits": [
+              {
+                "oldText": "        rows.append([name,k,len(majority),sum(ordered)])",
+                "newText": "        rows.append([name,k,len(majority),sum(majority)])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ordinal_ice.py",
+            "edits": [
+              {
+                "oldText": "        metrics = tuple(row)",
+                "newText": "        metrics = tuple(row[1:])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_ordinal_ice_*.py\" -q && sh review-ordinal-ice.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "scratched_ballots.py: Снятые участники не оставляют пустых судейских мест.\nmajority_tables.py: В сумме учитывается только достигнутое большинство.\nordinal_ice.py: Одинаковые судейские показатели делят место, но сохраняют порядок имён.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./table-span-map.css">
+  <title>Table occupancy reader</title>
+</head>
+<body>
+  <main id="table-span-map">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / table-span-map</span>
+        <h1>Table occupancy reader</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Place HTML-style cells in source-row order. Each starts in the first free contiguous block in that row after the previous cell, then occupies its full span in future rows. Rowspan zero extends only through the final supplied source row. Queries are zero-based; return the occupying ID or dash.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Rows of id:rowspan:colspan, slash separates rows</label>
+          <textarea id="one" rows="2" spellcheck="false">A:0:1 B:1:2 / C:1:2 / D:1:1</textarea>
+          <label for="two">Requested row:column</label>
+          <textarea id="two" rows="2" spellcheck="false">0:2 1:0 1:2 2:0 2:1</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Occupancy probe</h2><div id="feature" data-module="table-span-map-span-probe.mjs"></div></section>
+    <footer><span>Table occupancy reader</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./table-span-map-desk.mjs"></script>
+</body>
+</html>

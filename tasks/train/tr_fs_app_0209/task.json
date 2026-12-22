@@ -1,0 +1,15 @@
+{
+  "id": "tr_fs_app_0209",
+  "category": "fullstack",
+  "tags": [
+    "subword-overlap",
+    "seal",
+    "embedded-journal",
+    "live-browser"
+  ],
+  "language": "en",
+  "difficulty": "medium",
+  "max_turns": 15,
+  "timeout_sec": 180,
+  "prompt": "Restore Bigram dice proof. Two lowercase ASCII words separated by / are compared as MULTISETS of adjacent overlapping bigrams. Similarity percent is floor(200*overlap/(number of bigrams in both words)), where overlap uses the smaller multiplicity for each bigram. If neither has a bigram, return 100 only for equal words, otherwise zero. Seal toggles a lock on the selected label only. Captures for a sealed label are ignored until unsealed; other labels continue to work. The \"Middle card\" readout must show the lower median of readings, and zero when empty. Keep labels, tickets, the embedded page and endpoint /desk/subword-overlap. Click a row to inspect the original input; after reload restore the saved rows. Run Go vet and race tests and the client smoke check."
+}

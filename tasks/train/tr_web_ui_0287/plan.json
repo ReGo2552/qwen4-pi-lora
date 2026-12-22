@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const groups=new Set(words(a).filter(k=>k.endsWith(\":off\")).map(k=>k.split(\":\")[0]));return {groups,items:words(b).map(z=>z.split(\":\")).filter(x=>true)};",
+                "newText": "  const groups=new Set(words(a).filter(k=>k.endsWith(\":off\")).map(k=>k.split(\":\")[0]));return {groups,items:words(b).map(z=>z.split(\":\")).filter(x=>x[3]!==\"off\")};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.items.filter(([,g,part])=>!m.groups.has(g)||part===\"later\").map(x=>x[0]).join(\" \")||\"-\";",
+                "newText": "  return m.items.filter(([,g,part])=>!m.groups.has(g)||part===\"first\").map(x=>x[0]).join(\" \")||\"-\";"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-mask-preview.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<div data-switches></div><div data-preview></div>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const switches=part.querySelector('[data-switches]'),preview=part.querySelector('[data-preview]');\n  function render(){const s=work.snapshot(),groups=s.a.trim().split(/\\s+/).filter(Boolean).map(k=>k.split(':')),items=s.b.trim().split(/\\s+/).filter(Boolean).map(k=>k.split(':'));\n   const named=new Map(groups);switches.replaceChildren();preview.replaceChildren();\n   for(const [g,flag] of groups){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=flag==='off';check.dataset.bank=g;\n   check.onchange=()=>work.restore({...s,a:groups.map(([k,v])=>k+':'+(g===k?(check.checked?'off':'on'):v)).join(' ')});label.append(check,g);switches.append(label);}\n   for(const key of new Set(items.map(x=>x[1]))){const f=document.createElement('fieldset'),first=document.createElement('legend'),later=document.createElement('legend');f.disabled=named.get(key)==='off';\n   first.textContent=key+' / 1';later.textContent=key+' / 2';f.append(first,later);\n   for(const [id,g,where,flag] of items){if(g!==key)continue;const control=document.createElement('button');control.type='button';control.textContent=id;control.dataset.control=id;control.disabled=flag==='off';\n   (where==='first'?first:where==='later'?later:f).append(control);}preview.append(f);}}\n  work.subscribe(render);render();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/fieldset-mask-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './fieldset-mask-mask-preview.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check fieldset-mask-inputs.mjs && node --check fieldset-mask-engine.mjs && node --check fieldset-mask-mask-preview.mjs && node --check fieldset-mask-desk.mjs && node fieldset-mask-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил fieldset-mask-mask-preview.mjs для «Пропуск заблокированных полей».\nПроверил обработку полей в fieldset-mask-inputs.mjs и расчёт в fieldset-mask-engine.mjs.\nПроверки node --check и fieldset-mask-smoke.mjs прошли."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "damaged_labels_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "damaged_labels.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "damaged_labels.go",
+            "edits": [
+              {
+                "oldText": "\tfor len(b) > 0 {\n\t\tr, n := utf8.DecodeRune(b)\n\t\tif r == utf8.RuneError {\n\t\t\ttotal++\n\t\t\tif !bad {\n",
+                "newText": "\tfor len(b) > 0 {\n\t\tr, n := utf8.DecodeRune(b)\n\t\tif r == utf8.RuneError && n == 1 {\n\t\t\ttotal++\n\t\t\tif !bad {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: damaged_labels.go.\nИспорченный байт отличается от корректного U+FFFD по ширине DecodeRune.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

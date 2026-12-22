@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./pickup-marks.css">
+  <title>Anacrusis notebook</title>
+</head>
+<body>
+  <main id="pickup-marks">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / pickup-marks</span>
+        <h1>Anacrusis notebook</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>A score starts with a pickup called bar zero, then regular bars numbered from one. Given integral beat offsets, report bar:beat with beats counted from one. Negative positions are outside the score and must read dash. If pickup length is zero, position zero is already bar 1 beat 1. Keep input order.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Pickup length and full bar length</label>
+          <textarea id="one" rows="2" spellcheck="false">2 4</textarea>
+          <label for="two">Beat offsets from start</label>
+          <textarea id="two" rows="2" spellcheck="false">-1 0 1 2 5 6</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Fragment links</h2><div id="feature" data-module="pickup-marks-bookmark.mjs"><nav data-marks aria-label="Reference links"></nav></div></section>
+    <footer><span>Anacrusis notebook</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./pickup-marks-desk.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0158",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "medium",
+  "tags": [
+    "existing-project",
+    "stage-mode-index",
+    "jq",
+    "local-stream"
+  ],
+  "timeout_sec": 90,
+  "max_turns": 15,
+  "prompt": "The viewer consumes a supplied local git ls-files --stage -z listing; it never opens or changes a repository. Each record is mode SP object SP stage TAB path NUL, and literal tabs may occur in path. For each distinct path sort by name and select stage 0 if present, otherwise precisely the requested base=1, ours=2 or theirs=3; unavailable means null. Return path, sorted numeric stages, and either null or [object,kind] where 100644=file, 100755=exec, 120000=link, 160000=gitlink. Do not silently substitute the last row. Keep the public CLI in using-stage-mode-index.md."
+}

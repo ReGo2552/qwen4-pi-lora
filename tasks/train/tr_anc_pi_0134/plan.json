@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' diorama_painter-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "diorama_painter.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "cardboard_planes.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "paint_order.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_diorama_painter_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_diorama_painter_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_diorama_painter_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "diorama_painter_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "cardboard_planes.py",
+            "edits": [
+              {
+                "oldText": "        value = eye[0]",
+                "newText": "        value = eye[0 if axis==\"x\" else 1]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "paint_order.py",
+            "edits": [
+              {
+                "oldText": "            agenda.extend([far,near])",
+                "newText": "            agenda.extend([near,far])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_diorama_painter_*.py\" -q && sh review-diorama-painter.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "cardboard_planes.py: У каждого разреза учтена его собственная ось.\npaint_order.py: Порядок обхода стека теперь совпадает с порядком от дальнего к ближнему.\nМодульные тесты и прогон примера через CLI прошли."
+    }
+  ]
+}

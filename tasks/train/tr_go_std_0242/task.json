@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0242",
+  "category": "go",
+  "tags": [
+    "epub_fallbacks",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Исправь виртуальный просмотр spine EPUB. JSON Manifest содержит {ID,Type,Href,Fallback}, Spine — последовательность {ID,Linear} (пусто или yes включается; no исключается), Supported — MIME-типы. Для каждой линейной записи следуй fallback до первого поддерживаемого ресурса. Проверяй циклы в рамках одной цепочки, но разрешай разным элементам spine прийти к одному fallback. Порядок и повторы воспроизведения важны. Возвращай Href через LF. Неизвестный ID, дубликат manifest или неразрешимая цепочка — ошибка. Файлы не открывай."
+}

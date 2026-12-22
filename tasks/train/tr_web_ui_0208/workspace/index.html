@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./scroll-snap.css">
+  <title>Snapport alignment</title>
+</head>
+<body>
+  <main id="scroll-snap">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / scroll-snap</span>
+        <h1>Snapport alignment</h1>
+      </div>
+      <a class="skip" href="#answer">Result</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Computation</summary>
+        <p>Repair the scroll-snap alignment preview, not smooth scrolling. For each card compute the scroll offset that aligns start, centre or end with the viewport after removing both scroll-padding insets. Clamp the offset to the actual scrollable range. Card positions are content coordinates. Show one decimal per offset.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Working copy</h2>
+        <form id="parameters">
+          <label for="one">Viewport startInset endInset contentLength</label>
+          <textarea id="one" rows="2" spellcheck="false">100 10 20 400</textarea>
+          <label for="two">Card start:length:align</label>
+          <textarea id="two" rows="2" spellcheck="false">90:30:center 290:20:end 398:4:start</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Evaluate</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Specimens" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Fragment links</h2><div id="feature" data-module="scroll-snap-bookmark.mjs"><nav data-marks aria-label="Reference links"></nav></div></section>
+    <footer><span>Snapport alignment</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./scroll-snap-desk.mjs"></script>
+</body>
+</html>

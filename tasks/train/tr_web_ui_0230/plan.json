@@ -1,0 +1,167 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole-desk.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole.css"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole-plot.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/stepping-hole-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stepping-hole-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const board=a.split(\"/\").map(s=>[...s]);const actions=words(b).map(s=>{const [dir,r,c]=s.split(\":\");return {dir,r:Number(c),c:Number(c)};});return {board,actions};",
+                "newText": "  const board=a.split(\"/\").map(s=>[...s]);const actions=words(b).map(s=>{const [dir,r,c]=s.split(\":\");return {dir,r:Number(r),c:Number(c)};});return {board,actions};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node stepping-hole-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stepping-hole-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  const g=m.board;for(const {dir,r,c} of m.actions){const color=g[r]?.[c];if(!color||color===\".\")continue;const todo=[[r,c]],seen=new Set([r+\",\"+c]);for(let k=0;k<todo.length;k++){const [y,x]=todo[k];for(const [dy,dx] of [[0,1],[1,0],[0,-1],[-1,0]]){const ny=y+dy,nx=x+dx,key=ny+\",\"+nx;if(g[ny]?.[nx]===color&&!seen.has(key)){seen.add(key);todo.push([ny,nx]);}}}const ys=todo.map(t=>t[0]),xs=todo.map(t=>t[1]),w=Math.min(...xs)+Math.max(...xs),h=Math.min(...ys)+Math.max(...ys);const targets=todo.map(([y,x])=>dir===\"H\"?[y,w-x]:[h-y,x]);if(false)continue;for(const [y,x] of todo)g[y][x]=\".\";for(const [y,x] of targets)g[y][x]=color;}return g.map(t=>t.join(\"\")).join(\"/\");",
+                "newText": "  const g=m.board;for(const {dir,r,c} of m.actions){const color=g[r]?.[c];if(!color||color===\".\")continue;const todo=[[r,c]],seen=new Set([r+\",\"+c]);for(let k=0;k<todo.length;k++){const [y,x]=todo[k];for(const [dy,dx] of [[0,1],[1,0],[0,-1],[-1,0]]){const ny=y+dy,nx=x+dx,key=ny+\",\"+nx;if(g[ny]?.[nx]===color&&!seen.has(key)){seen.add(key);todo.push([ny,nx]);}}}const ys=todo.map(t=>t[0]),xs=todo.map(t=>t[1]),w=Math.min(...xs)+Math.max(...xs),h=Math.min(...ys)+Math.max(...ys);const targets=todo.map(([y,x])=>dir===\"H\"?[y,w-x]:[h-y,x]);if(targets.some(([y,x])=>g[y][x]!==\".\"&&!seen.has(y+\",\"+x)))continue;for(const [y,x] of todo)g[y][x]=\".\";for(const [y,x] of targets)g[y][x]=color;}return g.map(t=>t.join(\"\")).join(\"/\");"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stepping-hole-plot.mjs",
+            "edits": [
+              {
+                "oldText": "  const out=[];answer.split(\"/\").forEach((s,y)=>[...s].forEach((v,x)=>{if(v!==\".\")out.push([y,x,v]);}));return out;",
+                "newText": "  const out=[];answer.split(\"/\").forEach((s,y)=>[...s].forEach((v,x)=>{if(v!==\".\")out.push([x,y,v]);}));return out;"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/stepping-hole-navigator.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<div data-keys role=\\\"listbox\\\" aria-label=\\\"Specimen picker\\\"></div>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const keys=part.querySelector('[data-keys]');\n  const buttons=work.samples.map((s,i)=>{\n    const button=document.createElement('button');\n    button.type='button';\n    button.setAttribute('role','option');\n    button.dataset.position=String(i);\n    button.textContent=s.label;\n    button.addEventListener('click',()=>commit(i));\n    keys.append(button);\n    return button;\n  });\n  let focus=0;\n  function select(i){\n    focus=i;\n    buttons.forEach((b,k)=>{b.tabIndex=k===i?0:-1;b.setAttribute('aria-selected',String(k===i));});\n  }\n  function commit(i){select(i);work.restore(work.samples[i]);}\n  keys.addEventListener('keydown',e=>{\n    let next=focus;\n    if(e.key==='ArrowDown')next=(focus+1)%buttons.length;\n    else if(e.key==='ArrowUp')next=(focus+buttons.length-1)%buttons.length;\n    else if(e.key==='Enter'){e.preventDefault();commit(focus);return;}\n    else return;\n    e.preventDefault();select(next);buttons[next].focus();\n  });\n  select(0);\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/stepping-hole-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './stepping-hole-navigator.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check stepping-hole-inputs.mjs && node --check stepping-hole-engine.mjs && node --check stepping-hole-plot.mjs && node --check stepping-hole-navigator.mjs && node --check stepping-hole-desk.mjs && node stepping-hole-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил stepping-hole-navigator.mjs для «Зеркальная наклейка».\nПроверил обработку полей в stepping-hole-inputs.mjs и расчёт в stepping-hole-engine.mjs.\nПроверки node --check и stepping-hole-smoke.mjs прошли."
+    }
+  ]
+}

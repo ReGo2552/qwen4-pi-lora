@@ -1,0 +1,203 @@
+[
+  {
+    "label": "domino-proofline-opening",
+    "input": {
+      "start": "D",
+      "tiles": [["a", "D", "C"], ["b", "D", "A"], ["c", "A", "A"], ["d", "A", "C"]]
+    },
+    "expected": [
+      ["a", "D", "C"],
+      ["d", "C", "A"],
+      ["c", "A", "A"],
+      ["b", "A", "D"]
+    ]
+  },
+  {
+    "label": "domino-proofline-duet",
+    "input": {
+      "start": "B",
+      "tiles": [["a", "A", "C"], ["b", "A", "D"], ["c", "D", "A"], ["d", "C", "C"], ["e", "B", "A"]]
+    },
+    "expected": [
+      ["e", "B", "A"],
+      ["b", "A", "D"],
+      ["c", "D", "A"],
+      ["a", "A", "C"],
+      ["d", "C", "C"]
+    ]
+  },
+  {
+    "label": "domino-proofline-third-pass",
+    "input": {
+      "start": "A",
+      "tiles": [["a", "A", "A"], ["b", "C", "D"], ["c", "D", "B"], ["d", "B", "A"], ["e", "C", "C"]]
+    },
+    "expected": [
+      ["a", "A", "A"],
+      ["d", "A", "B"],
+      ["c", "B", "D"],
+      ["b", "D", "C"],
+      ["e", "C", "C"]
+    ]
+  },
+  {
+    "label": "domino-proofline-revised",
+    "input": {
+      "start": "B",
+      "tiles": [["a", "B", "B"], ["b", "D", "D"], ["c", "D", "C"], ["d", "D", "B"], ["e", "D", "C"], ["q", "Z", "Z"]]
+    },
+    "expected": null
+  },
+  {
+    "label": "domino-proofline-page-five",
+    "input": {
+      "start": "A",
+      "tiles": [["a", "B", "A"], ["b", "D", "B"], ["c", "B", "D"], ["d", "A", "C"], ["e", "C", "C"], ["f", "A", "C"]]
+    },
+    "expected": [
+      ["d", "A", "C"],
+      ["e", "C", "C"],
+      ["f", "C", "A"],
+      ["a", "A", "B"],
+      ["b", "B", "D"],
+      ["c", "D", "B"]
+    ]
+  },
+  {
+    "label": "domino-proofline-margin",
+    "input": {
+      "start": "C",
+      "tiles": [["a", "C", "D"], ["b", "C", "B"], ["c", "D", "C"], ["d", "B", "C"], ["e", "D", "D"]]
+    },
+    "expected": [
+      ["a", "C", "D"],
+      ["e", "D", "D"],
+      ["c", "D", "C"],
+      ["b", "C", "B"],
+      ["d", "B", "C"]
+    ]
+  },
+  {
+    "label": "domino-proofline-second-proof",
+    "input": {
+      "start": "A",
+      "tiles": [["a", "A", "A"], ["b", "D", "A"], ["c", "A", "C"], ["d", "A", "C"], ["e", "A", "C"], ["f", "D", "C"]]
+    },
+    "expected": [
+      ["a", "A", "A"],
+      ["b", "A", "D"],
+      ["f", "D", "C"],
+      ["c", "C", "A"],
+      ["d", "A", "C"],
+      ["e", "C", "A"]
+    ]
+  },
+  {
+    "label": "domino-proofline-countercase",
+    "input": {
+      "start": "A",
+      "tiles": [["a", "C", "D"], ["b", "C", "D"], ["c", "C", "D"], ["d", "B", "C"], ["e", "A", "C"], ["f", "D", "C"], ["q", "Z", "Z"]]
+    },
+    "expected": null
+  },
+  {
+    "label": "domino-proofline-return",
+    "input": {
+      "start": "C",
+      "tiles": [["a", "C", "D"], ["b", "C", "D"], ["c", "D", "C"], ["d", "D", "D"], ["e", "C", "C"]]
+    },
+    "expected": [
+      ["a", "C", "D"],
+      ["b", "D", "C"],
+      ["e", "C", "C"],
+      ["c", "C", "D"],
+      ["d", "D", "D"]
+    ]
+  },
+  {
+    "label": "domino-proofline-corner",
+    "input": {
+      "start": "B",
+      "tiles": [["a", "A", "C"], ["b", "C", "A"], ["c", "D", "A"], ["d", "A", "A"], ["e", "D", "D"], ["f", "B", "D"]]
+    },
+    "expected": [
+      ["f", "B", "D"],
+      ["e", "D", "D"],
+      ["c", "D", "A"],
+      ["a", "A", "C"],
+      ["b", "C", "A"],
+      ["d", "A", "A"]
+    ]
+  },
+  {
+    "label": "domino-proofline-archive",
+    "input": {
+      "start": "B",
+      "tiles": [["a", "A", "A"], ["b", "A", "B"], ["c", "A", "B"], ["d", "B", "B"]]
+    },
+    "expected": [
+      ["b", "B", "A"],
+      ["a", "A", "A"],
+      ["c", "A", "B"],
+      ["d", "B", "B"]
+    ]
+  },
+  {
+    "label": "domino-proofline-transposed",
+    "input": {
+      "start": "D",
+      "tiles": [["a", "A", "A"], ["b", "C", "D"], ["c", "C", "A"], ["d", "C", "C"], ["q", "Z", "Z"]]
+    },
+    "expected": null
+  },
+  {
+    "label": "domino-proofline-wide",
+    "input": {
+      "start": "C",
+      "tiles": [["a", "A", "D"], ["b", "A", "D"], ["c", "D", "C"], ["d", "C", "A"], ["e", "A", "C"]]
+    },
+    "expected": [
+      ["c", "C", "D"],
+      ["a", "D", "A"],
+      ["d", "A", "C"],
+      ["e", "C", "A"],
+      ["b", "A", "D"]
+    ]
+  },
+  {
+    "label": "domino-proofline-insert",
+    "input": {
+      "start": "D",
+      "tiles": [["a", "A", "C"], ["b", "D", "D"], ["c", "A", "A"], ["d", "D", "D"], ["e", "D", "A"], ["f", "C", "D"]]
+    },
+    "expected": [
+      ["b", "D", "D"],
+      ["d", "D", "D"],
+      ["e", "D", "A"],
+      ["c", "A", "A"],
+      ["a", "A", "C"],
+      ["f", "C", "D"]
+    ]
+  },
+  {
+    "label": "domino-proofline-narrow",
+    "input": {
+      "start": "B",
+      "tiles": [["a", "B", "C"], ["b", "B", "B"], ["c", "A", "B"], ["d", "C", "B"]]
+    },
+    "expected": [
+      ["a", "B", "C"],
+      ["d", "C", "B"],
+      ["b", "B", "B"],
+      ["c", "B", "A"]
+    ]
+  },
+  {
+    "label": "domino-proofline-followup",
+    "input": {
+      "start": "A",
+      "tiles": [["a", "D", "A"], ["b", "D", "D"], ["c", "C", "A"], ["d", "C", "D"], ["e", "A", "D"], ["q", "Z", "Z"]]
+    },
+    "expected": null
+  }
+]

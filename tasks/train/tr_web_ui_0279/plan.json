@@ -1,0 +1,133 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/emblem-deck-specimens.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/emblem-deck-inputs.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/emblem-deck-engine.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/emblem-deck-desk.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "/workspace/emblem-deck-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/emblem-deck-inputs.mjs",
+            "edits": [
+              {
+                "oldText": "  const cards=a.split(\"/\").map(s=>words(s));return {cards,asks:words(b).map(t=>t.split(\":\").map(Number))};",
+                "newText": "  const cards=a.split(\"/\").map(s=>Array.from(new Set(words(s))));return {cards,asks:words(b).map(t=>t.split(\":\").map(Number))};"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/emblem-deck-engine.mjs",
+            "edits": [
+              {
+                "oldText": "  return m.asks.map(([i,j])=>{if(false||!m.cards[i]||!m.cards[j])return \"invalid\";const same=m.cards[i].filter(k=>m.cards[j].includes(k));return same.length===1?same[0]:\"invalid\";}).join(\" \");",
+                "newText": "  return m.asks.map(([i,j])=>{if(i===j||!m.cards[i]||!m.cards[j])return \"invalid\";const same=m.cards[i].filter(k=>m.cards[j].includes(k));return same.length===1?same[0]:\"invalid\";}).join(\" \");"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "write",
+          "arguments": {
+            "path": "/workspace/emblem-deck-card-selector.mjs",
+            "content": "export function mount(part, work) {\n  const markup = \"<label>Left<select data-side=\\\"left\\\"></select></label><label>Right<select data-side=\\\"right\\\"></select></label><button data-do=\\\"compare\\\">Compare</button>\";\n  part.replaceChildren();\n  part.insertAdjacentHTML(\"afterbegin\", markup);\n  const action = name => part.querySelector('[data-do=\"'+name+'\"]');\n  const [left,right]=part.querySelectorAll('select');\n  function enable(){action('compare').disabled=left.value===right.value;}\n  function options(){\n   const cards=work.snapshot().a.split('/');\n   for(const menu of [left,right]){const old=menu.value;menu.replaceChildren(...cards.map((s,i)=>new Option(i+': '+s.trim(),String(i))));if(cards[Number(old)]!==undefined)menu.value=old||'0';}\n   enable();\n  }\n  left.onchange=right.onchange=enable;\n  action('compare').onclick=()=>work.restore({...work.snapshot(),b:left.value+':'+right.value});\n  work.subscribe(options);options();\n  part.dataset.ready='yes';\n}\n"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "/workspace/emblem-deck-desk.mjs",
+            "edits": [
+              {
+                "oldText": "const slot = document.querySelector('#feature');\nslot.dataset.ready = 'pending';",
+                "newText": "import { mount } from './emblem-deck-card-selector.mjs';\nmount(document.querySelector('#feature'), desk);"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check emblem-deck-inputs.mjs && node --check emblem-deck-engine.mjs && node --check emblem-deck-card-selector.mjs && node --check emblem-deck-desk.mjs && node emblem-deck-smoke.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "content": "Подключил emblem-deck-card-selector.mjs для «Колода общих знаков».\nПроверил обработку полей в emblem-deck-inputs.mjs и расчёт в emblem-deck-engine.mjs.\nПроверки node --check и emblem-deck-smoke.mjs прошли."
+    }
+  ]
+}

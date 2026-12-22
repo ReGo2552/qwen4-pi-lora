@@ -1,0 +1,233 @@
+[
+  {
+    "label": "pattern_loop_tape-4",
+    "input": {
+      "rows": [{"cue": "B3", "effect": null}, {"cue": "B6", "effect": "E60"}, {"cue": "B6", "effect": "E63"}, {"cue": "B2", "effect": null}, {"cue": "B4", "effect": null}],
+      "budget": 17
+    },
+    "expected": {
+      "trace": [[0, "B3"], [1, "B6"], [2, "B6"], [1, "B6"], [2, "B6"], [1, "B6"], [2, "B6"], [1, "B6"], [2, "B6"], [3, "B2"], [4, "B4"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-11",
+    "input": {
+      "rows": [{"cue": "B5", "effect": null}, {"cue": "B1", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B7", "effect": "E61"}, {"cue": "B1", "effect": null}, {"cue": "B1", "effect": null}],
+      "budget": 26
+    },
+    "expected": {
+      "trace": [[0, "B5"], [1, "B1"], [2, "B3"], [3, "B7"], [0, "B5"], [1, "B1"], [2, "B3"], [3, "B7"], [4, "B1"], [5, "B1"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-6",
+    "input": {
+      "rows": [{"cue": "B4", "effect": null}, {"cue": "B6", "effect": "E60"}, {"cue": "B6", "effect": null}, {"cue": "B6", "effect": "E62"}, {"cue": "B7", "effect": null}, {"cue": "B1", "effect": "E64"}],
+      "budget": 7
+    },
+    "expected": {
+      "trace": [[0, "B4"], [1, "B6"], [2, "B6"], [3, "B6"], [1, "B6"], [2, "B6"], [3, "B6"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-5",
+    "input": {
+      "rows": [{"cue": "B6", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B1", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B7", "effect": "E61"}, {"cue": "B6", "effect": null}, {"cue": "B7", "effect": null}],
+      "budget": 12
+    },
+    "expected": {
+      "trace": [[0, "B6"], [1, "B5"], [2, "B5"], [3, "B1"], [4, "B6"], [5, "B7"], [0, "B6"], [1, "B5"], [2, "B5"], [3, "B1"], [4, "B6"], [5, "B7"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-9",
+    "input": {
+      "rows": [{"cue": "B3", "effect": null}, {"cue": "B6", "effect": "E60"}, {"cue": "B6", "effect": "E62"}, {"cue": "B3", "effect": null}, {"cue": "B5", "effect": null}],
+      "budget": 14
+    },
+    "expected": {
+      "trace": [[0, "B3"], [1, "B6"], [2, "B6"], [1, "B6"], [2, "B6"], [1, "B6"], [2, "B6"], [3, "B3"], [4, "B5"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-17",
+    "input": {
+      "rows": [{"cue": "B5", "effect": null}, {"cue": "B7", "effect": null}, {"cue": "B7", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B4", "effect": "E61"}, {"cue": "B6", "effect": null}, {"cue": "B7", "effect": null}],
+      "budget": 18
+    },
+    "expected": {
+      "trace": [[0, "B5"], [1, "B7"], [2, "B7"], [3, "B6"], [4, "B5"], [5, "B5"], [6, "B4"], [0, "B5"], [1, "B7"], [2, "B7"], [3, "B6"], [4, "B5"], [5, "B5"], [6, "B4"], [7, "B6"], [8, "B7"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-13",
+    "input": {
+      "rows": [{"cue": "B1", "effect": null}, {"cue": "B1", "effect": "E60"}, {"cue": "B2", "effect": null}, {"cue": "B2", "effect": null}, {"cue": "B6", "effect": "E63"}, {"cue": "B2", "effect": null}, {"cue": "B2", "effect": null}],
+      "budget": 16
+    },
+    "expected": {
+      "trace": [[0, "B1"], [1, "B1"], [2, "B2"], [3, "B2"], [4, "B6"], [1, "B1"], [2, "B2"], [3, "B2"], [4, "B6"], [1, "B1"], [2, "B2"], [3, "B2"], [4, "B6"], [1, "B1"], [2, "B2"], [3, "B2"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-23",
+    "input": {
+      "rows": [{"cue": "B2", "effect": null}, {"cue": "B7", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B4", "effect": null}, {"cue": "B5", "effect": "E61"}, {"cue": "B2", "effect": null}, {"cue": "B3", "effect": null}],
+      "budget": 10
+    },
+    "expected": {
+      "trace": [[0, "B2"], [1, "B7"], [2, "B6"], [3, "B4"], [4, "B5"], [0, "B2"], [1, "B7"], [2, "B6"], [3, "B4"], [4, "B5"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-16",
+    "input": {
+      "rows": [{"cue": "B5", "effect": null}, {"cue": "B4", "effect": "E60"}, {"cue": "B1", "effect": null}, {"cue": "B1", "effect": "E63"}, {"cue": "B6", "effect": null}, {"cue": "B7", "effect": null}],
+      "budget": 23
+    },
+    "expected": {
+      "trace": [[0, "B5"], [1, "B4"], [2, "B1"], [3, "B1"], [1, "B4"], [2, "B1"], [3, "B1"], [1, "B4"], [2, "B1"], [3, "B1"], [1, "B4"], [2, "B1"], [3, "B1"], [4, "B6"], [5, "B7"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-26",
+    "input": {
+      "rows": [{"cue": "B6", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B7", "effect": "E61"}, {"cue": "B1", "effect": null}, {"cue": "B6", "effect": "E64"}],
+      "budget": 17
+    },
+    "expected": {
+      "trace": [[0, "B6"], [1, "B3"], [2, "B3"], [3, "B7"], [0, "B6"], [1, "B3"], [2, "B3"], [3, "B7"], [4, "B1"], [5, "B6"], [0, "B6"], [1, "B3"], [2, "B3"], [3, "B7"], [0, "B6"], [1, "B3"], [2, "B3"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-19",
+    "input": {
+      "rows": [{"cue": "B1", "effect": null}, {"cue": "B3", "effect": "E60"}, {"cue": "B7", "effect": "E63"}, {"cue": "B6", "effect": null}, {"cue": "B4", "effect": null}],
+      "budget": 8
+    },
+    "expected": {
+      "trace": [[0, "B1"], [1, "B3"], [2, "B7"], [1, "B3"], [2, "B7"], [1, "B3"], [2, "B7"], [1, "B3"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-37",
+    "input": {
+      "rows": [{"cue": "B7", "effect": null}, {"cue": "B1", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B5", "effect": "E60"}, {"cue": "B3", "effect": null}, {"cue": "B5", "effect": "E63"}, {"cue": "B1", "effect": null}, {"cue": "B2", "effect": null}],
+      "budget": 6
+    },
+    "expected": {
+      "trace": [[0, "B7"], [1, "B1"], [2, "B3"], [3, "B6"], [4, "B5"], [5, "B3"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-25",
+    "input": {
+      "rows": [{"cue": "B6", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B4", "effect": "E60"}, {"cue": "B5", "effect": null}, {"cue": "B7", "effect": null}, {"cue": "B5", "effect": "E63"}, {"cue": "B5", "effect": null}, {"cue": "B3", "effect": null}],
+      "budget": 22
+    },
+    "expected": {
+      "trace": [[0, "B6"], [1, "B5"], [2, "B4"], [3, "B5"], [4, "B7"], [5, "B5"], [2, "B4"], [3, "B5"], [4, "B7"], [5, "B5"], [2, "B4"], [3, "B5"], [4, "B7"], [5, "B5"], [2, "B4"], [3, "B5"], [4, "B7"], [5, "B5"], [6, "B5"], [7, "B3"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-35",
+    "input": {
+      "rows": [{"cue": "B7", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B2", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B3", "effect": "E61"}, {"cue": "B3", "effect": null}, {"cue": "B6", "effect": null}],
+      "budget": 16
+    },
+    "expected": {
+      "trace": [[0, "B7"], [1, "B6"], [2, "B2"], [3, "B3"], [4, "B6"], [5, "B3"], [0, "B7"], [1, "B6"], [2, "B2"], [3, "B3"], [4, "B6"], [5, "B3"], [6, "B3"], [7, "B6"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-24",
+    "input": {
+      "rows": [{"cue": "B3", "effect": null}, {"cue": "B5", "effect": "E60"}, {"cue": "B2", "effect": "E62"}, {"cue": "B6", "effect": null}, {"cue": "B6", "effect": null}],
+      "budget": 5
+    },
+    "expected": {
+      "trace": [[0, "B3"], [1, "B5"], [2, "B2"], [1, "B5"], [2, "B2"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-50",
+    "input": {
+      "rows": [{"cue": "B3", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B1", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B4", "effect": "E61"}, {"cue": "B4", "effect": null}, {"cue": "B3", "effect": "E64"}],
+      "budget": 7
+    },
+    "expected": {
+      "trace": [[0, "B3"], [1, "B3"], [2, "B1"], [3, "B3"], [4, "B3"], [5, "B4"], [0, "B3"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-31",
+    "input": {
+      "rows": [{"cue": "B2", "effect": null}, {"cue": "B3", "effect": "E60"}, {"cue": "B3", "effect": null}, {"cue": "B5", "effect": "E63"}, {"cue": "B1", "effect": null}, {"cue": "B2", "effect": null}],
+      "budget": 14
+    },
+    "expected": {
+      "trace": [[0, "B2"], [1, "B3"], [2, "B3"], [3, "B5"], [1, "B3"], [2, "B3"], [3, "B5"], [1, "B3"], [2, "B3"], [3, "B5"], [1, "B3"], [2, "B3"], [3, "B5"], [4, "B1"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-44",
+    "input": {
+      "rows": [{"cue": "B7", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B3", "effect": "E61"}, {"cue": "B1", "effect": null}, {"cue": "B5", "effect": null}],
+      "budget": 15
+    },
+    "expected": {
+      "trace": [[0, "B7"], [1, "B5"], [2, "B3"], [0, "B7"], [1, "B5"], [2, "B3"], [3, "B1"], [4, "B5"]],
+      "complete": true
+    }
+  },
+  {
+    "label": "pattern_loop_tape-28",
+    "input": {
+      "rows": [{"cue": "B1", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B7", "effect": "E60"}, {"cue": "B2", "effect": null}, {"cue": "B4", "effect": "E63"}, {"cue": "B6", "effect": null}, {"cue": "B4", "effect": null}],
+      "budget": 7
+    },
+    "expected": {
+      "trace": [[0, "B1"], [1, "B5"], [2, "B7"], [3, "B2"], [4, "B4"], [2, "B7"], [3, "B2"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "pattern_loop_tape-62",
+    "input": {
+      "rows": [{"cue": "B5", "effect": null}, {"cue": "B7", "effect": null}, {"cue": "B6", "effect": null}, {"cue": "B1", "effect": null}, {"cue": "B3", "effect": null}, {"cue": "B5", "effect": null}, {"cue": "B3", "effect": "E61"}, {"cue": "B5", "effect": null}, {"cue": "B3", "effect": "E64"}],
+      "budget": 13
+    },
+    "expected": {
+      "trace": [[0, "B5"], [1, "B7"], [2, "B6"], [3, "B1"], [4, "B3"], [5, "B5"], [6, "B3"], [0, "B5"], [1, "B7"], [2, "B6"], [3, "B1"], [4, "B3"], [5, "B5"]],
+      "complete": false
+    }
+  },
+  {
+    "label": "edge-proof-162-1",
+    "input": {
+      "rows": [{"cue": "P", "effect": null}, {"cue": "L", "effect": "E60"}, {"cue": "R", "effect": "E61"}, {"cue": "Z", "effect": null}],
+      "budget": 6
+    },
+    "expected": {
+      "trace": [[0, "P"], [1, "L"], [2, "R"], [1, "L"], [2, "R"], [3, "Z"]],
+      "complete": true
+    }
+  }
+]

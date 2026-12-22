@@ -1,0 +1,14 @@
+{
+  "id": "tr_go_std_0219",
+  "category": "go",
+  "tags": [
+    "outer_sections",
+    "stdlib",
+    "edit_existing"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Почини схему диагностики вложенных io.SectionReader. Вход — текстовые байты первой строки и числа outerOffset outerLength innerOffset innerLength. Все секции обязаны полностью входить в родительскую. Определи абсолютное смещение внутренней секции относительно исходного ReaderAt, сложив значения из Outer для всех уровней, и верни offset:hex доступного содержания. Позиция Seek внутри секции при этом не меняет абсолютного её начала."
+}

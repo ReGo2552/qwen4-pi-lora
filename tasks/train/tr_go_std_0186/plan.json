@@ -1,0 +1,123 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ninja_edges_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_ninja_edges_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "manifest_scan_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_ninja_edges.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_ninja_edges.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_ninja_edges.go",
+            "edits": [
+              {
+                "oldText": "\t\t\t\t\ti++\n\t\t\t\t}\n\t\t\t\tflush()\n\t\t\t\tcontinue\n\t\t\t}\n",
+                "newText": "\t\t\t\t\ti++\n\t\t\t\t}\n\t\t\t\tcontinue\n\t\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_ninja_edges.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tif !seen[v] {\n\t\t\t\tg[k] = append(g[k], v)\n\t\t\t\tseen[v] = false\n\t\t\t}\n\t\t}\n",
+                "newText": "\t\t\tif !seen[v] {\n\t\t\t\tg[k] = append(g[k], v)\n\t\t\t\tseen[v] = true\n\t\t\t}\n\t\t}\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_ninja_edges.go, analyze_ninja_edges.go.\nПродолжения строк и приоритет ролей входного файла приведены к контракту компактного просмотрщика.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

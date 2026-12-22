@@ -1,0 +1,113 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' dispatch_linearizer-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dispatch_linearizer.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "class_precedence.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "first_handler.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dispatch_linearizer_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_dispatch_linearizer_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "dispatch_linearizer_examples.json",
+            "limit": 75
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "class_precedence.py",
+            "edits": [
+              {
+                "oldText": "            head=next((v[0] for v in lists if v and not any(v[0] in tail[2:] for tail in lists)),None)",
+                "newText": "            head=next((v[0] for v in lists if v and not any(v[0] in tail[1:] for tail in lists)),None)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "first_handler.py",
+            "edits": [
+              {
+                "oldText": "        handler=next((handlers[k] for k in reversed(names) if k in handlers),None)",
+                "newText": "        handler=next((handlers[k] for k in names if k in handlers),None)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_dispatch_linearizer_*.py\" -q && sh review-dispatch-linearizer.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "class_precedence.py: The merge checks all tails before choosing a precedence head.\nfirst_handler.py: Dispatch uses the first registered handler in the computed order.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

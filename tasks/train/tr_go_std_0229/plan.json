@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "numeric_typmod_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "numeric_typmod.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "numeric_typmod.go",
+            "edits": [
+              {
+                "oldText": "\t\tscale := bits\n\t\tif bits&0x400 != 0 {\n\t\t\tscale -= 0x400\n\t\t}\n\t\tif scale < -1000 || scale > 1000 {\n",
+                "newText": "\t\tscale := bits\n\t\tif bits&0x400 != 0 {\n\t\t\tscale -= 0x800\n\t\t}\n\t\tif scale < -1000 || scale > 1000 {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Updated numeric_typmod.go.\nNegative scales now sign-extend from bit 10 instead of being interpreted as unsigned values.\nChecks: go vet and go test -race (-timeout 10s) passed."
+    }
+  ]
+}

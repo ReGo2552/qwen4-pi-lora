@@ -1,0 +1,118 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 && sed -n '1,160p' relief_peaks-contract.md",
+            "timeout": 35
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "relief_peaks.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "height_plateaus.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "summit_prominence.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_relief_peaks_cases.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_relief_peaks_io.py"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "test_relief_peaks_laws.py"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "relief_peaks_examples.json"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "height_plateaus.py",
+            "edits": [
+              {
+                "oldText": "        if not all(v>level for v in adj):",
+                "newText": "        if not any(v>level for v in adj):"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "summit_prominence.py",
+            "edits": [
+              {
+                "oldText": "                    limit=h[n[0]][n[1]]",
+                "newText": "                    limit=min(-neg,h[n[0]][n[1]])"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "python3 -B -m unittest discover -p \"test_relief_peaks_*.py\" -q && sh review-relief-peaks.sh --example",
+            "timeout": 35
+          }
+        }
+      ]
+    },
+    {
+      "content": "height_plateaus.py: A whole equal-height plateau is rejected if it borders a higher cell.\nsummit_prominence.py: Prominence uses the weakest level along a complete path.\nUnit tests and the example through the CLI passed."
+    }
+  ]
+}

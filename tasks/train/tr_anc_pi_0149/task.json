@@ -1,0 +1,15 @@
+{
+  "id": "tr_anc_pi_0149",
+  "category": "anchor",
+  "language": "en",
+  "difficulty": "hard",
+  "tags": [
+    "existing-project",
+    "binder-steps",
+    "anchored-refactor",
+    "local-proof"
+  ],
+  "max_turns": 16,
+  "timeout_sec": 90,
+  "prompt": "The expression notebook uses de Bruijn bound indices: [\"v\",0] denotes the nearest binder, [\"f\",name] a free label, [\"l\",body] an abstraction, [\"a\",left,right] an application. Input indices may refer to a surrounding notebook outside the term. Produce a trace of at most limit beta steps in leftmost outermost order, descending under binders if no earlier redex exists. Substitute without capturing surrounding references and lower indices above a removed binder. Return the initial term and each new term plus a complete flag indicating no remaining step, even if limit was exactly reached. The batch API and existing CLI reports in binder_steps-contract.md must remain compatible."
+}

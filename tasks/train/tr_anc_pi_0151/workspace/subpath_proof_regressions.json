@@ -1,0 +1,219 @@
+[
+  {
+    "label": "subpath_proof-1",
+    "input": {
+      "path": "./cover/show",
+      "active": [
+        "import",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./cover/*", "if": [["import", "./import/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./import/show"
+  },
+  {
+    "label": "subpath_proof-2",
+    "input": {
+      "path": "./cover/show",
+      "active": [
+        "browser",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./cover/*", "if": [["browser", "./browser/*"], ["default", "./default/*"]]},
+        {"key": "./cover/show", "if": [["import", "./exact/show"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/show"
+  },
+  {
+    "label": "subpath_proof-5",
+    "input": {
+      "path": "./paper/show",
+      "active": [
+        "import",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./paper/*", "if": [["import", "./import/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./import/show"
+  },
+  {
+    "label": "subpath_proof-6",
+    "input": {
+      "path": "./proof/light",
+      "active": [
+        "node",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./proof/*", "if": [["node", "./node/*"], ["default", "./default/*"]]},
+        {"key": "./proof/light", "if": [["import", "./exact/light"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/light"
+  },
+  {
+    "label": "subpath_proof-9",
+    "input": {
+      "path": "./paper/dark",
+      "active": [
+        "node",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./paper/*", "if": [["node", "./node/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./node/dark"
+  },
+  {
+    "label": "subpath_proof-11",
+    "input": {
+      "path": "./book/dark",
+      "active": [
+        "node",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./book/*", "if": [["node", "./node/*"], ["default", "./default/*"]]},
+        {"key": "./book/dark", "if": [["import", "./exact/dark"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/dark"
+  },
+  {
+    "label": "subpath_proof-12",
+    "input": {
+      "path": "./proof/show",
+      "active": [
+        "node",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./proof/*", "if": [["node", "./node/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./node/show"
+  },
+  {
+    "label": "subpath_proof-17",
+    "input": {
+      "path": "./cover/light",
+      "active": [
+        "browser",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./cover/*", "if": [["browser", "./browser/*"], ["default", "./default/*"]]},
+        {"key": "./cover/light", "if": [["import", "./exact/light"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/light"
+  },
+  {
+    "label": "subpath_proof-15",
+    "input": {
+      "path": "./proof/light",
+      "active": [
+        "browser",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./proof/*", "if": [["browser", "./browser/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./browser/light"
+  },
+  {
+    "label": "subpath_proof-21",
+    "input": {
+      "path": "./cover/show",
+      "active": [
+        "node",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./cover/*", "if": [["node", "./node/*"], ["default", "./default/*"]]},
+        {"key": "./cover/show", "if": [["import", "./exact/show"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/show"
+  },
+  {
+    "label": "subpath_proof-18",
+    "input": {
+      "path": "./book/show",
+      "active": [
+        "browser",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./book/*", "if": [["browser", "./browser/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./browser/show"
+  },
+  {
+    "label": "subpath_proof-26",
+    "input": {
+      "path": "./proof/light",
+      "active": [
+        "import",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./proof/*", "if": [["import", "./import/*"], ["default", "./default/*"]]},
+        {"key": "./proof/light", "if": [["import", "./exact/light"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/light"
+  },
+  {
+    "label": "subpath_proof-22",
+    "input": {
+      "path": "./paper/light",
+      "active": [
+        "browser",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./paper/*", "if": [["browser", "./browser/*"], ["default", "./default/*"]]}
+      ]
+    },
+    "expected": "./browser/light"
+  },
+  {
+    "label": "subpath_proof-31",
+    "input": {
+      "path": "./cover/dark",
+      "active": [
+        "import",
+        "import"
+      ],
+      "exports": [
+        {"key": "./*", "if": [["default", "./lib/*"]]},
+        {"key": "./cover/*", "if": [["import", "./import/*"], ["default", "./default/*"]]},
+        {"key": "./cover/dark", "if": [["import", "./exact/dark"], ["default", "./main"]]}
+      ]
+    },
+    "expected": "./exact/dark"
+  }
+]

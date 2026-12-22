@@ -1,0 +1,15 @@
+{
+  "id": "tr_go_std_0241",
+  "category": "go",
+  "tags": [
+    "inventory_targets",
+    "stdlib",
+    "edit_existing",
+    "recovery"
+  ],
+  "difficulty": "medium",
+  "language": "ru",
+  "max_turns": 16,
+  "timeout_sec": 120,
+  "prompt": "Почини офлайн-разбор уже распакованного тела Sphinx inventory v2. Каждая непустая строка имеет name domain:role priority uri display (display всё оставшееся, может содержать пробелы). В этом профиле в name нет пробелов; финальный $ в uri заменяется полным именем, другие символы $ нет. Display \"-\" означает name. Из первой строки возьми запрошенный domain:role, затем выдай совпадения как «display -> uri» по порядку. Невалидная строка или приоритет ошибка даже для другого role. Никаких запросов к URI."
+}

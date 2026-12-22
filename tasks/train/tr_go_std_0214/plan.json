@@ -1,0 +1,57 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mux_label_copy_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "mux_label_copy.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "mux_label_copy.go",
+            "edits": [
+              {
+                "oldText": "\nfunc PreviewDispatch(req *http.Request) string {\n\tsub := req.WithContext(req.Context())\n\tsub.SetPathValue(\"sheet\", sub.PathValue(\"sheet\")+\".proof\")\n\treturn sub.PathValue(\"tray\") + \"|\" + sub.PathValue(\"sheet\") + \"|\" + req.PathValue(\"sheet\")\n",
+                "newText": "\nfunc PreviewDispatch(req *http.Request) string {\n\tsub := req.Clone(req.Context())\n\tsub.SetPathValue(\"sheet\", sub.PathValue(\"sheet\")+\".proof\")\n\treturn sub.PathValue(\"tray\") + \"|\" + sub.PathValue(\"sheet\") + \"|\" + req.PathValue(\"sheet\")\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: mux_label_copy.go.\nВнутренняя копия маршрута больше не перезаписывает именованные параметры исходного запроса.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

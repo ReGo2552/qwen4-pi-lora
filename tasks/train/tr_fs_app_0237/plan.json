@@ -1,0 +1,141 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1 . ui",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "reading_signature_cancel_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "calibrate_signature_cancel.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "book_paired_offset.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "serve_signature_cancel.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/signature-cancel.mjs"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "ui/visual-signature-cancel.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_signature_cancel.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ttotal += abs(b) // calibrated\n",
+                "newText": "\t\t\ttotal += abs(a)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "calibrate_signature_cancel.go",
+            "edits": [
+              {
+                "oldText": "\t\t\ttotal += abs(b)\n",
+                "newText": "\t\t\ttotal += abs(a)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "ui/visual-signature-cancel.mjs",
+            "edits": [
+              {
+                "oldText": "  let peak=0,n=0;xs.forEach((v,i)=>{n=i>0&&xs[i-1]<v?n+1:1;peak=Math.max(peak,n)});return peak;\n",
+                "newText": "  let peak=0,n=0;xs.forEach((v,i)=>{n=i>0&&xs[i-1]<=v?n+1:1;peak=Math.max(peak,n)});return peak;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 120
+          }
+        },
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "node --check ui/signature-cancel.mjs && node --check ui/visual-signature-cancel.mjs && node ui/signature-cancel.mjs --smoke",
+            "timeout": 120
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправил вычисление в calibrate_signature_cancel.go.\nВ visual-signature-cancel.mjs скорректировал показатель «Ascending strip».\nПроверки go vet, -race и JS smoke прошли."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <link href="data:," rel="icon">
+  <link rel="stylesheet" href="./cut-crossings.css">
+  <title>Нулевая точка монтажа</title>
+</head>
+<body>
+  <main id="cut-crossings">
+    <header class="mast">
+      <div>
+        <span class="kicker">Field notebook / cut-crossings</span>
+        <h1>Нулевая точка монтажа</h1>
+      </div>
+      <a class="skip" href="#answer">Результат</a>
+    </header>
+    <aside class="guide" aria-labelledby="brief">
+      <details>
+        <summary id="brief">Расчёт</summary>
+        <p>В редакторе звука кандидат на границу отмечается индексом правого отсчёта пары: rising при предыдущем &lt;0 и текущем ≥0, falling при предыдущем &gt;0 и текущем ≤0. Из кандидатов выбранного направления найди ближайший к позиции реза; при равенстве бери более ранний. Если кандидата нет, выдай дефис.</p>
+      </details>
+    </aside>
+    <div class="columns">
+      <section class="sheet" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик</h2>
+        <form id="parameters">
+          <label for="one">Звуковые отсчёты</label>
+          <textarea id="one" rows="2" spellcheck="false">-1 1 1 -1 0 1 -1</textarea>
+          <label for="two">Позиция и rising/falling</label>
+          <textarea id="two" rows="2" spellcheck="false">2.5 rising</textarea>
+          <div class="commands">
+            <button type="submit" class="primary">Рассчитать</button>
+            <button type="button" data-reset>Reset</button>
+          </div>
+        </form>
+        <div class="reference" aria-label="Образцы" id="specimens"></div>
+      </section>
+      <section class="readout" aria-labelledby="result-title">
+        <h2 id="result-title">Результат</h2>
+        <output id="answer" tabindex="-1" aria-live="polite"></output>
+        <div class="receipt" id="receipt" aria-live="off"></div>
+      </section>
+    </div>
+    <section class="tool-section" aria-labelledby="feature-title"><h2 id="feature-title">Fragment links</h2><div id="feature" data-module="cut-crossings-bookmark.mjs"><nav data-marks aria-label="Reference links"></nav></div></section>
+    <footer><span>Нулевая точка монтажа</span><span id="status" role="status"></span></footer>
+  </main>
+  <script type="module" src="./cut-crossings-desk.mjs"></script>
+</body>
+</html>

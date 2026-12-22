@@ -1,0 +1,128 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": false,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "ls -1",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "tenth_frame_test.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "integration_tenth_frame_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "preview_room_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "decode_tenth_frame.go"
+          }
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "analyze_tenth_frame.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "decode_tenth_frame.go",
+            "edits": [
+              {
+                "oldText": "\t\tfor _, word := range strings.Fields(line) {\n\t\t\tif word == \"X\" {\n\t\t\t\tword = \"0\"\n\t\t\t}\n\t\t\tx, e := strconv.Atoi(word)\n",
+                "newText": "\t\tfor _, word := range strings.Fields(line) {\n\t\t\tif word == \"X\" {\n\t\t\t\tword = \"10\"\n\t\t\t}\n\t\t\tx, e := strconv.Atoi(word)\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "analyze_tenth_frame.go",
+            "edits": [
+              {
+                "oldText": "\t\t\tnext := starts[j+1]\n\t\t\tif r[0] == 10 {\n\t\t\t\tsum += all[next] + all[next]\n\t\t\t} else if r[0]+r[1] == 10 {\n\t\t\t\tsum += all[next]\n",
+                "newText": "\t\t\tnext := starts[j+1]\n\t\t\tif r[0] == 10 {\n\t\t\t\tsum += all[next] + all[next+1]\n\t\t\t} else if r[0]+r[1] == 10 {\n\t\t\t\tsum += all[next]\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "preview_room.go",
+            "edits": [
+              {
+                "oldText": "\t\t}\n\t\tif i+1 == frame {\n\t\t\treturn total, nil\n\t\t}\n\t\tlast = total\n",
+                "newText": "\t\t}\n\t\tif i+1 == frame {\n\t\t\treturn total - last, nil\n\t\t}\n\t\tlast = total\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: decode_tenth_frame.go, analyze_tenth_frame.go, preview_room.go.\nЗнак X восстановлен как десять кеглей, а бонусы берутся из сквозной последовательности бросков. Просмотр вклада фрейма отделяет его бонус от предыдущего накопленного счёта.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

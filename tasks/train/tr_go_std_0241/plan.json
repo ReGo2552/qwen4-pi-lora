@@ -1,0 +1,83 @@
+{
+  "source": "astra-replay",
+  "model": "gpt-6.2-astra-max",
+  "recovery_scenario": true,
+  "turns": [
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inventory_targets_test.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inventory_targets.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "inventory_targets.go",
+            "edits": [
+              {
+                "oldText": "    \turi, disp := m[4], m[5]\n\t\tif strings.HasSuffix(uri, \"$\") {\n\t\t\turi = strings.ReplaceAll(uri, \"$\", m[1])\n\t\t}\n\t\tif disp == \"-\" {\n",
+                "newText": "\t\turi, disp := m[4], m[5]\n\t\tif strings.HasSuffix(uri, \"$\") {\n\t\t\turi = uri[:len(uri)-1] + m[1]\n\t\t}\n\t\tif disp == \"-\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "inventory_targets.go"
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "edit",
+          "arguments": {
+            "path": "inventory_targets.go",
+            "edits": [
+              {
+                "oldText": "\t\turi, disp := m[4], m[5]\n\t\tif strings.HasSuffix(uri, \"$\") {\n\t\t\turi = strings.ReplaceAll(uri, \"$\", m[1])\n\t\t}\n\t\tif disp == \"-\" {\n",
+                "newText": "\t\turi, disp := m[4], m[5]\n\t\tif strings.HasSuffix(uri, \"$\") {\n\t\t\turi = uri[:len(uri)-1] + m[1]\n\t\t}\n\t\tif disp == \"-\" {\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tool_calls": [
+        {
+          "name": "bash",
+          "arguments": {
+            "command": "go vet ./... && go test -race -timeout 10s -count=1 ./...",
+            "timeout": 100
+          }
+        }
+      ]
+    },
+    {
+      "content": "Исправлено: inventory_targets.go.\nЗамена имени ограничена последним символом URI; сохранены пробелы отображаемого заголовка.\nПроверка: go vet и go test -race с таймаутом 10 с прошли."
+    }
+  ]
+}

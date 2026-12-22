@@ -1,0 +1,14 @@
+{
+  "id": "tr_web_ui_0282",
+  "category": "web",
+  "tags": [
+    "table-span-map",
+    "build_component",
+    "span-probe"
+  ],
+  "difficulty": "medium",
+  "language": "en",
+  "max_turns": 12,
+  "timeout_sec": 150,
+  "prompt": "Place HTML-style cells in source-row order. Each starts in the first free contiguous block in that row after the previous cell, then occupies its full span in future rows. Rowspan zero extends only through the final supplied source row. Queries are zero-based; return the occupying ID or dash. Add row and column spinboxes plus an Append checkbox. Probe replaces all queries unless Append is checked; reject negative or fractional coordinates. Build the missing table-span-map-span-probe.mjs component for the empty section and connect it."
+}
